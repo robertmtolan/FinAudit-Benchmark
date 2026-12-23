@@ -1,0 +1,16 @@
+{
+  "cik": "0001364479",
+  "ticker": "HRI",
+  "company_name": "HERC HOLDINGS INC",
+  "form_type": "10-K",
+  "filing_date": "2026-02-17",
+  "report_date": "2025-12-31",
+  "accession_number": "0001364479-26-000050",
+  "primary_document": "hri-20251231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1364479/000136447926000050/hri-20251231.htm",
+  "sha256": "cbb08bd934cd75d86043c2ce73b4442e1bb9c4578086d9fd876882efa8476210",
+  "byte_length": 2348577,
+  "fetched_at_utc": "2026-12-23T23:37:40Z",
+  "companyfacts_sha256": null,
+  "submissions_sha256": "3f32e4d112d98a8da353174ba699b3b5eafe201f986df5633adf429426f8816f"
+}

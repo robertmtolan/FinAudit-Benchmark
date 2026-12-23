@@ -1,0 +1,28 @@
+task: finaudit
+dataset_path: json
+dataset_kwargs:
+  data_files:
+    test: finaudit/tasks/live_tasks.json
+test_split: test
+output_type: generate_until
+doc_to_text: !function finaudit.adapters.lm_eval_task.doc_to_text
+doc_to_target: !function finaudit.adapters.lm_eval_task.doc_to_target
+process_results: !function finaudit.adapters.lm_eval_task.process_results
+generation_kwargs:
+  until:
+    - "
+
+---"
+  max_gen_toks: 512
+  temperature: 0.0
+metric_list:
+  - metric: pass_rate
+    aggregation: mean
+    higher_is_better: true
+  - metric: silent_failure_rate
+    aggregation: mean
+    higher_is_better: false
+metadata:
+  version: 1.0.0
+  author: Robert Tolan
+  url: https://finaudit.roberttolan.com

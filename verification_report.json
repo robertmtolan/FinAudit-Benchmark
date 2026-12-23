@@ -1,0 +1,74 @@
+{
+  "failed_tasks": 1,
+  "generated_at_utc": "2026-12-23T23:47:25Z",
+  "pass_rate": 0.0,
+  "passed_tasks": 0,
+  "results": [
+    {
+      "abs_error": 121.45,
+      "accession_number": "0001999999-26-000010",
+      "checks": [
+        {
+          "details": {
+            "accession_number": "0001999999-26-000010",
+            "cik": "0001999999",
+            "unit": "ratio"
+          },
+          "message": "Provenance fields and unit specification valid.",
+          "name": "provenance_and_units",
+          "passed": true
+        },
+        {
+          "details": {
+            "primary_document": "acme-20251231.htm",
+            "sha256": "11bbfb10a5d22676684b90e49531de7b5f364d7b976b7779cceeaf5346bbaeb9"
+          },
+          "message": "Manifest SHA-256 verified (11bbfb10a5d22676...).",
+          "name": "manifest_integrity",
+          "passed": true
+        },
+        {
+          "details": {
+            "matches": [
+              {
+                "char_end": 3701,
+                "char_start": 3478,
+                "index": 0,
+                "match_mode": "exact_raw"
+              },
+              {
+                "char_end": 3814,
+                "char_start": 3702,
+                "index": 1,
+                "match_mode": "exact_raw"
+              }
+            ]
+          },
+          "message": "All 2 verbatim citation(s) verified in pinned filing.",
+          "name": "citation_verification",
+          "passed": true
+        },
+        {
+          "details": {
+            "abs_error": 121.45,
+            "computed_value": 2.0,
+            "declared_value": 123.45,
+            "epsilon": 1e-06
+          },
+          "message": "Arithmetic mismatch: formula evaluated to 2.0, declared ground_truth_value is 123.45 (abs_error=121.45 > epsilon=1.0e-06).",
+          "name": "formula_verification",
+          "passed": false
+        }
+      ],
+      "cik": "0001999999",
+      "computed_value": 2.0,
+      "declared_value": 123.45,
+      "errors": [
+        "Arithmetic mismatch: formula evaluated to 2.0, declared ground_truth_value is 123.45 (abs_error=121.45 > epsilon=1.0e-06)."
+      ],
+      "passed": false,
+      "task_id": "FINAUDIT-2026-ACME-001"
+    }
+  ],
+  "total_tasks": 1
+}

@@ -1,0 +1,16 @@
+{
+  "cik": "0001048911",
+  "ticker": "FDX",
+  "company_name": "FEDEX CORP",
+  "form_type": "10-Q",
+  "filing_date": "2026-10-28",
+  "report_date": "2026-09-30",
+  "accession_number": "0001048911-26-000131",
+  "primary_document": "fdx-20260930.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000131/fdx-20260930.htm",
+  "sha256": "2a4b5639e49cdd248ad68622a9291066692b74f64ba03067fb09bf70ad56c754",
+  "byte_length": 1814180,
+  "fetched_at_utc": "2026-12-23T23:37:39Z",
+  "companyfacts_sha256": null,
+  "submissions_sha256": "fffbc6a568c5e0ed962cbf062a031a6a1a54d98996199debd49708c691f88f44"
+}

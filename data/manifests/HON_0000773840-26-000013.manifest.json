@@ -1,0 +1,16 @@
+{
+  "cik": "0000773840",
+  "ticker": "HON",
+  "company_name": "HONEYWELL INTERNATIONAL INC",
+  "form_type": "10-K",
+  "filing_date": "2026-02-17",
+  "report_date": "2025-12-31",
+  "accession_number": "0000773840-26-000013",
+  "primary_document": "hon-20251231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000013/hon-20251231.htm",
+  "sha256": "dceeead5acf91532d1f8a9668f36932d5d4d00b8a6e34045e9efd7ad64824515",
+  "byte_length": 5132633,
+  "fetched_at_utc": "2026-12-23T23:37:39Z",
+  "companyfacts_sha256": null,
+  "submissions_sha256": "1414b50b19ad45b138501ac3e4580c2ef9747b0946016d82bca2e828599d32bb"
+}

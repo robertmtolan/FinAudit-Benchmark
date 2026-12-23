@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://finaudit.roberttolan.com/sitemap.xml

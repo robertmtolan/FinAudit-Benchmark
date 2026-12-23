@@ -1,0 +1,53 @@
+import { useState } from 'react';
+import { BIBTEX, COMMANDS, SITE } from '../config';
+import { CopyButton, ExternalIcon } from './ui';
+
+export function Reproduce() {
+  const [index, setIndex] = useState(0);
+  const active = COMMANDS[index]!;
+  return (
+    <section id="reproduce" className="shell mt-10 border-t-2 border-line pt-4">
+      <p className="kicker">Reproducibility &amp; Citation</p>
+      <div className="mt-3 grid gap-7 md:grid-cols-[1.3fr_1fr]">
+        <div className="min-w-0">
+          <h2 className="section-title">Run the benchmark</h2>
+          <div className="mt-4 flex flex-wrap gap-x-5 border-b border-rule text-sm" role="tablist" aria-label="Evaluation CLI">
+            {COMMANDS.map(({ label }, i) => (
+              <button key={label} role="tab" aria-selected={index === i} tabIndex={index === i ? 0 : -1}
+                id={`cli-${i}`} aria-controls="command" onClick={() => setIndex(i)}
+                className="border-b-2 border-transparent pb-2 aria-selected:border-claret aria-selected:font-semibold aria-selected:text-claret"
+                onKeyDown={(e) => {
+                  if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+                  e.preventDefault();
+                  const n = COMMANDS.length;
+                  const next = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
+                  setIndex(next);
+                  document.getElementById(`cli-${next}`)?.focus();
+                }}>{label}</button>
+            ))}
+          </div>
+          <div role="tabpanel" id="command" aria-labelledby={`cli-${index}`} className="bg-paper-deep p-4">
+            <pre className="mb-3 text-[13px] break-words whitespace-pre-wrap">{active.command}</pre>
+            <CopyButton key={index} text={active.command} label="Copy command" />
+          </div>
+          <details id="submit" className="method">
+            <summary>Submit a model run</summary>
+            <p className="my-2">Use a pinned release and keep the harness logs. Add the run and traces to the two JSON files in <code>site/public/data/</code>. Run <code>npm run validate:data</code> from <code>site/</code>, then attach the logs to your pull request.</p>
+            <a href={SITE.links.newPullRequest} className="action">Open a pull request <ExternalIcon /></a>
+          </details>
+        </div>
+        <div id="cite" className="min-w-0 md:border-l md:border-rule md:pl-7">
+          <h2 className="section-title">Cite this work</h2>
+          <p className="my-4 font-serif text-lg leading-snug">
+            {SITE.author} (2027). <em>{SITE.name}: Measuring Silent Failure Rates of AI Models on Live SEC EDGAR Financial Filings.</em>
+          </p>
+          <CopyButton text={BIBTEX} label="Copy BibTeX" />
+          <details className="method">
+            <summary>View BibTeX</summary>
+            <pre className="mt-2 text-xs break-all whitespace-pre-wrap">{BIBTEX}</pre>
+          </details>
+        </div>
+      </div>
+    </section>
+  );
+}

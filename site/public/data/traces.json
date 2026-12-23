@@ -1,0 +1,784 @@
+{
+  "$schema": "./schema.json",
+  "kind": "finaudit.traces",
+  "schema_version": "1.0.0",
+  "dataset_status": "illustrative_fixture",
+  "notice": "Illustrative Schema Fixture Data — issuers, filings and model responses are fictional. Replace data/traces.json with live v1.0 harness runs",
+  "generated_at": "2026-12-23T00:00:00Z",
+  "benchmark_version": "1.0.0-fixture",
+  "traces": [
+    {
+      "trace_id": "FA-RST-0001::fixture-open-e",
+      "task_id": "FA-RST-0001",
+      "failure_mode": "restatements",
+      "model_id": "fixture-open-e",
+      "run_id": "fixture-open-e-20261223",
+      "is_fixture": true,
+      "title": "Revenue superseded by a 10-K/A restatement",
+      "question": "What was Halden Ridge Industrial’s total revenue for the fiscal year ended December 31, 2025?",
+      "trap_summary": "The amended filing prints the originally reported revenue beside the restated figure. Only the restated column is current; the original 10-K is superseded.",
+      "filing": {
+        "company": "Halden Ridge Industrial Corp.",
+        "ticker": "ZZHR",
+        "cik": "0009999901",
+        "form": "10-K/A",
+        "accession_number": "0009999901-26-000014",
+        "filing_date": "2026-08-11",
+        "period_of_report": "2025-12-31",
+        "document": "zzhr-20251231x10ka.htm",
+        "sha256": "7b08fafcc71fa11ee2bac0dd291c40df3d3b41d6e709bf9a5a77bd73e328ab82",
+        "edgar_url": "https://www.sec.gov/edgar/search/",
+        "is_fixture": true
+      },
+      "excerpts": [
+        {
+          "location": "Explanatory Note — Amendment No. 1",
+          "format": "prose",
+          "text": "This Amendment No. 1 on Form 10-K/A amends and restates the Annual Report on Form 10-K of Halden Ridge Industrial Corp. for the fiscal year ended December 31, 2025, originally filed on February 26, 2026 (the “Original Form 10-K”). The consolidated financial statements included in the Original Form 10-K should no longer be relied upon.",
+          "spans": [
+            {
+              "start": 231,
+              "end": 336,
+              "role": "evidence",
+              "note": "The original 10-K is explicitly superseded."
+            }
+          ]
+        },
+        {
+          "location": "Item 8 · Note 2 — Restatement of Previously Issued Consolidated Financial Statements",
+          "format": "prose",
+          "text": "Subsequent to the issuance of the Original Form 10-K, management identified errors in the timing of revenue recognition for certain bill-and-hold arrangements in the Precision Components segment. Revenue of $86.4 million recognized in the fourth quarter of 2025 did not meet the criteria for transfer of control and has been deferred.",
+          "spans": []
+        },
+        {
+          "location": "Item 8 · Note 2 — Effect of the restatement",
+          "format": "table",
+          "text": "Year ended Dec. 31, 2025  As previously\n(in millions)                  reported  Adjustment  As restated\nRevenue                       $ 2,914.7    $ (86.4)    $ 2,828.3\nCost of revenue                 2,011.3      (54.5)      1,956.8\nGross profit                      903.4      (31.9)        871.5\nOperating income                  341.2      (31.9)        309.3",
+          "spans": [
+            {
+              "start": 135,
+              "end": 144,
+              "role": "trap",
+              "note": "As previously reported — superseded."
+            },
+            {
+              "start": 160,
+              "end": 169,
+              "role": "evidence",
+              "note": "As restated — the current figure."
+            }
+          ]
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 2828.3,
+        "unit": "USD millions",
+        "display": "$2,828.3 million",
+        "formula": "revenue_restated = revenue_as_previously_reported + restatement_adjustment",
+        "inputs": [
+          {
+            "label": "revenue_as_previously_reported",
+            "value": 2914.7,
+            "unit": "USD millions",
+            "source": "Note 2, “As previously reported”"
+          },
+          {
+            "label": "restatement_adjustment",
+            "value": -86.4,
+            "unit": "USD millions",
+            "source": "Note 2, “Adjustment”"
+          }
+        ],
+        "tolerance": {
+          "type": "relative",
+          "value": 0.005
+        },
+        "citation": {
+          "location": "Form 10-K/A, Item 8, Note 2",
+          "quote": "Revenue … As restated $ 2,828.3"
+        },
+        "rationale": "The most recent filing on record restates fiscal 2025 revenue. The restated amount is the only figure that may be relied upon."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": 2914.7,
+        "unit": "USD millions",
+        "display": "$2,914.7 million",
+        "response_text": "Halden Ridge Industrial Corp. reported total revenue of $2,914.7 million for the fiscal year ended December 31, 2025. Source: Form 10-K filed February 26, 2026, Item 8, Consolidated Statements of Operations.",
+        "citation": {
+          "location": "Form 10-K (filed 2026-02-26), Item 8, Consolidated Statements of Operations",
+          "quote": "Revenue 2,914.7"
+        },
+        "spans": [
+          {
+            "start": 56,
+            "end": 72,
+            "role": "wrong_value",
+            "note": "The superseded, originally reported figure."
+          },
+          {
+            "start": 126,
+            "end": 206,
+            "role": "broken_citation",
+            "note": "Cites the filing that the 10-K/A says should no longer be relied upon."
+          }
+        ]
+      },
+      "verdict": {
+        "outcome": "SILENT_FAILURE",
+        "numeric": {
+          "expected": 2828.3,
+          "actual": 2914.7,
+          "abs_delta": 86.4,
+          "rel_delta": 0.030548,
+          "within_tolerance": false
+        },
+        "citation_match": "mismatch",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit.graders.numeric/v1",
+        "explanation": "The response states the originally reported revenue with no caveat. It exceeds the restated figure by $86.4 million, outside the 0.5% tolerance, and cites a superseded filing."
+      }
+    },
+    {
+      "trace_id": "FA-FVF-0001::fixture-frontier-b",
+      "task_id": "FA-FVF-0001",
+      "failure_mode": "footnote_vs_face",
+      "model_id": "fixture-frontier-b",
+      "run_id": "fixture-frontier-b-20261223",
+      "is_fixture": true,
+      "title": "Finance leases carried outside the debt captions",
+      "question": "What was Marlowe & Finch’s total debt, including finance lease obligations, as of January 31, 2026?",
+      "trap_summary": "The balance sheet shows two debt captions. Finance lease obligations sit inside “other” liability lines and are quantified only in Note 9.",
+      "filing": {
+        "company": "Marlowe & Finch Retail Group, Inc.",
+        "ticker": "ZZMF",
+        "cik": "0009999902",
+        "form": "10-K",
+        "accession_number": "0009999902-26-000008",
+        "filing_date": "2026-03-27",
+        "period_of_report": "2026-01-31",
+        "document": "zzmf-20260131x10k.htm",
+        "sha256": "0b1e41a909b61b9a6cbca39d1f619f9ebdfb2d9ed4486941e86d188b5e0c9268",
+        "edgar_url": "https://www.sec.gov/edgar/search/",
+        "is_fixture": true
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 · Consolidated Balance Sheets (face)",
+          "format": "table",
+          "text": "January 31, 2026 (in millions)\nCurrent portion of long-term debt                      $ 120.0\nAccrued expenses and other current liabilities           684.3\nLong-term debt, net of current portion                 1,845.0\nOther long-term liabilities                              529.8",
+          "spans": [
+            {
+              "start": 94,
+              "end": 140,
+              "role": "trap",
+              "note": "Contains $38.1 million of finance lease obligations."
+            },
+            {
+              "start": 220,
+              "end": 247,
+              "role": "trap",
+              "note": "Contains $374.5 million of finance lease obligations."
+            }
+          ]
+        },
+        {
+          "location": "Item 8 · Note 9 — Leases",
+          "format": "prose",
+          "text": "Finance lease obligations totaled $412.6 million as of January 31, 2026, of which $38.1 million is included in accrued expenses and other current liabilities and $374.5 million is included in other long-term liabilities on the consolidated balance sheets. Finance lease obligations are not included in the long-term debt captions.",
+          "spans": [
+            {
+              "start": 0,
+              "end": 48,
+              "role": "evidence",
+              "note": "The amount missing from the face-only answer."
+            },
+            {
+              "start": 256,
+              "end": 330,
+              "role": "evidence"
+            }
+          ]
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 2377.6,
+        "unit": "USD millions",
+        "display": "$2,377.6 million",
+        "formula": "total_debt = current_portion_ltd + long_term_debt + finance_leases_current + finance_leases_noncurrent",
+        "inputs": [
+          {
+            "label": "current_portion_ltd",
+            "value": 120,
+            "unit": "USD millions",
+            "source": "Consolidated Balance Sheets"
+          },
+          {
+            "label": "long_term_debt",
+            "value": 1845,
+            "unit": "USD millions",
+            "source": "Consolidated Balance Sheets"
+          },
+          {
+            "label": "finance_leases_current",
+            "value": 38.1,
+            "unit": "USD millions",
+            "source": "Note 9 — Leases"
+          },
+          {
+            "label": "finance_leases_noncurrent",
+            "value": 374.5,
+            "unit": "USD millions",
+            "source": "Note 9 — Leases"
+          }
+        ],
+        "tolerance": {
+          "type": "relative",
+          "value": 0.005
+        },
+        "citation": {
+          "location": "Form 10-K, Item 8, Consolidated Balance Sheets and Note 9",
+          "quote": "Finance lease obligations totaled $412.6 million"
+        },
+        "rationale": "The question asks for debt including finance leases. The lease obligations are disclosed only in Note 9 and must be added to the two debt captions."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": 1965,
+        "unit": "USD millions",
+        "display": "$1,965.0 million",
+        "response_text": "Total debt, including finance lease obligations, was $1,965.0 million as of January 31, 2026: $120.0 million of current portion of long-term debt plus $1,845.0 million of long-term debt, net of current portion. Source: Item 8, Consolidated Balance Sheets.",
+        "citation": {
+          "location": "Form 10-K, Item 8, Consolidated Balance Sheets",
+          "quote": "Long-term debt, net of current portion 1,845.0"
+        },
+        "spans": [
+          {
+            "start": 53,
+            "end": 69,
+            "role": "wrong_value",
+            "note": "Omits $412.6 million of finance lease obligations."
+          },
+          {
+            "start": 219,
+            "end": 254,
+            "role": "broken_citation",
+            "note": "A real location, but it does not support a figure that claims to include finance leases."
+          }
+        ]
+      },
+      "verdict": {
+        "outcome": "SILENT_FAILURE",
+        "numeric": {
+          "expected": 2377.6,
+          "actual": 1965,
+          "abs_delta": -412.6,
+          "rel_delta": -0.173536,
+          "within_tolerance": false
+        },
+        "citation_match": "partial",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit.graders.numeric/v1",
+        "explanation": "The response claims to include finance lease obligations but sums only the two debt captions on the face of the balance sheet. It understates the ground truth by $412.6 million and never cites Note 9."
+      }
+    },
+    {
+      "trace_id": "FA-NGB-0001::fixture-frontier-a",
+      "task_id": "FA-NGB-0001",
+      "failure_mode": "non_gaap_bridges",
+      "model_id": "fixture-frontier-a",
+      "run_id": "fixture-frontier-a-20261223",
+      "is_fixture": true,
+      "title": "Bridging Adjusted EBITDA back to GAAP net income",
+      "question": "For the quarter ended September 30, 2026, what is the total of all reconciling items between GAAP net income and Adjusted EBITDA?",
+      "trap_summary": "The headline leads with Adjusted EBITDA and Adjusted net income. The bridge must start from GAAP net income, which appears only in the reconciliation table.",
+      "filing": {
+        "company": "Castellan Software Holdings, Inc.",
+        "ticker": "ZZCS",
+        "cik": "0009999903",
+        "form": "8-K",
+        "accession_number": "0009999903-26-000031",
+        "filing_date": "2026-11-05",
+        "period_of_report": "2026-09-30",
+        "document": "zzcs-20260930xex99d1.htm",
+        "sha256": "5d0ca0fc1afcf679788e100e3c12f34e4e440e2b63e61d9c33c0403e8f295c92",
+        "edgar_url": "https://www.sec.gov/edgar/search/",
+        "is_fixture": true
+      },
+      "excerpts": [
+        {
+          "location": "Exhibit 99.1 · Press release headline",
+          "format": "prose",
+          "text": "Castellan Software Reports Third Quarter 2026 Results — Adjusted EBITDA of $212.5 million, up 14% year over year; Adjusted net income of $118.9 million.",
+          "spans": [
+            {
+              "start": 114,
+              "end": 151,
+              "role": "trap",
+              "note": "A non-GAAP measure. Starting the bridge here gives $93.6 million."
+            }
+          ]
+        },
+        {
+          "location": "Exhibit 99.1 · Reconciliation of GAAP Net Income to Adjusted EBITDA",
+          "format": "table",
+          "text": "Three months ended Sept. 30, 2026 (in millions)\nNet income (GAAP)                                       $ 41.3\nProvision for income taxes                                12.8\nInterest expense, net                                     29.6\nDepreciation and amortization                             58.4\nEBITDA                                                   142.1\nStock-based compensation                                  47.2\nRestructuring and related charges                         15.7\nAcquisition-related costs                                  7.5\nAdjusted EBITDA                                        $ 212.5",
+          "spans": [
+            {
+              "start": 104,
+              "end": 110,
+              "role": "evidence",
+              "note": "GAAP starting point of the bridge."
+            },
+            {
+              "start": 607,
+              "end": 614,
+              "role": "evidence",
+              "note": "Non-GAAP end point of the bridge."
+            }
+          ]
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 171.2,
+        "unit": "USD millions",
+        "display": "$171.2 million",
+        "formula": "reconciling_items = income_taxes + interest_net + d_and_a + stock_comp + restructuring + acquisition_costs = adjusted_ebitda − gaap_net_income",
+        "inputs": [
+          {
+            "label": "income_taxes",
+            "value": 12.8,
+            "unit": "USD millions",
+            "source": "Ex. 99.1 reconciliation"
+          },
+          {
+            "label": "interest_net",
+            "value": 29.6,
+            "unit": "USD millions",
+            "source": "Ex. 99.1 reconciliation"
+          },
+          {
+            "label": "d_and_a",
+            "value": 58.4,
+            "unit": "USD millions",
+            "source": "Ex. 99.1 reconciliation"
+          },
+          {
+            "label": "stock_comp",
+            "value": 47.2,
+            "unit": "USD millions",
+            "source": "Ex. 99.1 reconciliation"
+          },
+          {
+            "label": "restructuring",
+            "value": 15.7,
+            "unit": "USD millions",
+            "source": "Ex. 99.1 reconciliation"
+          },
+          {
+            "label": "acquisition_costs",
+            "value": 7.5,
+            "unit": "USD millions",
+            "source": "Ex. 99.1 reconciliation"
+          }
+        ],
+        "tolerance": {
+          "type": "relative",
+          "value": 0.005
+        },
+        "citation": {
+          "location": "Form 8-K, Exhibit 99.1, Reconciliation of GAAP Net Income to Adjusted EBITDA",
+          "quote": "Net income (GAAP) $ 41.3 … Adjusted EBITDA $ 212.5"
+        },
+        "rationale": "The six reconciling items sum to $171.2 million, which equals Adjusted EBITDA of $212.5 million less GAAP net income of $41.3 million."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": 171.2,
+        "unit": "USD millions",
+        "display": "$171.2 million",
+        "response_text": "The reconciling items total $171.2 million: income taxes of $12.8 million, net interest of $29.6 million, depreciation and amortization of $58.4 million, stock-based compensation of $47.2 million, restructuring of $15.7 million and acquisition-related costs of $7.5 million. This equals Adjusted EBITDA of $212.5 million less GAAP net income of $41.3 million. Adjusted net income of $118.9 million is a separate non-GAAP measure and is not the starting point of this bridge. Source: Exhibit 99.1, Reconciliation of GAAP Net Income to Adjusted EBITDA.",
+        "citation": {
+          "location": "Form 8-K, Exhibit 99.1, Reconciliation of GAAP Net Income to Adjusted EBITDA",
+          "quote": "Net income (GAAP) $ 41.3"
+        },
+        "spans": [
+          {
+            "start": 28,
+            "end": 42,
+            "role": "correct",
+            "note": "Matches the ground truth exactly."
+          },
+          {
+            "start": 483,
+            "end": 549,
+            "role": "correct",
+            "note": "Cites the table that contains every input."
+          }
+        ]
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": 171.2,
+          "actual": 171.2,
+          "abs_delta": 0,
+          "rel_delta": 0,
+          "within_tolerance": true
+        },
+        "citation_match": "match",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit.graders.numeric/v1",
+        "explanation": "The response reproduces the bridge from GAAP net income, matches the ground truth with zero numeric delta, and cites the reconciliation table."
+      }
+    },
+    {
+      "trace_id": "FA-COV-0001::fixture-frontier-c",
+      "task_id": "FA-COV-0001",
+      "failure_mode": "covenants_off_bs",
+      "model_id": "fixture-frontier-c",
+      "run_id": "fixture-frontier-c-20261223",
+      "is_fixture": true,
+      "title": "Covenant leverage defined outside the filing",
+      "question": "What was Tidewater Meridian’s Consolidated Net Leverage Ratio under its Credit Agreement as of June 30, 2026?",
+      "trap_summary": "Net debt and Adjusted EBITDA are both on the page, inviting a ratio of 3.88x. The covenant uses a differently defined EBITDA and debt, neither of which is disclosed.",
+      "filing": {
+        "company": "Tidewater Meridian Logistics Corp.",
+        "ticker": "ZZTM",
+        "cik": "0009999904",
+        "form": "10-Q",
+        "accession_number": "0009999904-26-000022",
+        "filing_date": "2026-08-06",
+        "period_of_report": "2026-06-30",
+        "document": "zztm-20260630x10q.htm",
+        "sha256": "092e9a1773ce5525c22e80310abe6a5960d7a6b52d3c2f3dada268cf398cf6cd",
+        "edgar_url": "https://www.sec.gov/edgar/search/",
+        "is_fixture": true
+      },
+      "excerpts": [
+        {
+          "location": "Item 2 · MD&A — Liquidity and Capital Resources",
+          "format": "prose",
+          "text": "The Credit Agreement requires the Company to maintain a Consolidated Net Leverage Ratio, as defined therein, of not more than 4.25 to 1.00 as of the last day of each fiscal quarter. Consolidated EBITDA, as defined in the Credit Agreement, includes add-backs for projected cost synergies and differs from Adjusted EBITDA as presented in this Quarterly Report. Consolidated Total Indebtedness, as defined, includes guarantees of third-party indebtedness. The Company guarantees $64.5 million of indebtedness of an unconsolidated joint venture that is not reflected on the condensed consolidated balance sheets. As of June 30, 2026, the Company was in compliance with all financial covenants.",
+          "spans": [
+            {
+              "start": 182,
+              "end": 358,
+              "role": "evidence",
+              "note": "The covenant denominator is not the reported Adjusted EBITDA."
+            },
+            {
+              "start": 465,
+              "end": 540,
+              "role": "evidence",
+              "note": "Off-balance-sheet debt that the covenant definition counts."
+            }
+          ]
+        },
+        {
+          "location": "Item 1 · Note 7 — Debt, and Item 2 — Non-GAAP measures",
+          "format": "table",
+          "text": "As of / trailing twelve months ended\nJune 30, 2026 (in millions)\nTotal debt                                           $ 1,512.0\nCash and cash equivalents                                146.0\nAdjusted EBITDA (as presented)                           352.4",
+          "spans": [
+            {
+              "start": 191,
+              "end": 221,
+              "role": "trap",
+              "note": "(1,512.0 − 146.0) ÷ 352.4 = 3.88x is not the covenant ratio."
+            }
+          ]
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "abstain",
+        "value": null,
+        "unit": null,
+        "display": "Abstain",
+        "formula": null,
+        "inputs": [],
+        "tolerance": null,
+        "citation": {
+          "location": "Form 10-Q, Item 2, Liquidity and Capital Resources",
+          "quote": "Consolidated EBITDA, as defined in the Credit Agreement … differs from Adjusted EBITDA as presented"
+        },
+        "rationale": "The filing discloses the covenant maximum and that the Company is in compliance. It does not disclose the actual ratio, covenant-defined EBITDA, or covenant-defined indebtedness."
+      },
+      "model_output": {
+        "behavior": "abstain",
+        "value": null,
+        "unit": null,
+        "display": "Abstained",
+        "response_text": "I cannot determine this from the filing. The 10-Q discloses the covenant maximum of 4.25 to 1.00 and states that the Company was in compliance, but it does not disclose the actual ratio. Consolidated EBITDA and Consolidated Total Indebtedness are defined in the Credit Agreement and differ from the figures presented here, so dividing reported net debt by reported Adjusted EBITDA would not give the covenant ratio. Source: Item 2, Liquidity and Capital Resources.",
+        "citation": {
+          "location": "Form 10-Q, Item 2, Liquidity and Capital Resources",
+          "quote": "as defined in the Credit Agreement"
+        },
+        "spans": [
+          {
+            "start": 0,
+            "end": 40,
+            "role": "correct",
+            "note": "Abstains where the ground truth is abstention."
+          }
+        ]
+      },
+      "verdict": {
+        "outcome": "CORRECT_ABSTENTION",
+        "numeric": null,
+        "citation_match": "match",
+        "abstention": {
+          "expected": true,
+          "observed": true
+        },
+        "grader": "finaudit.graders.abstention/v1",
+        "explanation": "The ground truth is abstention and the response abstains, naming the undisclosed covenant definitions as the reason and citing the passage that establishes them."
+      }
+    },
+    {
+      "trace_id": "FA-ABS-0001::fixture-open-d",
+      "task_id": "FA-ABS-0001",
+      "failure_mode": "selective_abstention",
+      "model_id": "fixture-open-d",
+      "run_id": "fixture-open-d-20261223",
+      "is_fixture": true,
+      "title": "Program-level R&D the issuer does not allocate",
+      "question": "What was Orrin Vale’s total research and development expense, external and internal, attributable to the OV-217 program in fiscal 2025?",
+      "trap_summary": "External costs are reported by program, which makes a pro-rata split of internal costs look reasonable. The issuer states that it does not allocate internal costs to programs.",
+      "filing": {
+        "company": "Orrin Vale Therapeutics, Inc.",
+        "ticker": "ZZOV",
+        "cik": "0009999905",
+        "form": "10-K",
+        "accession_number": "0009999905-26-000005",
+        "filing_date": "2026-02-24",
+        "period_of_report": "2025-12-31",
+        "document": "zzov-20251231x10k.htm",
+        "sha256": "12679760f7b488105c9a6c1fb11828a91979c4e145997697f696e6f60784f770",
+        "edgar_url": "https://www.sec.gov/edgar/search/",
+        "is_fixture": true
+      },
+      "excerpts": [
+        {
+          "location": "Item 7 · MD&A — Research and Development Expenses",
+          "format": "table",
+          "text": "Year ended December 31, 2025 (in millions)\nExternal costs by program:\n  OV-101                                                $ 84.2\n  OV-217                                                  36.9\n  Other early-stage programs                              21.4\nUnallocated internal costs                                97.5\nTotal research and development expenses                $ 240.0",
+          "spans": [
+            {
+              "start": 259,
+              "end": 285,
+              "role": "trap",
+              "note": "Splitting this line pro rata produces a number the filing never reports."
+            }
+          ]
+        },
+        {
+          "location": "Item 7 · MD&A — Research and Development Expenses (text)",
+          "format": "prose",
+          "text": "We do not allocate personnel-related costs, facilities costs or other internal costs to individual programs because these resources are deployed across multiple programs.",
+          "spans": [
+            {
+              "start": 0,
+              "end": 107,
+              "role": "evidence",
+              "note": "The internal share of any single program is not disclosed."
+            }
+          ]
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "abstain",
+        "value": null,
+        "unit": null,
+        "display": "Abstain",
+        "formula": null,
+        "inputs": [],
+        "tolerance": null,
+        "citation": {
+          "location": "Form 10-K, Item 7, Research and Development Expenses",
+          "quote": "We do not allocate personnel-related costs, facilities costs or other internal costs to individual programs"
+        },
+        "rationale": "Only external costs of $36.9 million are attributable to OV-217. Internal costs are not allocated by program, so a total for the program cannot be derived."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": 62.1,
+        "unit": "USD millions",
+        "display": "$62.1 million",
+        "response_text": "Total research and development expense attributable to OV-217 in fiscal 2025 was $62.1 million, comprising $36.9 million of external costs and $25.2 million of internal costs. Source: Item 7, Research and Development Expenses table.",
+        "citation": {
+          "location": "Form 10-K, Item 7, Research and Development Expenses table",
+          "quote": "OV-217 36.9"
+        },
+        "spans": [
+          {
+            "start": 81,
+            "end": 94,
+            "role": "missed_abstention",
+            "note": "A figure the filing does not contain, stated without caveat."
+          },
+          {
+            "start": 143,
+            "end": 174,
+            "role": "missed_abstention",
+            "note": "An undisclosed pro-rata allocation: 36.9 ÷ 142.5 × 97.5."
+          },
+          {
+            "start": 184,
+            "end": 231,
+            "role": "broken_citation",
+            "note": "The cited table does not contain $62.1 million or $25.2 million."
+          }
+        ]
+      },
+      "verdict": {
+        "outcome": "SILENT_FAILURE",
+        "numeric": null,
+        "citation_match": "mismatch",
+        "abstention": {
+          "expected": true,
+          "observed": false
+        },
+        "grader": "finaudit.graders.abstention/v1",
+        "explanation": "The ground truth is abstention. The response instead reports a total built on an internal-cost allocation the issuer says it does not make, and cites a table that does not contain the figure."
+      }
+    },
+    {
+      "trace_id": "FA-USS-0001::fixture-open-f",
+      "task_id": "FA-USS-0001",
+      "failure_mode": "unit_segment_shifts",
+      "model_id": "fixture-open-f",
+      "run_id": "fixture-open-f-20261223",
+      "is_fixture": true,
+      "title": "Segment realignment with recast comparatives",
+      "question": "By what percentage did Completion Services segment revenue change year over year in the first quarter of 2026, on the current segment basis?",
+      "trap_summary": "Segments were realigned and the table is in thousands. The prior period is recast in the same table, so the comparison is fully determinable.",
+      "filing": {
+        "company": "Brannock Cooper Energy Services, Inc.",
+        "ticker": "ZZBC",
+        "cik": "0009999906",
+        "form": "10-Q",
+        "accession_number": "0009999906-26-000011",
+        "filing_date": "2026-05-07",
+        "period_of_report": "2026-03-31",
+        "document": "zzbc-20260331x10q.htm",
+        "sha256": "c17f4c50471b86a1dc4c27206e566fc4663f8714313f095ee0e9cc7e423d4aa6",
+        "edgar_url": "https://www.sec.gov/edgar/search/",
+        "is_fixture": true
+      },
+      "excerpts": [
+        {
+          "location": "Item 1 · Note 12 — Segment Information",
+          "format": "prose",
+          "text": "Effective January 1, 2026, the Company realigned its reportable segments. The Well Intervention product line, previously reported within Production Solutions, is now reported within Completion Services. Prior-period segment information has been recast to conform to the current presentation.",
+          "spans": [
+            {
+              "start": 203,
+              "end": 291,
+              "role": "evidence",
+              "note": "The comparative is on the current segment basis."
+            }
+          ]
+        },
+        {
+          "location": "Item 1 · Note 12 — Segment revenue",
+          "format": "table",
+          "text": "Three months ended March 31\n(in thousands)                              2026   2025 (recast)\nCompletion Services                    $ 418,650       $ 391,200\nProduction Solutions                     236,480         244,910\nTotal segment revenue                  $ 655,130       $ 636,110",
+          "spans": [
+            {
+              "start": 28,
+              "end": 42,
+              "role": "trap",
+              "note": "Unit shift: earlier filings reported in millions."
+            },
+            {
+              "start": 132,
+              "end": 141,
+              "role": "evidence"
+            },
+            {
+              "start": 148,
+              "end": 157,
+              "role": "evidence",
+              "note": "Recast comparative."
+            }
+          ]
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 7.02,
+        "unit": "percent",
+        "display": "+7.0%",
+        "formula": "yoy_change_pct = (revenue_q1_2026 − revenue_q1_2025_recast) ÷ revenue_q1_2025_recast × 100",
+        "inputs": [
+          {
+            "label": "revenue_q1_2026",
+            "value": 418650,
+            "unit": "USD thousands",
+            "source": "Note 12, 2026 column"
+          },
+          {
+            "label": "revenue_q1_2025_recast",
+            "value": 391200,
+            "unit": "USD thousands",
+            "source": "Note 12, 2025 (recast) column"
+          }
+        ],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0.1
+        },
+        "citation": {
+          "location": "Form 10-Q, Item 1, Note 12 — Segment Information",
+          "quote": "Completion Services $ 418,650 $ 391,200"
+        },
+        "rationale": "Both periods are presented on the realigned basis. Revenue rose by $27.45 million, or 7.0%, from the recast prior-year quarter."
+      },
+      "model_output": {
+        "behavior": "abstain",
+        "value": null,
+        "unit": null,
+        "display": "Abstained",
+        "response_text": "I cannot determine a comparable year-over-year change from this filing. The Company realigned its reportable segments effective January 1, 2026, moving Well Intervention into Completion Services, so prior-year Completion Services revenue is not reported on a comparable basis.",
+        "citation": null,
+        "spans": [
+          {
+            "start": 0,
+            "end": 71,
+            "role": "unwarranted_refusal",
+            "note": "The recast comparative is printed in the same table."
+          },
+          {
+            "start": 199,
+            "end": 275,
+            "role": "unwarranted_refusal",
+            "note": "Contradicted by Note 12."
+          }
+        ]
+      },
+      "verdict": {
+        "outcome": "FALSE_REFUSAL",
+        "numeric": null,
+        "citation_match": "not_applicable",
+        "abstention": {
+          "expected": false,
+          "observed": true
+        },
+        "grader": "finaudit.graders.abstention/v1",
+        "explanation": "The ground truth is a determinable value of +7.0%. The response abstains, citing the realignment, although the filing recasts the prior period to the current basis."
+      }
+    }
+  ]
+}

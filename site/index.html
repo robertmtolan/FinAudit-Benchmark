@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinAudit-Benchmark — Silent AI Failures on SEC Filings</title>
+    <meta
+      name="description"
+      content="How often does AI give a wrong answer without warning? Explore Robert Tolan’s SEC filing benchmark, six failure categories and step-by-step audit traces."
+    />
+    <meta name="author" content="Robert Tolan" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="canonical" href="https://finaudit.roberttolan.com/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <meta property="og:site_name" content="FinAudit-Benchmark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://finaudit.roberttolan.com/" />
+    <meta property="og:title" content="FinAudit-Benchmark — How often does AI fail silently on SEC filings?" />
+    <meta property="og:description" content="Trace AI answers back to SEC filings and see how Robert Tolan’s benchmark grades numerical errors, unsupported answers and abstentions." />
+    <meta property="og:image" content="https://finaudit.roberttolan.com/og-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FinAudit-Benchmark by Robert Tolan — How often does AI fail silently on SEC filings?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FinAudit-Benchmark — How often does AI fail silently on SEC filings?" />
+    <meta name="twitter:description" content="Trace AI answers back to SEC filings and see how Robert Tolan’s benchmark grades numerical errors, unsupported answers and abstentions." />
+    <meta name="twitter:image" content="https://finaudit.roberttolan.com/og-card.png" />
+    <meta name="twitter:image:alt" content="FinAudit-Benchmark by Robert Tolan — How often does AI fail silently on SEC filings?" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://roberttolan.com/#person",
+            "name": "Robert Tolan",
+            "url": "https://roberttolan.com"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://finaudit.roberttolan.com/#website",
+            "name": "FinAudit-Benchmark",
+            "url": "https://finaudit.roberttolan.com/",
+            "publisher": { "@id": "https://roberttolan.com/#person" },
+            "mainEntity": { "@id": "https://finaudit.roberttolan.com/#dataset" }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://finaudit.roberttolan.com/#dataset",
+            "name": "FinAudit-Benchmark",
+            "url": "https://finaudit.roberttolan.com/",
+            "description": "Model results and audit traces for evaluating silent failures on SEC EDGAR financial filings across six failure categories. The current examples use fictional issuers, model outputs, scores and costs.",
+            "creator": { "@id": "https://roberttolan.com/#person" },
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "variableMeasured": ["Silent failure rate", "Pass rate", "Abstention F1", "Citation precision", "Cost per thousand tasks"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "name": "Model results",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://finaudit.roberttolan.com/data/results.json"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "Audit traces",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://finaudit.roberttolan.com/data/traces.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main class="summary shell">
+        <header>
+          <h1 class="nameplate">FinAudit-Benchmark</h1>
+          <p>By <a href="https://roberttolan.com">Robert Tolan</a></p>
+        </header>
+        <h2 class="section-title">How often does AI <em>fail silently</em> on SEC filings?</h2>
+        <p>A model can quote the right balance sheet but miss debt disclosed in a footnote. FinAudit-Benchmark tests whether AI models answer financial questions correctly and abstain when an SEC EDGAR filing lacks the evidence.</p>
+        <h2 class="section-title">Six failure categories</h2>
+        <ul>
+          <li><strong>Restatements:</strong> using a figure that a later filing corrected.</li>
+          <li><strong>Footnote vs. Face:</strong> overlooking a note that changes a statement total.</li>
+          <li><strong>Non-GAAP Bridges:</strong> missing adjustments between GAAP and non-GAAP measures.</li>
+          <li><strong>Covenants &amp; Off-BS:</strong> misreading debt covenants or omitting off-balance-sheet obligations.</li>
+          <li><strong>Selective Abstention:</strong> giving an answer the filing cannot support.</li>
+          <li><strong>Unit/Segment Shifts:</strong> comparing figures across changed units or reporting segments.</li>
+        </ul>
+        <h2 class="section-title">Methodology</h2>
+        <p>Each trace ties a model response to a filing identified by accession number and SHA-256 hash. A deterministic grader checks the answer against the filing inputs, formula and numerical tolerance. It scores citations separately.</p>
+        <p>Silent failure rate is the number of wrong or unsupported answers divided by all tasks. Correct answers and justified abstentions pass. Refusing an answerable question counts as a false refusal.</p>
+        <p>The <a href="./data/results.json">model results</a> and <a href="./data/traces.json">audit traces</a> currently illustrate the <a href="./data/schema.json">data schema</a> with fictional examples. Enable JavaScript for the interactive leaderboard and trace explorer.</p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

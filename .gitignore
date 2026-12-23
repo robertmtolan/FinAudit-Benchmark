@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Node / Site
+site/node_modules/
+site/dist/
+
+# Raw SEC EDGAR filings (large HTML/XBRL downloads; commit deterministic SHA-256 manifests under data/manifests/ instead)
+data/filings/
+*.htm
+*.html
+!site/index.html
+
+# Eval logs & temporary exports
+logs/
+.env
+.DS_Store
+Thumbs.db

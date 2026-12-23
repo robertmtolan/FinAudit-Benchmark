@@ -1,0 +1,38 @@
+name: Validate FinAudit-Benchmark
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    name: Python Core, EDGAR Pipeline & Adapters
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and dev dependencies
+        run: pip install -e ".[dev,hf]"
+      - name: Verify live pinned tasks
+        run: finaudit verify
+      - name: Run full pytest suite
+        run: pytest -q
+
+  site:
+    name: Site Schema, Types, Unit Tests & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run verify

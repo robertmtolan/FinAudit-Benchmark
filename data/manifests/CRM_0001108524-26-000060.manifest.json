@@ -1,0 +1,16 @@
+{
+  "cik": "0001108524",
+  "ticker": "CRM",
+  "company_name": "Salesforce, Inc.",
+  "form_type": "10-K",
+  "filing_date": "2026-03-02",
+  "report_date": "2026-01-31",
+  "accession_number": "0001108524-26-000060",
+  "primary_document": "crm-20260131.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+  "sha256": "822443228e9dd3a56a687f91720ffc2450e06b7083825775a91d6372e9b27a30",
+  "byte_length": 2570382,
+  "fetched_at_utc": "2026-12-23T23:37:40Z",
+  "companyfacts_sha256": null,
+  "submissions_sha256": "8ab5763d57f0a749359c2bd56d069d0b78985402789ba39ba5e5004993d0651f"
+}
