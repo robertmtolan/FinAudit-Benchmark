@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BIBTEX, COMMANDS, SITE } from '../config';
+import { trackMethodologyFaqExpand, trackReproduceCommandCopy } from '../lib/analytics';
 import { CopyButton, ExternalIcon } from './ui';
 
 export function Reproduce() {
@@ -28,9 +29,13 @@ export function Reproduce() {
           </div>
           <div role="tabpanel" id="command" aria-labelledby={`cli-${index}`} className="bg-paper-deep p-4">
             <pre className="mb-3 text-[13px] break-words whitespace-pre-wrap">{active.command}</pre>
-            <CopyButton key={index} text={active.command} label="Copy command" />
+            <CopyButton key={index} text={active.command} label="Copy command" onCopied={() => {
+              const lbl = active.label.toLowerCase();
+              const cmdType = lbl.includes('inspect') ? 'inspect_ai' : lbl.includes('lm') ? 'lm_eval' : active.command.includes('pip install') ? 'pip' : 'cli_run';
+              trackReproduceCommandCopy(cmdType);
+            }} />
           </div>
-          <details id="submit" className="method">
+          <details id="submit" className="method" onToggle={(e) => { if (e.currentTarget.open) trackMethodologyFaqExpand('submit_model_run'); }}>
             <summary>Submit a model run</summary>
             <p className="my-2">Use a pinned release. Add the measured results, traces and exact command under <code>submissions/&lt;org&gt;_&lt;model&gt;_&lt;YYYYMMDD&gt;/</code>. Keep the harness logs and verify the bundle against the <a className="action" href={SITE.data.schema}>public schema</a>.</p>
             <a href={SITE.links.newPullRequest} className="action">Open a pull request <ExternalIcon /></a>
@@ -41,8 +46,8 @@ export function Reproduce() {
           <p className="my-4 font-serif text-lg leading-snug">
             {SITE.author} (2026). <em>{SITE.name}: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings.</em>
           </p>
-          <CopyButton text={BIBTEX} label="Copy BibTeX" />
-          <details className="method">
+          <CopyButton text={BIBTEX} label="Copy BibTeX" onCopied={() => trackReproduceCommandCopy('bibtex_cite')} />
+          <details className="method" onToggle={(e) => { if (e.currentTarget.open) trackMethodologyFaqExpand('view_bibtex'); }}>
             <summary>View BibTeX</summary>
             <pre className="mt-2 text-xs break-all whitespace-pre-wrap">{BIBTEX}</pre>
           </details>

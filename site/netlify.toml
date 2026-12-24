@@ -15,3 +15,9 @@
   to = "https://us.i.posthog.com/:splat"
   status = 200
   force = true
+
+# Non-blocking server-side AI & research crawler telemetry
+[[edge_functions]]
+  path = "/*"
+  excludedPath = ["/assets/*", "/favicon*", "/og-card*", "/ingest/*"]
+  function = "ai-crawler-telemetry"

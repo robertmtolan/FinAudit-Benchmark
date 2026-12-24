@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { trackTraceExplorerFilter, trackTraceInspect } from '../lib/analytics';
 import { OUTCOMES } from '../lib/outcomes';
 import {
   ALL, countByOutcome, EMPTY_FILTERS, filingFiscalYear, filingJurisdiction, filingStandard,
@@ -35,10 +36,29 @@ export function TraceExplorer({ results, traces: file }: { results: ResultsFile;
   function select(id?: string) {
     setSelected(id);
     history.replaceState(null, '', id ? traceHash(id) : '#traces');
+    if (id) {
+      const picked = traces.find((t) => t.trace_id === id);
+      if (picked) {
+        trackTraceInspect({
+          task_id: picked.task_id,
+          model_id: picked.model_id,
+          jurisdiction: filingJurisdiction(picked.filing),
+          failure_mode: picked.failure_mode,
+          verdict: picked.verdict.outcome,
+        });
+      }
+    }
   }
 
   function update(next: TraceFilters) {
     setFilters(next);
+    trackTraceExplorerFilter({
+      jurisdiction: next.jurisdiction,
+      accounting_standard: next.accountingStandard,
+      fiscal_year: next.fiscalYear,
+      failure_mode: next.failureMode,
+      search_used: false,
+    });
     const matches = filterTraces(traces, next);
     select(matches.find((t) => t.trace_id === selected)?.trace_id ?? matches[0]?.trace_id);
   }

@@ -60,9 +60,11 @@ export const GitHubIcon = (props: SVGProps<SVGSVGElement>) => (
 export function CopyButton({
   text,
   label = 'Copy',
+  onCopied,
 }: {
   text: string;
   label?: string;
+  onCopied?: () => void;
 }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -72,6 +74,7 @@ export function CopyButton({
   const onCopy = async () => {
     if (!(await copyText(text))) return;
     setCopied(true);
+    onCopied?.();
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setCopied(false), 1800);
   };
