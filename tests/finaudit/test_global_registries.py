@@ -43,8 +43,10 @@ VALID_SHA = hashlib.sha256(b"immutable-primary-filing-bytes").hexdigest()
 
 def test_existing_live_tasks_remain_backward_compatible_and_auto_populate_global_fields():
     tasks = load_tasks()
-    assert len(tasks) >= 6
-    for t in tasks:
+    assert len(tasks) >= 24
+    us_pilot = [t for t in tasks if t.task_id in {"FA-001", "FA-002", "FA-003", "FA-004", "FA-005", "FA-006"}]
+    assert len(us_pilot) == 6
+    for t in us_pilot:
         assert t.filing.jurisdiction == "US"
         assert t.filing.registry == RegistryId.SEC_EDGAR
         assert t.filing.accounting_standard == AccountingStandard.US_GAAP
@@ -52,6 +54,13 @@ def test_existing_live_tasks_remain_backward_compatible_and_auto_populate_global
         assert t.filing.document_language == "en"
         assert t.filing.filing_identifier == t.filing.accession_number
         assert t.filing.source_url == t.filing.edgar_url
+        assert t.filing.fiscal_year == int(t.filing.period_of_report[:4])
+    assert len({t.filing.jurisdiction for t in tasks}) >= 9
+    assert len({t.filing.accounting_standard for t in tasks}) >= 4
+    assert len({t.filing.fiscal_year for t in tasks}) >= 5
+    for t in tasks:
+        assert t.filing.filing_identifier
+        assert t.filing.source_url and t.filing.source_url.startswith("https://")
         assert t.filing.fiscal_year == int(t.filing.period_of_report[:4])
 
 

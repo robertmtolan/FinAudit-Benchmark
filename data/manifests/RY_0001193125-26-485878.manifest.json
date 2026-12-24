@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-020",
+  "ticker": "RY",
+  "company_name": "Royal Bank of Canada",
+  "jurisdiction": "CA",
+  "registry": "sec_edgar",
+  "accounting_standard": "IFRS",
+  "reporting_currency": "CAD",
+  "fiscal_year": 2026,
+  "document_language": "en",
+  "form_type": "40-F",
+  "filing_identifier": "0001193125-26-485878",
+  "filing_date": "2026-12-03",
+  "report_date": "2026-10-31",
+  "primary_document": "d103274dex2.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1000275/000119312526485878/d103274dex2.htm",
+  "sha256": "5da0e1daf53ef1444c1009dfed96c80942330be76ae81323b29f7e6bf263495f",
+  "byte_length": 18941871,
+  "fetched_at_utc": "2026-12-23T19:20:00Z",
+  "cik": "0001000275",
+  "accession_number": "0001193125-26-485878"
+}

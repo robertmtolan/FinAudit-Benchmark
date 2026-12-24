@@ -1,0 +1,20 @@
+{
+  "task_id": "FA-012",
+  "ticker": "005380.KS",
+  "company_name": "Hyundai Motor Company",
+  "jurisdiction": "KR",
+  "registry": "kr_dart",
+  "accounting_standard": "K_IFRS",
+  "reporting_currency": "KRW",
+  "fiscal_year": 2025,
+  "document_language": "ko",
+  "form_type": "Business Report",
+  "filing_identifier": "20260318001394",
+  "filing_date": "2026-03-18",
+  "report_date": "2025-12-31",
+  "primary_document": "kr_dart_hyundai_fy2025_20260318001394.xml",
+  "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001394",
+  "sha256": "b99a0d1c89ae7b42eecfb81684ffc6cc84a61d71b2c2577e36cf125994fd6d7d",
+  "byte_length": 10749557,
+  "fetched_at_utc": "2026-12-23T19:20:00Z"
+}

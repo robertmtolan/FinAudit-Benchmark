@@ -115,7 +115,8 @@ def test_native_run_export_and_schema(mode, tmp_path, monkeypatch):
         })
 
     monkeypatch.setattr(httpx.Client, "post", post)
-    args = ["run", "--provider", "openai", "--model", "gpt-5", "--routing-mode", mode, "--out-dir", str(tmp_path)]
+    subset_ids = "FA-001,FA-002,FA-003,FA-004,FA-005,FA-006"
+    args = ["run", "--provider", "openai", "--model", "gpt-5", "--routing-mode", mode, "--task-ids", subset_ids, "--out-dir", str(tmp_path)]
     if mode == "tiered_routed":
         args.extend(["--extractor-model", "gpt-5-mini"])
     result = CliRunner().invoke(main, args, env={"OPENAI_API_KEY": "test"})
@@ -125,7 +126,7 @@ def test_native_run_export_and_schema(mode, tmp_path, monkeypatch):
     assert row["run"]["run_id"] == report["run_id"]
     assert row["routing_mode"] == report["routing_mode"] == mode
     expected = ["gpt-5"] if mode == "full_context" else ["gpt-5-mini", "gpt-5"]
-    assert calls == expected * len(load_tasks())
+    assert calls == expected * 6
     assert [stage["model"] for stage in report["stages"]] == expected
     assert row["cost_per_1k_tasks_usd"] == (2.25 if mode == "full_context" else 2.70)
     shutil.copy(SITE / "public/data/schema.json", tmp_path)

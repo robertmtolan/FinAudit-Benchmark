@@ -1,0 +1,20 @@
+{
+  "task_id": "FA-011",
+  "ticker": "000660.KS",
+  "company_name": "SK hynix Inc.",
+  "jurisdiction": "KR",
+  "registry": "kr_dart",
+  "accounting_standard": "K_IFRS",
+  "reporting_currency": "KRW",
+  "fiscal_year": 2025,
+  "document_language": "ko",
+  "form_type": "Business Report",
+  "filing_identifier": "20260317000635",
+  "filing_date": "2026-03-17",
+  "report_date": "2025-12-31",
+  "primary_document": "kr_dart_skhynix_fy2025_20260317000635.xml",
+  "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635",
+  "sha256": "a60977e3b5cc989ee5f056dab5540f2c04bf86cea811beabe9384c30d8990a0c",
+  "byte_length": 8463127,
+  "fetched_at_utc": "2026-12-23T19:20:00Z"
+}

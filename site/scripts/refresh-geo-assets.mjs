@@ -63,7 +63,7 @@ const status = runs.length
   : `${pending}.`;
 const thread = [
   '1/ When a number is missing from a corporate filing, will AI say so? I built FinAudit-Benchmark — a year-agnostic, global primary-filing eval — to test when models answer, abstain, or fail silently.',
-  `2/ ${evidence} Each pin records the registry identifier, document name and SHA-256 digest so you can verify the exact source behind every question.`,
+  `2/ ${pins.length} SHA-256-pinned primary filings across ${jurisdictions.length} jurisdictions (${yearSpan}). Each pin records the registry identifier, document name and SHA-256 digest so you can verify the exact source behind every question.`,
   `3/ ${status} Explore the evidence and grading rules: ${site}`,
 ];
 assert(thread.every((post) => post.length <= 280), 'Shorten the thread before release');

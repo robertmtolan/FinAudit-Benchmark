@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-015",
+  "ticker": "SNY",
+  "company_name": "Sanofi",
+  "jurisdiction": "FR",
+  "registry": "sec_edgar",
+  "accounting_standard": "IFRS",
+  "reporting_currency": "EUR",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "20-F",
+  "filing_identifier": "0001121404-25-000010",
+  "filing_date": "2025-02-13",
+  "report_date": "2024-12-31",
+  "primary_document": "sny-20241231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1121404/000112140425000010/sny-20241231.htm",
+  "sha256": "4ccee2fdb601c3d007d69f7238e2e1b80d3e6baf099eb564168b92702a8b2a2c",
+  "byte_length": 24679275,
+  "fetched_at_utc": "2026-12-23T19:20:00Z",
+  "cik": "0001121404",
+  "accession_number": "0001121404-25-000010"
+}

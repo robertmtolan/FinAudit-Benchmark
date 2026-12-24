@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-016",
+  "ticker": "NVO",
+  "company_name": "Novo Nordisk A/S",
+  "jurisdiction": "DK",
+  "registry": "sec_edgar",
+  "accounting_standard": "IFRS",
+  "reporting_currency": "DKK",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "20-F",
+  "filing_identifier": "0001628280-25-003920",
+  "filing_date": "2025-02-05",
+  "report_date": "2024-12-31",
+  "primary_document": "nvo-20241231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/353278/000162828025003920/nvo-20241231.htm",
+  "sha256": "e03b1d2abc2550f244c6406cfe8e21eeea77f8156a2c05f051db071442c09453",
+  "byte_length": 1389823,
+  "fetched_at_utc": "2026-12-23T19:20:00Z",
+  "cik": "0000353278",
+  "accession_number": "0001628280-25-003920"
+}

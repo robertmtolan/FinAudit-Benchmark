@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-024",
+  "ticker": "XOM",
+  "company_name": "Exxon Mobil Corporation",
+  "jurisdiction": "US",
+  "registry": "sec_edgar",
+  "accounting_standard": "US_GAAP",
+  "reporting_currency": "USD",
+  "fiscal_year": 2025,
+  "document_language": "en",
+  "form_type": "10-K",
+  "filing_identifier": "0000034088-26-000045",
+  "filing_date": "2026-02-18",
+  "report_date": "2025-12-31",
+  "primary_document": "xom-20251231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm",
+  "sha256": "36f8b4a15499fd9470f50530428004fdb79f2615b0dc9767a5c2245ea728db01",
+  "byte_length": 5591185,
+  "fetched_at_utc": "2026-12-23T19:20:00Z",
+  "cik": "0000034088",
+  "accession_number": "0000034088-26-000045"
+}

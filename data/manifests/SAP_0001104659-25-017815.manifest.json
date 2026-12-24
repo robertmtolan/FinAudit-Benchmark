@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-013",
+  "ticker": "SAP",
+  "company_name": "SAP SE",
+  "jurisdiction": "DE",
+  "registry": "sec_edgar",
+  "accounting_standard": "IFRS",
+  "reporting_currency": "EUR",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "20-F",
+  "filing_identifier": "0001104659-25-017815",
+  "filing_date": "2025-02-27",
+  "report_date": "2024-12-31",
+  "primary_document": "sap-20241224x20f.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465925017815/sap-20241224x20f.htm",
+  "sha256": "1684771a0b5562a03fdb66e09e51c8f4a22ca0b96c53f839579af806712d199a",
+  "byte_length": 12023474,
+  "fetched_at_utc": "2026-12-23T19:20:00Z",
+  "cik": "0001000184",
+  "accession_number": "0001104659-25-017815"
+}

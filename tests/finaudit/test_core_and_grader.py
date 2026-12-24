@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import subprocess
 from pathlib import Path
 
@@ -37,16 +39,29 @@ def test_live_tasks_cover_all_six_canonical_failure_modes() -> None:
 def test_manifest_to_site_filing_1_to_1_mapping() -> None:
     manifests_dir = REPO_ROOT / "data" / "manifests"
     manifest_files = sorted(manifests_dir.glob("*.manifest.json"))
-    assert len(manifest_files) >= 5
+    assert len(manifest_files) >= 24
+    sec_legacy_checked = 0
     for mf in manifest_files:
-        manifest = FilingManifest.model_validate_json(mf.read_text(encoding="utf-8"))
-        site_filing = manifest_to_site_filing(manifest, is_fixture=False)
-        assert site_filing.cik == manifest.cik
-        assert site_filing.accession_number == manifest.accession_number
-        assert site_filing.sha256 == manifest.sha256
-        assert site_filing.edgar_url == manifest.source_url
-        assert site_filing.document == manifest.primary_document
-        assert site_filing.is_fixture is False
+        raw = json.loads(mf.read_text(encoding="utf-8"))
+        if "registry" not in raw:
+            manifest = FilingManifest.model_validate(raw)
+            site_filing = manifest_to_site_filing(manifest, is_fixture=False)
+            assert site_filing.cik == manifest.cik
+            assert site_filing.accession_number == manifest.accession_number
+            assert site_filing.sha256 == manifest.sha256
+            assert site_filing.edgar_url == manifest.source_url
+            assert site_filing.document == manifest.primary_document
+            assert site_filing.is_fixture is False
+            sec_legacy_checked += 1
+        else:
+            assert len(raw["sha256"]) == 64
+            assert raw["byte_length"] > 0
+            assert raw["filing_identifier"]
+            assert raw["source_url"].startswith("https://")
+            assert len(raw["jurisdiction"]) == 2
+            if raw["registry"] == "sec_edgar":
+                assert raw["cik"] and raw["accession_number"]
+    assert sec_legacy_checked >= 6
 
 
 def test_deterministic_grader_all_four_outcomes() -> None:
@@ -191,7 +206,7 @@ def test_cli_verify_and_list_tasks() -> None:
     runner = CliRunner()
     res_v = runner.invoke(cli_main, ["verify"])
     assert res_v.exit_code == 0
-    assert "6 live pinned tasks verified" in res_v.output
+    assert "24 live pinned tasks verified" in res_v.output
 
     res_l = runner.invoke(cli_main, ["list-tasks"])
     assert res_l.exit_code == 0

@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-023",
+  "ticker": "META",
+  "company_name": "Meta Platforms, Inc.",
+  "jurisdiction": "US",
+  "registry": "sec_edgar",
+  "accounting_standard": "US_GAAP",
+  "reporting_currency": "USD",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "10-K",
+  "filing_identifier": "0001326801-25-000017",
+  "filing_date": "2025-01-30",
+  "report_date": "2024-12-31",
+  "primary_document": "meta-20241231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+  "sha256": "421e23f5867bfad2b1fe2547e6155bd0ff36370b90b8780c530559071b5f8595",
+  "byte_length": 2369886,
+  "fetched_at_utc": "2026-12-23T19:20:00Z",
+  "cik": "0001326801",
+  "accession_number": "0001326801-25-000017"
+}

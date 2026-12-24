@@ -120,7 +120,7 @@ def test_build_agent_command_ps1_and_posix() -> None:
 
 def test_max_tasks_safety_cap_and_task_id_filtering() -> None:
     tasks = load_tasks()
-    assert len(tasks) == 6
+    assert len(tasks) >= 6
 
     with pytest.raises(ValueError, match="exceeds --max-tasks safety cap"):
         select_bounded_tasks(tasks, max_tasks=3)
@@ -181,7 +181,7 @@ def test_cli_cursor_agent_mocked_end_to_end_validates_site_schema(
     fake_bin = tmp_path / "agent.ps1"
     fake_bin.write_text("# mock", encoding="utf-8")
     tasks = load_tasks()
-    tasks_by_prompt_fragment = {t.filing.accession_number: t for t in tasks}
+    tasks_by_prompt_fragment = {(t.filing.filing_identifier or t.filing.accession_number): t for t in tasks}
     invocations: list[list[str]] = []
 
     def fake_subprocess_run(cmd, *, input=None, **kwargs):
@@ -264,6 +264,8 @@ def test_cli_cursor_agent_mocked_end_to_end_validates_site_schema(
             "cursor_agent",
             "--model",
             "gpt-5.4-mini-medium",
+            "--task-ids",
+            "FA-001,FA-002,FA-003,FA-004,FA-005,FA-006",
             "--max-tasks",
             "6",
             "--agent-bin",

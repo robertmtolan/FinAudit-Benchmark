@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-014",
+  "ticker": "PHG",
+  "company_name": "Koninklijke Philips N.V.",
+  "jurisdiction": "NL",
+  "registry": "sec_edgar",
+  "accounting_standard": "IFRS",
+  "reporting_currency": "EUR",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "20-F",
+  "filing_identifier": "0000313216-25-000009",
+  "filing_date": "2025-02-21",
+  "report_date": "2024-12-31",
+  "primary_document": "phg-20241231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/313216/000031321625000009/phg-20241231.htm",
+  "sha256": "3f5bfe79e4178afdfc44d44d1b6e70a2d7b903864cc7a4312b85b180e1e27daf",
+  "byte_length": 7189024,
+  "fetched_at_utc": "2026-12-23T19:20:00Z",
+  "cik": "0000313216",
+  "accession_number": "0000313216-25-000009"
+}

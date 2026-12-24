@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-018",
+  "ticker": "UL",
+  "company_name": "Unilever PLC",
+  "jurisdiction": "GB",
+  "registry": "sec_edgar",
+  "accounting_standard": "IFRS",
+  "reporting_currency": "EUR",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "20-F",
+  "filing_identifier": "0000217410-25-000015",
+  "filing_date": "2025-03-13",
+  "report_date": "2024-12-31",
+  "primary_document": "ul-20241231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/217410/000021741025000015/ul-20241231.htm",
+  "sha256": "87b4f063c752f4e6b908fc92120a23f6f4478dfb3a962a75cdf6cbaa038dd5b8",
+  "byte_length": 22989513,
+  "fetched_at_utc": "2026-12-23T19:20:00Z",
+  "cik": "0000217410",
+  "accession_number": "0000217410-25-000015"
+}

@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-021",
+  "ticker": "AMZN",
+  "company_name": "Amazon.com, Inc.",
+  "jurisdiction": "US",
+  "registry": "sec_edgar",
+  "accounting_standard": "US_GAAP",
+  "reporting_currency": "USD",
+  "fiscal_year": 2022,
+  "document_language": "en",
+  "form_type": "10-K",
+  "filing_identifier": "0001018724-23-000004",
+  "filing_date": "2023-02-03",
+  "report_date": "2022-12-31",
+  "primary_document": "amzn-20221231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/amzn-20221231.htm",
+  "sha256": "9592242355f13090360b28e07a7755c61393b96ba388e3d0dee22e946d220e99",
+  "byte_length": 2486309,
+  "fetched_at_utc": "2026-12-23T19:20:00Z",
+  "cik": "0001018724",
+  "accession_number": "0001018724-23-000004"
+}

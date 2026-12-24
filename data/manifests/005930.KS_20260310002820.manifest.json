@@ -1,0 +1,20 @@
+{
+  "task_id": "FA-010",
+  "ticker": "005930.KS",
+  "company_name": "Samsung Electronics Co., Ltd.",
+  "jurisdiction": "KR",
+  "registry": "kr_dart",
+  "accounting_standard": "K_IFRS",
+  "reporting_currency": "KRW",
+  "fiscal_year": 2025,
+  "document_language": "ko",
+  "form_type": "Business Report",
+  "filing_identifier": "20260310002820",
+  "filing_date": "2026-03-10",
+  "report_date": "2025-12-31",
+  "primary_document": "kr_dart_samsung_fy2025_20260310002820.xml",
+  "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
+  "sha256": "107f3645e46dcd5af1ba7613d5480304c1ceaa98a89ac3a70fd113d23365d163",
+  "byte_length": 8266498,
+  "fetched_at_utc": "2026-12-23T19:20:00Z"
+}

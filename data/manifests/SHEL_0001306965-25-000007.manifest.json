@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-017",
+  "ticker": "SHEL",
+  "company_name": "Shell plc",
+  "jurisdiction": "GB",
+  "registry": "sec_edgar",
+  "accounting_standard": "IFRS",
+  "reporting_currency": "USD",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "20-F",
+  "filing_identifier": "0001306965-25-000007",
+  "filing_date": "2025-03-25",
+  "report_date": "2024-12-31",
+  "primary_document": "shel-20241231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1306965/000130696525000007/shel-20241231.htm",
+  "sha256": "a741a0890d94de1776ca200e69e9feda0fe416ed955ddc27b27074d5fbd58403",
+  "byte_length": 10723950,
+  "fetched_at_utc": "2026-12-23T19:20:00Z",
+  "cik": "0001306965",
+  "accession_number": "0001306965-25-000007"
+}

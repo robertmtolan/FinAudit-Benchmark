@@ -14,7 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 def test_inspect_records_and_scorer() -> None:
     records = build_inspect_records()
-    assert len(records) == 6
+    assert len(records) >= 24
     assert records[0]["id"] == "FA-001"
     assert "SHA-256:" in records[0]["input"]
 
@@ -43,7 +43,7 @@ def test_lm_eval_yaml_and_functions() -> None:
     assert "silent_failure_rate" in metrics
 
     docs = load_lm_eval_docs()
-    assert len(docs) == 6
+    assert len(docs) >= 24
     prompt = doc_to_text(docs[0])
     assert "BOEING" in prompt.upper()
     assert doc_to_target(docs[0]) == "33,511,000 common shares"

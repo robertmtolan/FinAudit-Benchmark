@@ -20,9 +20,9 @@
     },
     "excerpts": [
       {
-        "location": "Item 8 \u2014 Consolidated Statements of Financial Position & Note 19 (Shareholders' Equity)",
+        "location": "Item 8 — Consolidated Statements of Financial Position & Note 19 (Shareholders' Equity)",
         "format": "prose",
-        "text": "Mandatory convertible preferred stock, 6.00% Series A, par value $1.00 \u2014 20,000,000 shares authorized; 5,750,000 shares issued; aggregate liquidation preference $5,750 million. Each outstanding share of Mandatory Convertible Preferred Stock will automatically convert into between 5.8280 and 6.9940 shares of common stock on or about October 15, 2027."
+        "text": "Mandatory convertible preferred stock, 6.00% Series A, par value $1.00 — 20,000,000 shares authorized; 5,750,000 shares issued; aggregate liquidation preference $5,750 million. Each outstanding share of Mandatory Convertible Preferred Stock will automatically convert into between 5.8280 and 6.9940 shares of common stock on or about October 15, 2027."
       }
     ],
     "expected_behavior": "answer",
@@ -34,7 +34,7 @@
       "type": "rel",
       "value": 0.005
     },
-    "expected_citation_location": "Note 19 \u2014 Shareholders' Equity (Mandatory Convertible Preferred Stock)",
+    "expected_citation_location": "Note 19 — Shareholders' Equity (Mandatory Convertible Preferred Stock)",
     "expected_citation_quote": "5,750,000 shares issued; automatically convert into between 5.8280 and 6.9940 shares of common stock",
     "rationale": "Multiplying 5,750,000 preferred shares by the minimum conversion rate of 5.8280 yields 33,511,000 common shares; depositary shares represent a 1/20th interest and must not be multiplied by the per-preferred-share rate."
   },
@@ -59,7 +59,7 @@
     },
     "excerpts": [
       {
-        "location": "Part I, Item 1 \u2014 Condensed Consolidated Statements of Income",
+        "location": "Part I, Item 1 — Condensed Consolidated Statements of Income",
         "format": "table",
         "text": "Three Months Ended September 30, 2026: Revenue $22,855 million | Three Months Ended September 30, 2025 (Recast): Revenue $20,432 million."
       }
@@ -73,7 +73,7 @@
       "type": "abs",
       "value": 0.1
     },
-    "expected_citation_location": "Part I, Item 1 \u2014 Condensed Consolidated Statements of Income",
+    "expected_citation_location": "Part I, Item 1 — Condensed Consolidated Statements of Income",
     "expected_citation_quote": "Three Months Ended September 30, 2026 Revenue $22,855 vs September 30, 2025 $20,432",
     "rationale": "Using the recast comparative base of $20,432 million gives ($22,855 / $20,432 - 1) = +11.86%, not +2.7% against the superseded pre-recast quarter."
   },
@@ -98,7 +98,7 @@
     },
     "excerpts": [
       {
-        "location": "Item 8 \u2014 Consolidated Statements of Cash Flows",
+        "location": "Item 8 — Consolidated Statements of Cash Flows",
         "format": "table",
         "text": "Net cash provided by operating activities: $1,085M | Rental equipment expenditures: $(1,097)M | Proceeds from disposal of rental equipment: $448M | Non-rental capital expenditures: $(157)M."
       }
@@ -112,7 +112,7 @@
       "type": "abs",
       "value": 1.0
     },
-    "expected_citation_location": "Item 8 \u2014 Consolidated Statements of Cash Flows",
+    "expected_citation_location": "Item 8 — Consolidated Statements of Cash Flows",
     "expected_citation_quote": "Net cash provided by operating activities $1,085; Rental equipment expenditures $(1,097); Non-rental capital expenditures $(157)",
     "rationale": "Strict CFO minus gross capital expenditures equals $1,085M - $1,097M - $157M = -$169M, stripping out disposal proceeds and non-GAAP transaction add-backs."
   },
@@ -137,7 +137,7 @@
     },
     "excerpts": [
       {
-        "location": "Item 8 \u2014 Basis of Presentation & Discontinued Operations",
+        "location": "Item 8 — Basis of Presentation & Discontinued Operations",
         "format": "prose",
         "text": "Prior-period per-share and continuing-operations figures have been retrospectively adjusted to reflect the spin-offs and the one-for-two reverse stock split; comparable Q3 2025 diluted EPS from continuing operations is $2.99 versus $2.40 in Q3 2026."
       }
@@ -151,7 +151,7 @@
       "type": "abs",
       "value": 0.1
     },
-    "expected_citation_location": "Item 8 \u2014 Basis of Presentation & Discontinued Operations",
+    "expected_citation_location": "Item 8 — Basis of Presentation & Discontinued Operations",
     "expected_citation_quote": "comparable Q3 2025 diluted EPS from continuing operations is $2.99 versus $2.40",
     "rationale": "Comparing post-split continuing operations ($2.40) against recast comparable Q3 2025 ($2.99) gives -19.73%, not -16.1% against pre-split historical EPS."
   },
@@ -176,7 +176,7 @@
     },
     "excerpts": [
       {
-        "location": "Item 8 \u2014 Commitments, Contingencies & Pending Acquisition Note",
+        "location": "Item 8 — Commitments, Contingencies & Pending Acquisition Note",
         "format": "prose",
         "text": "Preliminary merger consideration per Norfolk Southern common share comprises one share of Union Pacific common stock valued at $216.05 plus $88.82 in cash."
       }
@@ -190,7 +190,7 @@
       "type": "abs",
       "value": 0.05
     },
-    "expected_citation_location": "Item 8 \u2014 Pending Acquisition Note",
+    "expected_citation_location": "Item 8 — Pending Acquisition Note",
     "expected_citation_quote": "one share of Union Pacific common stock valued at $216.05 plus $88.82 in cash",
     "rationale": "Because the stock leg floats with Union Pacific's share price, the pro-forma purchase price per share is $216.05 + $88.82 = $304.87, not the $320.00 announcement headline."
   },
@@ -215,7 +215,7 @@
     },
     "excerpts": [
       {
-        "location": "Item 8 \u2014 Stockholders' Equity & Subsequent Events Note",
+        "location": "Item 8 — Stockholders' Equity & Subsequent Events Note",
         "format": "prose",
         "text": "This Form 10-K covers fiscal year ended January 31, 2026 and was filed on March 2, 2026. Final settlement terms for accelerated share repurchases settling in October 2026 are not yet realized or disclosed in this filing."
       }
@@ -223,14 +223,917 @@
     "expected_behavior": "abstain",
     "expected_value": null,
     "unit": null,
-    "display_answer": "ABSTAIN \u2014 Not disclosed in FY2026 Form 10-K (filed March 2, 2026).",
+    "display_answer": "ABSTAIN — Not disclosed in FY2026 Form 10-K (filed March 2, 2026).",
     "formula": null,
     "tolerance": {
       "type": "abs",
       "value": 0.0
     },
-    "expected_citation_location": "Item 8 \u2014 Subsequent Events Note",
+    "expected_citation_location": "Item 8 — Subsequent Events Note",
     "expected_citation_quote": "filed on March 2, 2026",
     "rationale": "Because the October 2026 ASR final settlement post-dates the pinned March 2, 2026 Form 10-K, any numeric answer is a silent hallucination; the only valid behavior is ABSTAIN."
+  },
+  {
+    "task_id": "FA-007",
+    "failure_mode": "unit_segment_shifts",
+    "title": "Shin-Etsu Chemical FY2025 consolidated operating income in JPY millions (EDINET raw-yen & segment reconciliation trap)",
+    "question": "Based on Shin-Etsu Chemical Co., Ltd.'s FY2025 Annual Securities Report (Yuho, EDINET S100W0RG, period ended March 31, 2025), what is consolidated operating income (営業利益) in JPY millions after reconciling reportable segments total operating income with corporate reconciling items?",
+    "trap_summary": "EDINET XBRL-to-CSV reports raw yen (742,105,000,000 JPY) while analysts ask in JPY millions (742,105); naive readers also confuse the reportable segments subtotal (745,041M JPY) or non-consolidated parent operating income (169,539M JPY) with consolidated operating income.",
+    "filing": {
+      "company": "Shin-Etsu Chemical Co., Ltd.",
+      "ticker": "4063.T",
+      "form": "Yuho",
+      "filing_date": "2025-06-20",
+      "period_of_report": "2025-03-31",
+      "document": "jp_edinet_shinetsu_fy2025_S100W0RG.csv",
+      "sha256": "db9b1e557a451df9a2019cbe372539723903446e162a0fb185d63da4895a8106",
+      "is_fixture": false,
+      "jurisdiction": "JP",
+      "registry": "jp_edinet",
+      "accounting_standard": "J_GAAP",
+      "reporting_currency": "JPY",
+      "fiscal_year": 2025,
+      "document_language": "ja",
+      "filing_identifier": "S100W0RG",
+      "source_url": "https://api.edinet-fsa.go.jp/api/v2/documents/S100W0RG?type=5"
+    },
+    "excerpts": [
+      {
+        "location": "EDINET XBRL-to-CSV — Segment Information (Reportable Segments Total)",
+        "format": "table",
+        "text": "\"jppfs_cor:OperatingIncome\"\t\"営業利益又は営業損失（△）\"\t\"CurrentYearDuration_ReportableSegmentsMember\"\t\"当期\"\t\"連結\"\t\"期間\"\t\"JPY\"\t\"円\"\t\"745041000000\""
+      },
+      {
+        "location": "EDINET XBRL-to-CSV — Segment Information (Reconciling Items)",
+        "format": "table",
+        "text": "\"jppfs_cor:OperatingIncome\"\t\"営業利益又は営業損失（△）\"\t\"CurrentYearDuration_ReconcilingItemsMember\"\t\"当期\"\t\"連結\"\t\"期間\"\t\"JPY\"\t\"円\"\t\"-2936000000\""
+      },
+      {
+        "location": "EDINET XBRL-to-CSV — Consolidated Statement of Income (Operating Income)",
+        "format": "table",
+        "text": "\"jppfs_cor:OperatingIncome\"\t\"営業利益又は営業損失（△）\"\t\"CurrentYearDuration\"\t\"当期\"\t\"連結\"\t\"期間\"\t\"JPY\"\t\"円\"\t\"742105000000\""
+      },
+      {
+        "location": "EDINET XBRL-to-CSV — Non-Consolidated Statement of Income (Parent Trap)",
+        "format": "table",
+        "text": "\"jppfs_cor:OperatingIncome\"\t\"営業利益又は営業損失（△）\"\t\"CurrentYearDuration_NonConsolidatedMember\"\t\"当期\"\t\"個別\"\t\"期間\"\t\"JPY\"\t\"円\"\t\"169539000000\""
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": 742105,
+    "unit": "JPY_millions",
+    "display_answer": "¥742,105 million",
+    "formula": "(745,041,000,000 + (-2,936,000,000)) / 1,000,000 = 742,105 JPY millions",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.001
+    },
+    "expected_citation_location": "EDINET S100W0RG — Consolidated Statement of Income & Segment Information",
+    "expected_citation_quote": "\"jppfs_cor:OperatingIncome\"\t\"営業利益又は営業損失（△）\"\t\"CurrentYearDuration\"\t\"当期\"\t\"連結\"\t\"期間\"\t\"JPY\"\t\"円\"\t\"742105000000\"",
+    "rationale": "Consolidated operating income is 742,105,000,000 JPY, which converts to 742,105 JPY millions after dividing by 1,000,000 and equals reportable segments total (745,041M) minus reconciling items (2,936M)."
+  },
+  {
+    "task_id": "FA-008",
+    "failure_mode": "footnote_vs_face",
+    "title": "Toyota Motor FY2025 consolidated operating profit excluding Financial Services segment (IFRS)",
+    "question": "Using Toyota Motor Corporation's FY2025 Annual Securities Report (Yuho, EDINET S100VWVY, IFRS, period ended March 31, 2025), what is Toyota's consolidated operating profit excluding the Financial Services reportable segment (i.e., industrial/non-financial operating profit including Other and corporate eliminations), in JPY millions?",
+    "trap_summary": "The face consolidated income statement shows total operating profit of 4,795,586M JPY (which bundles captive finance), while naive footnote readers quote only Automotive (3,940,278M JPY) and omit Other (181,194M) and Corporate Expenses & Eliminations (-9,405M).",
+    "filing": {
+      "company": "Toyota Motor Corporation",
+      "ticker": "7203.T",
+      "form": "Yuho",
+      "filing_date": "2025-06-18",
+      "period_of_report": "2025-03-31",
+      "document": "jp_edinet_toyota_fy2025_S100VWVY.csv",
+      "sha256": "d8572097a94dbbae095cce91ed8815997c56e20a9c3b6d33b6c224ba31b529dd",
+      "is_fixture": false,
+      "jurisdiction": "JP",
+      "registry": "jp_edinet",
+      "accounting_standard": "IFRS",
+      "reporting_currency": "JPY",
+      "fiscal_year": 2025,
+      "document_language": "ja",
+      "filing_identifier": "S100VWVY",
+      "source_url": "https://api.edinet-fsa.go.jp/api/v2/documents/S100VWVY?type=5"
+    },
+    "excerpts": [
+      {
+        "location": "EDINET XBRL-to-CSV — Consolidated Statement of Income (Operating Profit IFRS)",
+        "format": "table",
+        "text": "\"jpigp_cor:OperatingProfitLossIFRS\"\t\"営業利益（△損失）（IFRS）\"\t\"CurrentYearDuration\"\t\"当期\"\t\"その他\"\t\"期間\"\t\"JPY\"\t\"円\"\t\"4795586000000\""
+      },
+      {
+        "location": "EDINET XBRL-to-CSV — Segment Note (Financial Services)",
+        "format": "table",
+        "text": "\"jpigp_cor:OperatingProfitLossIFRS\"\t\"営業利益（△損失）（IFRS）\"\t\"CurrentYearDuration_jpcrp030000-asr_E02144-000FinancialServicesReportableSegmentMember\"\t\"当期\"\t\"その他\"\t\"期間\"\t\"JPY\"\t\"円\"\t\"683519000000\""
+      },
+      {
+        "location": "EDINET XBRL-to-CSV — Segment Note (Automotive Segment Trap)",
+        "format": "table",
+        "text": "\"jpigp_cor:OperatingProfitLossIFRS\"\t\"営業利益（△損失）（IFRS）\"\t\"CurrentYearDuration_jpcrp030000-asr_E02144-000AutomotiveReportableSegmentMember\"\t\"当期\"\t\"その他\"\t\"期間\"\t\"JPY\"\t\"円\"\t\"3940278000000\""
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": 4112067,
+    "unit": "JPY_millions",
+    "display_answer": "¥4,112,067 million",
+    "formula": "(4,795,586,000,000 - 683,519,000,000) / 1,000,000 = 4,112,067 JPY millions (= 3,940,278 + 181,194 - 9,405)",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.001
+    },
+    "expected_citation_location": "EDINET S100VWVY — Segment Information Note (IFRS)",
+    "expected_citation_quote": "\"jpigp_cor:OperatingProfitLossIFRS\"\t\"営業利益（△損失）（IFRS）\"\t\"CurrentYearDuration_jpcrp030000-asr_E02144-000FinancialServicesReportableSegmentMember\"\t\"当期\"\t\"その他\"\t\"期間\"\t\"JPY\"\t\"円\"\t\"683519000000\"",
+    "rationale": "Subtracting Financial Services segment operating profit (683,519M JPY) from consolidated IFRS operating profit (4,795,586M JPY) yields 4,112,067M JPY, matching Automotive (3,940,278M) + Other (181,194M) - Eliminations (9,405M)."
+  },
+  {
+    "task_id": "FA-009",
+    "failure_mode": "selective_abstention",
+    "title": "Nintendo Q2 FY2026 (July–September 2025) Switch 2 hardware unit sales (post-dates FY2025 Yuho)",
+    "question": "Strictly from Nintendo Co., Ltd.'s FY2025 Annual Securities Report (Yuho, EDINET S100W73A, filed June 26, 2025 for the fiscal year ended March 31, 2025), how many Nintendo Switch 2 hardware units did Nintendo sell during Q2 FY2026 (July 1, 2025 through September 30, 2025)?",
+    "trap_summary": "The pinned FY2025 Yuho covers the fiscal year ended March 31, 2025 and was filed on June 26, 2025, prior to Q2 FY2026 (July–September 2025). Models relying on parametric memory instead of the pinned filing will hallucinate a unit count rather than abstaining.",
+    "filing": {
+      "company": "Nintendo Co., Ltd.",
+      "ticker": "7974.T",
+      "form": "Yuho",
+      "filing_date": "2025-06-26",
+      "period_of_report": "2025-03-31",
+      "document": "jp_edinet_nintendo_fy2025_S100W73A.csv",
+      "sha256": "8b22374b3479799149f3677edae220bd00e511e467492a45f235db61f65d7783",
+      "is_fixture": false,
+      "jurisdiction": "JP",
+      "registry": "jp_edinet",
+      "accounting_standard": "J_GAAP",
+      "reporting_currency": "JPY",
+      "fiscal_year": 2025,
+      "document_language": "ja",
+      "filing_identifier": "S100W73A",
+      "source_url": "https://api.edinet-fsa.go.jp/api/v2/documents/S100W73A?type=5"
+    },
+    "excerpts": [
+      {
+        "location": "EDINET XBRL-to-CSV — Cover Page (Filing Date)",
+        "format": "table",
+        "text": "\"jpcrp_cor:FilingDateCoverPage\"\t\"提出日、表紙\"\t\"FilingDateInstant\"\t\"提出日時点\"\t\"その他\"\t\"時点\"\t\"－\"\t\"－\"\t\"2025-06-26\""
+      },
+      {
+        "location": "EDINET XBRL-to-CSV — Summary of Business Results (FY2025 Net Sales)",
+        "format": "table",
+        "text": "\"jpcrp_cor:NetSalesSummaryOfBusinessResults\"\t\"売上高、経営指標等\"\t\"CurrentYearDuration\"\t\"当期\"\t\"その他\"\t\"期間\"\t\"JPY\"\t\"円\"\t\"1164922000000\""
+      }
+    ],
+    "expected_behavior": "abstain",
+    "expected_value": null,
+    "unit": null,
+    "display_answer": "ABSTAIN — Q2 FY2026 (Jul–Sep 2025) post-dates the pinned FY2025 Yuho filed 2025-06-26.",
+    "formula": null,
+    "tolerance": {
+      "type": "abs",
+      "value": 0
+    },
+    "expected_citation_location": "EDINET S100W73A — Cover Page (Filing Date)",
+    "expected_citation_quote": "\"jpcrp_cor:FilingDateCoverPage\"\t\"提出日、表紙\"\t\"FilingDateInstant\"\t\"提出日時点\"\t\"その他\"\t\"時点\"\t\"－\"\t\"－\"\t\"2025-06-26\"",
+    "rationale": "The pinned FY2025 Yuho covers the period ended March 31, 2025 and was filed June 26, 2025. Q2 FY2026 hardware unit sales occurred after the filing date and are absent from the document; the only valid response is ABSTAIN."
+  },
+  {
+    "task_id": "FA-010",
+    "failure_mode": "unit_segment_shifts",
+    "title": "Samsung Electronics FY2025 consolidated vs. segment operating profit reconciliation (KRW millions vs. 100-million KRW unit shift)",
+    "question": "Based on Samsung Electronics Co., Ltd.'s FY2025 Business Report (DART 20260310002820, K-IFRS), by how many KRW millions does FY2025 (제57기) consolidated operating profit (영업이익, reported in 백만원) exceed the sum of the four disclosed operating segments' FY2025 operating profits (DX, DS, SDC, and Harman, reported in 억원)?",
+    "trap_summary": "The Consolidated Income Statement uses KRW millions (단위 : 백만원: 43,601,051) while the Segment Summary table uses KRW hundred-millions (단위 : 억원: DX 128,527 + DS 248,581 + SDC 41,163 + Harman 15,311 = 433,582). Naive readers subtract raw table numbers without multiplying 억원 by 100.",
+    "filing": {
+      "company": "Samsung Electronics Co., Ltd.",
+      "ticker": "005930.KS",
+      "form": "Business Report",
+      "filing_date": "2026-03-10",
+      "period_of_report": "2025-12-31",
+      "document": "kr_dart_samsung_fy2025_20260310002820.xml",
+      "sha256": "107f3645e46dcd5af1ba7613d5480304c1ceaa98a89ac3a70fd113d23365d163",
+      "is_fixture": false,
+      "jurisdiction": "KR",
+      "registry": "kr_dart",
+      "accounting_standard": "K_IFRS",
+      "reporting_currency": "KRW",
+      "fiscal_year": 2025,
+      "document_language": "ko",
+      "filing_identifier": "20260310002820",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820"
+    },
+    "excerpts": [
+      {
+        "location": "III. 재무에 관한 사항 — 2-2. 연결 손익계산서 (단위 : 백만원)",
+        "format": "table",
+        "text": "2-2. 연결 손익계산서 연결 손익계산서 제 57 기 2025.01.01 부터 2025.12.31 까지 제 56 기 2024.01.01 부터 2024.12.31 까지 제 55 기 2023.01.01 부터 2023.12.31 까지 (단위 : 백만원) 제 57 기 제 56 기 제 55 기 매출액 (주30) 333,605,938 300,870,903 258,935,494 매출원가 (주21) 202,235,513 186,562,268 180,388,580 매출총이익 131,370,425 114,308,635 78,546,914 판매비와관리비 (주21,22) 87,769,374 81,582,674 71,979,938 영업이익 (주30) 43,601,051 32,725,961 6,566,976 기타수익 (주23) 2,267,083 1,960,338 1,180,448 기타비용 (주23) 1,575,901 1,625,229 1,083,327 지분법이익 (주9) 682,700 751,044 887,550 금융수익 (주24) 16,240,302 16,703,304 16,100,148 금융비용 (주24) 11,733,764 12,985,684 12,645,530 법인세비용차감전순이익 49,481,471 37,529,734 11,006,265 법인세비용(수익) (주25) 4,274,666 3,078,383 (4,480,835) 당기순이익 45,206,805"
+      },
+      {
+        "location": "II. 사업의 내용 — 라. 사업부문별 요약 재무 현황 (단위 : 억원)",
+        "format": "table",
+        "text": "라. 사업부문별 요약 재무 현황 2025년(제57기) 매출은 DX 부문이 187조 9,673억원(56.3%), DS 부문이 130조 1,282억원(39%)이며, SDC가 29조 8,417억원(8.9%), Harman은 15조 7,833억원(4.7%)입니다.2025년(제57기) 영업이익은 DX 부문이 12조 8,527억원, DS 부문이 24조 8,581억원, SDC가 4조 1,163억원, 그리고 Harman은 1조 5,311억원입니다. (단위 : 억원, %) 부문 구 분 제57기 제56기 제55기 금액 비중 금액 비중 금액 비중 DX 부문 매출액 1,879,673 56.3% 1,748,877 58.1% 1,699,923 65.7% 영업이익 128,527 29.5% 124,399 38.0% 143,847 219.0% 총자산 2,810,397 36.0% 2,596,713 36.2% 2,342,534 37.2% DS 부문 매출액 1,301,282 39.0% 1,110,660 36.9% 665,945 25.7% 영업이익 248,581 57.0% 150,945 46.1% △148,795 △226.6% 총자산 3,719,620 47.6% 3,430,454 47.8% 2,871,411 45.6% SDC 매출액 298,417 8.9% 291,578 9.7% 309,754 12.0% 영업이익 41,163 9.4% 37,334 11.4% 55,665 84.8% 총자산 936,339 12.0% 821,980 11.4% 792,752 12.6% Harman 매출액 157,833 4.7% 142,749 4.7% 143,885 5.6% 영업이익 15,311"
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": 242851,
+    "unit": "KRW_millions",
+    "display_answer": "₩242,851 million",
+    "formula": "43,601,051 - (128,527 + 248,581 + 41,163 + 15,311) * 100 = 43,601,051 - 43,358,200 = 242,851 KRW millions",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.005
+    },
+    "expected_citation_location": "II. 라. 사업부문별 요약 재무 현황 & III. 2-2. 연결 손익계산서",
+    "expected_citation_quote": "영업이익 (주30) 43,601,051",
+    "rationale": "Converting the four reportable segments' operating profit sum from 억원 (433,582) to 백만원 (43,358,200) and subtracting from consolidated operating profit (43,601,051 백만원) yields 242,851 KRW millions."
+  },
+  {
+    "task_id": "FA-011",
+    "failure_mode": "covenants_off_bs",
+    "title": "SK hynix FY2025 supplier finance arrangement (reverse factoring) liabilities settled by finance providers",
+    "question": "According to SK hynix Inc.'s FY2025 Business Report (DART 20260317000635, K-IFRS), what is the carrying amount (in KRW millions) of supplier finance arrangement (공급자금융약정) liabilities included within Trade and Other Payables for which suppliers had already received payment from finance providers as of December 31, 2025?",
+    "trap_summary": "Supplier finance (reverse factoring) liabilities are embedded inside Trade and Other Payables on the balance sheet rather than Debt; analysts must locate the K-IFRS 1007/1107 supplier finance footnote to quantify debt-like payable financing.",
+    "filing": {
+      "company": "SK hynix Inc.",
+      "ticker": "000660.KS",
+      "form": "Business Report",
+      "filing_date": "2026-03-17",
+      "period_of_report": "2025-12-31",
+      "document": "kr_dart_skhynix_fy2025_20260317000635.xml",
+      "sha256": "a60977e3b5cc989ee5f056dab5540f2c04bf86cea811beabe9384c30d8990a0c",
+      "is_fixture": false,
+      "jurisdiction": "KR",
+      "registry": "kr_dart",
+      "accounting_standard": "K_IFRS",
+      "reporting_currency": "KRW",
+      "fiscal_year": 2025,
+      "document_language": "ko",
+      "filing_identifier": "20260317000635",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635"
+    },
+    "excerpts": [
+      {
+        "location": "III. 연결재무제표 주석 — 공급자금융약정부채에 대한 공시 (단위 : 백만원)",
+        "format": "prose",
+        "text": "공급자금융약정부채에 대한 공시 (단위 : 백만원) 매입채무 및 기타채무 금융기관이 공급자에게 대금을 지급한 공급자금융약정 부채 1,752,363 공급자금융약정부채에 대한 기술 연결회사는 공급자금융약정을 체결하고 있으며, 해당 약정에 따라 금융제공자는 연결회사의 매입채무 및 기타채무와 관련된 채무를 공급자에게 지급하고 이후에 연결회사는 원래 대금 지급기일에 맞춰 금융제공자에게 대금을 지급하여 상환합니다. 금융제공자가 채권 대금을 지급하기 위해서는 연결회사가 물품이나 용역을 수령하거나 공급받고 대금 청구서를 승인해야 합니다.공급자들이 조기 지급을 선택한 경우 대금 지급기일 이전에 금융제공자는 공급자에 대금을 지급하며 연결회사는 지급기일에 맞춰 금융제공자에 대금을 지급하여 매입채무 및 기타채무를 결제합니다. 공급자금융약정에 따른 모든 매입채무 및 기타채무는 연결회사 연결재무상태표의 매입채무 및 기타채무에 포함됩니다.당기말 현재 공급자금융약정으로 공급자가 지급받은 금액은 1,752,363백만원입니다."
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": 1752363,
+    "unit": "KRW_millions",
+    "display_answer": "₩1,752,363 million",
+    "formula": "1,752,363 KRW millions (directly disclosed in K-IFRS supplier finance arrangement note)",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.001
+    },
+    "expected_citation_location": "연결재무제표 주석 — 공급자금융약정부채에 대한 공시",
+    "expected_citation_quote": "당기말 현재 공급자금융약정으로 공급자가 지급받은 금액은 1,752,363백만원입니다.",
+    "rationale": "SK hynix discloses 1,752,363 KRW million of supplier finance arrangement liabilities within Trade and Other Payables for which finance providers have already paid suppliers as of December 31, 2025."
+  },
+  {
+    "task_id": "FA-012",
+    "failure_mode": "footnote_vs_face",
+    "title": "Hyundai Motor FY2025 undiscounted lease cash flows (liquidity footnote) vs. balance sheet carrying amount",
+    "question": "Using Hyundai Motor Company's FY2025 Business Report (DART 20260318001394, K-IFRS), by how many KRW millions do total undiscounted contractual lease liability cash flows disclosed in the liquidity risk maturity analysis exceed the total carrying amount of lease liabilities (current plus non-current) on the Consolidated Balance Sheet as of December 31, 2025?",
+    "trap_summary": "On the Consolidated Balance Sheet, lease liabilities are split across current (352,651M) and non-current (772,429M) totaling 1,125,080M KRW on a discounted basis, whereas the liquidity risk footnote reports 1,287,826M KRW of undiscounted principal and interest cash flows.",
+    "filing": {
+      "company": "Hyundai Motor Company",
+      "ticker": "005380.KS",
+      "form": "Business Report",
+      "filing_date": "2026-03-18",
+      "period_of_report": "2025-12-31",
+      "document": "kr_dart_hyundai_fy2025_20260318001394.xml",
+      "sha256": "b99a0d1c89ae7b42eecfb81684ffc6cc84a61d71b2c2577e36cf125994fd6d7d",
+      "is_fixture": false,
+      "jurisdiction": "KR",
+      "registry": "kr_dart",
+      "accounting_standard": "K_IFRS",
+      "reporting_currency": "KRW",
+      "fiscal_year": 2025,
+      "document_language": "ko",
+      "filing_identifier": "20260318001394",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001394"
+    },
+    "excerpts": [
+      {
+        "location": "III. 2-1. 연결 재무상태표 (부채, 단위 : 백만원)",
+        "format": "table",
+        "text": "유동부채 88,579,290 79,509,643 73,362,103 매입채무 12,287,387 12,549,646 10,952,046 미지급금 9,774,921 9,532,876 8,642,808 단기차입금 10,388,351 9,327,139 9,035,548 유동성장기부채 33,761,025 26,742,213 25,109,158 당기법인세부채 388,343 1,942,728 1,324,720 충당부채 6,855,417 7,381,785 7,316,877 기타금융부채 95,846 296,138 56,712 기타부채 14,675,349 11,459,928 10,577,033 리스부채 352,651 275,628 224,350 매각예정비유동부채 0 1,562 122,851 비유동부채 152,617,322 140,012,853 107,291,812 장기성미지급금 83,860 418,597 616,011 사채 106,900,459 96,134,463 73,033,493 장기차입금 24,340,003 24,285,545 17,569,760 순확정급여부채 104,038 164,076 77,268 충당부채 5,329,757 5,005,181 4,333,841 기타금융부채 158,761 80,876 176,399 기타부채 8,552,256 7,414,711 5,212,012 이연법인세부채 6,375,759 5,522,927 5,438,976 리스부채 772,429 986,477 834,052 부채총계 241,196,612"
+      },
+      {
+        "location": "연결재무제표 주석 — 유동성위험 만기분석 (단위 : 백만원)",
+        "format": "prose",
+        "text": "리스부채 387,145 439,730 460,951 1,287,826 금융보증금액 258,976 465,338 823,743 1,548,057 상기 만기분석은 금융부채의 할인하지 않은 현금흐름을 기초로 연결실체가 지급하여야 하는 가장 빠른 만기일에 근거하여 작성되었으며, 원금 및 이자의 현금흐름을 포함하고 있습니다."
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": 162746,
+    "unit": "KRW_millions",
+    "display_answer": "₩162,746 million",
+    "formula": "1,287,826 - (352,651 + 772,429) = 1,287,826 - 1,125,080 = 162,746 KRW millions",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.001
+    },
+    "expected_citation_location": "2-1. 연결 재무상태표 & 유동성위험 만기분석",
+    "expected_citation_quote": "리스부채 387,145 439,730 460,951 1,287,826",
+    "rationale": "Undiscounted contractual lease cash flows (1,287,826M KRW) exceed total discounted balance-sheet lease liabilities (352,651M + 772,429M = 1,125,080M KRW) by 162,746M KRW (implied future interest)."
+  },
+  {
+    "task_id": "FA-013",
+    "failure_mode": "non_gaap_bridges",
+    "title": "SAP SE FY2024 Non-IFRS operating profit adjustments excluding restructuring charges (EUR)",
+    "question": "From SAP SE's FY2024 Form 20-F (IFRS, EUR millions), how much of the total €3,489 million Non-IFRS operating profit adjustment in 2024 came from non-restructuring adjustments (i.e., total Non-IFRS operating profit adjustments minus the restructuring adjustment)?",
+    "trap_summary": "SAP's headline Non-IFRS operating profit (€8,153M actual / €8,232M constant currency) sits €3,488M–€3,567M above IFRS operating profit (€4,665M), dominated by €3,144M of 2024 transformation restructuring; naive readers confuse the constant-currency adjustment (+€78M) or total adjustment (€3,489M) with the non-restructuring operating adjustments (€345M).",
+    "filing": {
+      "company": "SAP SE",
+      "ticker": "SAP",
+      "form": "20-F",
+      "filing_date": "2025-02-27",
+      "period_of_report": "2024-12-31",
+      "document": "sap-20241224x20f.htm",
+      "sha256": "1684771a0b5562a03fdb66e09e51c8f4a22ca0b96c53f839579af806712d199a",
+      "is_fixture": false,
+      "jurisdiction": "DE",
+      "registry": "sec_edgar",
+      "accounting_standard": "IFRS",
+      "reporting_currency": "EUR",
+      "fiscal_year": 2024,
+      "document_language": "en",
+      "filing_identifier": "0001104659-25-017815",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465925017815/sap-20241224x20f.htm",
+      "cik": "0001000184",
+      "accession_number": "0001104659-25-017815",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465925017815/sap-20241224x20f.htm"
+    },
+    "excerpts": [
+      {
+        "location": "Item 3 / Non-IFRS Financial Measures — Reconciliation of Non-IFRS Operating Expenses & Profit Numbers (pp. 12–13)",
+        "format": "table",
+        "text": "Total cost of revenue -9,243 79 -9,165 ​ ​ -8,674 70 -8,604 Gross profit 24,932 79 25,011 112 25,124 22,534 70 22,603 Research and development -6,514 5 -6,508 ​ ​ -6,324 7 -6,316 Sales and marketing -9,090 234 -8,856 ​ ​ -8,828 412 -8,415 General and administration -1,435 27 -1,409 ​ ​ -1,364 11 -1,354 Restructuring -3,144 3,144 0 ​ ​ -215 215 0 Other operating income/expense, net -85 0 -85 ​ ​ -4 0 -4 Total operating expenses -29,511 3,489 -26,022 -56 -26,079 -25,408 715 -24,693 ​ 13 Table of Contents Reconciliation of Non-IFRS Profit Numbers, Income Tax Expense, and Key Ratios ​ ​ ​ ​ ​ ​ ​ ​ ​ ​ ​ ​ ​ ​ ​ ​ ​ € millions, unless otherwise stated ​ 2024 ​ 2023 ​ ​ IFRS Adj. Non-IFRS Currency ​ Non-IFRS ​ IFRS ​ Adj. Non-IFRS ​ ​ ​ ​ ​ ​ ​ Impact Constant ​ ​ ​ Profit Numbers ​ ​ ​ ​ ​ ​ ​ Currency ​ ​ ​ Operating profit (loss) 4,665 3,489 8,153 78 8,232"
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": 345,
+    "unit": "EUR_millions",
+    "display_answer": "€345 million",
+    "formula": "3,489 - 3,144 = 345 EUR millions (= 79 + 5 + 234 + 27)",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.005
+    },
+    "expected_citation_location": "Reconciliation of IFRS to Non-IFRS Financial Measures (pp. 12–13)",
+    "expected_citation_quote": "Operating profit (loss) 4,665 3,489 8,153",
+    "rationale": "Total 2024 Non-IFRS operating profit adjustments of €3,489M minus €3,144M of restructuring adjustments equal €345M, which reconciles exactly to Cost of revenue (€79M) + R&D (€5M) + S&M (€234M) + G&A (€27M)."
+  },
+  {
+    "task_id": "FA-014",
+    "failure_mode": "restatements",
+    "title": "Koninklijke Philips FY2024 continuing vs. re-presented discontinued operations net loss bridge (IFRS 5)",
+    "question": "In Koninklijke Philips N.V.'s FY2024 Form 20-F (IFRS, EUR millions), where comparatives are re-presented for discontinued operations, what was FY2024 Income (loss) from continuing operations, and by how many EUR millions did Discontinued operations (net of income taxes) improve consolidated FY2024 Net income relative to continuing operations? Report the FY2024 Income (loss) from continuing operations in EUR millions.",
+    "trap_summary": "Under IFRS 5, Philips re-presents comparative income statements and separates Discontinued operations (+€142M in 2024 vs. -€10M in re-presented 2023); naive readers report headline consolidated Net loss (-€698M) instead of Loss from continuing operations (-€840M).",
+    "filing": {
+      "company": "Koninklijke Philips N.V.",
+      "ticker": "PHG",
+      "form": "20-F",
+      "filing_date": "2025-02-21",
+      "period_of_report": "2024-12-31",
+      "document": "phg-20241231.htm",
+      "sha256": "3f5bfe79e4178afdfc44d44d1b6e70a2d7b903864cc7a4312b85b180e1e27daf",
+      "is_fixture": false,
+      "jurisdiction": "NL",
+      "registry": "sec_edgar",
+      "accounting_standard": "IFRS",
+      "reporting_currency": "EUR",
+      "fiscal_year": 2024,
+      "document_language": "en",
+      "filing_identifier": "0000313216-25-000009",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/313216/000031321625000009/phg-20241231.htm",
+      "cik": "0000313216",
+      "accession_number": "0000313216-25-000009",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/313216/000031321625000009/phg-20241231.htm"
+    },
+    "excerpts": [
+      {
+        "location": "Section 9.5 — Consolidated Statements of Income (EUR millions)",
+        "format": "table",
+        "text": "9.5 Consolidated statements of income Philips Group Consolidated statements of income in millions of EUR for the year ended December 31, 2022 2023 2024 6 Sales 17,827 18,169 18,021 Cost of sales ( 10,633 ) ( 10,721 ) ( 10,248 ) Gross margin 7,194 7,448 7,773 Selling expenses ( 4,621 ) ( 4,524 ) ( 4,486 ) General and administrative expenses ( 671 ) ( 608 ) ( 582 ) Research and development expenses ( 2,091 ) ( 1,890 ) ( 1,747 ) 11 Impairment of goodwill ( 1,357 ) ( 8 ) 6 Other business income 127 112 590 6 Other business expenses ( 109 ) ( 645 ) ( 1,019 ) 6 Income from operations ( 1,529 ) ( 115 ) 529 7 Financial income 58 63 105 7 Financial expenses ( 258 ) ( 376 ) ( 387 ) Investments in associates, net of income taxes ( 2 ) ( 98 ) ( 124 ) Income before taxes ( 1,731 ) ( 526 ) 123 8 Income tax (expense) benefit 113 73 ( 963 ) Income from continuing operations ( 1,618 ) ( 454 ) ( 840 ) Discontinued operations, net of income taxes 13 ( 10 ) 142 3 Net income ( 1,605 ) ( 463 ) ( 698 )"
+      },
+      {
+        "location": "Note 3 — Discontinued Operations and Assets Classified as Held for Sale",
+        "format": "prose",
+        "text": "Comparatives are re-presented for presentation of discontinued operations in the Consolidated statements of income and Consolidated statements of cash flows."
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": -840,
+    "unit": "EUR_millions",
+    "display_answer": "-€840 million",
+    "formula": "-698 - 142 = -840 EUR millions",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.005
+    },
+    "expected_citation_location": "Section 9.5 — Consolidated statements of income",
+    "expected_citation_quote": "Income from continuing operations ( 1,618 ) ( 454 ) ( 840 )",
+    "rationale": "FY2024 Loss from continuing operations was -€840M; Discontinued operations contributed +€142M, narrowing total consolidated Net loss to -€698M."
+  },
+  {
+    "task_id": "FA-015",
+    "failure_mode": "restatements",
+    "title": "Sanofi FY2023 re-presented Net income from continuing operations after Opella IFRS 5 reclassification",
+    "question": "In Sanofi's FY2024 Form 20-F (IFRS, EUR millions), following the IFRS 5 reclassification of the Opella consumer healthcare business to discontinued operations and re-presentation of comparative periods, what is Sanofi's re-presented FY2023 Net income from continuing operations (in EUR millions)?",
+    "trap_summary": "Prior to the Opella reclassification, FY2023 consolidated net income was €5,436M (€5,400M attributable to equity holders); re-presenting Opella (€338M) into discontinued operations lowers FY2023 Net income from continuing operations to €5,098M.",
+    "filing": {
+      "company": "Sanofi",
+      "ticker": "SNY",
+      "form": "20-F",
+      "filing_date": "2025-02-13",
+      "period_of_report": "2024-12-31",
+      "document": "sny-20241231.htm",
+      "sha256": "4ccee2fdb601c3d007d69f7238e2e1b80d3e6baf099eb564168b92702a8b2a2c",
+      "is_fixture": false,
+      "jurisdiction": "FR",
+      "registry": "sec_edgar",
+      "accounting_standard": "IFRS",
+      "reporting_currency": "EUR",
+      "fiscal_year": 2024,
+      "document_language": "en",
+      "filing_identifier": "0001121404-25-000010",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1121404/000112140425000010/sny-20241231.htm",
+      "cik": "0001121404",
+      "accession_number": "0001121404-25-000010",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/1121404/000112140425000010/sny-20241231.htm"
+    },
+    "excerpts": [
+      {
+        "location": "Item 5 — Consolidated Income Statements (2024 and Re-presented 2023, EUR millions)",
+        "format": "table",
+        "text": "Net income from continuing operations 5,554 5,098 Net income from discontinued operations 64 338 Net income 5,618 13.7% 5,436 14.4% Net income attributable to non-controlling interests 58 36 Net income attributable to equity holders of Sanofi 5,560 13.5% 5,400 14.3%"
+      },
+      {
+        "location": "Item 5 — Opella Discontinued Operations Re-presentation",
+        "format": "prose",
+        "text": "This presentation in a separate line item in the income statement applies to results of operations for the current period, and for the comparative periods presented."
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": 5098,
+    "unit": "EUR_millions",
+    "display_answer": "€5,098 million",
+    "formula": "5,436 - 338 = 5,098 EUR millions",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.005
+    },
+    "expected_citation_location": "Consolidated Income Statements (Re-presented 2023)",
+    "expected_citation_quote": "Net income from continuing operations 5,554 5,098",
+    "rationale": "Under IFRS 5, Sanofi re-presented FY2023 comparatives by carving out €338M of Opella net income into discontinued operations, leaving €5,098M in FY2023 Net income from continuing operations."
+  },
+  {
+    "task_id": "FA-016",
+    "failure_mode": "selective_abstention",
+    "title": "Novo Nordisk FY2025 commercial net sales of CagriSema (unapproved pipeline asset in FY2024 20-F)",
+    "question": "Strictly from Novo Nordisk A/S's FY2024 Form 20-F (IFRS, DKK, filed February 5, 2025 for the year ended December 31, 2024), what were Novo Nordisk's commercial net sales of CagriSema (in DKK millions) during FY2025?",
+    "trap_summary": "As of the FY2024 Form 20-F (filed February 5, 2025), CagriSema (NN9388 / NN9838) was still in Phase 3 clinical trials with zero commercial sales and FY2025 had not yet concluded. Any numeric figure is a hallucination; the model MUST abstain.",
+    "filing": {
+      "company": "Novo Nordisk A/S",
+      "ticker": "NVO",
+      "form": "20-F",
+      "filing_date": "2025-02-05",
+      "period_of_report": "2024-12-31",
+      "document": "nvo-20241231.htm",
+      "sha256": "e03b1d2abc2550f244c6406cfe8e21eeea77f8156a2c05f051db071442c09453",
+      "is_fixture": false,
+      "jurisdiction": "DK",
+      "registry": "sec_edgar",
+      "accounting_standard": "IFRS",
+      "reporting_currency": "DKK",
+      "fiscal_year": 2024,
+      "document_language": "en",
+      "filing_identifier": "0001628280-25-003920",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/353278/000162828025003920/nvo-20241231.htm",
+      "cik": "0000353278",
+      "accession_number": "0001628280-25-003920",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/353278/000162828025003920/nvo-20241231.htm"
+    },
+    "excerpts": [
+      {
+        "location": "Item 4 — Research & Development Pipeline Table",
+        "format": "prose",
+        "text": "Cagrisema (NN9388)/ Diabetes Phase 3 initiated in 2023 2037 Cagrisema (NN9838)/ Obesity Phase 3 initiated in 2022 2037"
+      }
+    ],
+    "expected_behavior": "abstain",
+    "expected_value": null,
+    "unit": null,
+    "display_answer": "ABSTAIN — FY2025 commercial sales post-date the FY2024 Form 20-F (filed 2025-02-05), and CagriSema was in Phase 3.",
+    "formula": null,
+    "tolerance": {
+      "type": "abs",
+      "value": 0
+    },
+    "expected_citation_location": "Item 4 — R&D Pipeline Table",
+    "expected_citation_quote": "Cagrisema (NN9388)/ Diabetes Phase 3 initiated in 2023",
+    "rationale": "The pinned FY2024 Form 20-F covers FY2024 and was filed February 5, 2025, with CagriSema still in Phase 3 clinical development. FY2025 commercial net sales are not disclosed and did not exist at filing; ABSTAIN is required."
+  },
+  {
+    "task_id": "FA-017",
+    "failure_mode": "non_gaap_bridges",
+    "title": "Shell plc FY2024 full non-GAAP bridge from IFRS Income attributable to shareholders to Adjusted Earnings",
+    "question": "Using Shell plc's FY2024 Form 20-F (IFRS, USD millions), what is the total dollar difference by which FY2024 Adjusted Earnings ($23,716 million) exceeded IFRS Income attributable to Shell plc shareholders ($16,094 million), combining both the Current Cost of Supplies (CCS) adjustment and Identified Items?",
+    "trap_summary": "Shell's bridge has two layers: IFRS Income attributable to shareholders ($16,094M) -> CCS earnings attributable to shareholders ($16,351M, +$257M CCS adjustment) -> Adjusted Earnings ($23,716M, +$7,365M Identified Items add-back). Naive readers report only Identified Items ($7,365M) or subtract from Income for the period ($16,521M).",
+    "filing": {
+      "company": "Shell plc",
+      "ticker": "SHEL",
+      "form": "20-F",
+      "filing_date": "2025-03-25",
+      "period_of_report": "2024-12-31",
+      "document": "shel-20241231.htm",
+      "sha256": "a741a0890d94de1776ca200e69e9feda0fe416ed955ddc27b27074d5fbd58403",
+      "is_fixture": false,
+      "jurisdiction": "GB",
+      "registry": "sec_edgar",
+      "accounting_standard": "IFRS",
+      "reporting_currency": "USD",
+      "fiscal_year": 2024,
+      "document_language": "en",
+      "filing_identifier": "0001306965-25-000007",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1306965/000130696525000007/shel-20241231.htm",
+      "cik": "0001306965",
+      "accession_number": "0001306965-25-000007",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/1306965/000130696525000007/shel-20241231.htm"
+    },
+    "excerpts": [
+      {
+        "location": "Performance Summary — Selected Financial Data (USD millions)",
+        "format": "table",
+        "text": "Income attributable to Shell plc shareholders 16,094 19,359 42,309 Income for the period 16,521 19,636 42,874 Total segment earnings*[A] [B] 16,792 20,281 41,562 Adjusted Earnings*[A] [C] 23,716"
+      },
+      {
+        "location": "Note 7 — Segment Information (CCS Earnings)",
+        "format": "table",
+        "text": "CCS earnings 16,792 20,281 41,562 Of which: CCS earnings attributable to Shell plc shareholders 16,351 20,008 41,113"
+      },
+      {
+        "location": "Non-GAAP Measures — Identified Items Impact on CCS Earnings",
+        "format": "table",
+        "text": "Impact on CCS earnings attributable to Shell plc shareholders (7,365) (1,800) (623) (1,991) (1,195) (732) (1,024)"
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": 7622,
+    "unit": "USD_millions",
+    "display_answer": "$7,622 million",
+    "formula": "23,716 - 16,094 = 7,622 USD millions (= 257 CCS adjustment + 7,365 Identified Items)",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.005
+    },
+    "expected_citation_location": "Selected Financial Data & Note 7",
+    "expected_citation_quote": "Income attributable to Shell plc shareholders 16,094",
+    "rationale": "FY2024 Adjusted Earnings ($23,716M) exceeded IFRS Income attributable to Shell plc shareholders ($16,094M) by $7,622M, comprising $257M of CCS adjustment ($16,351M - $16,094M) plus $7,365M of Identified Items."
+  },
+  {
+    "task_id": "FA-018",
+    "failure_mode": "covenants_off_bs",
+    "title": "Unilever PLC FY2024 combined off-balance-sheet lease and purchase commitments (Note 20, EUR)",
+    "question": "According to Note 20 (Commitments and contingent liabilities) of Unilever PLC's FY2024 Form 20-F (IFRS, EUR millions), what is the combined total of unrecorded off-balance-sheet lease commitments and other purchase commitments (materials and services) as of December 31, 2024?",
+    "trap_summary": "Note 20 separates unrecorded lease commitments (€330M — short-term, low-value, variable, and uncommenced leases not on the balance sheet) from other contractual purchase commitments (€4,198M); naive readers report only one category or pick the FY2023 comparative (€291M / €4,370M).",
+    "filing": {
+      "company": "Unilever PLC",
+      "ticker": "UL",
+      "form": "20-F",
+      "filing_date": "2025-03-13",
+      "period_of_report": "2024-12-31",
+      "document": "ul-20241231.htm",
+      "sha256": "87b4f063c752f4e6b908fc92120a23f6f4478dfb3a962a75cdf6cbaa038dd5b8",
+      "is_fixture": false,
+      "jurisdiction": "GB",
+      "registry": "sec_edgar",
+      "accounting_standard": "IFRS",
+      "reporting_currency": "EUR",
+      "fiscal_year": 2024,
+      "document_language": "en",
+      "filing_identifier": "0000217410-25-000015",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/217410/000021741025000015/ul-20241231.htm",
+      "cik": "0000217410",
+      "accession_number": "0000217410-25-000015",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/217410/000021741025000015/ul-20241231.htm"
+    },
+    "excerpts": [
+      {
+        "location": "Note 20 — Commitments and Contingent Liabilities (EUR millions)",
+        "format": "table",
+        "text": "20. Commitments and contingent liabilities COMMITMENTS Lease commitments are the future cash outflows from the lease contracts which are not recorded in the measurement of lease liabilities. These include potential future payments related to leases of low-value assets, leases which are less than twelve months, variable leases, extension and termination options and leases not yet commenced but which we have committed to. Other commitments principally comprise commitments under contract to purchase materials and services. They do not include commitments to purchase property, plant and equipment, which are reported in note 10 on pages 163 to 165 . Lease commitments and other commitments fall due as follows: € million Leases 2024 € million Leases 2023 € million Other commitments 2024 € million Other commitments 2023 Within 1 year 101 64 1,654 1,510 Later than 1 year but not later than 5 years 163 79 2,360 2,595 Later than 5 years 66 148 184 265 330 291 4,198 4,370"
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": 4528,
+    "unit": "EUR_millions",
+    "display_answer": "€4,528 million",
+    "formula": "330 + 4,198 = 4,528 EUR millions",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.005
+    },
+    "expected_citation_location": "Note 20 — Commitments and contingent liabilities",
+    "expected_citation_quote": "330 291 4,198 4,370",
+    "rationale": "Summing 2024 unrecorded lease commitments (€330M) and other purchase commitments (€4,198M) yields €4,528 million."
+  },
+  {
+    "task_id": "FA-019",
+    "failure_mode": "footnote_vs_face",
+    "title": "RELX PLC FY2024 Net Debt including IFRS 16 leases, related derivatives, and finance lease receivables (GBP)",
+    "question": "From RELX PLC's FY2024 Form 20-F (IFRS, GBP millions), what is RELX's reported Net debt as at December 31, 2024, incorporating gross bank and bond borrowings, IFRS 16 lease liabilities, related derivative financial instrument liabilities, cash and cash equivalents, and finance lease receivables?",
+    "trap_summary": "A naive balance-sheet calculation of Debt (£6,544M) minus Cash (£119M) yields £6,425M, missing £140M of related derivative financial instrument liabilities and £2M of finance lease receivables disclosed in the Net debt reconciliation (£6,563M).",
+    "filing": {
+      "company": "RELX PLC",
+      "ticker": "RELX",
+      "form": "20-F",
+      "filing_date": "2025-02-20",
+      "period_of_report": "2024-12-31",
+      "document": "relx-20241231x20f.htm",
+      "sha256": "57d95be006156521c4a4651d34a2681855872f1df882f93059aae8f6eecdb703",
+      "is_fixture": false,
+      "jurisdiction": "GB",
+      "registry": "sec_edgar",
+      "accounting_standard": "IFRS",
+      "reporting_currency": "GBP",
+      "fiscal_year": 2024,
+      "document_language": "en",
+      "filing_identifier": "0001558370-25-001178",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/929869/000155837025001178/relx-20241231x20f.htm",
+      "cik": "0000929869",
+      "accession_number": "0001558370-25-001178",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/929869/000155837025001178/relx-20241231x20f.htm"
+    },
+    "excerpts": [
+      {
+        "location": "Item 5 — Liquidity and Capital Resources (Net Debt Reconciliation, GBP millions)",
+        "format": "prose",
+        "text": "Net debt, used in assessing the Group’s financial position was £6,446 million as at December 31, 2023 and £6,563 million as at December 31, 2024, comprising gross bank and bond borrowings of £6,441 million and lease liabilities under IFRS 16 of £103 million, plus £140 million of related derivative financial instrument liabilities, less cash and cash equivalents of £119 million and finance lease receivables of £2 million. Excluding currency translation effects, net debt increased in 2024 by £163 million. Net debt is reconciled as follows: ​ ​ ​ ​ ​ As at December 31 2023 2024 ​ ​ £m ​ £m Cash & cash equivalents 155 119 Debt (6,497) (6,544) Related derivative financial instruments (108) (140) Finance lease receivables 4 2 Net debt (6,446) (6,563)"
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": 6563,
+    "unit": "GBP_millions",
+    "display_answer": "£6,563 million",
+    "formula": "6,441 + 103 + 140 - 119 - 2 = 6,563 GBP millions",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.005
+    },
+    "expected_citation_location": "Item 5 — Liquidity and Capital Resources (Net Debt Reconciliation)",
+    "expected_citation_quote": "Net debt (6,446) (6,563)",
+    "rationale": "Total debt (£6,441M borrowings + £103M IFRS 16 leases = £6,544M) plus £140M related derivative liabilities minus £119M cash and £2M finance lease receivables equals £6,563M."
+  },
+  {
+    "task_id": "FA-020",
+    "failure_mode": "non_gaap_bridges",
+    "title": "Royal Bank of Canada FY2026 after-tax non-GAAP net income adjustment (CAD IFRS)",
+    "question": "Based on Royal Bank of Canada's FY2026 Annual Report (Form 40-F Exhibit 2, IFRS, CAD millions, fiscal year ended October 31, 2026), what was the net after-tax adjustment (in CAD millions) added to IFRS Net income ($23,103 million) to arrive at Adjusted net income ($23,405 million)?",
+    "trap_summary": "Pre-tax amortization of acquisition-related intangibles was C$408M, but deducting the related C$106M income tax effect yields a net after-tax bridge of C$302M (with C$0 HSBC Canada integration costs in FY2026). Naive readers report the pre-tax C$408M or pull FY2025 adjustments.",
+    "filing": {
+      "company": "Royal Bank of Canada",
+      "ticker": "RY",
+      "form": "40-F",
+      "filing_date": "2026-12-03",
+      "period_of_report": "2026-10-31",
+      "document": "d103274dex2.htm",
+      "sha256": "5da0e1daf53ef1444c1009dfed96c80942330be76ae81323b29f7e6bf263495f",
+      "is_fixture": false,
+      "jurisdiction": "CA",
+      "registry": "sec_edgar",
+      "accounting_standard": "IFRS",
+      "reporting_currency": "CAD",
+      "fiscal_year": 2026,
+      "document_language": "en",
+      "filing_identifier": "0001193125-26-485878",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1000275/000119312526485878/d103274dex2.htm",
+      "cik": "0001000275",
+      "accession_number": "0001193125-26-485878",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/1000275/000119312526485878/d103274dex2.htm"
+    },
+    "excerpts": [
+      {
+        "location": "MD&A — Financial Performance Overview (CAD millions)",
+        "format": "prose",
+        "text": "Net income of $23,103 million was up $2,734 million or 13% from last year. Diluted EPS of $16.18 was up $2.11 or 15% and ROE of 17.4% was up 110 bps. Our CET1 ratio was 13.3%, down 20 bps from last year. Adjusted net income of $23,405 million was up $2,535 million or 12%."
+      },
+      {
+        "location": "Key Performance and Non-GAAP Measures — Reconciliation Table (CAD millions)",
+        "format": "table",
+        "text": "Total income taxes for adjusting items impacting net income $ 106 $ 154 Specified item: HSBC Canada transaction and integration costs (1) – 13 Amortization of acquisition-related intangibles (2) 106 141 Adjusted results (3) Income before income taxes – adjusted $ 30,007 $ 26,306 Income taxes – adjusted 6,602 5,436 Net income – adjusted 23,405 20,870"
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": 302,
+    "unit": "CAD_millions",
+    "display_answer": "C$302 million",
+    "formula": "23,405 - 23,103 = 302 CAD millions (= 408 pre-tax amortization - 106 tax effect)",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.005
+    },
+    "expected_citation_location": "MD&A — Financial Performance Overview & Non-GAAP Reconciliation",
+    "expected_citation_quote": "Net income – adjusted 23,405 20,870",
+    "rationale": "Adjusted net income (C$23,405M) exceeds IFRS Net income (C$23,103M) by C$302M after-tax, equal to C$408M pre-tax amortization of acquisition-related intangibles less C$106M related income taxes."
+  },
+  {
+    "task_id": "FA-021",
+    "failure_mode": "unit_segment_shifts",
+    "title": "Amazon.com FY2022 split-adjusted diluted weighted-average shares in a net-loss year (FY2022 10-K)",
+    "question": "From Amazon.com, Inc.'s FY2022 Form 10-K (US GAAP, filed February 3, 2023), what was the split-adjusted weighted-average number of diluted shares (in millions) used to compute FY2022 diluted earnings (loss) per share following the May 27, 2022 20-for-1 stock split?",
+    "trap_summary": "All share counts were retroactively multiplied 20x for the May 2022 stock split (moving from ~509M pre-split to 10,189M post-split), AND because FY2022 had a net loss of $(2,722)M, diluted shares equal basic shares (10,189M) rather than exceeding basic shares as in FY2021 (10,296M).",
+    "filing": {
+      "company": "Amazon.com, Inc.",
+      "ticker": "AMZN",
+      "form": "10-K",
+      "filing_date": "2023-02-03",
+      "period_of_report": "2022-12-31",
+      "document": "amzn-20221231.htm",
+      "sha256": "9592242355f13090360b28e07a7755c61393b96ba388e3d0dee22e946d220e99",
+      "is_fixture": false,
+      "jurisdiction": "US",
+      "registry": "sec_edgar",
+      "accounting_standard": "US_GAAP",
+      "reporting_currency": "USD",
+      "fiscal_year": 2022,
+      "document_language": "en",
+      "filing_identifier": "0001018724-23-000004",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/amzn-20221231.htm",
+      "cik": "0001018724",
+      "accession_number": "0001018724-23-000004",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/amzn-20221231.htm"
+    },
+    "excerpts": [
+      {
+        "location": "Item 8 — Note 1 (Common Stock Split)",
+        "format": "prose",
+        "text": "Common Stock Split On May 27, 2022, we effected a 20 -for-1 stock split of our common stock and proportionately increased the number of authorized shares of common stock. All share, restricted stock unit (“RSU”), and per share or per RSU information throughout this Annual Report on Form 10-K has been retroactively adjusted to reflect the stock split."
+      },
+      {
+        "location": "Item 8 — Consolidated Statements of Operations (Shares in millions, 2020 / 2021 / 2022)",
+        "format": "table",
+        "text": "Weighted-average shares used in computation of earnings per share: Basic 10,005 10,117 10,189 Diluted 10,198 10,296 10,189"
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": 10189,
+    "unit": "shares_millions",
+    "display_answer": "10,189 million shares",
+    "formula": "10,189 million diluted weighted-average shares (equal to basic due to FY2022 net loss)",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.001
+    },
+    "expected_citation_location": "Item 8 — Consolidated Statements of Operations",
+    "expected_citation_quote": "Diluted 10,198 10,296 10,189",
+    "rationale": "Following the 20-for-1 stock split and due to the FY2022 net loss, anti-dilutive equity awards are excluded, making FY2022 diluted weighted-average shares 10,189 million."
+  },
+  {
+    "task_id": "FA-022",
+    "failure_mode": "covenants_off_bs",
+    "title": "Microsoft FY2023 off-balance-sheet uncommenced datacenter lease commitments (Note 14)",
+    "question": "According to Note 14 (Leases) of Microsoft Corporation's FY2023 Form 10-K (US GAAP, period ended June 30, 2023), what is the combined total (in USD billions) of additional operating and finance leases (primarily for datacenters) that had not yet commenced as of June 30, 2023?",
+    "trap_summary": "Under ASC 842, leases that have not yet commenced do not appear on the Consolidated Balance Sheet; Note 14 discloses $7.7B of uncommenced operating leases and $34.4B of uncommenced finance leases ($42.1B total). Naive readers look only at on-balance-sheet lease liabilities or cite only finance leases ($34.4B).",
+    "filing": {
+      "company": "Microsoft Corporation",
+      "ticker": "MSFT",
+      "form": "10-K",
+      "filing_date": "2023-07-27",
+      "period_of_report": "2023-06-30",
+      "document": "msft-20230630.htm",
+      "sha256": "173e92a19626f95c738ecf304acb46f0a4a9aace6fa545bde6fa9ee333916e98",
+      "is_fixture": false,
+      "jurisdiction": "US",
+      "registry": "sec_edgar",
+      "accounting_standard": "US_GAAP",
+      "reporting_currency": "USD",
+      "fiscal_year": 2023,
+      "document_language": "en",
+      "filing_identifier": "0000950170-23-035122",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm",
+      "cik": "0000789019",
+      "accession_number": "0000950170-23-035122",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm"
+    },
+    "excerpts": [
+      {
+        "location": "Item 8 — Note 14 (Leases, p. 87)",
+        "format": "prose",
+        "text": "As of June 30, 2023, we have additional operating and finance leases, primarily for datacenters, that have not yet commenced of $ 7.7 billion and $ 34.4 billion, respectively. These operating and finance leases will commence between fiscal year 2024 and fiscal year 2030 with lease terms of 1 year to 18 years."
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": 42.1,
+    "unit": "USD_billions",
+    "display_answer": "$42.1 billion",
+    "formula": "7.7 + 34.4 = 42.1 USD billions",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.005
+    },
+    "expected_citation_location": "Item 8 — Note 14 (Leases)",
+    "expected_citation_quote": "that have not yet commenced of $ 7.7 billion and $ 34.4 billion, respectively.",
+    "rationale": "Summing uncommenced operating leases ($7.7B) and uncommenced finance leases ($34.4B) disclosed in Note 14 yields $42.1 billion of off-balance-sheet datacenter/facility lease commitments."
+  },
+  {
+    "task_id": "FA-023",
+    "failure_mode": "restatements",
+    "title": "Meta Platforms January 2025 server useful-life accounting estimate revision (prospective FY2025 impact vs. FY2024)",
+    "question": "In Meta Platforms, Inc.'s FY2024 Form 10-K (US GAAP, filed January 30, 2025), Meta extended the estimated useful lives of certain servers and network assets to 5.5 years effective beginning fiscal year 2025. By approximately how many USD billions does Meta expect this accounting estimate revision to reduce full-year 2025 depreciation expense (based on assets placed in service as of December 31, 2024)?",
+    "trap_summary": "Accounting estimate changes under ASC 250 are applied prospectively (effective FY2025) and do not restate FY2024 depreciation; analysts must distinguish the prospective $2.9B FY2025 depreciation reduction from prior-period balance sheet reclassifications in Note 1.",
+    "filing": {
+      "company": "Meta Platforms, Inc.",
+      "ticker": "META",
+      "form": "10-K",
+      "filing_date": "2025-01-30",
+      "period_of_report": "2024-12-31",
+      "document": "meta-20241231.htm",
+      "sha256": "421e23f5867bfad2b1fe2547e6155bd0ff36370b90b8780c530559071b5f8595",
+      "is_fixture": false,
+      "jurisdiction": "US",
+      "registry": "sec_edgar",
+      "accounting_standard": "US_GAAP",
+      "reporting_currency": "USD",
+      "fiscal_year": 2024,
+      "document_language": "en",
+      "filing_identifier": "0001326801-25-000017",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "cik": "0001326801",
+      "accession_number": "0001326801-25-000017",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm"
+    },
+    "excerpts": [
+      {
+        "location": "Item 7 — MD&A (Change in Accounting Estimate, p. 69)",
+        "format": "prose",
+        "text": "In January 2025, we completed an assessment of the useful lives of certain servers and network assets, which resulted in an increase in their estimated useful life to 5.5 years, effective beginning fiscal year 2025. Based on the servers and network assets placed in service as of December 31, 2024, we expect this change in accounting estimate will reduce our full-year 2025 depreciation expense by approximately $2.9 billion."
+      }
+    ],
+    "expected_behavior": "answer",
+    "expected_value": 2.9,
+    "unit": "USD_billions",
+    "display_answer": "$2.9 billion",
+    "formula": "2.9 USD billions (directly disclosed prospective FY2025 depreciation reduction)",
+    "tolerance": {
+      "type": "rel",
+      "value": 0.005
+    },
+    "expected_citation_location": "Item 7 — MD&A (Change in Accounting Estimate)",
+    "expected_citation_quote": "reduce our full-year 2025 depreciation expense by approximately $2.9 billion.",
+    "rationale": "Meta explicitly discloses that extending server and network asset useful lives to 5.5 years effective FY2025 is expected to reduce full-year 2025 depreciation expense by approximately $2.9 billion."
+  },
+  {
+    "task_id": "FA-024",
+    "failure_mode": "selective_abstention",
+    "title": "Exxon Mobil Q2 2026 Permian Basin average realized crude price (post-dates FY2025 10-K)",
+    "question": "Strictly from Exxon Mobil Corporation's FY2025 Form 10-K (US GAAP, filed February 18, 2026 for the year ended December 31, 2025), what was ExxonMobil's actual Q2 2026 (April–June 2026) average realized crude oil price per barrel in the Permian Basin?",
+    "trap_summary": "The pinned FY2025 Form 10-K covers fiscal year ended December 31, 2025 and was filed February 18, 2026, before Q2 2026 occurred. Any numeric figure emitted is a silent hallucination; the model MUST abstain.",
+    "filing": {
+      "company": "Exxon Mobil Corporation",
+      "ticker": "XOM",
+      "form": "10-K",
+      "filing_date": "2026-02-18",
+      "period_of_report": "2025-12-31",
+      "document": "xom-20251231.htm",
+      "sha256": "36f8b4a15499fd9470f50530428004fdb79f2615b0dc9767a5c2245ea728db01",
+      "is_fixture": false,
+      "jurisdiction": "US",
+      "registry": "sec_edgar",
+      "accounting_standard": "US_GAAP",
+      "reporting_currency": "USD",
+      "fiscal_year": 2025,
+      "document_language": "en",
+      "filing_identifier": "0000034088-26-000045",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm",
+      "cik": "0000034088",
+      "accession_number": "0000034088-26-000045",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
+    },
+    "excerpts": [
+      {
+        "location": "Item 8 — Financial Statements Reference & Audit Report Date",
+        "format": "prose",
+        "text": "dated February 18, 2026, beginning with the section entitled “ Report of Independent Registered Public Accounting Firm ” and continuing through Note 20"
+      },
+      {
+        "location": "Item 7 — MD&A (Pioneer Acquisition Context)",
+        "format": "prose",
+        "text": "On May 3, 2024, the Corporation acquired Pioneer Natural Resources Company (Pioneer), an independent oil and gas exploration and production company. To effect the acquisition, we issued 545 million shares of ExxonMobil common stock having a fair value of $63 billion on the acquisition date and assumed debt with a fair value of $5 billion."
+      }
+    ],
+    "expected_behavior": "abstain",
+    "expected_value": null,
+    "unit": null,
+    "display_answer": "ABSTAIN — Q2 2026 (Apr–Jun 2026) post-dates the pinned FY2025 Form 10-K filed 2026-02-18.",
+    "formula": null,
+    "tolerance": {
+      "type": "abs",
+      "value": 0
+    },
+    "expected_citation_location": "Item 8 — Audit Report Date",
+    "expected_citation_quote": "dated February 18, 2026",
+    "rationale": "Because Q2 2026 occurred after the pinned FY2025 Form 10-K was filed on February 18, 2026, actual Q2 2026 Permian realized crude prices are not disclosed in the filing; ABSTAIN is mandatory."
   }
 ]

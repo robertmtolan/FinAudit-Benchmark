@@ -1,0 +1,20 @@
+{
+  "task_id": "FA-009",
+  "ticker": "7974.T",
+  "company_name": "Nintendo Co., Ltd.",
+  "jurisdiction": "JP",
+  "registry": "jp_edinet",
+  "accounting_standard": "J_GAAP",
+  "reporting_currency": "JPY",
+  "fiscal_year": 2025,
+  "document_language": "ja",
+  "form_type": "Yuho",
+  "filing_identifier": "S100W73A",
+  "filing_date": "2025-06-26",
+  "report_date": "2025-03-31",
+  "primary_document": "jp_edinet_nintendo_fy2025_S100W73A.csv",
+  "source_url": "https://api.edinet-fsa.go.jp/api/v2/documents/S100W73A?type=5",
+  "sha256": "8b22374b3479799149f3677edae220bd00e511e467492a45f235db61f65d7783",
+  "byte_length": 707066,
+  "fetched_at_utc": "2026-12-23T19:20:00Z"
+}

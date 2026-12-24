@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-022",
+  "ticker": "MSFT",
+  "company_name": "Microsoft Corporation",
+  "jurisdiction": "US",
+  "registry": "sec_edgar",
+  "accounting_standard": "US_GAAP",
+  "reporting_currency": "USD",
+  "fiscal_year": 2023,
+  "document_language": "en",
+  "form_type": "10-K",
+  "filing_identifier": "0000950170-23-035122",
+  "filing_date": "2023-07-27",
+  "report_date": "2023-06-30",
+  "primary_document": "msft-20230630.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm",
+  "sha256": "173e92a19626f95c738ecf304acb46f0a4a9aace6fa545bde6fa9ee333916e98",
+  "byte_length": 9963708,
+  "fetched_at_utc": "2026-12-23T19:20:00Z",
+  "cik": "0000789019",
+  "accession_number": "0000950170-23-035122"
+}
