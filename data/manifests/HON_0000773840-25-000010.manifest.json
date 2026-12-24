@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-090",
+  "ticker": "HON",
+  "company_name": "Honeywell International Inc.",
+  "jurisdiction": "US",
+  "registry": "sec_edgar",
+  "accounting_standard": "US_GAAP",
+  "reporting_currency": "USD",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "10-K",
+  "filing_identifier": "0000773840-25-000010",
+  "filing_date": "2025-02-14",
+  "report_date": "2024-12-31",
+  "primary_document": "hon-20241231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000010/hon-20241231.htm",
+  "sha256": "fc82134cdbb5f0ca2146fd127421c5b0d561d1b2c317ca57e2f654c155c03466",
+  "byte_length": 4714608,
+  "fetched_at_utc": "2026-12-23T20:45:00Z",
+  "cik": "0000773840",
+  "accession_number": "0000773840-25-000010"
+}

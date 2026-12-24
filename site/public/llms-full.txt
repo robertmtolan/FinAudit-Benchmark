@@ -1,7 +1,7 @@
 # FinAudit-Benchmark: methodology and data dictionary
 
 <!-- finaudit:live:start -->
-- Pinned primary filing manifests: 24 (CA, DE, DK, FR, GB, JP, KR, NL, US; FY2022–FY2026)
+- Pinned primary filing manifests: 51 (CA, DE, DK, FR, GB, JP, KR, NL, US; FY2022–FY2026)
 - Supported global registries: 8 (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, HKEXnews, Canada SEDAR+)
 - Verified model runs: 3
 - Last updated: 2026-12-24

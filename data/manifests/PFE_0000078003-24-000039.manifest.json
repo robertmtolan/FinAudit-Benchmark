@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-051",
+  "ticker": "PFE",
+  "company_name": "Pfizer Inc.",
+  "jurisdiction": "US",
+  "registry": "sec_edgar",
+  "accounting_standard": "US_GAAP",
+  "reporting_currency": "USD",
+  "fiscal_year": 2023,
+  "document_language": "en",
+  "form_type": "10-K",
+  "filing_identifier": "0000078003-24-000039",
+  "filing_date": "2024-02-22",
+  "report_date": "2023-12-31",
+  "primary_document": "pfe-20231231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/78003/000007800324000039/pfe-20231231.htm",
+  "sha256": "8f1d2315cf45125ecafb786b5e7eadad4c7db228b2f328d8f5996daf1156d3f8",
+  "byte_length": 5349301,
+  "fetched_at_utc": "2026-12-23T20:45:00Z",
+  "cik": "0000078003",
+  "accession_number": "0000078003-24-000039"
+}

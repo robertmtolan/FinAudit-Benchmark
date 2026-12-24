@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-059",
+  "ticker": "ASML",
+  "company_name": "ASML Holding N.V.",
+  "jurisdiction": "NL",
+  "registry": "sec_edgar",
+  "accounting_standard": "US_GAAP",
+  "reporting_currency": "EUR",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "20-F",
+  "filing_identifier": "0000937966-25-000009",
+  "filing_date": "2025-03-05",
+  "report_date": "2024-12-31",
+  "primary_document": "asml-20241231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/937966/000093796625000009/asml-20241231.htm",
+  "sha256": "52ebf124f1814c2d91283b631a66a617ad31c4a16f496345a976b490283950b3",
+  "byte_length": 33866018,
+  "fetched_at_utc": "2026-12-23T20:45:00Z",
+  "cik": "0000937966",
+  "accession_number": "0000937966-25-000009"
+}

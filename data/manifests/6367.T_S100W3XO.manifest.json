@@ -1,0 +1,20 @@
+{
+  "task_id": "FA-025",
+  "ticker": "6367.T",
+  "company_name": "Daikin Industries, Ltd.",
+  "jurisdiction": "JP",
+  "registry": "jp_edinet",
+  "accounting_standard": "J_GAAP",
+  "reporting_currency": "JPY",
+  "fiscal_year": 2025,
+  "document_language": "ja",
+  "form_type": "Yuho",
+  "filing_identifier": "S100W3XO",
+  "filing_date": "2025-06-25",
+  "report_date": "2025-03-31",
+  "primary_document": "jp_edinet_daikin_fy2025_S100W3XO.csv",
+  "source_url": "https://api.edinet-fsa.go.jp/api/v2/documents/S100W3XO?type=5",
+  "sha256": "171febab218c0d907a1482ed568011d808b9a1202e43a851a648b8a2bee9791a",
+  "byte_length": 1194532,
+  "fetched_at_utc": "2026-12-23T20:45:00Z"
+}

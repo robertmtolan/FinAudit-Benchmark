@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-071",
+  "ticker": "GOOGL",
+  "company_name": "Alphabet Inc.",
+  "jurisdiction": "US",
+  "registry": "sec_edgar",
+  "accounting_standard": "US_GAAP",
+  "reporting_currency": "USD",
+  "fiscal_year": 2025,
+  "document_language": "en",
+  "form_type": "10-K",
+  "filing_identifier": "0001652044-26-000018",
+  "filing_date": "2026-02-05",
+  "report_date": "2025-12-31",
+  "primary_document": "goog-20251231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+  "sha256": "5f23bc962eb401a8ab16e308aedd6b7df977fcf4f031c9f44238a96e5dee35f8",
+  "byte_length": 2616616,
+  "fetched_at_utc": "2026-12-23T20:45:00Z",
+  "cik": "0001652044",
+  "accession_number": "0001652044-26-000018"
+}

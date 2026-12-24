@@ -37,13 +37,13 @@ const SECTIONS = [
     num: '06',
     title: 'Anti-Contamination Protocol',
     summary:
-      'The benchmark pairs an MIT-licensed public verified split (for open inspection and local reproduction via Inspect AI, LM Eval, and FinAudit CLI) with a sealed held-out lab submission split using newly filed global documents and rotated long-context distractors.',
+      'The benchmark pairs an MIT-licensed 100-task public verified split (51 SHA-256-pinned primary filings across 9 jurisdictions for open inspection and local reproduction via Inspect AI, LM Eval, and FinAudit CLI) with a sealed 24-task private held-out split across 24 disjoint filings (15 jurisdictions and 9 currencies combined across US GAAP, IFRS, J-GAAP, and K-IFRS).',
   },
   {
     num: '07',
     title: 'Initial 3-Model Pilot and Roadmap to v1.0',
     summary:
-      'On the initial 6-task US excerpt pilot, GPT-5.4 Mini ($4.13/1k), Gemini 3 Flash ($6.02/1k), and Claude 4.6 Sonnet ($11.49/1k) all posted 0.0% Silent Failure Rate. That saturation confirms short US snippets are too easy. Next milestones scale the pinned global corpus from 24 to 100+ long-context tasks with multi-section distractors before running frontier, open-weight, and tiered-routed sweeps.',
+      'On the initial 6-task US excerpt pilot, GPT-5.4 Mini ($4.13/1k), Gemini 3 Flash ($6.02/1k), and Claude 4.6 Sonnet ($11.49/1k) all posted 0.0% Silent Failure Rate. That saturation confirms short US snippets are too easy. The corpus is now scaled to 100 live public long-context tasks (plus 24 sealed held-out tasks across 15 jurisdictions and 4 accounting standards), ready for full frontier, open-weight, and tiered-routed sweeps.',
   },
 ] as const;
 

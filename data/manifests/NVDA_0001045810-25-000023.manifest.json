@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-079",
+  "ticker": "NVDA",
+  "company_name": "NVIDIA Corporation",
+  "jurisdiction": "US",
+  "registry": "sec_edgar",
+  "accounting_standard": "US_GAAP",
+  "reporting_currency": "USD",
+  "fiscal_year": 2025,
+  "document_language": "en",
+  "form_type": "10-K",
+  "filing_identifier": "0001045810-25-000023",
+  "filing_date": "2025-02-26",
+  "report_date": "2025-01-26",
+  "primary_document": "nvda-20250126.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+  "sha256": "8d69817586968e0b23fd6ec73bba890675768bf0e4ce0417323eeb8f9093e716",
+  "byte_length": 2067637,
+  "fetched_at_utc": "2026-12-23T20:45:00Z",
+  "cik": "0001045810",
+  "accession_number": "0001045810-25-000023"
+}

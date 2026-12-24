@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-063",
+  "ticker": "WMT",
+  "company_name": "Walmart Inc.",
+  "jurisdiction": "US",
+  "registry": "sec_edgar",
+  "accounting_standard": "US_GAAP",
+  "reporting_currency": "USD",
+  "fiscal_year": 2025,
+  "document_language": "en",
+  "form_type": "10-K",
+  "filing_identifier": "0000104169-25-000021",
+  "filing_date": "2025-03-14",
+  "report_date": "2025-01-31",
+  "primary_document": "wmt-20250131.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+  "sha256": "6bd04311bbd0c5313ae3f37a7d33587bcf2f1b438637c6712f1a4fa2b5020827",
+  "byte_length": 2335195,
+  "fetched_at_utc": "2026-12-23T20:45:00Z",
+  "cik": "0000104169",
+  "accession_number": "0000104169-25-000021"
+}

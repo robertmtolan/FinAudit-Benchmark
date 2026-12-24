@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-054",
+  "ticker": "HSBC",
+  "company_name": "HSBC Holdings plc",
+  "jurisdiction": "GB",
+  "registry": "sec_edgar",
+  "accounting_standard": "IFRS",
+  "reporting_currency": "USD",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "20-F",
+  "filing_identifier": "0001089113-25-000040",
+  "filing_date": "2025-02-20",
+  "report_date": "2024-12-31",
+  "primary_document": "hsbc-20241231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1089113/000108911325000040/hsbc-20241231.htm",
+  "sha256": "d24d93fe5c690816ff20fccc3d94ab9dad3921d5d0785d9bf03b9817e744e310",
+  "byte_length": 68525808,
+  "fetched_at_utc": "2026-12-23T20:45:00Z",
+  "cik": "0001089113",
+  "accession_number": "0001089113-25-000040"
+}

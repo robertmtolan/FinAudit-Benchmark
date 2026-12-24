@@ -1,0 +1,20 @@
+{
+  "task_id": "FA-027",
+  "ticker": "8058.T",
+  "company_name": "Mitsubishi Corporation",
+  "jurisdiction": "JP",
+  "registry": "jp_edinet",
+  "accounting_standard": "IFRS",
+  "reporting_currency": "JPY",
+  "fiscal_year": 2025,
+  "document_language": "ja",
+  "form_type": "Yuho",
+  "filing_identifier": "S100VYM1",
+  "filing_date": "2025-06-18",
+  "report_date": "2025-03-31",
+  "primary_document": "jp_edinet_mitsubishicorp_fy2025_S100VYM1.csv",
+  "source_url": "https://api.edinet-fsa.go.jp/api/v2/documents/S100VYM1?type=5",
+  "sha256": "bffa7cab8985655586575412b41cec492b085677adfc362d247ab81ccaf1d718",
+  "byte_length": 1466082,
+  "fetched_at_utc": "2026-12-23T20:45:00Z"
+}

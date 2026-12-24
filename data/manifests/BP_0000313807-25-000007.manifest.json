@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-055",
+  "ticker": "BP",
+  "company_name": "BP p.l.c.",
+  "jurisdiction": "GB",
+  "registry": "sec_edgar",
+  "accounting_standard": "IFRS",
+  "reporting_currency": "USD",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "20-F",
+  "filing_identifier": "0000313807-25-000007",
+  "filing_date": "2025-03-06",
+  "report_date": "2024-12-31",
+  "primary_document": "bp-20241231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/313807/000031380725000007/bp-20241231.htm",
+  "sha256": "4e8198ce8680d9661d2d95a46ab60fe305eee15b76df88fa86600fd43a49e1e3",
+  "byte_length": 33337328,
+  "fetched_at_utc": "2026-12-23T20:45:00Z",
+  "cik": "0000313807",
+  "accession_number": "0000313807-25-000007"
+}

@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-062",
+  "ticker": "VZ",
+  "company_name": "Verizon Communications Inc.",
+  "jurisdiction": "US",
+  "registry": "sec_edgar",
+  "accounting_standard": "US_GAAP",
+  "reporting_currency": "USD",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "10-K",
+  "filing_identifier": "0000732712-25-000006",
+  "filing_date": "2025-02-12",
+  "report_date": "2024-12-31",
+  "primary_document": "vz-20241231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271225000006/vz-20241231.htm",
+  "sha256": "892adb4dc8872b84f245fc2f8acf911bc8695fb3af4404add6f1eb93708c7f13",
+  "byte_length": 3941416,
+  "fetched_at_utc": "2026-12-23T20:45:00Z",
+  "cik": "0000732712",
+  "accession_number": "0000732712-25-000006"
+}

@@ -206,7 +206,7 @@ def test_cli_verify_and_list_tasks() -> None:
     runner = CliRunner()
     res_v = runner.invoke(cli_main, ["verify"])
     assert res_v.exit_code == 0
-    assert "24 live pinned tasks verified" in res_v.output
+    assert "100 live pinned tasks verified" in res_v.output
 
     res_l = runner.invoke(cli_main, ["list-tasks"])
     assert res_l.exit_code == 0

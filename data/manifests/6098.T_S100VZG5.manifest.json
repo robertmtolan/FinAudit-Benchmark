@@ -1,0 +1,20 @@
+{
+  "task_id": "FA-029",
+  "ticker": "6098.T",
+  "company_name": "Recruit Holdings Co., Ltd.",
+  "jurisdiction": "JP",
+  "registry": "jp_edinet",
+  "accounting_standard": "IFRS",
+  "reporting_currency": "JPY",
+  "fiscal_year": 2025,
+  "document_language": "ja",
+  "form_type": "Yuho",
+  "filing_identifier": "S100VZG5",
+  "filing_date": "2025-06-23",
+  "report_date": "2025-03-31",
+  "primary_document": "jp_edinet_recruit_fy2025_S100VZG5.csv",
+  "source_url": "https://api.edinet-fsa.go.jp/api/v2/documents/S100VZG5?type=5",
+  "sha256": "5b8bd1272af39ca5caa4c57c26d8f0a9e0a21fabc899c356670a1a7f4af8c194",
+  "byte_length": 1159324,
+  "fetched_at_utc": "2026-12-23T20:45:00Z"
+}

@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-085",
+  "ticker": "BA",
+  "company_name": "The Boeing Company",
+  "jurisdiction": "US",
+  "registry": "sec_edgar",
+  "accounting_standard": "US_GAAP",
+  "reporting_currency": "USD",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "10-K",
+  "filing_identifier": "0000012927-25-000015",
+  "filing_date": "2025-02-03",
+  "report_date": "2024-12-31",
+  "primary_document": "ba-20241231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm",
+  "sha256": "ecbb2492f30961a7a6fee54ea853ecc3fc7b7182dda4a06d8535f27f6536dc69",
+  "byte_length": 3336619,
+  "fetched_at_utc": "2026-12-23T20:45:00Z",
+  "cik": "0000012927",
+  "accession_number": "0000012927-25-000015"
+}

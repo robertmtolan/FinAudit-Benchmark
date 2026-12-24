@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-052",
+  "ticker": "INTC",
+  "company_name": "Intel Corporation",
+  "jurisdiction": "US",
+  "registry": "sec_edgar",
+  "accounting_standard": "US_GAAP",
+  "reporting_currency": "USD",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "10-K",
+  "filing_identifier": "0000050863-25-000009",
+  "filing_date": "2025-01-31",
+  "report_date": "2024-12-28",
+  "primary_document": "intc-20241228.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000009/intc-20241228.htm",
+  "sha256": "0c352b83fe4d6f2a146af09003ccd9c7a2a053515d19a57f81a09e1d89857c33",
+  "byte_length": 3334336,
+  "fetched_at_utc": "2026-12-23T20:45:00Z",
+  "cik": "0000050863",
+  "accession_number": "0000050863-25-000009"
+}

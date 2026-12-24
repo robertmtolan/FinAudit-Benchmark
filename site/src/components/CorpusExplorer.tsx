@@ -70,7 +70,7 @@ export function CorpusExplorer({ corpus }: { corpus: CorpusFile }) {
 
       <p className="deck mb-4 max-w-4xl">
         Every task is anchored to an immutable primary regulatory filing verified by SHA-256 digest and byte length.
-        The initial 6-task US pilot has live measured runs above. The 18-task global expansion below is pinned and ready for the next evaluation wave.
+        The initial {summary.n_pilot_evaluated}-task US pilot has live measured runs above. The {summary.n_global_expansion}-task global expansion below is pinned and ready for the next evaluation wave.
       </p>
 
       <div className="corpus-strip" role="region" aria-label="Corpus summary">

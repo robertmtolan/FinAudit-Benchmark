@@ -1,0 +1,20 @@
+{
+  "task_id": "FA-030",
+  "ticker": "9984.T",
+  "company_name": "SoftBank Group Corp.",
+  "jurisdiction": "JP",
+  "registry": "jp_edinet",
+  "accounting_standard": "IFRS",
+  "reporting_currency": "JPY",
+  "fiscal_year": 2025,
+  "document_language": "ja",
+  "form_type": "Yuho",
+  "filing_identifier": "S100W4HN",
+  "filing_date": "2025-06-26",
+  "report_date": "2025-03-31",
+  "primary_document": "jp_edinet_softbank_fy2025_S100W4HN.csv",
+  "source_url": "https://api.edinet-fsa.go.jp/api/v2/documents/S100W4HN?type=5",
+  "sha256": "75ebc2c2a7140ec74e9d2429427ca659e5cdb52f84c452585ad13cdc5fdc519e",
+  "byte_length": 1455140,
+  "fetched_at_utc": "2026-12-23T20:45:00Z"
+}

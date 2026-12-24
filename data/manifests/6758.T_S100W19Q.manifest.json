@@ -1,0 +1,20 @@
+{
+  "task_id": "FA-031",
+  "ticker": "6758.T",
+  "company_name": "Sony Group Corporation",
+  "jurisdiction": "JP",
+  "registry": "jp_edinet",
+  "accounting_standard": "IFRS",
+  "reporting_currency": "JPY",
+  "fiscal_year": 2025,
+  "document_language": "ja",
+  "form_type": "Yuho",
+  "filing_identifier": "S100W19Q",
+  "filing_date": "2025-06-20",
+  "report_date": "2025-03-31",
+  "primary_document": "jp_edinet_sony_jp_fy2025_S100W19Q.csv",
+  "source_url": "https://api.edinet-fsa.go.jp/api/v2/documents/S100W19Q?type=5",
+  "sha256": "2f6708ffc8bf9193849bbfc8344118f90d2edbb8dcfe4b1f55d16d2852335ba9",
+  "byte_length": 1418936,
+  "fetched_at_utc": "2026-12-23T20:45:00Z"
+}

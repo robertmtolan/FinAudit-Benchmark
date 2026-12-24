@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-095",
+  "ticker": "SONY",
+  "company_name": "Sony Group Corporation",
+  "jurisdiction": "JP",
+  "registry": "sec_edgar",
+  "accounting_standard": "IFRS",
+  "reporting_currency": "JPY",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "20-F",
+  "filing_identifier": "0001193125-24-167500",
+  "filing_date": "2024-06-25",
+  "report_date": "2024-03-31",
+  "primary_document": "d797371d20f.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/313838/000119312524167500/d797371d20f.htm",
+  "sha256": "6c9741ba667e8af151aa903af7d3911c46dab6049bc818cc995e6573deb0f778",
+  "byte_length": 10345763,
+  "fetched_at_utc": "2026-12-23T20:45:00Z",
+  "cik": "0000313838",
+  "accession_number": "0001193125-24-167500"
+}

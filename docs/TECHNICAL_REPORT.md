@@ -33,7 +33,7 @@ Silent Failure Rate equals silent failures divided by total tasks. Lower is bett
 
 ## 2. Six-Category Forensic Taxonomy
 
-FinAudit-Benchmark organizes tasks into six recurring forensic failure modes drawn from real institutional investing and accounting review. The current 24-task global corpus covers all six categories across US GAAP, IFRS, J-GAAP, and K-IFRS.
+FinAudit-Benchmark organizes tasks into six recurring forensic failure modes drawn from real institutional investing and accounting review. The current 100-task public global corpus (plus 24 sealed private held-out tasks) covers all six categories across US GAAP, IFRS, J-GAAP, and K-IFRS.
 
 ### 2.1 Restatements and Recasts
 Issuers frequently restate prior periods for discontinued operations, spin-offs, accounting policy changes, or error corrections. Models often pull the originally filed number from memory or the wrong comparative column.
@@ -72,7 +72,7 @@ FinAudit-Benchmark enforces strict primary-source provenance:
 - **Zero-Fixture Release Guard.** The production build fails automatically if any fixture flag, placeholder token, or unverified manifest enters `results.json`, `traces.json`, or `corpus.json`.
 - **Year-Agnostic Design.** Tasks carry explicit `fiscal_year` and `period_of_report` metadata spanning FY2022 through FY2026 today. New filings from any fiscal year and jurisdiction slot in without schema changes.
 
-The current verified corpus spans 24 SHA-256-pinned primary filings across 9 jurisdictions (CA, DE, DK, FR, GB, JP, KR, NL, US), 4 accounting standards (US GAAP, IFRS, J-GAAP, K-IFRS), and 7 reporting currencies (USD, EUR, JPY, KRW, GBP, DKK, CAD).
+The public verified corpus spans 100 tasks anchored to 51 SHA-256-pinned primary filings across 9 jurisdictions (CA, DE, DK, FR, GB, JP, KR, NL, US), 4 accounting standards (US GAAP, IFRS, J-GAAP, K-IFRS), and 7 reporting currencies (USD, EUR, JPY, KRW, GBP, DKK, CAD). Paired with the 24-task sealed private held-out split across 24 completely disjoint primary filings, the combined v1 corpus spans 124 tasks, 75 pinned primary filings, 15 jurisdictions (adding AU, BR, CH, NO, SE, TW), 4 accounting standards, and 9 reporting currencies (adding SEK and TWD).
 
 ---
 
@@ -116,8 +116,8 @@ Every run logs token usage and dollar cost per 1,000 tasks alongside Silent Fail
 
 Public benchmarks lose diagnostic power once their questions and ground-truth answers enter pretraining corpora. FinAudit-Benchmark addresses contamination through a two-split structure:
 
-1. **Public Verified Split.** All 24 currently pinned global tasks (`FA-001` through `FA-024`) and their SHA-256 manifests are open under the MIT license so any researcher can inspect the audit traces, verify the exact primary documents, and reproduce runs locally via Inspect AI, EleutherAI LM Evaluation Harness, or the FinAudit CLI.
-2. **Sealed Held-Out Lab Submission Split.** As the corpus scales past 100 tasks, a parallel held-out split of newly filed multi-jurisdiction primary documents is maintained offline with rotated issuers, fiscal periods, and long-context distractors. External lab submissions can be evaluated against the sealed split without exposing ground-truth answers or distractor locations publicly.
+1. **Public Verified Split.** All 100 pinned global tasks (`FA-001` through `FA-100`, anchored to 51 SHA-256 manifests) are open under the MIT license so any researcher can inspect the audit traces, verify the exact primary documents, and reproduce runs locally via Inspect AI, EleutherAI LM Evaluation Harness, or the FinAudit CLI.
+2. **Sealed Held-Out Lab Submission Split.** A parallel 24-task private held-out split across 24 completely disjoint primary filings (zero overlap with the public split, expanding total coverage to 15 jurisdictions and 9 currencies) is maintained offline with rotated issuers, fiscal periods, and long-context distractors. External lab submissions can be evaluated against the sealed split without exposing ground-truth answers or distractor locations publicly.
 
 All public tasks also include verbatim source provenance so future benchmark versions can track exact filing publication dates against model knowledge cutoffs.
 
@@ -141,8 +141,8 @@ That saturation result is informative. Short, pre-sliced US excerpts do not stre
 ### 7.2 Roadmap to v1.0
 Work now focuses on three concrete milestones:
 
-1. **Global Corpus Expansion (24 to 100+ Tasks).** Expand the SHA-256-pinned multi-jurisdiction corpus from 24 filings to 100+ tasks across all 8 official registries, preserving balanced coverage across all 6 forensic failure modes.
-2. **Long-Context Distractor Stress Testing.** Replace short excerpts with multi-section filing windows containing realistic face statements, adjacent footnotes, and superseded comparative tables so models must locate evidence rather than read a pre-isolated paragraph.
+1. **Global Corpus Expansion (Completed — 100 Public + 24 Sealed Held-Out Tasks).** Scaled the SHA-256-pinned multi-jurisdiction corpus to 100 public tasks (51 unique filings) plus 24 sealed private held-out tasks (24 disjoint filings) across 15 jurisdictions, 4 accounting standards, and all 6 forensic failure modes.
+2. **Long-Context Distractor Stress Testing (Completed for FA-025..FA-100 & Held-Out Split).** Upgraded the expansion and held-out tasks to multi-section verbatim filing windows (~19.7 KB average) containing realistic face statements, adjacent footnotes, and superseded comparative tables so models must locate evidence rather than read a pre-isolated paragraph.
 3. **Full Multi-Tier Frontier Evaluation.** Once the 100+ long-context global suite and sealed held-out split are locked, publish measured runs across frontier, open-weight, and tiered-routed pipelines with 95% bootstrap confidence intervals.
 
 ---

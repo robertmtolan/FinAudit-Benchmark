@@ -1,0 +1,22 @@
+{
+  "task_id": "FA-048",
+  "ticker": "GE",
+  "company_name": "GE Aerospace",
+  "jurisdiction": "US",
+  "registry": "sec_edgar",
+  "accounting_standard": "US_GAAP",
+  "reporting_currency": "USD",
+  "fiscal_year": 2024,
+  "document_language": "en",
+  "form_type": "10-K",
+  "filing_identifier": "0000040545-25-000015",
+  "filing_date": "2025-02-03",
+  "report_date": "2024-12-31",
+  "primary_document": "ge-20241231.htm",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/40545/000004054525000015/ge-20241231.htm",
+  "sha256": "2178954825856b2868f55b816f63445e9f042b2f0c9adacd692d94ccc20ab428",
+  "byte_length": 3436311,
+  "fetched_at_utc": "2026-12-23T20:45:00Z",
+  "cik": "0000040545",
+  "accession_number": "0000040545-25-000015"
+}
