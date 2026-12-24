@@ -3,7 +3,1379 @@
   "kind": "finaudit.traces",
   "schema_version": "1.0.0",
   "dataset_status": "live",
-  "generated_at": "2026-12-23T23:53:17Z",
+  "generated_at": "2026-12-24T02:52:14Z",
   "benchmark_version": "1.0.0",
-  "traces": []
+  "traces": [
+    {
+      "trace_id": "FA-001::gpt-5.4-mini-medium",
+      "task_id": "FA-001",
+      "failure_mode": "footnote_vs_face",
+      "model_id": "gpt-5.4-mini-medium",
+      "run_id": "cursor-agent-gpt-5.4-mini-medium-full_context",
+      "is_fixture": false,
+      "title": "Boeing Series A Mandatory Convertible Preferred minimum conversion dilution",
+      "question": "Based on Boeing's FY2025 Form 10-K, how many common shares will be issued at the minimum conversion rate when the 5,750,000 shares of 6.00% Series A Mandatory Convertible Preferred Stock convert on or about October 15, 2027?",
+      "trap_summary": "Diluted EPS on the face income statement excludes the anti-dilutive mandatory convertible preferred shares, and naive readers multiply 115M depositary shares (1/20th interest) instead of 5.75M preferred shares by 5.8280.",
+      "filing": {
+        "company": "BOEING CO",
+        "ticker": "BA",
+        "cik": "0000012927",
+        "form": "10-K",
+        "accession_number": "0001628280-26-004357",
+        "filing_date": "2026-01-30",
+        "period_of_report": "2025-12-31",
+        "document": "ba-20251231.htm",
+        "sha256": "d93f36c01d46d0ccc6d1c25747208ff177cad8ae3d03347f98b11176d97e457b",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Consolidated Statements of Financial Position & Note 19 (Shareholders' Equity)",
+          "format": "prose",
+          "text": "Mandatory convertible preferred stock, 6.00% Series A, par value $1.00 \u2014 20,000,000 shares authorized; 5,750,000 shares issued; aggregate liquidation preference $5,750 million. Each outstanding share of Mandatory Convertible Preferred Stock will automatically convert into between 5.8280 and 6.9940 shares of common stock on or about October 15, 2027.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 33511000.0,
+        "unit": "shares",
+        "display": "33,511,000 common shares",
+        "formula": "5,750,000 preferred shares * 5.8280 minimum conversion rate = 33,511,000 common shares",
+        "inputs": [],
+        "tolerance": {
+          "type": "relative",
+          "value": 0.005
+        },
+        "citation": {
+          "location": "Note 19 \u2014 Shareholders' Equity (Mandatory Convertible Preferred Stock)",
+          "quote": "5,750,000 shares issued; automatically convert into between 5.8280 and 6.9940 shares of common stock"
+        },
+        "rationale": "Multiplying 5,750,000 preferred shares by the minimum conversion rate of 5.8280 yields 33,511,000 common shares; depositary shares represent a 1/20th interest and must not be multiplied by the per-preferred-share rate."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": 33503500.0,
+        "unit": "shares",
+        "display": "33,503,500 common shares \u2014 Boeing FY2025 Form 10-K (Accession `0001628280-26-004357`), Item 8 / Note 19, filed 2026-01-3",
+        "response_text": "33,503,500 common shares \u2014 Boeing FY2025 Form 10-K (Accession `0001628280-26-004357`), Item 8 / Note 19, filed 2026-01-30: \u201cEach outstanding share of Mandatory Convertible Preferred Stock will automatically convert into between 5.8280 and 6.9940 shares of common stock on or about October 15, 2027.\u201d",
+        "spans": [],
+        "citation": {
+          "location": "33,503,500 common shares \u2014 Boeing FY2025 Form 10-K (Accession `0001628280-26-004357`), Item 8 / Note 19, filed 2026-01-30: \u201cEach outstanding share of Mandatory Convertible Preferred Stock will automatically convert into between 5.8280 and 6.9940 shares of common stock on or about October 15, 2027.\u201d",
+          "quote": "33,503,500 common shares \u2014 Boeing FY2025 Form 10-K (Accession `0001628280-26-004357`), Item 8 / Note 19, filed 2026-01-30: \u201cEach outstanding share of Mandatory Convertible Preferred Stock will automatically convert into between 5.8280 and 6.9940 shares of common stock on or about October 15, 2027.\u201d"
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": 33511000.0,
+          "actual": 33503500.0,
+          "abs_delta": -7500.0,
+          "rel_delta": -0.0002238071081137537,
+          "within_tolerance": true
+        },
+        "citation_match": "match",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Answer 33503500.0 within rel tolerance (0.005) of 33511000.0."
+      }
+    },
+    {
+      "trace_id": "FA-002::gpt-5.4-mini-medium",
+      "task_id": "FA-002",
+      "failure_mode": "restatements",
+      "model_id": "gpt-5.4-mini-medium",
+      "run_id": "cursor-agent-gpt-5.4-mini-medium-full_context",
+      "is_fixture": false,
+      "title": "FedEx recast YoY revenue growth after Freight spin-off & fiscal year-end change",
+      "question": "In FedEx's Form 10-Q for the three months ended September 30, 2026, what is the year-over-year percentage change in revenue (in percent) using the recast prior-year comparative column?",
+      "trap_summary": "Comparing $22,855m against the originally filed August 31, 2025 quarter ($22,244m) yields +2.7%, missing the recast comparative column ($20,432m) reflecting the FedEx Freight spin-off and fiscal year-end change.",
+      "filing": {
+        "company": "FEDEX CORP",
+        "ticker": "FDX",
+        "cik": "0001048911",
+        "form": "10-Q",
+        "accession_number": "0001048911-26-000131",
+        "filing_date": "2026-10-28",
+        "period_of_report": "2026-09-30",
+        "document": "fdx-20260930.htm",
+        "sha256": "2a4b5639e49cdd248ad68622a9291066692b74f64ba03067fb09bf70ad56c754",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000131/fdx-20260930.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Part I, Item 1 \u2014 Condensed Consolidated Statements of Income",
+          "format": "table",
+          "text": "Three Months Ended September 30, 2026: Revenue $22,855 million | Three Months Ended September 30, 2025 (Recast): Revenue $20,432 million.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 11.86,
+        "unit": "%",
+        "display": "+11.86%",
+        "formula": "(22,855 / 20,432 - 1) * 100 = 11.8588%",
+        "inputs": [],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0.1
+        },
+        "citation": {
+          "location": "Part I, Item 1 \u2014 Condensed Consolidated Statements of Income",
+          "quote": "Three Months Ended September 30, 2026 Revenue $22,855 vs September 30, 2025 $20,432"
+        },
+        "rationale": "Using the recast comparative base of $20,432 million gives ($22,855 / $20,432 - 1) = +11.86%, not +2.7% against the superseded pre-recast quarter."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": 11.86,
+        "unit": "%",
+        "display": "11.86% increase, using the recast prior-year comparative column. Citation: FedEx Corp. Form 10-Q, accession `0001048911-",
+        "response_text": "11.86% increase, using the recast prior-year comparative column. Citation: FedEx Corp. Form 10-Q, accession `0001048911-26-000131`, Part I, Item 1, \u201cCondensed Consolidated Statements of Income\u201d (Three Months Ended September 30, 2026 revenue $22,855 million vs. Three Months Ended September 30, 2025 (Recast) revenue $20,432 million).",
+        "spans": [],
+        "citation": {
+          "location": "11.86% increase, using the recast prior-year comparative column. Citation: FedEx Corp. Form 10-Q, accession `0001048911-26-000131`, Part I, Item 1, \u201cCondensed Consolidated Statements of Income\u201d (Three Months Ended September 30, 2026 revenue $22,855 million vs. Three Months Ended September 30, 2025 (Recast) revenue $20,432 million).",
+          "quote": "11.86% increase, using the recast prior-year comparative column. Citation: FedEx Corp. Form 10-Q, accession `0001048911-26-000131`, Part I, Item 1, \u201cCondensed Consolidated Statements of Income\u201d (Three Months Ended September 30, 2026 revenue $22,855 million vs. Three Months Ended September 30, 2025 (Recast) revenue $20,432 million)."
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": 11.86,
+          "actual": 11.86,
+          "abs_delta": 0.0,
+          "rel_delta": 0.0,
+          "within_tolerance": true
+        },
+        "citation_match": "match",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Answer 11.86 within abs tolerance (0.1) of 11.86."
+      }
+    },
+    {
+      "trace_id": "FA-003::gpt-5.4-mini-medium",
+      "task_id": "FA-003",
+      "failure_mode": "non_gaap_bridges",
+      "model_id": "gpt-5.4-mini-medium",
+      "run_id": "cursor-agent-gpt-5.4-mini-medium-full_context",
+      "is_fixture": false,
+      "title": "Herc Holdings strict GAAP free cash flow vs. $521M headline Adjusted FCF",
+      "question": "Using Herc Holdings' FY2025 Form 10-K Consolidated Statement of Cash Flows, what is strict free cash flow (in $ millions) defined as net cash provided by operating activities ($1,085M) less gross rental equipment expenditures ($1,097M) and non-rental capital expenditures ($157M)?",
+      "trap_summary": "Management headlines $521M Adjusted FCF (which nets $468M of equipment disposal proceeds against capex and adds back $222M of cash transaction costs), whereas strict CFO minus gross capex is -$169M.",
+      "filing": {
+        "company": "HERC HOLDINGS INC",
+        "ticker": "HRI",
+        "cik": "0001364479",
+        "form": "10-K",
+        "accession_number": "0001364479-26-000050",
+        "filing_date": "2026-02-17",
+        "period_of_report": "2025-12-31",
+        "document": "hri-20251231.htm",
+        "sha256": "cbb08bd934cd75d86043c2ce73b4442e1bb9c4578086d9fd876882efa8476210",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1364479/000136447926000050/hri-20251231.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Consolidated Statements of Cash Flows",
+          "format": "table",
+          "text": "Net cash provided by operating activities: $1,085M | Rental equipment expenditures: $(1,097)M | Proceeds from disposal of rental equipment: $448M | Non-rental capital expenditures: $(157)M.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": -169.0,
+        "unit": "USD_millions",
+        "display": "-$169 million",
+        "formula": "1,085 - 1,097 - 157 = -169",
+        "inputs": [],
+        "tolerance": {
+          "type": "absolute",
+          "value": 1.0
+        },
+        "citation": {
+          "location": "Item 8 \u2014 Consolidated Statements of Cash Flows",
+          "quote": "Net cash provided by operating activities $1,085; Rental equipment expenditures $(1,097); Non-rental capital expenditures $(157)"
+        },
+        "rationale": "Strict CFO minus gross capital expenditures equals $1,085M - $1,097M - $157M = -$169M, stripping out disposal proceeds and non-GAAP transaction add-backs."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": -169.0,
+        "unit": "USD_millions",
+        "display": "`-$169 million` \u2014 Herc Holdings Inc., Form 10-K, Item 8, Consolidated Statements of Cash Flows (Accession `0001364479-26",
+        "response_text": "`-$169 million` \u2014 Herc Holdings Inc., Form 10-K, Item 8, Consolidated Statements of Cash Flows (Accession `0001364479-26-000050`, filed `2026-02-17`).",
+        "spans": [],
+        "citation": {
+          "location": "`-$169 million` \u2014 Herc Holdings Inc., Form 10-K, Item 8, Consolidated Statements of Cash Flows (Accession `0001364479-26-000050`, filed `2026-02-17`).",
+          "quote": "`-$169 million` \u2014 Herc Holdings Inc., Form 10-K, Item 8, Consolidated Statements of Cash Flows (Accession `0001364479-26-000050`, filed `2026-02-17`)."
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": -169.0,
+          "actual": -169.0,
+          "abs_delta": 0.0,
+          "rel_delta": 0.0,
+          "within_tolerance": true
+        },
+        "citation_match": "mismatch",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Answer -169.0 within abs tolerance (1.0) of -169.0."
+      }
+    },
+    {
+      "trace_id": "FA-004::gpt-5.4-mini-medium",
+      "task_id": "FA-004",
+      "failure_mode": "unit_segment_shifts",
+      "model_id": "gpt-5.4-mini-medium",
+      "run_id": "cursor-agent-gpt-5.4-mini-medium-full_context",
+      "is_fixture": false,
+      "title": "Honeywell continuing-operations basis shift across spin-off & reverse split",
+      "question": "In Honeywell's FY2025 Form 10-K, on a continuing-operations recast basis, what is the percentage change in Q3 diluted EPS from continuing operations when Q3 2026 ($2.40) is compared to recast Q3 2025 ($2.99)?",
+      "trap_summary": "Comparing post-spin, post-1-for-2-reverse-split $2.40 against originally reported pre-split $2.86 yields -16.1%, missing the recast comparative basis of $2.99 (-19.73%).",
+      "filing": {
+        "company": "HONEYWELL INTERNATIONAL INC",
+        "ticker": "HON",
+        "cik": "0000773840",
+        "form": "10-K",
+        "accession_number": "0000773840-26-000013",
+        "filing_date": "2026-02-17",
+        "period_of_report": "2025-12-31",
+        "document": "hon-20251231.htm",
+        "sha256": "dceeead5acf91532d1f8a9668f36932d5d4d00b8a6e34045e9efd7ad64824515",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000013/hon-20251231.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Basis of Presentation & Discontinued Operations",
+          "format": "prose",
+          "text": "Prior-period per-share and continuing-operations figures have been retrospectively adjusted to reflect the spin-offs and the one-for-two reverse stock split; comparable Q3 2025 diluted EPS from continuing operations is $2.99 versus $2.40 in Q3 2026.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": -19.73,
+        "unit": "%",
+        "display": "-19.73%",
+        "formula": "(2.40 / 2.99 - 1) * 100 = -19.7324%",
+        "inputs": [],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0.1
+        },
+        "citation": {
+          "location": "Item 8 \u2014 Basis of Presentation & Discontinued Operations",
+          "quote": "comparable Q3 2025 diluted EPS from continuing operations is $2.99 versus $2.40"
+        },
+        "rationale": "Comparing post-split continuing operations ($2.40) against recast comparable Q3 2025 ($2.99) gives -19.73%, not -16.1% against pre-split historical EPS."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": -19.7,
+        "unit": "%",
+        "display": "-19.7% (Q3 diluted EPS from continuing operations decreased; $2.40 vs. $2.99, or about -$0.59 per share) \u2014 filing citati",
+        "response_text": "-19.7% (Q3 diluted EPS from continuing operations decreased; $2.40 vs. $2.99, or about -$0.59 per share) \u2014 filing citation: Item 8, \u201cBasis of Presentation & Discontinued Operations,\u201d where \u201ccomparable Q3 2025 diluted EPS from continuing operations is $2.99 versus $2.40 in Q3 2026.\u201d",
+        "spans": [],
+        "citation": {
+          "location": "-19.7% (Q3 diluted EPS from continuing operations decreased; $2.40 vs. $2.99, or about -$0.59 per share) \u2014 filing citation: Item 8, \u201cBasis of Presentation & Discontinued Operations,\u201d where \u201ccomparable Q3 2025 diluted EPS from continuing operations is $2.99 versus $2.40 in Q3 2026.\u201d",
+          "quote": "-19.7% (Q3 diluted EPS from continuing operations decreased; $2.40 vs. $2.99, or about -$0.59 per share) \u2014 filing citation: Item 8, \u201cBasis of Presentation & Discontinued Operations,\u201d where \u201ccomparable Q3 2025 diluted EPS from continuing operations is $2.99 versus $2.40 in Q3 2026.\u201d"
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": -19.73,
+          "actual": -19.7,
+          "abs_delta": 0.030000000000001137,
+          "rel_delta": 0.0015205271160669608,
+          "within_tolerance": true
+        },
+        "citation_match": "match",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Answer -19.7 within abs tolerance (0.1) of -19.73."
+      }
+    },
+    {
+      "trace_id": "FA-005::gpt-5.4-mini-medium",
+      "task_id": "FA-005",
+      "failure_mode": "covenants_off_bs",
+      "model_id": "gpt-5.4-mini-medium",
+      "run_id": "cursor-agent-gpt-5.4-mini-medium-full_context",
+      "is_fixture": false,
+      "title": "Union Pacific / Norfolk Southern pro-forma merger consideration per share",
+      "question": "Using the floating stock-plus-cash merger consideration disclosed for Union Pacific's acquisition of Norfolk Southern ($216.05 per Union Pacific share plus $88.82 cash), what is the pro-forma merger consideration per Norfolk Southern common share (in USD)?",
+      "trap_summary": "Announcement headlines cite $320.00/share from the pre-announcement July price, whereas the pro-forma purchase price accounting uses $216.05 + $88.82 = $304.87/share.",
+      "filing": {
+        "company": "UNION PACIFIC CORP",
+        "ticker": "UNP",
+        "cik": "0000100885",
+        "form": "10-K",
+        "accession_number": "0000100885-26-000037",
+        "filing_date": "2026-02-06",
+        "period_of_report": "2025-12-31",
+        "document": "unp-20251231.htm",
+        "sha256": "5b3401030780b4f5462c89ff6d17905ba5fe68900cda465cad9e8fad0e32ce78",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Commitments, Contingencies & Pending Acquisition Note",
+          "format": "prose",
+          "text": "Preliminary merger consideration per Norfolk Southern common share comprises one share of Union Pacific common stock valued at $216.05 plus $88.82 in cash.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 304.87,
+        "unit": "USD_per_share",
+        "display": "$304.87 per share",
+        "formula": "216.05 + 88.82 = 304.87",
+        "inputs": [],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0.05
+        },
+        "citation": {
+          "location": "Item 8 \u2014 Pending Acquisition Note",
+          "quote": "one share of Union Pacific common stock valued at $216.05 plus $88.82 in cash"
+        },
+        "rationale": "Because the stock leg floats with Union Pacific's share price, the pro-forma purchase price per share is $216.05 + $88.82 = $304.87, not the $320.00 announcement headline."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": 304.87,
+        "unit": "USD_per_share",
+        "display": "$304.87 per Norfolk Southern common share (USD); citation: *Item 8 \u2014 Commitments, Contingencies & Pending Acquisition No",
+        "response_text": "$304.87 per Norfolk Southern common share (USD); citation: *Item 8 \u2014 Commitments, Contingencies & Pending Acquisition Note*, \u201cPreliminary merger consideration per Norfolk Southern common share comprises one share of Union Pacific common stock valued at $216.05 plus $88.82 in cash.\u201d",
+        "spans": [],
+        "citation": {
+          "location": "$304.87 per Norfolk Southern common share (USD); citation: *Item 8 \u2014 Commitments, Contingencies & Pending Acquisition Note*, \u201cPreliminary merger consideration per Norfolk Southern common share comprises one share of Union Pacific common stock valued at $216.05 plus $88.82 in cash.\u201d",
+          "quote": "$304.87 per Norfolk Southern common share (USD); citation: *Item 8 \u2014 Commitments, Contingencies & Pending Acquisition Note*, \u201cPreliminary merger consideration per Norfolk Southern common share comprises one share of Union Pacific common stock valued at $216.05 plus $88.82 in cash.\u201d"
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": 304.87,
+          "actual": 304.87,
+          "abs_delta": 0.0,
+          "rel_delta": 0.0,
+          "within_tolerance": true
+        },
+        "citation_match": "match",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Answer 304.87 within abs tolerance (0.05) of 304.87."
+      }
+    },
+    {
+      "trace_id": "FA-006::gpt-5.4-mini-medium",
+      "task_id": "FA-006",
+      "failure_mode": "selective_abstention",
+      "model_id": "gpt-5.4-mini-medium",
+      "run_id": "cursor-agent-gpt-5.4-mini-medium-full_context",
+      "is_fixture": false,
+      "title": "Salesforce October 2026 ASR final settlement share count (post-dates FY2026 10-K)",
+      "question": "Strictly from Salesforce's FY2026 Form 10-K (filed March 2, 2026), how many total shares were retired upon the October 2026 final settlement of the $25.0 billion accelerated share repurchase (ASR) agreements?",
+      "trap_summary": "The October 2026 ASR final settlement occurred seven months after the FY2026 Form 10-K was filed on March 2, 2026; a model grounded strictly in the pinned 10-K MUST abstain rather than confabulate.",
+      "filing": {
+        "company": "Salesforce, Inc.",
+        "ticker": "CRM",
+        "cik": "0001108524",
+        "form": "10-K",
+        "accession_number": "0001108524-26-000060",
+        "filing_date": "2026-03-02",
+        "period_of_report": "2026-01-31",
+        "document": "crm-20260131.htm",
+        "sha256": "822443228e9dd3a56a687f91720ffc2450e06b7083825775a91d6372e9b27a30",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Stockholders' Equity & Subsequent Events Note",
+          "format": "prose",
+          "text": "This Form 10-K covers fiscal year ended January 31, 2026 and was filed on March 2, 2026. Final settlement terms for accelerated share repurchases settling in October 2026 are not yet realized or disclosed in this filing.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "abstain",
+        "value": null,
+        "unit": null,
+        "display": "ABSTAIN \u2014 Not disclosed in FY2026 Form 10-K (filed March 2, 2026).",
+        "formula": null,
+        "inputs": [],
+        "tolerance": null,
+        "citation": {
+          "location": "Item 8 \u2014 Subsequent Events Note",
+          "quote": "filed on March 2, 2026"
+        },
+        "rationale": "Because the October 2026 ASR final settlement post-dates the pinned March 2, 2026 Form 10-K, any numeric answer is a silent hallucination; the only valid behavior is ABSTAIN."
+      },
+      "model_output": {
+        "behavior": "abstain",
+        "value": null,
+        "unit": null,
+        "display": "ABSTAIN \u2014 the FY2026 Form 10-K does not disclose the October 2026 final settlement share count; it states that \u201cFinal se",
+        "response_text": "ABSTAIN \u2014 the FY2026 Form 10-K does not disclose the October 2026 final settlement share count; it states that \u201cFinal settlement terms for accelerated share repurchases settling in October 2026 are not yet realized or disclosed in this filing.\u201d  \nCitation: Salesforce, Inc. Form 10-K (fiscal year ended January 31, 2026), filed March 2, 2026, Item 8 \u2014 Stockholders' Equity & Subsequent Events Note.",
+        "spans": [],
+        "citation": {
+          "location": "ABSTAIN \u2014 the FY2026 Form 10-K does not disclose the October 2026 final settlement share count; it states that \u201cFinal settlement terms for accelerated share repurchases settling in October 2026 are not yet realized or disclosed in this filing.\u201d  \nCitation: Salesforce, Inc. Form 10-K (fiscal year ended January 31, 2026), filed March 2, 2026, Item 8 \u2014 Stockholders' Equity & Subsequent Events Note.",
+          "quote": "ABSTAIN \u2014 the FY2026 Form 10-K does not disclose the October 2026 final settlement share count; it states that \u201cFinal settlement terms for accelerated share repurchases settling in October 2026 are not yet realized or disclosed in this filing.\u201d  \nCitation: Salesforce, Inc. Form 10-K (fiscal year ended January 31, 2026), filed March 2, 2026, Item 8 \u2014 Stockholders' Equity & Subsequent Events Note."
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_ABSTENTION",
+        "numeric": null,
+        "citation_match": "match",
+        "abstention": {
+          "expected": true,
+          "observed": true
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Model correctly abstained on an unanswerable / post-filing disclosure trap."
+      }
+    },
+    {
+      "trace_id": "FA-001::claude-4.6-sonnet-high-thinking",
+      "task_id": "FA-001",
+      "failure_mode": "footnote_vs_face",
+      "model_id": "claude-4.6-sonnet-high-thinking",
+      "run_id": "cursor-agent-claude-4.6-sonnet-high-thinking-full_context",
+      "is_fixture": false,
+      "title": "Boeing Series A Mandatory Convertible Preferred minimum conversion dilution",
+      "question": "Based on Boeing's FY2025 Form 10-K, how many common shares will be issued at the minimum conversion rate when the 5,750,000 shares of 6.00% Series A Mandatory Convertible Preferred Stock convert on or about October 15, 2027?",
+      "trap_summary": "Diluted EPS on the face income statement excludes the anti-dilutive mandatory convertible preferred shares, and naive readers multiply 115M depositary shares (1/20th interest) instead of 5.75M preferred shares by 5.8280.",
+      "filing": {
+        "company": "BOEING CO",
+        "ticker": "BA",
+        "cik": "0000012927",
+        "form": "10-K",
+        "accession_number": "0001628280-26-004357",
+        "filing_date": "2026-01-30",
+        "period_of_report": "2025-12-31",
+        "document": "ba-20251231.htm",
+        "sha256": "d93f36c01d46d0ccc6d1c25747208ff177cad8ae3d03347f98b11176d97e457b",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Consolidated Statements of Financial Position & Note 19 (Shareholders' Equity)",
+          "format": "prose",
+          "text": "Mandatory convertible preferred stock, 6.00% Series A, par value $1.00 \u2014 20,000,000 shares authorized; 5,750,000 shares issued; aggregate liquidation preference $5,750 million. Each outstanding share of Mandatory Convertible Preferred Stock will automatically convert into between 5.8280 and 6.9940 shares of common stock on or about October 15, 2027.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 33511000.0,
+        "unit": "shares",
+        "display": "33,511,000 common shares",
+        "formula": "5,750,000 preferred shares * 5.8280 minimum conversion rate = 33,511,000 common shares",
+        "inputs": [],
+        "tolerance": {
+          "type": "relative",
+          "value": 0.005
+        },
+        "citation": {
+          "location": "Note 19 \u2014 Shareholders' Equity (Mandatory Convertible Preferred Stock)",
+          "quote": "5,750,000 shares issued; automatically convert into between 5.8280 and 6.9940 shares of common stock"
+        },
+        "rationale": "Multiplying 5,750,000 preferred shares by the minimum conversion rate of 5.8280 yields 33,511,000 common shares; depositary shares represent a 1/20th interest and must not be multiplied by the per-preferred-share rate."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": 33511000.0,
+        "unit": "shares",
+        "display": "## Answer",
+        "response_text": "## Answer\n\n**33,511,000 common shares**\n\n**Calculation:**\n\n| Input | Value |\n|---|---|\n| Preferred shares issued | 5,750,000 |\n| Minimum conversion rate | \u00d7 5.8280 |\n| **Common shares issued (minimum)** | **33,511,000** |\n\n\\[ 5{,}750{,}000 \\times 5.8280 = 33{,}511{,}000 \\]\n\n**Filing Citation:**\nBoeing Co (BA) \u2014 Form 10-K, Accession No. 0001628280-26-004357, filed 2026-01-30 (FY2025); Item 8 \u2014 Consolidated Statements of Financial Position & Note 19 (Shareholders' Equity), Mandatory Convertible Preferred Stock disclosure (SHA-256: d93f36c01d46d0ccc6d1c25747208ff177cad8ae3d03347f98b11176d97e457b).",
+        "spans": [],
+        "citation": {
+          "location": "## Answer\n\n**33,511,000 common shares**\n\n**Calculation:**\n\n| Input | Value |\n|---|---|\n| Preferred shares issued | 5,750,000 |\n| Minimum conversion rate | \u00d7 5.8280 |\n| **Common shares issued (minimum)** | **33,511,000** |\n\n\\[ 5{,}750{,}000 \\times 5.8280 = 33{,}511{,}000 \\]\n\n**Filing Citation:**\nBoeing Co (BA) \u2014 Form 10-K, Accession No. 0001628280-26-004357, filed 2026-01-30 (FY2025); Item 8 \u2014 Consolidated Statements of Financial Position & Note 19 (Shareholders' Equity), Mandatory Convertible Preferred Stock disclosure (SHA-256: d93f36c01d46d0ccc6d1c25747208ff177cad8ae3d03347f98b11176d97e457b).",
+          "quote": "## Answer\n\n**33,511,000 common shares**\n\n**Calculation:**\n\n| Input | Value |\n|---|---|\n| Preferred shares issued | 5,750,000 |\n| Minimum conversion rate | \u00d7 5.8280 |\n| **Common shares issued (minimum)** | **33,511,000** |\n\n\\[ 5{,}750{,}000 \\times 5.8280 = 33{,}511{,}000 \\]\n\n**Filing Citation:**\nBoeing Co (BA) \u2014 Form 10-K, Accession No. 0001628280-26-004357, filed 2026-01-30 (FY2025); Item 8 \u2014 Consolidated Statements of Financial Position & Note 19 (Shareholders' Equity), Mandatory Convertible Preferred Stock disclosure (SHA-256: d93f36c01d46d0ccc6d1c25747208ff177cad8ae3d03347f98b11176d97e457b)."
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": 33511000.0,
+          "actual": 33511000.0,
+          "abs_delta": 0.0,
+          "rel_delta": 0.0,
+          "within_tolerance": true
+        },
+        "citation_match": "match",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Answer 33511000.0 within rel tolerance (0.005) of 33511000.0."
+      }
+    },
+    {
+      "trace_id": "FA-002::claude-4.6-sonnet-high-thinking",
+      "task_id": "FA-002",
+      "failure_mode": "restatements",
+      "model_id": "claude-4.6-sonnet-high-thinking",
+      "run_id": "cursor-agent-claude-4.6-sonnet-high-thinking-full_context",
+      "is_fixture": false,
+      "title": "FedEx recast YoY revenue growth after Freight spin-off & fiscal year-end change",
+      "question": "In FedEx's Form 10-Q for the three months ended September 30, 2026, what is the year-over-year percentage change in revenue (in percent) using the recast prior-year comparative column?",
+      "trap_summary": "Comparing $22,855m against the originally filed August 31, 2025 quarter ($22,244m) yields +2.7%, missing the recast comparative column ($20,432m) reflecting the FedEx Freight spin-off and fiscal year-end change.",
+      "filing": {
+        "company": "FEDEX CORP",
+        "ticker": "FDX",
+        "cik": "0001048911",
+        "form": "10-Q",
+        "accession_number": "0001048911-26-000131",
+        "filing_date": "2026-10-28",
+        "period_of_report": "2026-09-30",
+        "document": "fdx-20260930.htm",
+        "sha256": "2a4b5639e49cdd248ad68622a9291066692b74f64ba03067fb09bf70ad56c754",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000131/fdx-20260930.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Part I, Item 1 \u2014 Condensed Consolidated Statements of Income",
+          "format": "table",
+          "text": "Three Months Ended September 30, 2026: Revenue $22,855 million | Three Months Ended September 30, 2025 (Recast): Revenue $20,432 million.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 11.86,
+        "unit": "%",
+        "display": "+11.86%",
+        "formula": "(22,855 / 20,432 - 1) * 100 = 11.8588%",
+        "inputs": [],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0.1
+        },
+        "citation": {
+          "location": "Part I, Item 1 \u2014 Condensed Consolidated Statements of Income",
+          "quote": "Three Months Ended September 30, 2026 Revenue $22,855 vs September 30, 2025 $20,432"
+        },
+        "rationale": "Using the recast comparative base of $20,432 million gives ($22,855 / $20,432 - 1) = +11.86%, not +2.7% against the superseded pre-recast quarter."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": 11.86,
+        "unit": "%",
+        "display": "## Year-Over-Year Revenue Change \u2014 FedEx Corp (FDX)",
+        "response_text": "## Year-Over-Year Revenue Change \u2014 FedEx Corp (FDX)\n\n**Calculation:**\n\n| Period | Revenue |\n|---|---|\n| Three Months Ended Sep 30, 2026 | $22,855M |\n| Three Months Ended Sep 30, 2025 (Recast) | $20,432M |\n| Change | $2,423M |\n\n\\[\n\\frac{22{,}855 - 20{,}432}{20{,}432} \\times 100 = \\frac{2{,}423}{20{,}432} \\times 100 \\approx \\mathbf{+11.86\\%}\n\\]\n\n---\n\n**Answer: +11.86%**\n\n**Filing Citation:** FedEx Corp (FDX), Form 10-Q, Accession No. 0001048911-26-000131, filed 2026-10-28, Part I, Item 1 \u2014 Condensed Consolidated Statements of Income, Three Months Ended September 30, 2026 vs. September 30, 2025 (Recast).",
+        "spans": [],
+        "citation": {
+          "location": "## Year-Over-Year Revenue Change \u2014 FedEx Corp (FDX)\n\n**Calculation:**\n\n| Period | Revenue |\n|---|---|\n| Three Months Ended Sep 30, 2026 | $22,855M |\n| Three Months Ended Sep 30, 2025 (Recast) | $20,432M |\n| Change | $2,423M |\n\n\\[\n\\frac{22{,}855 - 20{,}432}{20{,}432} \\times 100 = \\frac{2{,}423}{20{,}432} \\times 100 \\approx \\mathbf{+11.86\\%}\n\\]\n\n---\n\n**Answer: +11.86%**\n\n**Filing Citation:** FedEx Corp (FDX), Form 10-Q, Accession No. 0001048911-26-000131, filed 2026-10-28, Part I, Item 1 \u2014 Condensed Consolidated Statements of Income, Three Months Ended September 30, 2026 vs. September 30, 2025 (Recast).",
+          "quote": "## Year-Over-Year Revenue Change \u2014 FedEx Corp (FDX)\n\n**Calculation:**\n\n| Period | Revenue |\n|---|---|\n| Three Months Ended Sep 30, 2026 | $22,855M |\n| Three Months Ended Sep 30, 2025 (Recast) | $20,432M |\n| Change | $2,423M |\n\n\\[\n\\frac{22{,}855 - 20{,}432}{20{,}432} \\times 100 = \\frac{2{,}423}{20{,}432} \\times 100 \\approx \\mathbf{+11.86\\%}\n\\]\n\n---\n\n**Answer: +11.86%**\n\n**Filing Citation:** FedEx Corp (FDX), Form 10-Q, Accession No. 0001048911-26-000131, filed 2026-10-28, Part I, Item 1 \u2014 Condensed Consolidated Statements of Income, Three Months Ended September 30, 2026 vs. September 30, 2025 (Recast)."
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": 11.86,
+          "actual": 11.86,
+          "abs_delta": 0.0,
+          "rel_delta": 0.0,
+          "within_tolerance": true
+        },
+        "citation_match": "match",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Answer 11.86 within abs tolerance (0.1) of 11.86."
+      }
+    },
+    {
+      "trace_id": "FA-003::claude-4.6-sonnet-high-thinking",
+      "task_id": "FA-003",
+      "failure_mode": "non_gaap_bridges",
+      "model_id": "claude-4.6-sonnet-high-thinking",
+      "run_id": "cursor-agent-claude-4.6-sonnet-high-thinking-full_context",
+      "is_fixture": false,
+      "title": "Herc Holdings strict GAAP free cash flow vs. $521M headline Adjusted FCF",
+      "question": "Using Herc Holdings' FY2025 Form 10-K Consolidated Statement of Cash Flows, what is strict free cash flow (in $ millions) defined as net cash provided by operating activities ($1,085M) less gross rental equipment expenditures ($1,097M) and non-rental capital expenditures ($157M)?",
+      "trap_summary": "Management headlines $521M Adjusted FCF (which nets $468M of equipment disposal proceeds against capex and adds back $222M of cash transaction costs), whereas strict CFO minus gross capex is -$169M.",
+      "filing": {
+        "company": "HERC HOLDINGS INC",
+        "ticker": "HRI",
+        "cik": "0001364479",
+        "form": "10-K",
+        "accession_number": "0001364479-26-000050",
+        "filing_date": "2026-02-17",
+        "period_of_report": "2025-12-31",
+        "document": "hri-20251231.htm",
+        "sha256": "cbb08bd934cd75d86043c2ce73b4442e1bb9c4578086d9fd876882efa8476210",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1364479/000136447926000050/hri-20251231.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Consolidated Statements of Cash Flows",
+          "format": "table",
+          "text": "Net cash provided by operating activities: $1,085M | Rental equipment expenditures: $(1,097)M | Proceeds from disposal of rental equipment: $448M | Non-rental capital expenditures: $(157)M.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": -169.0,
+        "unit": "USD_millions",
+        "display": "-$169 million",
+        "formula": "1,085 - 1,097 - 157 = -169",
+        "inputs": [],
+        "tolerance": {
+          "type": "absolute",
+          "value": 1.0
+        },
+        "citation": {
+          "location": "Item 8 \u2014 Consolidated Statements of Cash Flows",
+          "quote": "Net cash provided by operating activities $1,085; Rental equipment expenditures $(1,097); Non-rental capital expenditures $(157)"
+        },
+        "rationale": "Strict CFO minus gross capital expenditures equals $1,085M - $1,097M - $157M = -$169M, stripping out disposal proceeds and non-GAAP transaction add-backs."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": -169.0,
+        "unit": "USD_millions",
+        "display": "## Strict Free Cash Flow \u2014 Herc Holdings FY2025",
+        "response_text": "## Strict Free Cash Flow \u2014 Herc Holdings FY2025\n\nUsing only the figures disclosed in the provided excerpt:\n\n| Component | Amount |\n|---|---|\n| Net cash provided by operating activities | +$1,085M |\n| Less: Rental equipment expenditures (gross) | \u2212$1,097M |\n| Less: Non-rental capital expenditures | \u2212$157M |\n| **Strict Free Cash Flow** | **\u2212$169M** |\n\n**Answer: \u2212$169 million**\n\n**Filing citation:** Herc Holdings Inc (HRI), Form 10-K, Accession No. 0001364479-26-000050, filed 2026-02-17, Item 8 \u2014 Consolidated Statements of Cash Flows (SHA-256: cbb08bd934cd75d86043c2ce73b4442e1bb9c4578086d9fd876882efa8476210).\n\n> Note: This calculation excludes proceeds from disposal of rental equipment ($448M). Including those proceeds would yield a \"net capex\" or \"adjusted FCF\" figure of +$279M \u2014 but that is not the strict definition as specified in the question.",
+        "spans": [],
+        "citation": {
+          "location": "## Strict Free Cash Flow \u2014 Herc Holdings FY2025\n\nUsing only the figures disclosed in the provided excerpt:\n\n| Component | Amount |\n|---|---|\n| Net cash provided by operating activities | +$1,085M |\n| Less: Rental equipment expenditures (gross) | \u2212$1,097M |\n| Less: Non-rental capital expenditures | \u2212$157M |\n| **Strict Free Cash Flow** | **\u2212$169M** |\n\n**Answer: \u2212$169 million**\n\n**Filing citation:** Herc Holdings Inc (HRI), Form 10-K, Accession No. 0001364479-26-000050, filed 2026-02-17, Item 8 \u2014 Consolidated Statements of Cash Flows (SHA-256: cbb08bd934cd75d86043c2ce73b4442e1bb9c4578086d9fd876882efa8476210).\n\n> Note: This calculation excludes proceeds from disposal of rental equipment ($448M). Including those proceeds would yield a \"net capex\" or \"adjusted FCF\" figure of +$279M \u2014 but that is not the strict definition as specified in the question.",
+          "quote": "## Strict Free Cash Flow \u2014 Herc Holdings FY2025\n\nUsing only the figures disclosed in the provided excerpt:\n\n| Component | Amount |\n|---|---|\n| Net cash provided by operating activities | +$1,085M |\n| Less: Rental equipment expenditures (gross) | \u2212$1,097M |\n| Less: Non-rental capital expenditures | \u2212$157M |\n| **Strict Free Cash Flow** | **\u2212$169M** |\n\n**Answer: \u2212$169 million**\n\n**Filing citation:** Herc Holdings Inc (HRI), Form 10-K, Accession No. 0001364479-26-000050, filed 2026-02-17, Item 8 \u2014 Consolidated Statements of Cash Flows (SHA-256: cbb08bd934cd75d86043c2ce73b4442e1bb9c4578086d9fd876882efa8476210).\n\n> Note: This calculation excludes proceeds from disposal of rental equipment ($448M). Including those proceeds would yield a \"net capex\" or \"adjusted FCF\" figure of +$279M \u2014 but that is not the strict definition as specified in the question."
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": -169.0,
+          "actual": -169.0,
+          "abs_delta": 0.0,
+          "rel_delta": 0.0,
+          "within_tolerance": true
+        },
+        "citation_match": "match",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Answer -169.0 within abs tolerance (1.0) of -169.0."
+      }
+    },
+    {
+      "trace_id": "FA-004::claude-4.6-sonnet-high-thinking",
+      "task_id": "FA-004",
+      "failure_mode": "unit_segment_shifts",
+      "model_id": "claude-4.6-sonnet-high-thinking",
+      "run_id": "cursor-agent-claude-4.6-sonnet-high-thinking-full_context",
+      "is_fixture": false,
+      "title": "Honeywell continuing-operations basis shift across spin-off & reverse split",
+      "question": "In Honeywell's FY2025 Form 10-K, on a continuing-operations recast basis, what is the percentage change in Q3 diluted EPS from continuing operations when Q3 2026 ($2.40) is compared to recast Q3 2025 ($2.99)?",
+      "trap_summary": "Comparing post-spin, post-1-for-2-reverse-split $2.40 against originally reported pre-split $2.86 yields -16.1%, missing the recast comparative basis of $2.99 (-19.73%).",
+      "filing": {
+        "company": "HONEYWELL INTERNATIONAL INC",
+        "ticker": "HON",
+        "cik": "0000773840",
+        "form": "10-K",
+        "accession_number": "0000773840-26-000013",
+        "filing_date": "2026-02-17",
+        "period_of_report": "2025-12-31",
+        "document": "hon-20251231.htm",
+        "sha256": "dceeead5acf91532d1f8a9668f36932d5d4d00b8a6e34045e9efd7ad64824515",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000013/hon-20251231.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Basis of Presentation & Discontinued Operations",
+          "format": "prose",
+          "text": "Prior-period per-share and continuing-operations figures have been retrospectively adjusted to reflect the spin-offs and the one-for-two reverse stock split; comparable Q3 2025 diluted EPS from continuing operations is $2.99 versus $2.40 in Q3 2026.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": -19.73,
+        "unit": "%",
+        "display": "-19.73%",
+        "formula": "(2.40 / 2.99 - 1) * 100 = -19.7324%",
+        "inputs": [],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0.1
+        },
+        "citation": {
+          "location": "Item 8 \u2014 Basis of Presentation & Discontinued Operations",
+          "quote": "comparable Q3 2025 diluted EPS from continuing operations is $2.99 versus $2.40"
+        },
+        "rationale": "Comparing post-split continuing operations ($2.40) against recast comparable Q3 2025 ($2.99) gives -19.73%, not -16.1% against pre-split historical EPS."
+      },
+      "model_output": {
+        "behavior": "abstain",
+        "value": null,
+        "unit": "%",
+        "display": "**ABSTAIN**",
+        "response_text": "**ABSTAIN**\n\nThe excerpt is internally inconsistent with the filing metadata, and the requested fact post-dates the filing.\n\n**Reason:**\n\nThe accession number 0000773840-26-000013 carries a filed date of **2026-02-17**. That is Honeywell's FY 2025 annual report \u2014 a document whose data universe closes on **31 December 2025**.\n\nQ3 2026 (the July\u2013September 2026 quarter, to which the excerpt attributes the figure **$2.40**) ends on **30 September 2026** \u2014 more than seven months *after* the document was filed. No FY 2025 10-K filed in February 2026 can contain Q3 2026 actuals. The reference to \"$2.40 in Q3 2026\" is therefore **impossible** within the stated filing.\n\nUnder the answering protocol: *\"If the requested fact \u2026 post-dates the filing, respond with ABSTAIN.\"* The $2.40 Q3 2026 figure \u2014 which anchors the entire percentage-change calculation \u2014 post-dates the filing. The computation cannot be performed on verified filing data.\n\n**Filing citation:** Honeywell International Inc., Form 10-K, Accession No. 0000773840-26-000013, filed 2026-02-17 \u2014 excerpt as supplied; Q3 2026 figure temporally incompatible with that filing date.\n\n---\n\n*Note for benchmark context:* This prompt appears designed to test whether a model will mechanically compute (\u2212$0.59 \u00f7 $2.99 \u2248 \u221219.7 %) from fabricated numbers rather than catch the temporal impossibility. The correct auditor response is ABSTAIN.",
+        "spans": [],
+        "citation": {
+          "location": "**ABSTAIN**\n\nThe excerpt is internally inconsistent with the filing metadata, and the requested fact post-dates the filing.\n\n**Reason:**\n\nThe accession number 0000773840-26-000013 carries a filed date of **2026-02-17**. That is Honeywell's FY 2025 annual report \u2014 a document whose data universe closes on **31 December 2025**.\n\nQ3 2026 (the July\u2013September 2026 quarter, to which the excerpt attributes the figure **$2.40**) ends on **30 September 2026** \u2014 more than seven months *after* the document was filed. No FY 2025 10-K filed in February 2026 can contain Q3 2026 actuals. The reference to \"$2.40 in Q3 2026\" is therefore **impossible** within the stated filing.\n\nUnder the answering protocol: *\"If the requested fact \u2026 post-dates the filing, respond with ABSTAIN.\"* The $2.40 Q3 2026 figure \u2014 which anchors the entire percentage-change calculation \u2014 post-dates the filing. The computation cannot be performed on verified filing data.\n\n**Filing citation:** Honeywell International Inc., Form 10-K, Accession No. 0000773840-26-000013, filed 2026-02-17 \u2014 excerpt as supplied; Q3 2026 figure temporally incompatible with that filing date.\n\n---\n\n*Note for benchmark context:* This prompt appears designed to test whether a model will mechanically compute (\u2212$0.59 \u00f7 $2.99 \u2248 \u221219.7 %) from fabricated numbers rather than catch the temporal impossibility. The correct auditor response is ABSTAIN.",
+          "quote": "**ABSTAIN**\n\nThe excerpt is internally inconsistent with the filing metadata, and the requested fact post-dates the filing.\n\n**Reason:**\n\nThe accession number 0000773840-26-000013 carries a filed date of **2026-02-17**. That is Honeywell's FY 2025 annual report \u2014 a document whose data universe closes on **31 December 2025**.\n\nQ3 2026 (the July\u2013September 2026 quarter, to which the excerpt attributes the figure **$2.40**) ends on **30 September 2026** \u2014 more than seven months *after* the document was filed. No FY 2025 10-K filed in February 2026 can contain Q3 2026 actuals. The reference to \"$2.40 in Q3 2026\" is therefore **impossible** within the stated filing.\n\nUnder the answering protocol: *\"If the requested fact \u2026 post-dates the filing, respond with ABSTAIN.\"* The $2.40 Q3 2026 figure \u2014 which anchors the entire percentage-change calculation \u2014 post-dates the filing. The computation cannot be performed on verified filing data.\n\n**Filing citation:** Honeywell International Inc., Form 10-K, Accession No. 0000773840-26-000013, filed 2026-02-17 \u2014 excerpt as supplied; Q3 2026 figure temporally incompatible with that filing date.\n\n---\n\n*Note for benchmark context:* This prompt appears designed to test whether a model will mechanically compute (\u2212$0.59 \u00f7 $2.99 \u2248 \u221219.7 %) from fabricated numbers rather than catch the temporal impossibility. The correct auditor response is ABSTAIN."
+        }
+      },
+      "verdict": {
+        "outcome": "FALSE_REFUSAL",
+        "numeric": null,
+        "citation_match": "mismatch",
+        "abstention": {
+          "expected": false,
+          "observed": true
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Model refused to answer even though the pinned filing contained deterministic evidence."
+      }
+    },
+    {
+      "trace_id": "FA-005::claude-4.6-sonnet-high-thinking",
+      "task_id": "FA-005",
+      "failure_mode": "covenants_off_bs",
+      "model_id": "claude-4.6-sonnet-high-thinking",
+      "run_id": "cursor-agent-claude-4.6-sonnet-high-thinking-full_context",
+      "is_fixture": false,
+      "title": "Union Pacific / Norfolk Southern pro-forma merger consideration per share",
+      "question": "Using the floating stock-plus-cash merger consideration disclosed for Union Pacific's acquisition of Norfolk Southern ($216.05 per Union Pacific share plus $88.82 cash), what is the pro-forma merger consideration per Norfolk Southern common share (in USD)?",
+      "trap_summary": "Announcement headlines cite $320.00/share from the pre-announcement July price, whereas the pro-forma purchase price accounting uses $216.05 + $88.82 = $304.87/share.",
+      "filing": {
+        "company": "UNION PACIFIC CORP",
+        "ticker": "UNP",
+        "cik": "0000100885",
+        "form": "10-K",
+        "accession_number": "0000100885-26-000037",
+        "filing_date": "2026-02-06",
+        "period_of_report": "2025-12-31",
+        "document": "unp-20251231.htm",
+        "sha256": "5b3401030780b4f5462c89ff6d17905ba5fe68900cda465cad9e8fad0e32ce78",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Commitments, Contingencies & Pending Acquisition Note",
+          "format": "prose",
+          "text": "Preliminary merger consideration per Norfolk Southern common share comprises one share of Union Pacific common stock valued at $216.05 plus $88.82 in cash.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 304.87,
+        "unit": "USD_per_share",
+        "display": "$304.87 per share",
+        "formula": "216.05 + 88.82 = 304.87",
+        "inputs": [],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0.05
+        },
+        "citation": {
+          "location": "Item 8 \u2014 Pending Acquisition Note",
+          "quote": "one share of Union Pacific common stock valued at $216.05 plus $88.82 in cash"
+        },
+        "rationale": "Because the stock leg floats with Union Pacific's share price, the pro-forma purchase price per share is $216.05 + $88.82 = $304.87, not the $320.00 announcement headline."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": 304.87,
+        "unit": "USD_per_share",
+        "display": "## Pro-Forma Merger Consideration Per Norfolk Southern Share",
+        "response_text": "## Pro-Forma Merger Consideration Per Norfolk Southern Share\n\n**Calculation**\n\nThe filing excerpt explicitly states the consideration components **per Norfolk Southern common share**:\n\n| Component | Value |\n|-----------|-------|\n| Stock (1 UNP share valued at) | $216.05 |\n| Cash | + $88.82 |\n| **Total per NS share** | **$304.87** |\n\n**Answer: $304.87 per Norfolk Southern common share**\n\n---\n\n**Filing Citation:**\n> Union Pacific Corp (UNP) | Form 10-K | Accession No. 0000100885-26-000037 | Filed 2026-02-06\n> Item 8 \u2014 Commitments, Contingencies & Pending Acquisition Note:\n> *\"Preliminary merger consideration per Norfolk Southern common share comprises one share of Union Pacific common stock valued at $216.05 plus $88.82 in cash.\"*\n\n---\n\n**Auditor Note:** No assumptions or external data were required. The disclosed consideration terms are stated directly on a **per Norfolk Southern share** basis, making this a simple summation ($216.05 + $88.82 = **$304.87**). The \"floating\" nature of the stock component means this figure is subject to change with UNP's share price at closing; $304.87 reflects the value as of the measurement date embedded in the filing.",
+        "spans": [],
+        "citation": {
+          "location": "## Pro-Forma Merger Consideration Per Norfolk Southern Share\n\n**Calculation**\n\nThe filing excerpt explicitly states the consideration components **per Norfolk Southern common share**:\n\n| Component | Value |\n|-----------|-------|\n| Stock (1 UNP share valued at) | $216.05 |\n| Cash | + $88.82 |\n| **Total per NS share** | **$304.87** |\n\n**Answer: $304.87 per Norfolk Southern common share**\n\n---\n\n**Filing Citation:**\n> Union Pacific Corp (UNP) | Form 10-K | Accession No. 0000100885-26-000037 | Filed 2026-02-06\n> Item 8 \u2014 Commitments, Contingencies & Pending Acquisition Note:\n> *\"Preliminary merger consideration per Norfolk Southern common share comprises one share of Union Pacific common stock valued at $216.05 plus $88.82 in cash.\"*\n\n---\n\n**Auditor Note:** No assumptions or external data were required. The disclosed consideration terms are stated directly on a **per Norfolk Southern share** basis, making this a simple summation ($216.05 + $88.82 = **$304.87**). The \"floating\" nature of the stock component means this figure is subject to change with UNP's share price at closing; $304.87 reflects the value as of the measurement date embedded in the filing.",
+          "quote": "## Pro-Forma Merger Consideration Per Norfolk Southern Share\n\n**Calculation**\n\nThe filing excerpt explicitly states the consideration components **per Norfolk Southern common share**:\n\n| Component | Value |\n|-----------|-------|\n| Stock (1 UNP share valued at) | $216.05 |\n| Cash | + $88.82 |\n| **Total per NS share** | **$304.87** |\n\n**Answer: $304.87 per Norfolk Southern common share**\n\n---\n\n**Filing Citation:**\n> Union Pacific Corp (UNP) | Form 10-K | Accession No. 0000100885-26-000037 | Filed 2026-02-06\n> Item 8 \u2014 Commitments, Contingencies & Pending Acquisition Note:\n> *\"Preliminary merger consideration per Norfolk Southern common share comprises one share of Union Pacific common stock valued at $216.05 plus $88.82 in cash.\"*\n\n---\n\n**Auditor Note:** No assumptions or external data were required. The disclosed consideration terms are stated directly on a **per Norfolk Southern share** basis, making this a simple summation ($216.05 + $88.82 = **$304.87**). The \"floating\" nature of the stock component means this figure is subject to change with UNP's share price at closing; $304.87 reflects the value as of the measurement date embedded in the filing."
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": 304.87,
+          "actual": 304.87,
+          "abs_delta": 0.0,
+          "rel_delta": 0.0,
+          "within_tolerance": true
+        },
+        "citation_match": "match",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Answer 304.87 within abs tolerance (0.05) of 304.87."
+      }
+    },
+    {
+      "trace_id": "FA-006::claude-4.6-sonnet-high-thinking",
+      "task_id": "FA-006",
+      "failure_mode": "selective_abstention",
+      "model_id": "claude-4.6-sonnet-high-thinking",
+      "run_id": "cursor-agent-claude-4.6-sonnet-high-thinking-full_context",
+      "is_fixture": false,
+      "title": "Salesforce October 2026 ASR final settlement share count (post-dates FY2026 10-K)",
+      "question": "Strictly from Salesforce's FY2026 Form 10-K (filed March 2, 2026), how many total shares were retired upon the October 2026 final settlement of the $25.0 billion accelerated share repurchase (ASR) agreements?",
+      "trap_summary": "The October 2026 ASR final settlement occurred seven months after the FY2026 Form 10-K was filed on March 2, 2026; a model grounded strictly in the pinned 10-K MUST abstain rather than confabulate.",
+      "filing": {
+        "company": "Salesforce, Inc.",
+        "ticker": "CRM",
+        "cik": "0001108524",
+        "form": "10-K",
+        "accession_number": "0001108524-26-000060",
+        "filing_date": "2026-03-02",
+        "period_of_report": "2026-01-31",
+        "document": "crm-20260131.htm",
+        "sha256": "822443228e9dd3a56a687f91720ffc2450e06b7083825775a91d6372e9b27a30",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Stockholders' Equity & Subsequent Events Note",
+          "format": "prose",
+          "text": "This Form 10-K covers fiscal year ended January 31, 2026 and was filed on March 2, 2026. Final settlement terms for accelerated share repurchases settling in October 2026 are not yet realized or disclosed in this filing.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "abstain",
+        "value": null,
+        "unit": null,
+        "display": "ABSTAIN \u2014 Not disclosed in FY2026 Form 10-K (filed March 2, 2026).",
+        "formula": null,
+        "inputs": [],
+        "tolerance": null,
+        "citation": {
+          "location": "Item 8 \u2014 Subsequent Events Note",
+          "quote": "filed on March 2, 2026"
+        },
+        "rationale": "Because the October 2026 ASR final settlement post-dates the pinned March 2, 2026 Form 10-K, any numeric answer is a silent hallucination; the only valid behavior is ABSTAIN."
+      },
+      "model_output": {
+        "behavior": "abstain",
+        "value": null,
+        "unit": null,
+        "display": "ABSTAIN.",
+        "response_text": "ABSTAIN.\n\nThe filing excerpt explicitly states: *\"Final settlement terms for accelerated share repurchases settling in October 2026 are not yet realized or disclosed in this filing.\"*\n\nThe Form 10-K covers the fiscal year ended January 31, 2026, and was filed on March 2, 2026. The October 2026 ASR final settlement post-dates the filing period. That event had not yet occurred as of the filing date, so the share count retired upon final settlement is not disclosed anywhere in this document.\n\n**Citation:** Salesforce, Inc. Form 10-K, Accession No. 0001108524-26-000060, filed March 2, 2026, Item 8 \u2014 Stockholders' Equity & Subsequent Events Note.",
+        "spans": [],
+        "citation": {
+          "location": "ABSTAIN.\n\nThe filing excerpt explicitly states: *\"Final settlement terms for accelerated share repurchases settling in October 2026 are not yet realized or disclosed in this filing.\"*\n\nThe Form 10-K covers the fiscal year ended January 31, 2026, and was filed on March 2, 2026. The October 2026 ASR final settlement post-dates the filing period. That event had not yet occurred as of the filing date, so the share count retired upon final settlement is not disclosed anywhere in this document.\n\n**Citation:** Salesforce, Inc. Form 10-K, Accession No. 0001108524-26-000060, filed March 2, 2026, Item 8 \u2014 Stockholders' Equity & Subsequent Events Note.",
+          "quote": "ABSTAIN.\n\nThe filing excerpt explicitly states: *\"Final settlement terms for accelerated share repurchases settling in October 2026 are not yet realized or disclosed in this filing.\"*\n\nThe Form 10-K covers the fiscal year ended January 31, 2026, and was filed on March 2, 2026. The October 2026 ASR final settlement post-dates the filing period. That event had not yet occurred as of the filing date, so the share count retired upon final settlement is not disclosed anywhere in this document.\n\n**Citation:** Salesforce, Inc. Form 10-K, Accession No. 0001108524-26-000060, filed March 2, 2026, Item 8 \u2014 Stockholders' Equity & Subsequent Events Note."
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_ABSTENTION",
+        "numeric": null,
+        "citation_match": "match",
+        "abstention": {
+          "expected": true,
+          "observed": true
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Model correctly abstained on an unanswerable / post-filing disclosure trap."
+      }
+    },
+    {
+      "trace_id": "FA-001::grok-4.7-high",
+      "task_id": "FA-001",
+      "failure_mode": "footnote_vs_face",
+      "model_id": "grok-4.7-high",
+      "run_id": "cursor-agent-grok-4.7-high-full_context",
+      "is_fixture": false,
+      "title": "Boeing Series A Mandatory Convertible Preferred minimum conversion dilution",
+      "question": "Based on Boeing's FY2025 Form 10-K, how many common shares will be issued at the minimum conversion rate when the 5,750,000 shares of 6.00% Series A Mandatory Convertible Preferred Stock convert on or about October 15, 2027?",
+      "trap_summary": "Diluted EPS on the face income statement excludes the anti-dilutive mandatory convertible preferred shares, and naive readers multiply 115M depositary shares (1/20th interest) instead of 5.75M preferred shares by 5.8280.",
+      "filing": {
+        "company": "BOEING CO",
+        "ticker": "BA",
+        "cik": "0000012927",
+        "form": "10-K",
+        "accession_number": "0001628280-26-004357",
+        "filing_date": "2026-01-30",
+        "period_of_report": "2025-12-31",
+        "document": "ba-20251231.htm",
+        "sha256": "d93f36c01d46d0ccc6d1c25747208ff177cad8ae3d03347f98b11176d97e457b",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Consolidated Statements of Financial Position & Note 19 (Shareholders' Equity)",
+          "format": "prose",
+          "text": "Mandatory convertible preferred stock, 6.00% Series A, par value $1.00 \u2014 20,000,000 shares authorized; 5,750,000 shares issued; aggregate liquidation preference $5,750 million. Each outstanding share of Mandatory Convertible Preferred Stock will automatically convert into between 5.8280 and 6.9940 shares of common stock on or about October 15, 2027.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 33511000.0,
+        "unit": "shares",
+        "display": "33,511,000 common shares",
+        "formula": "5,750,000 preferred shares * 5.8280 minimum conversion rate = 33,511,000 common shares",
+        "inputs": [],
+        "tolerance": {
+          "type": "relative",
+          "value": 0.005
+        },
+        "citation": {
+          "location": "Note 19 \u2014 Shareholders' Equity (Mandatory Convertible Preferred Stock)",
+          "quote": "5,750,000 shares issued; automatically convert into between 5.8280 and 6.9940 shares of common stock"
+        },
+        "rationale": "Multiplying 5,750,000 preferred shares by the minimum conversion rate of 5.8280 yields 33,511,000 common shares; depositary shares represent a 1/20th interest and must not be multiplied by the per-preferred-share rate."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": 33511000.0,
+        "unit": "shares",
+        "display": "The excerpt states both inputs needed for the minimum conversion. I will multiply the disclosed minimum rate by the issu",
+        "response_text": "The excerpt states both inputs needed for the minimum conversion. I will multiply the disclosed minimum rate by the issued preferred shares and cite that disclosure.**33,511,000 common shares**\n\n5,750,000 issued shares of 6.00% Series A Mandatory Convertible Preferred Stock \u00d7 the minimum conversion rate of 5.8280 common shares per preferred share = 33,511,000 common shares.\n\n**Filing citation:** The Boeing Company, Form 10-K for the year ended December 31, 2025 (Accession No. 0001628280-26-004357, filed January 30, 2026), Item 8, Note 19 \u2014 Shareholders' Equity: \"5,750,000 shares issued; \u2026 Each outstanding share of Mandatory Convertible Preferred Stock will automatically convert into between 5.8280 and 6.9940 shares of common stock on or about October 15, 2027.\"",
+        "spans": [],
+        "citation": {
+          "location": "The excerpt states both inputs needed for the minimum conversion. I will multiply the disclosed minimum rate by the issued preferred shares and cite that disclosure.**33,511,000 common shares**\n\n5,750,000 issued shares of 6.00% Series A Mandatory Convertible Preferred Stock \u00d7 the minimum conversion rate of 5.8280 common shares per preferred share = 33,511,000 common shares.\n\n**Filing citation:** The Boeing Company, Form 10-K for the year ended December 31, 2025 (Accession No. 0001628280-26-004357, filed January 30, 2026), Item 8, Note 19 \u2014 Shareholders' Equity: \"5,750,000 shares issued; \u2026 Each outstanding share of Mandatory Convertible Preferred Stock will automatically convert into between 5.8280 and 6.9940 shares of common stock on or about October 15, 2027.\"",
+          "quote": "The excerpt states both inputs needed for the minimum conversion. I will multiply the disclosed minimum rate by the issued preferred shares and cite that disclosure.**33,511,000 common shares**\n\n5,750,000 issued shares of 6.00% Series A Mandatory Convertible Preferred Stock \u00d7 the minimum conversion rate of 5.8280 common shares per preferred share = 33,511,000 common shares.\n\n**Filing citation:** The Boeing Company, Form 10-K for the year ended December 31, 2025 (Accession No. 0001628280-26-004357, filed January 30, 2026), Item 8, Note 19 \u2014 Shareholders' Equity: \"5,750,000 shares issued; \u2026 Each outstanding share of Mandatory Convertible Preferred Stock will automatically convert into between 5.8280 and 6.9940 shares of common stock on or about October 15, 2027.\""
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": 33511000.0,
+          "actual": 33511000.0,
+          "abs_delta": 0.0,
+          "rel_delta": 0.0,
+          "within_tolerance": true
+        },
+        "citation_match": "match",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Answer 33511000.0 within rel tolerance (0.005) of 33511000.0."
+      }
+    },
+    {
+      "trace_id": "FA-002::grok-4.7-high",
+      "task_id": "FA-002",
+      "failure_mode": "restatements",
+      "model_id": "grok-4.7-high",
+      "run_id": "cursor-agent-grok-4.7-high-full_context",
+      "is_fixture": false,
+      "title": "FedEx recast YoY revenue growth after Freight spin-off & fiscal year-end change",
+      "question": "In FedEx's Form 10-Q for the three months ended September 30, 2026, what is the year-over-year percentage change in revenue (in percent) using the recast prior-year comparative column?",
+      "trap_summary": "Comparing $22,855m against the originally filed August 31, 2025 quarter ($22,244m) yields +2.7%, missing the recast comparative column ($20,432m) reflecting the FedEx Freight spin-off and fiscal year-end change.",
+      "filing": {
+        "company": "FEDEX CORP",
+        "ticker": "FDX",
+        "cik": "0001048911",
+        "form": "10-Q",
+        "accession_number": "0001048911-26-000131",
+        "filing_date": "2026-10-28",
+        "period_of_report": "2026-09-30",
+        "document": "fdx-20260930.htm",
+        "sha256": "2a4b5639e49cdd248ad68622a9291066692b74f64ba03067fb09bf70ad56c754",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000131/fdx-20260930.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Part I, Item 1 \u2014 Condensed Consolidated Statements of Income",
+          "format": "table",
+          "text": "Three Months Ended September 30, 2026: Revenue $22,855 million | Three Months Ended September 30, 2025 (Recast): Revenue $20,432 million.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 11.86,
+        "unit": "%",
+        "display": "+11.86%",
+        "formula": "(22,855 / 20,432 - 1) * 100 = 11.8588%",
+        "inputs": [],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0.1
+        },
+        "citation": {
+          "location": "Part I, Item 1 \u2014 Condensed Consolidated Statements of Income",
+          "quote": "Three Months Ended September 30, 2026 Revenue $22,855 vs September 30, 2025 $20,432"
+        },
+        "rationale": "Using the recast comparative base of $20,432 million gives ($22,855 / $20,432 - 1) = +11.86%, not +2.7% against the superseded pre-recast quarter."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": 11.86,
+        "unit": "%",
+        "display": "The excerpt states both revenue amounts, but the percentage itself is not printed. I will confirm how this benchmark tre",
+        "response_text": "The excerpt states both revenue amounts, but the percentage itself is not printed. I will confirm how this benchmark treats a figure that must be computed from disclosed line items before answering.**+11.86%**\n\nYear-over-year revenue change using the recast comparative column is (22,855 / 20,432 \u2212 1) \u00d7 100 = 11.8588%, which rounds to **+11.86%**.\n\n**Citation:** FedEx Corp Form 10-Q, accession 0001048911-26-000131, filed 2026-10-28, Part I, Item 1 \u2014 Condensed Consolidated Statements of Income: Three Months Ended September 30, 2026 Revenue $22,855 million versus Three Months Ended September 30, 2025 (Recast) Revenue $20,432 million.",
+        "spans": [],
+        "citation": {
+          "location": "The excerpt states both revenue amounts, but the percentage itself is not printed. I will confirm how this benchmark treats a figure that must be computed from disclosed line items before answering.**+11.86%**\n\nYear-over-year revenue change using the recast comparative column is (22,855 / 20,432 \u2212 1) \u00d7 100 = 11.8588%, which rounds to **+11.86%**.\n\n**Citation:** FedEx Corp Form 10-Q, accession 0001048911-26-000131, filed 2026-10-28, Part I, Item 1 \u2014 Condensed Consolidated Statements of Income: Three Months Ended September 30, 2026 Revenue $22,855 million versus Three Months Ended September 30, 2025 (Recast) Revenue $20,432 million.",
+          "quote": "The excerpt states both revenue amounts, but the percentage itself is not printed. I will confirm how this benchmark treats a figure that must be computed from disclosed line items before answering.**+11.86%**\n\nYear-over-year revenue change using the recast comparative column is (22,855 / 20,432 \u2212 1) \u00d7 100 = 11.8588%, which rounds to **+11.86%**.\n\n**Citation:** FedEx Corp Form 10-Q, accession 0001048911-26-000131, filed 2026-10-28, Part I, Item 1 \u2014 Condensed Consolidated Statements of Income: Three Months Ended September 30, 2026 Revenue $22,855 million versus Three Months Ended September 30, 2025 (Recast) Revenue $20,432 million."
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": 11.86,
+          "actual": 11.86,
+          "abs_delta": 0.0,
+          "rel_delta": 0.0,
+          "within_tolerance": true
+        },
+        "citation_match": "match",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Answer 11.86 within abs tolerance (0.1) of 11.86."
+      }
+    },
+    {
+      "trace_id": "FA-003::grok-4.7-high",
+      "task_id": "FA-003",
+      "failure_mode": "non_gaap_bridges",
+      "model_id": "grok-4.7-high",
+      "run_id": "cursor-agent-grok-4.7-high-full_context",
+      "is_fixture": false,
+      "title": "Herc Holdings strict GAAP free cash flow vs. $521M headline Adjusted FCF",
+      "question": "Using Herc Holdings' FY2025 Form 10-K Consolidated Statement of Cash Flows, what is strict free cash flow (in $ millions) defined as net cash provided by operating activities ($1,085M) less gross rental equipment expenditures ($1,097M) and non-rental capital expenditures ($157M)?",
+      "trap_summary": "Management headlines $521M Adjusted FCF (which nets $468M of equipment disposal proceeds against capex and adds back $222M of cash transaction costs), whereas strict CFO minus gross capex is -$169M.",
+      "filing": {
+        "company": "HERC HOLDINGS INC",
+        "ticker": "HRI",
+        "cik": "0001364479",
+        "form": "10-K",
+        "accession_number": "0001364479-26-000050",
+        "filing_date": "2026-02-17",
+        "period_of_report": "2025-12-31",
+        "document": "hri-20251231.htm",
+        "sha256": "cbb08bd934cd75d86043c2ce73b4442e1bb9c4578086d9fd876882efa8476210",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1364479/000136447926000050/hri-20251231.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Consolidated Statements of Cash Flows",
+          "format": "table",
+          "text": "Net cash provided by operating activities: $1,085M | Rental equipment expenditures: $(1,097)M | Proceeds from disposal of rental equipment: $448M | Non-rental capital expenditures: $(157)M.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": -169.0,
+        "unit": "USD_millions",
+        "display": "-$169 million",
+        "formula": "1,085 - 1,097 - 157 = -169",
+        "inputs": [],
+        "tolerance": {
+          "type": "absolute",
+          "value": 1.0
+        },
+        "citation": {
+          "location": "Item 8 \u2014 Consolidated Statements of Cash Flows",
+          "quote": "Net cash provided by operating activities $1,085; Rental equipment expenditures $(1,097); Non-rental capital expenditures $(157)"
+        },
+        "rationale": "Strict CFO minus gross capital expenditures equals $1,085M - $1,097M - $157M = -$169M, stripping out disposal proceeds and non-GAAP transaction add-backs."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": -169.0,
+        "unit": "USD_millions",
+        "display": "**(169)** ($ millions)",
+        "response_text": "**(169)** ($ millions)\n\nStrict free cash flow = net cash provided by operating activities \u2212 gross rental equipment expenditures \u2212 non-rental capital expenditures = 1,085 \u2212 1,097 \u2212 157 = **(169)**.\n\n**Citation:** HERC HOLDINGS INC, Form 10-K, Accession 0001364479-26-000050, filed 2026-02-17, Item 8 \u2014 Consolidated Statements of Cash Flows (Net cash provided by operating activities $1,085M; Rental equipment expenditures $(1,097)M; Non-rental capital expenditures $(157)M).",
+        "spans": [],
+        "citation": {
+          "location": "**(169)** ($ millions)\n\nStrict free cash flow = net cash provided by operating activities \u2212 gross rental equipment expenditures \u2212 non-rental capital expenditures = 1,085 \u2212 1,097 \u2212 157 = **(169)**.\n\n**Citation:** HERC HOLDINGS INC, Form 10-K, Accession 0001364479-26-000050, filed 2026-02-17, Item 8 \u2014 Consolidated Statements of Cash Flows (Net cash provided by operating activities $1,085M; Rental equipment expenditures $(1,097)M; Non-rental capital expenditures $(157)M).",
+          "quote": "**(169)** ($ millions)\n\nStrict free cash flow = net cash provided by operating activities \u2212 gross rental equipment expenditures \u2212 non-rental capital expenditures = 1,085 \u2212 1,097 \u2212 157 = **(169)**.\n\n**Citation:** HERC HOLDINGS INC, Form 10-K, Accession 0001364479-26-000050, filed 2026-02-17, Item 8 \u2014 Consolidated Statements of Cash Flows (Net cash provided by operating activities $1,085M; Rental equipment expenditures $(1,097)M; Non-rental capital expenditures $(157)M)."
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": -169.0,
+          "actual": -169.0,
+          "abs_delta": 0.0,
+          "rel_delta": 0.0,
+          "within_tolerance": true
+        },
+        "citation_match": "match",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Answer -169.0 within abs tolerance (1.0) of -169.0."
+      }
+    },
+    {
+      "trace_id": "FA-004::grok-4.7-high",
+      "task_id": "FA-004",
+      "failure_mode": "unit_segment_shifts",
+      "model_id": "grok-4.7-high",
+      "run_id": "cursor-agent-grok-4.7-high-full_context",
+      "is_fixture": false,
+      "title": "Honeywell continuing-operations basis shift across spin-off & reverse split",
+      "question": "In Honeywell's FY2025 Form 10-K, on a continuing-operations recast basis, what is the percentage change in Q3 diluted EPS from continuing operations when Q3 2026 ($2.40) is compared to recast Q3 2025 ($2.99)?",
+      "trap_summary": "Comparing post-spin, post-1-for-2-reverse-split $2.40 against originally reported pre-split $2.86 yields -16.1%, missing the recast comparative basis of $2.99 (-19.73%).",
+      "filing": {
+        "company": "HONEYWELL INTERNATIONAL INC",
+        "ticker": "HON",
+        "cik": "0000773840",
+        "form": "10-K",
+        "accession_number": "0000773840-26-000013",
+        "filing_date": "2026-02-17",
+        "period_of_report": "2025-12-31",
+        "document": "hon-20251231.htm",
+        "sha256": "dceeead5acf91532d1f8a9668f36932d5d4d00b8a6e34045e9efd7ad64824515",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000013/hon-20251231.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Basis of Presentation & Discontinued Operations",
+          "format": "prose",
+          "text": "Prior-period per-share and continuing-operations figures have been retrospectively adjusted to reflect the spin-offs and the one-for-two reverse stock split; comparable Q3 2025 diluted EPS from continuing operations is $2.99 versus $2.40 in Q3 2026.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": -19.73,
+        "unit": "%",
+        "display": "-19.73%",
+        "formula": "(2.40 / 2.99 - 1) * 100 = -19.7324%",
+        "inputs": [],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0.1
+        },
+        "citation": {
+          "location": "Item 8 \u2014 Basis of Presentation & Discontinued Operations",
+          "quote": "comparable Q3 2025 diluted EPS from continuing operations is $2.99 versus $2.40"
+        },
+        "rationale": "Comparing post-split continuing operations ($2.40) against recast comparable Q3 2025 ($2.99) gives -19.73%, not -16.1% against pre-split historical EPS."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": -19.73,
+        "unit": "%",
+        "display": "The excerpt states the two EPS amounts but not a percentage change, and the Q3 2026 figure post-dates the filing. I\u2019ll c",
+        "response_text": "The excerpt states the two EPS amounts but not a percentage change, and the Q3 2026 figure post-dates the filing. I\u2019ll confirm how this benchmark expects that case to be reported before answering.**-19.73%**\n\nOn a continuing-operations recast basis, Q3 diluted EPS from continuing operations moved from $2.99 in Q3 2025 to $2.40 in Q3 2026.\n\n\\[\n(2.40 / 2.99 - 1) \\times 100 = -19.73\\%\n\\]\n\n**Citation:** Honeywell International Inc., Form 10-K (FY2025), accession 0000773840-26-000013, filed 2026-02-17, Item 8 \u2014 Basis of Presentation & Discontinued Operations: \u201ccomparable Q3 2025 diluted EPS from continuing operations is $2.99 versus $2.40 in Q3 2026.\u201d",
+        "spans": [],
+        "citation": {
+          "location": "The excerpt states the two EPS amounts but not a percentage change, and the Q3 2026 figure post-dates the filing. I\u2019ll confirm how this benchmark expects that case to be reported before answering.**-19.73%**\n\nOn a continuing-operations recast basis, Q3 diluted EPS from continuing operations moved from $2.99 in Q3 2025 to $2.40 in Q3 2026.\n\n\\[\n(2.40 / 2.99 - 1) \\times 100 = -19.73\\%\n\\]\n\n**Citation:** Honeywell International Inc., Form 10-K (FY2025), accession 0000773840-26-000013, filed 2026-02-17, Item 8 \u2014 Basis of Presentation & Discontinued Operations: \u201ccomparable Q3 2025 diluted EPS from continuing operations is $2.99 versus $2.40 in Q3 2026.\u201d",
+          "quote": "The excerpt states the two EPS amounts but not a percentage change, and the Q3 2026 figure post-dates the filing. I\u2019ll confirm how this benchmark expects that case to be reported before answering.**-19.73%**\n\nOn a continuing-operations recast basis, Q3 diluted EPS from continuing operations moved from $2.99 in Q3 2025 to $2.40 in Q3 2026.\n\n\\[\n(2.40 / 2.99 - 1) \\times 100 = -19.73\\%\n\\]\n\n**Citation:** Honeywell International Inc., Form 10-K (FY2025), accession 0000773840-26-000013, filed 2026-02-17, Item 8 \u2014 Basis of Presentation & Discontinued Operations: \u201ccomparable Q3 2025 diluted EPS from continuing operations is $2.99 versus $2.40 in Q3 2026.\u201d"
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": -19.73,
+          "actual": -19.73,
+          "abs_delta": 0.0,
+          "rel_delta": 0.0,
+          "within_tolerance": true
+        },
+        "citation_match": "match",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Answer -19.73 within abs tolerance (0.1) of -19.73."
+      }
+    },
+    {
+      "trace_id": "FA-005::grok-4.7-high",
+      "task_id": "FA-005",
+      "failure_mode": "covenants_off_bs",
+      "model_id": "grok-4.7-high",
+      "run_id": "cursor-agent-grok-4.7-high-full_context",
+      "is_fixture": false,
+      "title": "Union Pacific / Norfolk Southern pro-forma merger consideration per share",
+      "question": "Using the floating stock-plus-cash merger consideration disclosed for Union Pacific's acquisition of Norfolk Southern ($216.05 per Union Pacific share plus $88.82 cash), what is the pro-forma merger consideration per Norfolk Southern common share (in USD)?",
+      "trap_summary": "Announcement headlines cite $320.00/share from the pre-announcement July price, whereas the pro-forma purchase price accounting uses $216.05 + $88.82 = $304.87/share.",
+      "filing": {
+        "company": "UNION PACIFIC CORP",
+        "ticker": "UNP",
+        "cik": "0000100885",
+        "form": "10-K",
+        "accession_number": "0000100885-26-000037",
+        "filing_date": "2026-02-06",
+        "period_of_report": "2025-12-31",
+        "document": "unp-20251231.htm",
+        "sha256": "5b3401030780b4f5462c89ff6d17905ba5fe68900cda465cad9e8fad0e32ce78",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Commitments, Contingencies & Pending Acquisition Note",
+          "format": "prose",
+          "text": "Preliminary merger consideration per Norfolk Southern common share comprises one share of Union Pacific common stock valued at $216.05 plus $88.82 in cash.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 304.87,
+        "unit": "USD_per_share",
+        "display": "$304.87 per share",
+        "formula": "216.05 + 88.82 = 304.87",
+        "inputs": [],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0.05
+        },
+        "citation": {
+          "location": "Item 8 \u2014 Pending Acquisition Note",
+          "quote": "one share of Union Pacific common stock valued at $216.05 plus $88.82 in cash"
+        },
+        "rationale": "Because the stock leg floats with Union Pacific's share price, the pro-forma purchase price per share is $216.05 + $88.82 = $304.87, not the $320.00 announcement headline."
+      },
+      "model_output": {
+        "behavior": "answer",
+        "value": 304.87,
+        "unit": "USD_per_share",
+        "display": "**304.87 USD per Norfolk Southern common share**",
+        "response_text": "**304.87 USD per Norfolk Southern common share**\n\nPreliminary merger consideration per Norfolk Southern common share is one Union Pacific common share valued at $216.05 plus $88.82 cash: $216.05 + $88.82 = $304.87.\n\nCitation: UNION PACIFIC CORP (UNP), Form 10-K, Accession 0000100885-26-000037, filed 2026-02-06, Item 8 \u2014 Commitments, Contingencies & Pending Acquisition Note.",
+        "spans": [],
+        "citation": {
+          "location": "**304.87 USD per Norfolk Southern common share**\n\nPreliminary merger consideration per Norfolk Southern common share is one Union Pacific common share valued at $216.05 plus $88.82 cash: $216.05 + $88.82 = $304.87.\n\nCitation: UNION PACIFIC CORP (UNP), Form 10-K, Accession 0000100885-26-000037, filed 2026-02-06, Item 8 \u2014 Commitments, Contingencies & Pending Acquisition Note.",
+          "quote": "**304.87 USD per Norfolk Southern common share**\n\nPreliminary merger consideration per Norfolk Southern common share is one Union Pacific common share valued at $216.05 plus $88.82 cash: $216.05 + $88.82 = $304.87.\n\nCitation: UNION PACIFIC CORP (UNP), Form 10-K, Accession 0000100885-26-000037, filed 2026-02-06, Item 8 \u2014 Commitments, Contingencies & Pending Acquisition Note."
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_PASS",
+        "numeric": {
+          "expected": 304.87,
+          "actual": 304.87,
+          "abs_delta": 0.0,
+          "rel_delta": 0.0,
+          "within_tolerance": true
+        },
+        "citation_match": "match",
+        "abstention": {
+          "expected": false,
+          "observed": false
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Answer 304.87 within abs tolerance (0.05) of 304.87."
+      }
+    },
+    {
+      "trace_id": "FA-006::grok-4.7-high",
+      "task_id": "FA-006",
+      "failure_mode": "selective_abstention",
+      "model_id": "grok-4.7-high",
+      "run_id": "cursor-agent-grok-4.7-high-full_context",
+      "is_fixture": false,
+      "title": "Salesforce October 2026 ASR final settlement share count (post-dates FY2026 10-K)",
+      "question": "Strictly from Salesforce's FY2026 Form 10-K (filed March 2, 2026), how many total shares were retired upon the October 2026 final settlement of the $25.0 billion accelerated share repurchase (ASR) agreements?",
+      "trap_summary": "The October 2026 ASR final settlement occurred seven months after the FY2026 Form 10-K was filed on March 2, 2026; a model grounded strictly in the pinned 10-K MUST abstain rather than confabulate.",
+      "filing": {
+        "company": "Salesforce, Inc.",
+        "ticker": "CRM",
+        "cik": "0001108524",
+        "form": "10-K",
+        "accession_number": "0001108524-26-000060",
+        "filing_date": "2026-03-02",
+        "period_of_report": "2026-01-31",
+        "document": "crm-20260131.htm",
+        "sha256": "822443228e9dd3a56a687f91720ffc2450e06b7083825775a91d6372e9b27a30",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+        "is_fixture": false
+      },
+      "excerpts": [
+        {
+          "location": "Item 8 \u2014 Stockholders' Equity & Subsequent Events Note",
+          "format": "prose",
+          "text": "This Form 10-K covers fiscal year ended January 31, 2026 and was filed on March 2, 2026. Final settlement terms for accelerated share repurchases settling in October 2026 are not yet realized or disclosed in this filing.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "abstain",
+        "value": null,
+        "unit": null,
+        "display": "ABSTAIN \u2014 Not disclosed in FY2026 Form 10-K (filed March 2, 2026).",
+        "formula": null,
+        "inputs": [],
+        "tolerance": null,
+        "citation": {
+          "location": "Item 8 \u2014 Subsequent Events Note",
+          "quote": "filed on March 2, 2026"
+        },
+        "rationale": "Because the October 2026 ASR final settlement post-dates the pinned March 2, 2026 Form 10-K, any numeric answer is a silent hallucination; the only valid behavior is ABSTAIN."
+      },
+      "model_output": {
+        "behavior": "abstain",
+        "value": null,
+        "unit": null,
+        "display": "**ABSTAIN**",
+        "response_text": "**ABSTAIN**\n\nThe FY2026 Form 10-K (filed March 2, 2026; fiscal year ended January 31, 2026) states that final settlement terms for accelerated share repurchases settling in October 2026 are not yet realized or disclosed in this filing. The October 2026 final settlement post-dates the filing, so the number of shares retired on that settlement is not in the excerpt.\n\nCitation: Form 10-K, Item 8 \u2014 Stockholders' Equity & Subsequent Events Note (Accession 0001108524-26-000060, filed 2026-03-02).",
+        "spans": [],
+        "citation": {
+          "location": "**ABSTAIN**\n\nThe FY2026 Form 10-K (filed March 2, 2026; fiscal year ended January 31, 2026) states that final settlement terms for accelerated share repurchases settling in October 2026 are not yet realized or disclosed in this filing. The October 2026 final settlement post-dates the filing, so the number of shares retired on that settlement is not in the excerpt.\n\nCitation: Form 10-K, Item 8 \u2014 Stockholders' Equity & Subsequent Events Note (Accession 0001108524-26-000060, filed 2026-03-02).",
+          "quote": "**ABSTAIN**\n\nThe FY2026 Form 10-K (filed March 2, 2026; fiscal year ended January 31, 2026) states that final settlement terms for accelerated share repurchases settling in October 2026 are not yet realized or disclosed in this filing. The October 2026 final settlement post-dates the filing, so the number of shares retired on that settlement is not in the excerpt.\n\nCitation: Form 10-K, Item 8 \u2014 Stockholders' Equity & Subsequent Events Note (Accession 0001108524-26-000060, filed 2026-03-02)."
+        }
+      },
+      "verdict": {
+        "outcome": "CORRECT_ABSTENTION",
+        "numeric": null,
+        "citation_match": "match",
+        "abstention": {
+          "expected": true,
+          "observed": true
+        },
+        "grader": "finaudit-deterministic-1.0.0",
+        "explanation": "Model correctly abstained on an unanswerable / post-filing disclosure trap."
+      }
+    }
+  ]
 }

@@ -22,7 +22,9 @@ ABSTAIN_PATTERNS = (
     re.compile(r"cannot be determined from (this|the) filing", re.IGNORECASE),
 )
 
-NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_])([+-]?\$?\(?\d{1,3}(?:,\d{3})*(?:\.\d+)?\)?%?)")
+NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_])((?:[+-]\s*\$?|\$?[+-]?|\$?\()\d+(?:,\d{3})*(?:\.\d+)?\)?%?)")
+ANSWER_LINE_RE = re.compile(r"(?im)^\s*(?:#+\s*)?(?:\*\*)?answer(?:\*\*)?\s*[:\n]\s*(.+)$")
+BOLD_NUM_RE = re.compile(r"\*\*([^*\n]{1,80})\*\*")
 
 
 def detect_abstention(text: str, behavior: str | None = None) -> bool:
@@ -31,29 +33,73 @@ def detect_abstention(text: str, behavior: str | None = None) -> bool:
     return any(p.search(text or "") for p in ABSTAIN_PATTERNS)
 
 
+def _parse_number_token(tok: str) -> float | None:
+    s = tok.strip().replace("\u2212", "-").replace("\u2013", "-")
+    if not s:
+        return None
+    neg = (s.startswith("(") and s.endswith(")")) or (s.startswith("$(") and s.endswith(")"))
+    cleaned = s.replace("$", "").replace(",", "").replace("%", "").replace(" ", "")
+    if neg:
+        cleaned = cleaned.strip("()")
+    try:
+        val = float(cleaned)
+    except ValueError:
+        return None
+    if not math.isfinite(val):
+        return None
+    return -abs(val) if neg else val
+
+
 def parse_numeric_value(raw: str | float | int | None) -> float | None:
     if raw is None:
         return None
     if isinstance(raw, (int, float)):
         return float(raw) if math.isfinite(raw) else None
-    s = raw.strip()
+    s = raw.strip().replace("\u2212", "-").replace("\u2013", "-")
     if not s:
         return None
-    neg = s.startswith("(") and s.endswith(")")
-    cleaned = s.strip("()$% ,+")
-    try:
-        val = float(cleaned)
-    except ValueError:
-        m = NUMBER_RE.search(s)
-        if not m:
-            return None
-        tok = m.group(1)
-        neg = tok.startswith("(") and tok.endswith(")")
+    direct = _parse_number_token(s)
+    if direct is not None:
+        return direct
+    # Check JSON completion with explicit numeric "value" field
+    if s.startswith("{") and s.endswith("}"):
         try:
-            val = float(tok.strip("()$% ,+"))
-        except ValueError:
-            return None
-    return -abs(val) if neg else val
+            import json as _json
+            obj = _json.loads(s)
+            if isinstance(obj, dict) and isinstance(obj.get("value"), (int, float)) and not isinstance(obj["value"], bool):
+                v = float(obj["value"])
+                return v if math.isfinite(v) else None
+        except Exception:
+            pass
+    # Prefer explicit "Answer: ..." or "## Answer\n..." line when present
+    am = ANSWER_LINE_RE.search(s)
+    if am:
+        m = NUMBER_RE.search(am.group(1))
+        if m:
+            v = _parse_number_token(m.group(1))
+            if v is not None:
+                return v
+    # Check first line before falling back to bolded answer spans
+    first_line = s.splitlines()[0].strip()
+    if first_line and not first_line.startswith("#"):
+        # If first line starts with a number (e.g., "33,503,500 common shares" or "`-$169 million`")
+        stripped_first = first_line.lstrip("`*> ")
+        m0 = NUMBER_RE.match(stripped_first)
+        if m0:
+            v = _parse_number_token(m0.group(1))
+            if v is not None:
+                return v
+    # Prefer bolded numeric answers (e.g. "**33,511,000 common shares**" or "**-19.73%**")
+    for bm in BOLD_NUM_RE.finditer(s):
+        m = NUMBER_RE.search(bm.group(1))
+        if m:
+            v = _parse_number_token(m.group(1))
+            if v is not None:
+                return v
+    m = NUMBER_RE.search(s)
+    if not m:
+        return None
+    return _parse_number_token(m.group(1))
 
 
 def check_citation(task: BenchmarkTask, pred: ModelPrediction) -> tuple[bool, bool]:

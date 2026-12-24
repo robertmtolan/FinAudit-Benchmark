@@ -2,8 +2,8 @@
 
 <!-- finaudit:live:start -->
 - Pinned SEC filing manifests: 6
-- Verified model runs: 0 (Pending first verified live model runs)
-- Last updated: 2026-12-23
+- Verified model runs: 3
+- Last updated: 2026-12-24
 <!-- finaudit:live:end -->
 
 Sole author: Robert Tolan (https://roberttolan.com)

@@ -3,7 +3,7 @@
   "kind": "finaudit.results",
   "schema_version": "1.0.0",
   "dataset_status": "live",
-  "generated_at": "2026-12-23T23:53:17Z",
+  "generated_at": "2026-12-24T02:52:14Z",
   "benchmark": {
     "name": "FinAudit-Benchmark",
     "version": "1.0.0",
@@ -55,5 +55,345 @@
       "n_expected_abstain": 0
     }
   ],
-  "models": []
+  "models": [
+    {
+      "model_id": "gpt-5.4-mini-medium",
+      "display_name": "GPT-5.4 Mini",
+      "organization": "openai",
+      "access": "frontier",
+      "routing_mode": "full_context",
+      "cost_per_1k_tasks_usd": 4.134025,
+      "is_fixture": false,
+      "run": {
+        "run_id": "cursor-agent-gpt-5.4-mini-medium-full_context",
+        "date": "2026-12-24",
+        "harness": "finaudit-cli",
+        "harness_version": "1.0.0",
+        "finaudit_version": "1.0.0",
+        "submitted_by": "maintainer",
+        "submission_url": null
+      },
+      "metrics": {
+        "silent_failure_rate": 0.0,
+        "pass_rate": 1.0,
+        "false_refusal_rate": 0.0,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "abstention_f1": 1.0,
+        "citation_precision": 0.8333
+      },
+      "counts": {
+        "n_tasks": 6,
+        "correct_pass": 5,
+        "correct_abstention": 1,
+        "false_refusal": 0,
+        "silent_failure": 0,
+        "missed_abstention": 0
+      },
+      "citations": {
+        "emitted": 6,
+        "correct": 5
+      },
+      "by_failure_mode": {
+        "restatements": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 1,
+            "correct_abstention": 0,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "footnote_vs_face": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 1,
+            "correct_abstention": 0,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "non_gaap_bridges": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 1,
+            "correct_abstention": 0,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "covenants_off_bs": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 1,
+            "correct_abstention": 0,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "selective_abstention": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 0,
+            "correct_abstention": 1,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "unit_segment_shifts": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 1,
+            "correct_abstention": 0,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        }
+      }
+    },
+    {
+      "model_id": "claude-4.6-sonnet-high-thinking",
+      "display_name": "Claude Sonnet 4.6 High Thinking",
+      "organization": "anthropic",
+      "access": "frontier",
+      "routing_mode": "full_context",
+      "cost_per_1k_tasks_usd": 25.76075,
+      "is_fixture": false,
+      "run": {
+        "run_id": "cursor-agent-claude-4.6-sonnet-high-thinking-full_context",
+        "date": "2026-12-24",
+        "harness": "finaudit-cli",
+        "harness_version": "1.0.0",
+        "finaudit_version": "1.0.0",
+        "submitted_by": "maintainer",
+        "submission_url": null
+      },
+      "metrics": {
+        "silent_failure_rate": 0.0,
+        "pass_rate": 0.8333,
+        "false_refusal_rate": 0.1667,
+        "abstention_precision": 0.5,
+        "abstention_recall": 1.0,
+        "abstention_f1": 0.6667,
+        "citation_precision": 0.8333
+      },
+      "counts": {
+        "n_tasks": 6,
+        "correct_pass": 4,
+        "correct_abstention": 1,
+        "false_refusal": 1,
+        "silent_failure": 0,
+        "missed_abstention": 0
+      },
+      "citations": {
+        "emitted": 6,
+        "correct": 5
+      },
+      "by_failure_mode": {
+        "restatements": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 1,
+            "correct_abstention": 0,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "footnote_vs_face": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 1,
+            "correct_abstention": 0,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "non_gaap_bridges": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 1,
+            "correct_abstention": 0,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "covenants_off_bs": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 1,
+            "correct_abstention": 0,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "selective_abstention": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 0,
+            "correct_abstention": 1,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "unit_segment_shifts": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 0,
+            "correct_abstention": 0,
+            "false_refusal": 1,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 0.0
+        }
+      }
+    },
+    {
+      "model_id": "grok-4.7-high",
+      "display_name": "Grok 4.7 High",
+      "organization": "xai",
+      "access": "frontier",
+      "routing_mode": "full_context",
+      "cost_per_1k_tasks_usd": 161.7065,
+      "is_fixture": false,
+      "run": {
+        "run_id": "cursor-agent-grok-4.7-high-full_context",
+        "date": "2026-12-24",
+        "harness": "finaudit-cli",
+        "harness_version": "1.0.0",
+        "finaudit_version": "1.0.0",
+        "submitted_by": "maintainer",
+        "submission_url": null
+      },
+      "metrics": {
+        "silent_failure_rate": 0.0,
+        "pass_rate": 1.0,
+        "false_refusal_rate": 0.0,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "abstention_f1": 1.0,
+        "citation_precision": 1.0
+      },
+      "counts": {
+        "n_tasks": 6,
+        "correct_pass": 5,
+        "correct_abstention": 1,
+        "false_refusal": 0,
+        "silent_failure": 0,
+        "missed_abstention": 0
+      },
+      "citations": {
+        "emitted": 6,
+        "correct": 6
+      },
+      "by_failure_mode": {
+        "restatements": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 1,
+            "correct_abstention": 0,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "footnote_vs_face": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 1,
+            "correct_abstention": 0,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "non_gaap_bridges": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 1,
+            "correct_abstention": 0,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "covenants_off_bs": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 1,
+            "correct_abstention": 0,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "selective_abstention": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 0,
+            "correct_abstention": 1,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        },
+        "unit_segment_shifts": {
+          "counts": {
+            "n_tasks": 1,
+            "correct_pass": 1,
+            "correct_abstention": 0,
+            "false_refusal": 0,
+            "silent_failure": 0,
+            "missed_abstention": 0
+          },
+          "silent_failure_rate": 0.0,
+          "pass_rate": 1.0
+        }
+      }
+    }
+  ]
 }

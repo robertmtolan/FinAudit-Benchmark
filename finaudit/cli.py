@@ -12,7 +12,14 @@ import click
 import httpx
 
 from finaudit import __version__
-from finaudit.adapters.inspect_task import score_inspect_completion
+from finaudit.adapters.inspect_task import SYSTEM_PROMPT, format_task_prompt, score_inspect_completion
+from finaudit.cursor_agent import (
+    DEFAULT_MAX_TASKS,
+    CursorAgentRunner,
+    rate_card_for,
+    select_bounded_tasks,
+    summarize_cursor_agent_usage,
+)
 from finaudit.exporter import build_model_result, build_trace, export_site_bundle
 from finaudit.grader import aggregate_grades, grade_prediction
 from finaudit.routing import Route, StageUsage, price_for
@@ -98,15 +105,100 @@ def _complete(client: httpx.Client, api_key: str, model: str, system: str, promp
 
 
 @main.command("run")
-@click.option("--provider", type=click.Choice(["openai", "anthropic", "xai"]), required=True)
-@click.option("--model", required=True, help="Model identifier (e.g. gpt-5, claude-sonnet-4-5, grok-4).")
+@click.option("--provider", type=click.Choice(["openai", "anthropic", "xai", "cursor_agent"]), required=True)
+@click.option("--model", required=True, help="Model identifier (e.g. gpt-5, claude-sonnet-4-5, grok-4, gpt-5.4-mini-medium).")
 @click.option("--routing-mode", type=click.Choice(["full_context", "tiered_routed"]), default="full_context", show_default=True)
 @click.option("--extractor-model", help="Lower-cost evidence selector for tiered_routed (defaults by provider).")
 @click.option("--tasks", "tasks_path", type=click.Path(path_type=Path), default=None)
+@click.option("--task-ids", default=None, help="Optional comma-separated task IDs to run (e.g. FA-001,FA-002).")
+@click.option("--max-tasks", type=int, default=DEFAULT_MAX_TASKS, show_default=True, help="Hard safety cap on tasks executed per run.")
+@click.option("--agent-bin", type=click.Path(path_type=Path), default=None, help="Optional path to cursor-agent CLI / agent.ps1.")
 @click.option("--out-dir", type=click.Path(path_type=Path), default=Path("logs/live_export"), show_default=True)
-def run_cmd(provider: str, model: str, routing_mode: RoutingMode, extractor_model: str | None,
-            tasks_path: Path | None, out_dir: Path) -> None:
-    """Run live model evaluation against pinned SEC EDGAR tasks using API key from environment."""
+def run_cmd(
+    provider: str,
+    model: str,
+    routing_mode: RoutingMode,
+    extractor_model: str | None,
+    tasks_path: Path | None,
+    task_ids: str | None,
+    max_tasks: int,
+    agent_bin: Path | None,
+    out_dir: Path,
+) -> None:
+    """Run live model evaluation against pinned SEC EDGAR tasks."""
+    all_tasks = load_tasks(tasks_path)
+    parsed_ids = [t.strip() for t in task_ids.split(",")] if task_ids is not None else None
+    try:
+        tasks = select_bounded_tasks(all_tasks, max_tasks=max_tasks, task_ids=parsed_ids)
+    except ValueError as exc:
+        raise click.ClickException(str(exc)) from exc
+
+    if provider == "cursor_agent":
+        if routing_mode != "full_context" or extractor_model:
+            raise click.ClickException(
+                "cursor_agent provider executes bounded single-shot full_context runs only."
+            )
+        try:
+            rc = rate_card_for(model)
+            runner = CursorAgentRunner(model=model, agent_bin=agent_bin)
+        except (ValueError, FileNotFoundError) as exc:
+            raise click.ClickException(str(exc)) from exc
+
+        run_id = f"cursor-agent-{model.replace('/', '-')}-{routing_mode}"
+        grades = []
+        traces = []
+        usages = []
+        for task in tasks:
+            try:
+                resp = runner.complete(SYSTEM_PROMPT, format_task_prompt(task))
+            except (ValueError, RuntimeError) as exc:
+                raise click.ClickException(f"{task.task_id}: {exc}") from exc
+            usages.append((task.task_id, resp.usage))
+            scored = score_inspect_completion(task, resp.text, cost_usd=resp.usage.estimated_cost_usd)
+            grades.append(scored["grade"])
+            traces.append(
+                build_trace(
+                    task=task,
+                    pred=scored["prediction"],
+                    grade=scored["grade"],
+                    model_id=model,
+                    run_id=run_id,
+                    is_fixture=False,
+                )
+            )
+
+        usage_report = summarize_cursor_agent_usage(
+            model=model,
+            run_id=run_id,
+            usages=usages,
+            routing_mode=routing_mode,
+        )
+        mr = build_model_result(
+            model_id=model,
+            display_name=rc.display_name,
+            organization=rc.organization,
+            access=rc.access,
+            routing_mode=routing_mode,
+            run_id=run_id,
+            harness="finaudit-cli",
+            harness_version=__version__,
+            submitted_by="maintainer",
+            grades=grades,
+            is_fixture=False,
+            cost_per_1k_override=usage_report["estimated_cost_per_1k_tasks_usd"],
+        )
+        res_p, tr_p = export_site_bundle(
+            tasks=tasks,
+            model_results=[mr],
+            traces=traces,
+            output_dir=out_dir,
+            dataset_status="live",
+        )
+        usage_path = Path(out_dir) / "cursor_agent_usage.json"
+        usage_path.write_text(json.dumps(usage_report, indent=2) + "\n", encoding="utf-8")
+        click.echo(f"Exported live cursor_agent run to {res_p}, {tr_p}, and {usage_path}")
+        return
+
     try:
         route = Route(provider, model, routing_mode, extractor_model)
     except ValueError as exc:
@@ -116,7 +208,6 @@ def run_cmd(provider: str, model: str, routing_mode: RoutingMode, extractor_mode
     if not api_key:
         raise click.ClickException(f"Missing required environment variable: {env_map[provider]}")
 
-    tasks = load_tasks(tasks_path)
     grades = []
     traces = []
     stage_usage = []
