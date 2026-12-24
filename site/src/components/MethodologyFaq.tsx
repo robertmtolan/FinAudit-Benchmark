@@ -18,10 +18,10 @@ export function MethodologyFaq() {
       <div className="faq grid gap-7 lg:grid-cols-[1fr_1.45fr]">
         <div className="space-y-5 lg:border-r lg:border-rule lg:pr-7">
           <div className="space-y-3">
-            <h3>Why I built FinAudit</h3>
-            <p>This evaluation framework tracks how quickly agents are catching up to seasoned sector specialists. Sooner or later they will surpass them. Where humans sit in the investing stack after that is an open question, though 95% of the traditional analyst role is clearly on its way out.</p>
+            <h3>Why I built FinAudit-Benchmark</h3>
+            <p>This evaluation framework tracks how quickly agents are catching up to seasoned sector specialists. Sooner or later they will surpass them.</p>
             <p>Reading filings properly is not a textbook exercise. It is where real credit and equity work breaks, when a model trusts a superseded table, misses a debt basket in the footnotes, or states a wrong number with complete confidence. Learning to read those nuances is part of how machines become market wizards. Though agents can be trained on GAAP and IFRS methodology, they usually don't have the context on statement interpretation one picks up in a sell-side or buy-side seat.</p>
-            <p>My background covers both top-down and bottom-up investing, alongside a number of confidential evaluation projects across investing and journalism. The motivation behind FinAudit is that the gap between a model that sounds fluent on an earnings call and one you can actually trust with capital is still wide, and few are measuring it in public in a systematic way.</p>
+            <p>My background covers both top-down and bottom-up investing. The motivation behind FinAudit-Benchmark is that the gap between a model that sounds fluent on an earnings call and one you can actually trust with capital is still wide, and few are measuring it in public in a systematic way.</p>
           </div>
           <div>
             <h3>What is Silent Failure Rate?</h3>
@@ -37,18 +37,14 @@ export function MethodologyFaq() {
           </div>
           <div>
             <h3>How do I verify and submit a run?</h3>
-            <p>Run <code>finaudit verify</code> to check the task records. Match each original primary filing’s
-              SHA-256 and byte count to its manifest. <a href="#reproduce">Run the harness</a> and submit
+            <p>Run <code>finaudit verify</code> to check the task records. Download the complete submission text file of each pinned filing from the EDGAR Archives and compare its SHA-256 with the task record. <a href="#reproduce">Run the harness</a> and submit
               <code> results.json</code>, <code>traces.json</code> and <code>run_command.txt</code> in a
               {' '}<a href={`${SITE.links.repo}/tree/main/submissions`}>submission pull request</a>.</p>
           </div>
         </div>
         <div className="min-w-0">
           <h3>How does FinAudit-Benchmark compare?</h3>
-          <p>FinAudit is year-agnostic and multi-jurisdiction: it asks whether a number was supportable on the
-            filing date across any fiscal year and primary registry (SEC EDGAR, EU/EEA ESEF, UK FCA NSM &amp;
-            Companies House, Japan EDINET, Korea DART, HKEXnews, and Canada SEDAR+). Every document is pinned by
-            canonical registry identifier and SHA-256. A deterministic grader checks numeric tolerance or required
+          <p>FinAudit-Benchmark asks whether a number was supportable on the filing date. Every task pins a filing on SEC EDGAR by accession number and by the SHA-256 of its complete submission text file. A deterministic grader checks numeric tolerance or required
             abstention and scores citation matches separately.</p>
           <div className="overflow-x-auto">
             <table className="reference-table min-w-[32rem]">

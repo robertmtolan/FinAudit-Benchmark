@@ -56,11 +56,10 @@
             "url": "https://finaudit.roberttolan.com/",
             "description": "Financial audit questions and reference answers grounded in SHA-256-pinned SEC EDGAR filings. Tasks test numerical accuracy and selective abstention across six accounting failure modes.",
             "creator": { "@id": "https://roberttolan.com/#person" },
-            "version": "1.0.0",
-            "spatialCoverage": "Global (US, EU/EEA, GB, JP, KR, HK, CA)",
+            "version": "0.9.0",
+            "spatialCoverage": "United States",
             "keywords": ["restatements", "footnote_vs_face", "non_gaap_bridges", "covenants_off_bs", "selective_abstention", "unit_segment_shifts"],
             "measurementTechnique": "Deterministic numeric tolerance and abstention checks, with separate citation scoring",
-            "subjectOf": { "@id": "https://finaudit.roberttolan.com/#methodology" },
             "license": "https://opensource.org/licenses/MIT",
             "isAccessibleForFree": true,
             "variableMeasured": ["Silent failure rate", "Pass rate", "Abstention F1", "Citation precision", "Cost per thousand tasks"],
@@ -84,17 +83,6 @@
                 "contentUrl": "https://finaudit.roberttolan.com/data/traces.json"
               }
             ]
-          },
-          {
-            "@type": "ScholarlyArticle",
-            "@id": "https://finaudit.roberttolan.com/#methodology",
-            "url": "https://finaudit.roberttolan.com/#methodology",
-            "headline": "FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned SEC EDGAR Filings",
-            "author": { "@id": "https://roberttolan.com/#person" },
-            "about": { "@id": "https://finaudit.roberttolan.com/#dataset" },
-            "inLanguage": "en",
-            "abstract": "This methodology separates unsupported financial answers from false refusals and compares the cost of full-context and tiered inference on the same filing evidence.",
-            "citation": ["https://aclanthology.org/2021.emnlp-main.300/", "https://arxiv.org/abs/2311.11944", "https://arxiv.org/abs/2402.12659", "https://www.vals.ai/benchmarks/finance_agent"]
           },
           {
             "@type": "SoftwareSourceCode",

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "finaudit-benchmark"
-version = "1.0.0"
+version = "0.9.0"
 description = "FinAudit-Benchmark: Year-agnostic, global multi-jurisdiction, SHA-256-pinned primary-filing benchmark measuring Silent Failure Rate, selective abstention, and $/1k-task routing efficiency for financial AI."
 readme = "README.md"
 license = {text = "MIT"}

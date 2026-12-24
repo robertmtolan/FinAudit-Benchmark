@@ -17,6 +17,9 @@ const dataDir = process.argv[2]
 
 const resultsPath = path.join(dataDir, "results.json");
 const tracesPath = path.join(dataDir, "traces.json");
+const withdrawalPath = path.join(dataDir, "withdrawal.json");
+let hasWithdrawal = false;
+if (fs.existsSync(withdrawalPath)) { try { hasWithdrawal = JSON.parse(fs.readFileSync(withdrawalPath, "utf-8")).kind === "finaudit.withdrawal"; } catch {} }
 
 const FORBIDDEN_PATTERNS = [
   /\bfictional\b/i,
@@ -49,7 +52,7 @@ for (const [label, filePath] of [
   }
 
   if (label === "results.json") {
-    if (!Array.isArray(doc.models) || doc.models.length === 0) {
+    if (!Array.isArray(doc.models) || (doc.models.length === 0 && !hasWithdrawal)) {
       errors.push("results.json: models array must be non-empty for live deploy");
     } else {
       for (const m of doc.models) {
@@ -61,7 +64,7 @@ for (const [label, filePath] of [
   }
 
   if (label === "traces.json") {
-    if (!Array.isArray(doc.traces) || doc.traces.length === 0) {
+    if (!Array.isArray(doc.traces) || (doc.traces.length === 0 && !hasWithdrawal)) {
       errors.push("traces.json: traces array must be non-empty for live deploy");
     } else {
       for (const t of doc.traces) {

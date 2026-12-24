@@ -66,7 +66,7 @@ it('classifies AI assistants, academic, institutional, social and direct referre
     ai_referrer: 'none',
     referrer_category: 'academic_arxiv',
   });
-  expect(classifyReferrerDetailed('https://www.nbim.no/en/')).toMatchObject({
+  expect(classifyReferrerDetailed('https://www.imf.org/en/')).toMatchObject({
     ai_referrer: 'none',
     referrer_category: 'institutional',
   });
@@ -89,7 +89,7 @@ it('initializes GA4 with cross-domain linker and emits benchmark custom events',
   vi.stubGlobal('window', mockWin);
   vi.stubGlobal('document', mockDoc);
   vi.stubGlobal('location', new URL('https://finaudit.roberttolan.com/'));
-  vi.stubGlobal('navigator', { doNotTrack: '0', language: 'nb-NO', languages: ['nb-NO', 'en-US'] });
+  vi.stubGlobal('navigator', { doNotTrack: '0', language: 'en-US', languages: ['en-US'] });
 
   initAnalytics();
 

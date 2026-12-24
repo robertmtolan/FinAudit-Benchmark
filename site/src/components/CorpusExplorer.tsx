@@ -69,14 +69,13 @@ export function CorpusExplorer({ corpus }: { corpus: CorpusFile }) {
       </div>
 
       <p className="deck mb-4 max-w-4xl">
-        Every task is anchored to an immutable primary regulatory filing verified by SHA-256 digest and byte length.
-        The initial {summary.n_pilot_evaluated}-task US pilot has live measured runs above. The {summary.n_global_expansion}-task global expansion below is pinned and ready for the next evaluation wave.
+        The entries below are candidate tasks. An entry becomes a task when its question, key and excerpts are published and it passes the pin gate.
       </p>
 
       <div className="corpus-strip" role="region" aria-label="Corpus summary">
         <div>
           <strong className="tnum">{summary.n_manifests}</strong>
-          <span>SHA-256-Pinned Filings</span>
+          <span>Candidate Filings</span>
         </div>
         <div>
           <strong className="tnum">{summary.jurisdictions.length}</strong>

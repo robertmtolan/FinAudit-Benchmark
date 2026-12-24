@@ -23,7 +23,6 @@ export interface Ga4Dimensions {
   visitor_tz_region: string;
   visitor_lang: string;
   visitor_langs: string;
-  norway_signal: boolean;
   ai_referrer: string;
   referrer_category: string;
   referrer_domain: string;
@@ -94,7 +93,6 @@ export function classifyReferrerDetailed(ref: string): {
       host.includes('ft.com') ||
       host.includes('economist.com') ||
       host.includes('wsj.com') ||
-      host.includes('nbim.no') ||
       host.includes('imf.org') ||
       host.includes('bis.org') ||
       host.includes('sec.gov') ||
@@ -146,8 +144,6 @@ export function getGa4Dimensions(): Ga4Dimensions {
         : [];
   const normalizedLangs = rawLangList.map((l) => String(l || '').trim().toLowerCase()).filter(Boolean);
   const visitorLangs = normalizedLangs.slice(0, 4).join(',') || visitorLang;
-  const hasNorwegianLang = normalizedLangs.some((tag) => /^(nb|nn|no)($|-)/.test(tag));
-  const norwaySignal = visitorTz === 'Europe/Oslo' || hasNorwegianLang;
 
   const { ai_referrer, referrer_category, referrer_domain } = classifyReferrerDetailed(
     typeof document !== 'undefined' ? document.referrer : ''
@@ -159,7 +155,6 @@ export function getGa4Dimensions(): Ga4Dimensions {
     visitor_tz_region: visitorTzRegion,
     visitor_lang: visitorLang,
     visitor_langs: visitorLangs,
-    norway_signal: norwaySignal,
     ai_referrer,
     referrer_category,
     referrer_domain,
@@ -613,7 +608,6 @@ function initGa4(): void {
     });
 
     window.gtag('set', 'user_properties', {
-      user_norway_signal: dims.norway_signal ? 'true' : 'false',
       user_ai_referrer: dims.ai_referrer,
       user_referrer_category: dims.referrer_category,
     });

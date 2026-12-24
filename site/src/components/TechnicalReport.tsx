@@ -1,7 +1,3 @@
-import { BIBTEX, SITE } from '../config';
-import { trackDatasetOrSpecDownload } from '../lib/analytics';
-import { CopyButton, ExternalIcon } from './ui';
-
 const SECTIONS = [
   {
     num: '01',
@@ -13,19 +9,19 @@ const SECTIONS = [
     num: '02',
     title: 'Six-Category Forensic Taxonomy',
     summary:
-      'Tasks span six recurring institutional accounting traps across US GAAP, IFRS, J-GAAP, and K-IFRS: Restatements and Recasts (FedEx, Philips, Sanofi, Meta), Footnote vs. Face Statement (Boeing, Toyota, Hyundai, RELX), Non-GAAP Bridges (SAP, Shell, RBC), Covenants and Off-Balance-Sheet (SK hynix, Unilever, Microsoft), Selective Abstention (Nintendo, Novo Nordisk, Exxon Mobil), and Unit and Segment Shifts (Shin-Etsu, Samsung, Amazon).',
+      'Tasks span six recurring institutional accounting traps: Restatements and Recasts, Footnote vs. Face Statement, Non-GAAP Bridges, Covenants and Off-Balance-Sheet, Selective Abstention, and Unit and Segment Shifts.',
   },
   {
     num: '03',
-    title: 'Cryptographic Provenance and Multi-Jurisdiction Pinning',
+    title: 'Cryptographic Provenance and Submission Pinning',
     summary:
-      'Every task pins an immutable primary regulatory filing by 64-character SHA-256 digest and byte length. The harness supports 8 official registries (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea Open DART, HKEXnews, Canada SEDAR+) with year-agnostic fiscal_year and reporting_currency metadata and a zero-fixture deploy guard.',
+      'Every task pins a filing on SEC EDGAR by accession number and by the SHA-256 of its complete submission text file.',
   },
   {
     num: '04',
-    title: 'Deterministic Grading, Abstention F1, and Bootstrap 95% CIs',
+    title: 'Deterministic Grading, Abstention F1, and Wilson 95% Intervals',
     summary:
-      'Grading uses deterministic numeric tolerance checks, explicit abstention verification, and exact citation matching rather than an opaque LLM judge. Models rank deterministically by Silent Failure Rate ascending, Pass Rate descending, Citation Precision descending, and Cost per 1k tasks ascending. The schema supports 10,000-resample bootstrap 95% confidence intervals.',
+      'Grading uses deterministic numeric tolerance checks, explicit abstention verification, and exact citation matching rather than an opaque LLM judge. Every rate is published with its 95% Wilson interval and, for the silent failure rate, an exact upper bound. Under 30 tasks the table does not rank.',
   },
   {
     num: '05',
@@ -35,15 +31,15 @@ const SECTIONS = [
   },
   {
     num: '06',
-    title: 'Anti-Contamination Protocol',
+    title: 'Public Tasks and Planned Sealed Set',
     summary:
-      'The benchmark pairs an MIT-licensed 100-task public verified split (51 SHA-256-pinned primary filings across 9 jurisdictions for open inspection and local reproduction via Inspect AI, LM Eval, and FinAudit CLI) with a sealed 24-task private held-out split across 24 disjoint filings (15 jurisdictions and 9 currencies combined across US GAAP, IFRS, J-GAAP, and K-IFRS).',
+      'The public tasks are published in full: question, key, excerpts and pins. A sealed held-out set is planned for version 1.0; its commitment will be published before any result on the set.',
   },
   {
     num: '07',
-    title: 'Initial 3-Model Pilot and Roadmap to v1.0',
+    title: 'Pilot Withdrawal and Roadmap to v1.0',
     summary:
-      'On the initial 6-task US excerpt pilot, GPT-5.4 Mini ($4.13/1k), Gemini 3 Flash ($6.02/1k), and Claude 4.6 Sonnet ($11.49/1k) all posted 0.0% Silent Failure Rate. That saturation confirms short US snippets are too easy. The corpus is now scaled to 100 live public long-context tasks (plus 24 sealed held-out tasks across 15 jurisdictions and 4 accounting standards), ready for full frontier, open-weight, and tiered-routed sweeps.',
+      'Three pilot runs were withdrawn on 24 December 2026: their six tasks did not match the pinned filings. 0 tasks are published with a question, a key and excerpts that pass both checks. 93 further entries are listed as candidates. Version 1.0 will hold 100 public tasks and a sealed set of 24.',
   },
 ] as const;
 
@@ -51,38 +47,19 @@ export function TechnicalReport() {
   return (
     <section className="shell" id="paper" aria-label="Technical Report">
       <div className="section-bar">
-        <h2>Technical report</h2>
-        <div className="tools">
-          <a
-            className="action"
-            href={SITE.links.paper}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackDatasetOrSpecDownload('TECHNICAL_REPORT.md')}
-          >
-            Read full paper on GitHub <ExternalIcon />
-          </a>
-        </div>
+        <h2>Technical summary</h2>
       </div>
 
       <div className="paper-lead">
         <div>
-          <p className="kicker mb-2">Working Paper · 2026 · {SITE.author}</p>
           <h3 className="font-serif text-2xl font-semibold leading-snug">
-            FinAudit-Benchmark: Measuring Silent Failure, Selective Abstention, and Routing Efficiency on Pinned Global Corporate Filings
+            FinAudit-Benchmark: Measuring Silent Failure, Selective Abstention, and Routing Efficiency on Pinned Corporate Filings
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft">
             Language models are entering equity research, credit underwriting, and audit review. In those workflows, a refusal is cheap and a confident wrong number is expensive.
-            This working paper specifies the six-category forensic taxonomy, SHA-256 primary-filing provenance across eight national registries, deterministic grading and bootstrap confidence intervals, tiered-routing cost accounting, and the two-split anti-contamination protocol.
+            This summary outlines the six-category forensic taxonomy, SHA-256 submission pinning on SEC EDGAR, deterministic grading with Wilson 95% intervals, tiered-routing cost accounting, and the roadmap to version 1.0.
           </p>
         </div>
-        <aside className="paper-cite">
-          <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="kicker">Cite this working paper</span>
-            <CopyButton label="Copy BibTeX" text={BIBTEX} />
-          </div>
-          <pre className="paper-bibtex">{BIBTEX}</pre>
-        </aside>
       </div>
 
       <div className="paper-sections">

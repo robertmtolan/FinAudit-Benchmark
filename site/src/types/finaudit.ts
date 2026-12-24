@@ -2,7 +2,7 @@
 // Do not edit by hand: change the schema and run `npm run gen:types`.
 
 /**
- * Canonical output format of `finaudit-run`. A data file is either a leaderboard results file (kind = finaudit.results) or an audit-trace file (kind = finaudit.traces).
+ * Canonical output format of `finaudit run`. A data file is either a leaderboard results file (kind = finaudit.results) or an audit-trace file (kind = finaudit.traces).
  */
 export type FinAuditDataFile = ResultsFile | TracesFile;
 /**

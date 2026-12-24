@@ -1,0 +1,69 @@
+{
+  "kind": "finaudit.withdrawal",
+  "withdrawn_at": "2026-12-24T07:05:51Z",
+  "reason": "The six pilot tasks do not pass the pin gate against the filings as filed on EDGAR: no pinned SHA-256 reproduces, no excerpt is the filing's own text, and tasks FA-004, FA-005 and FA-006 rest on figures or events that the pinned filing does not contain.",
+  "published": {
+    "results_generated_at": "2026-12-24T02:52:14Z",
+    "results_sha256": "000ad0ca0437ae21ab46994013e072a1c0f8f56b00fa11d9edee7743b4a1d64d",
+    "traces_generated_at": "2026-12-24T02:52:14Z",
+    "traces_sha256": "5d4ea1c25e71c438286c3bb83f4da5a03abfdef47346e5b3f5e4df27a608d3b5",
+    "benchmark_version": "1.0.0"
+  },
+  "runs": [
+    {
+      "run_id": "cursor-agent-gpt-5.4-mini-medium-full_context",
+      "model_id": "gpt-5.4-mini-medium",
+      "display_name": "GPT-5.4 Mini",
+      "date": "2026-12-24",
+      "counts": {
+        "n_tasks": 6,
+        "correct_pass": 5,
+        "correct_abstention": 1,
+        "false_refusal": 0,
+        "silent_failure": 0,
+        "missed_abstention": 0
+      },
+      "traces": 6
+    },
+    {
+      "run_id": "cursor-agent-claude-4.6-sonnet-high-thinking-full_context",
+      "model_id": "claude-4.6-sonnet-high-thinking",
+      "display_name": "Claude Sonnet 4.6 High Thinking",
+      "date": "2026-12-24",
+      "counts": {
+        "n_tasks": 6,
+        "correct_pass": 4,
+        "correct_abstention": 1,
+        "false_refusal": 1,
+        "silent_failure": 0,
+        "missed_abstention": 0
+      },
+      "traces": 6
+    },
+    {
+      "run_id": "cursor-agent-grok-4.7-high-full_context",
+      "model_id": "grok-4.7-high",
+      "display_name": "Grok 4.7 High",
+      "date": "2026-12-24",
+      "counts": {
+        "n_tasks": 6,
+        "correct_pass": 5,
+        "correct_abstention": 1,
+        "false_refusal": 0,
+        "silent_failure": 0,
+        "missed_abstention": 0
+      },
+      "traces": 6
+    }
+  ],
+  "tasks": [
+    "FA-001",
+    "FA-002",
+    "FA-003",
+    "FA-004",
+    "FA-005",
+    "FA-006"
+  ],
+  "runs_remaining": 0,
+  "traces_remaining": 0
+}

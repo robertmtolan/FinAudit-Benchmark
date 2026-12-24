@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://finaudit.roberttolan.com/data/schema.json",
   "title": "FinAuditDataFile",
-  "description": "Canonical output format of `finaudit-run`. A data file is either a leaderboard results file (kind = finaudit.results) or an audit-trace file (kind = finaudit.traces).",
+  "description": "Canonical output format of `finaudit run`. A data file is either a leaderboard results file (kind = finaudit.results) or an audit-trace file (kind = finaudit.traces).",
   "oneOf": [
     {
       "$ref": "#/$defs/ResultsFile"

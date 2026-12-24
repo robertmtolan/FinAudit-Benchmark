@@ -26,7 +26,7 @@ export const COMMANDS = [
     label: 'LM Eval',
     command: 'lm_eval --tasks finaudit --model hf \\\n  --model_args pretrained=<org>/<model> \\\n  --output_path results/ --log_samples',
   },
-  { label: 'FinAudit CLI', command: 'finaudit verify\nfinaudit run --provider openai --model gpt-5 --routing-mode tiered_routed --extractor-model gpt-4.1-mini --out-dir logs/audit' },
+  { label: 'FinAudit-Benchmark CLI', command: 'finaudit verify\nfinaudit run --provider openai --model gpt-5 --routing-mode tiered_routed --extractor-model gpt-4.1-mini --out-dir logs/audit' },
 ] as const;
 
 export const BIBTEX = `@software{tolan2026finaudit,

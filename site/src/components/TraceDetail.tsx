@@ -36,7 +36,7 @@ function Exhibit({ trace }: { trace: Trace }) {
       </div>
       <p className="tnum text-xs break-all text-ink-muted">SHA-256 · {filing.sha256}</p>
       <div className="mt-4 flex flex-wrap justify-between gap-3 border-t border-line pt-3">
-        <strong>Verbatim excerpts</strong>
+        <strong>Excerpts</strong>
         <RoleLegend roles={EXCERPT_ROLES} show={['trap', 'evidence']} />
       </div>
       {trace.excerpts.map((excerpt, index) => {

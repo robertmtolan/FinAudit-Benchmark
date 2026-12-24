@@ -1,9 +1,9 @@
 # FinAudit-Benchmark: methodology and data dictionary
 
 <!-- finaudit:live:start -->
-- Pinned primary filing manifests: 51 (CA, DE, DK, FR, GB, JP, KR, NL, US; FY2022–FY2026)
+- Pinned primary filing manifests: 50 (CA, DE, DK, FR, GB, JP, KR, NL, US; FY2022–FY2026)
 - Supported global registries: 8 (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, HKEXnews, Canada SEDAR+)
-- Verified model runs: 3
+- Verified model runs: 0 (Pending first verified live model runs)
 - Last updated: 2026-12-24
 <!-- finaudit:live:end -->
 
@@ -21,7 +21,7 @@ Traces: https://finaudit.roberttolan.com/data/traces.json
 
 FinAudit-Benchmark evaluates whether financial AI gives a supportable number or abstains on the evidence available at filing time. It is not a test of how well an agent searches the open web. The pilot has six tasks, one per failure mode. That small set cannot establish broad model superiority.
 
-FinAudit-Benchmark is year-agnostic and global across 8 primary regulatory registries (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, Hong Kong HKEXnews, and Canada SEDAR+) and 6 accounting standards (US_GAAP, IFRS, J_GAAP, K_IFRS, HKFRS, UK_FRS). The filing date, period of report, and integer fiscal year are distinct fields derived dynamically from each filing rather than locked to any calendar year. Each manifest records the jurisdiction, registry, accounting standard, reporting currency, canonical filing identifier (such as SEC accession, EDINET docID, DART rcept_no, or ESEF ID), form, filing date, period of report, primary document, source URL, byte length and SHA-256 digest. Check the original document bytes before HTML parsing or text normalization. A changed byte sequence is not interchangeable with the pinned version. The digest identifies the document; it does not prove the reference answer is correct.
+FinAudit-Benchmark currently pins US corporate filings on SEC EDGAR under US GAAP by accession number and the SHA-256 of the complete submission text file. The schema supports additional regulatory registries and accounting standards as a design target. The filing date, period of report, and integer fiscal year are distinct fields derived dynamically from each filing rather than locked to any calendar year. Each manifest records the jurisdiction, registry, accounting standard, reporting currency, canonical filing identifier (such as SEC accession, EDINET docID, DART rcept_no, or ESEF ID), form, filing date, period of report, primary document, source URL, byte length and SHA-256 digest. Check the original document bytes before HTML parsing or text normalization. A changed byte sequence is not interchangeable with the pinned version. The digest identifies the document; it does not prove the reference answer is correct.
 
 The pipeline caches mutable SEC submissions and historical indexes separately from immutable pins. An exact accession hit rechecks the local primary document and any pinned company facts against the manifest. The benchmark prompt contains the company, filing identifiers, digest, excerpts and question. Expected behavior, reference value, formula, tolerance and rationale are grading inputs, not prompt hints.
 
@@ -84,7 +84,7 @@ Tiered routing costs less only if avoided audit cost exceeds the entire extracti
 | FinBen | Original suite of 36 datasets across 24 tasks, including extraction, QA, risk and forecasting | Task-specific metrics across different financial capabilities |
 | Vals AI Finance Agent | Analyst research using EDGAR search, web search, document parsing and retrieval | Final-answer accuracy, latency, tool use and cost per test |
 
-The task sets, information available to the model and grading rules differ. Accuracy from another benchmark cannot be converted to FinAudit SFR by subtraction.
+The task sets, information available to the model and grading rules differ. Accuracy from another benchmark cannot be converted to FinAudit-Benchmark SFR by subtraction.
 
 Primary references:
 - FinanceBench: https://arxiv.org/abs/2311.11944

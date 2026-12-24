@@ -20,7 +20,7 @@ def test_taxonomy_and_comparison_are_available_without_javascript():
     nodes = {node["@type"]: node for node in graph}
     assert nodes["Dataset"]["keywords"] == modes
     assert nodes["Person"]["name"] == "Robert Tolan"
-    for kind, field in [("Dataset", "creator"), ("SoftwareSourceCode", "author"), ("ScholarlyArticle", "author")]:
+    for kind, field in [("Dataset", "creator"), ("SoftwareSourceCode", "author")]:
         assert nodes[kind][field]["@id"] == nodes["Person"]["@id"]
     summary = html.partition("<noscript>")[2].partition("</noscript>")[0]
     assert summary.count("<table ") == 2
