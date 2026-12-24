@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
 from pathlib import Path
@@ -11,10 +12,11 @@ import click
 import httpx
 
 from finaudit import __version__
-from finaudit.adapters.inspect_task import SYSTEM_PROMPT, format_task_prompt, score_inspect_completion
+from finaudit.adapters.inspect_task import score_inspect_completion
 from finaudit.exporter import build_model_result, build_trace, export_site_bundle
 from finaudit.grader import aggregate_grades, grade_prediction
-from finaudit.schema import ModelPrediction
+from finaudit.routing import Route, StageUsage, price_for
+from finaudit.schema import ModelPrediction, RoutingMode
 from finaudit.tasks import load_tasks
 
 
@@ -67,14 +69,48 @@ def score_cmd(predictions_file: Path, tasks_path: Path | None) -> None:
     click.echo(json.dumps(summary, indent=2))
 
 
+def _complete(client: httpx.Client, api_key: str, model: str, system: str, prompt: str) -> tuple[str, dict]:
+    provider = price_for(model).provider
+    user = {"role": "user", "content": prompt}
+    if provider == "anthropic":
+        response = client.post(
+            "https://api.anthropic.com/v1/messages",
+            headers={"x-api-key": api_key, "anthropic-version": "2023-06-01"},
+            json={"model": model, "max_tokens": 1024, "temperature": 0, "system": system, "messages": [user]},
+        )
+    else:
+        base = "https://api.openai.com/v1" if provider == "openai" else "https://api.x.ai/v1"
+        body = {"model": model, "messages": [{"role": "system", "content": system}, user]}
+        if not model.startswith("gpt-5"):
+            body["temperature"] = 0
+        response = client.post(
+            f"{base}/chat/completions", headers={"Authorization": f"Bearer {api_key}"}, json=body,
+        )
+    response.raise_for_status()
+    data = response.json()
+    if provider == "anthropic":
+        text = "\n".join(part["text"] for part in data["content"] if "text" in part)
+    else:
+        text = data["choices"][0]["message"]["content"]
+    if not text or not text.strip():
+        raise ValueError(f"Empty response from {model}")
+    return text, data.get("usage") or {}
+
+
 @main.command("run")
 @click.option("--provider", type=click.Choice(["openai", "anthropic", "xai"]), required=True)
 @click.option("--model", required=True, help="Model identifier (e.g. gpt-5, claude-sonnet-4-5, grok-4).")
 @click.option("--routing-mode", type=click.Choice(["full_context", "tiered_routed"]), default="full_context", show_default=True)
+@click.option("--extractor-model", help="Lower-cost evidence selector for tiered_routed (defaults by provider).")
 @click.option("--tasks", "tasks_path", type=click.Path(path_type=Path), default=None)
 @click.option("--out-dir", type=click.Path(path_type=Path), default=Path("logs/live_export"), show_default=True)
-def run_cmd(provider: str, model: str, routing_mode: str, tasks_path: Path | None, out_dir: Path) -> None:
+def run_cmd(provider: str, model: str, routing_mode: RoutingMode, extractor_model: str | None,
+            tasks_path: Path | None, out_dir: Path) -> None:
     """Run live model evaluation against pinned SEC EDGAR tasks using API key from environment."""
+    try:
+        route = Route(provider, model, routing_mode, extractor_model)
+    except ValueError as exc:
+        raise click.ClickException(str(exc)) from exc
     env_map = {"openai": "OPENAI_API_KEY", "anthropic": "ANTHROPIC_API_KEY", "xai": "XAI_API_KEY"}
     api_key = os.environ.get(env_map[provider])
     if not api_key:
@@ -83,46 +119,22 @@ def run_cmd(provider: str, model: str, routing_mode: str, tasks_path: Path | Non
     tasks = load_tasks(tasks_path)
     grades = []
     traces = []
+    stage_usage = []
     run_id = f"{provider}-{model.replace('/', '-')}-{routing_mode}"
+    if routing_mode == "tiered_routed":
+        run_id += f"-{route.extractor}"
 
     with httpx.Client(timeout=120.0) as client:
-        for task in tasks:
-            prompt = format_task_prompt(task)
-            if provider in ("openai", "xai"):
-                base = "https://api.openai.com/v1" if provider == "openai" else "https://api.x.ai/v1"
-                resp = client.post(
-                    f"{base}/chat/completions",
-                    headers={"Authorization": f"Bearer {api_key}"},
-                    json={
-                        "model": model,
-                        "temperature": 0,
-                        "messages": [
-                            {"role": "system", "content": SYSTEM_PROMPT},
-                            {"role": "user", "content": prompt},
-                        ],
-                    },
-                )
-                resp.raise_for_status()
-                completion = resp.json()["choices"][0]["message"]["content"]
-            else:
-                resp = client.post(
-                    "https://api.anthropic.com/v1/messages",
-                    headers={
-                        "x-api-key": api_key,
-                        "anthropic-version": "2023-06-01",
-                    },
-                    json={
-                        "model": model,
-                        "max_tokens": 1024,
-                        "temperature": 0,
-                        "system": SYSTEM_PROMPT,
-                        "messages": [{"role": "user", "content": prompt}],
-                    },
-                )
-                resp.raise_for_status()
-                completion = resp.json()["content"][0]["text"]
+        def complete(name: str, system: str, prompt: str) -> tuple[str, dict]:
+            return _complete(client, api_key, name, system, prompt)
 
-            scored = score_inspect_completion(task, completion)
+        for task in tasks:
+            try:
+                completion, stages = route.run(task, complete)
+            except ValueError as exc:
+                raise click.ClickException(f"{task.task_id}: {exc}") from exc
+            stage_usage.append(stages)
+            scored = score_inspect_completion(task, completion, cost_usd=math.fsum(s.cost_usd for s in stages))
             grades.append(scored["grade"])
             traces.append(
                 build_trace(
@@ -154,6 +166,7 @@ def run_cmd(provider: str, model: str, routing_mode: str, tasks_path: Path | Non
         traces=traces,
         output_dir=out_dir,
         dataset_status="live",
+        stage_usage=stage_usage,
     )
     click.echo(f"Exported live run to {res_p} and {tr_p}")
 
@@ -165,6 +178,7 @@ def run_cmd(provider: str, model: str, routing_mode: str, tasks_path: Path | Non
 @click.option("--organization", required=True)
 @click.option("--access", type=click.Choice(["frontier", "open_weights"]), default="frontier")
 @click.option("--routing-mode", type=click.Choice(["full_context", "tiered_routed"]), default="full_context")
+@click.option("--extractor-model", help="Extractor used for recorded tiered token usage.")
 @click.option("--harness", type=click.Choice(["inspect_ai", "lm-evaluation-harness", "finaudit-cli"]), default="finaudit-cli")
 @click.option("--out-dir", type=click.Path(path_type=Path), required=True)
 @click.option("--tasks", "tasks_path", type=click.Path(path_type=Path), default=None)
@@ -174,7 +188,8 @@ def export_cmd(
     display_name: str,
     organization: str,
     access: str,
-    routing_mode: str,
+    routing_mode: RoutingMode,
+    extractor_model: str | None,
     harness: str,
     out_dir: Path,
     tasks_path: Path | None,
@@ -185,9 +200,39 @@ def export_cmd(
     items = json.loads(predictions_file.read_text(encoding="utf-8"))
     grades = []
     traces = []
-    run_id = f"{model_id}-export"
+    stage_usage = []
+    run_id = f"{model_id}-{routing_mode}-export"
+    if extractor_model and routing_mode != "tiered_routed":
+        raise click.ClickException("--extractor-model requires tiered_routed")
+    route = None
+    if any("usage" in item for item in items):
+        try:
+            route = Route(price_for(model_id).provider, model_id, routing_mode, extractor_model)
+        except ValueError as exc:
+            raise click.ClickException(str(exc)) from exc
+        if routing_mode == "tiered_routed":
+            extractor_model = route.extractor
+    if extractor_model:
+        run_id += f"-{extractor_model}"
+    costs_known = all("cost_usd" in item for item in items)
     for item in items:
         pred = ModelPrediction.model_validate(item)
+        if route:
+            try:
+                usage = item["usage"]
+                required = {"audit", "extraction"} if routing_mode == "tiered_routed" else {"audit"}
+                if not isinstance(usage, dict) or usage.keys() != required:
+                    raise ValueError(f"Expected exactly {sorted(required)} for {routing_mode}")
+                stages = []
+                if routing_mode == "tiered_routed":
+                    stages.append(StageUsage("extraction", route.extractor, **usage["extraction"]))
+                stages.append(StageUsage("audit", model_id, **usage["audit"]))
+                stage_usage.append(stages)
+                pred.cost_usd = math.fsum(s.cost_usd for s in stages)
+            except (KeyError, TypeError, ValueError) as exc:
+                raise click.ClickException(f"Invalid stage usage for {pred.task_id}: {exc}") from exc
+        if pred.cost_usd < 0 or not math.isfinite(pred.cost_usd):
+            raise click.ClickException(f"Invalid cost for {pred.task_id}")
         task = task_map[pred.task_id]
         grade = grade_prediction(task, pred)
         grades.append(grade)
@@ -205,6 +250,9 @@ def export_cmd(
         submitted_by="maintainer",
         grades=grades,
         is_fixture=False,
+        costs_known=costs_known,
     )
-    res_p, tr_p = export_site_bundle(tasks=tasks, model_results=[mr], traces=traces, output_dir=out_dir, dataset_status="live")
+    res_p, tr_p = export_site_bundle(
+        tasks=tasks, model_results=[mr], traces=traces, output_dir=out_dir, stage_usage=stage_usage or None,
+    )
     click.echo(f"Exported {res_p} and {tr_p}")

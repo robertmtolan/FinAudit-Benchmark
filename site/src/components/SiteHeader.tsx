@@ -5,7 +5,7 @@ export function SiteHeader() {
   return (
     <header id="top" className="shell">
       <div className="masthead">
-        <p>v0.9 <span>·</span> SEC EDGAR 2025–2026</p>
+        <p>v1.0 <span>·</span> SEC EDGAR 2025–2026</p>
         <a className="nameplate" href="#top">{SITE.name}</a>
         <div className="flex items-center justify-end gap-4">
           <a href={SITE.links.license} className="hidden sm:block">{SITE.license} License</a>
@@ -18,8 +18,8 @@ export function SiteHeader() {
         <a href="#leaderboard">Leaderboard</a>
         <a href="#frontier"><span className="hidden sm:inline">Cost–Safety </span>Frontier</a>
         <a href="#traces">Audit<span className="hidden sm:inline">-Trace Explorer</span><span className="sm:hidden"> traces</span></a>
+        <a href="#methodology"><span className="hidden sm:inline">Methodology &amp; </span>FAQ</a>
         <a href="#reproduce">Reproduce<span className="hidden sm:inline"> &amp; Cite</span></a>
-        <a href="#methodology" className="hidden sm:inline">Methodology</a>
       </nav>
     </header>
   );

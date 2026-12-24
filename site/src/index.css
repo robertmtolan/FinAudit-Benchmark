@@ -162,6 +162,22 @@
   .summary p, .summary li { margin-top: .6rem; }
   .summary ul { padding-left: 1.2rem; list-style: disc; }
   .summary a { color: var(--color-pass); text-decoration: underline; }
+  .faq h3 { font: 700 21px/1.25 var(--font-display); text-wrap: balance; }
+  .faq p { margin-top: .45rem; font: 17px/1.5 var(--font-serif); }
+  .faq code, .summary code { font: .82em var(--font-mono); }
+  .faq a { color: var(--color-pass); text-decoration: underline; text-underline-offset: 3px; }
+  .reference-table {
+    width: 100%;
+    margin-top: 1rem;
+    border-block: 1px solid var(--color-line);
+    text-align: left;
+    font: 14px/1.45 var(--font-sans);
+  }
+  .reference-table tr { border-bottom: 1px solid var(--color-rule); }
+  .reference-table thead tr { border-color: var(--color-line); }
+  .reference-table :is(th, td) { padding: .72rem .8rem .72rem 0; vertical-align: top; }
+  .reference-table th { font-weight: 620; }
+  .reference-table thead { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
   .masthead {
     display: grid;
     grid-template-columns: 1fr auto 1fr;

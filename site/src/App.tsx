@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Hero } from './components/Hero';
 import { Leaderboard } from './components/Leaderboard';
+import { MethodologyFaq } from './components/MethodologyFaq';
 import { Reproduce } from './components/Reproduce';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
@@ -94,8 +95,21 @@ export default function App() {
       <SiteHeader />
       <main id="main">
         <Hero results={results} />
-        <Leaderboard results={results} traces={traces} />
-        <TraceExplorer results={results} traces={traces} />
+        {results.models.length ? (
+          <>
+            <Leaderboard results={results} traces={traces} />
+            <TraceExplorer results={results} traces={traces} />
+          </>
+        ) : (
+          <section id="leaderboard" className="shell">
+            <div className="section-bar" id="frontier">
+              <h2 id="traces">Leaderboard &amp; audit traces</h2>
+              <a className="action" href="#submit">Submit a measured run ↓</a>
+            </div>
+            <p className="deck">No verified runs have been published yet. The cost–safety chart and audit traces will appear with the first run.</p>
+          </section>
+        )}
+        <MethodologyFaq />
         <Reproduce />
       </main>
       <SiteFooter results={results} />

@@ -151,15 +151,15 @@ export function Leaderboard({ results, traces }: { results: ResultsFile; traces:
         <p>Ranked by <strong className="text-claret">Silent Failure Rate</strong> (lower is better). Select a row for the six-category ledger.</p>
         {results.dataset_status === 'illustrative_fixture' && <p>Fixture data · Fictional models, scores and costs</p>}
       </div>
-      <details id="methodology" className="method">
-        <summary>Methodology &amp; metric definitions</summary>
+      <details id="metrics" className="method">
+        <summary>Metric definitions</summary>
         <dl>
           <div><dt>Silent Failure Rate</dt><dd>Wrong or unsupported answers divided by all tasks. Refusing an answerable question counts as a false refusal instead.</dd></div>
           <div><dt>Pass Rate</dt><dd>Answers within the numeric tolerance plus correct abstentions, divided by all tasks.</dd></div>
           <div><dt>Abstention F1</dt><dd>The harmonic mean of abstention precision and recall. False refusals reduce precision; missed abstentions reduce recall.</dd></div>
           <div><dt>Citation Precision</dt><dd>The share of citations that point to the correct evidence in the pinned filing.</dd></div>
           <div><dt>Cost–Safety Frontier</dt><dd>No other plotted run is cheaper with equal or lower failure, or safer at the same cost. Category views use the overall run cost. Runs without cost are omitted.</dd></div>
-          <div><dt>Routing Mode</dt><dd>Full-Context uses one model. Tiered Routed assigns tasks across models and takes precedence over access type in the chart key.</dd></div>
+          <div><dt>Routing Mode</dt><dd>Full context uses one model. A tiered run separates evidence selection from audit reasoning and takes precedence over access type in the chart key.</dd></div>
         </dl>
         <a className="action" href={dataUrl(SITE.data.results)} download>Download results.json <DownloadIcon /></a>
       </details>

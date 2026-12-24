@@ -53,6 +53,10 @@ jobs:
         if: github.event_name != 'pull_request'
         run: npm run check:no-fixtures
 
+      - name: Refresh release assets for Pages
+        if: github.event_name != 'pull_request'
+        run: npm run release:assets
+
       - name: Build static site
         run: npm run build
 

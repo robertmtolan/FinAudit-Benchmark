@@ -21,7 +21,7 @@ finaudit verify
 ```bash
 pip install -e ".[inspect]"
 inspect eval finaudit --model openai/gpt-5 --log-dir logs/
-inspect eval finaudit --model anthropic/claude-sonnet-4-5 -T routing_mode=tiered_routed
+inspect eval finaudit --model anthropic/claude-sonnet-4-5
 ```
 
 ### 2. Run with `lm-evaluation-harness`
@@ -33,7 +33,8 @@ lm_eval --include_path finaudit/adapters/lm_eval --tasks finaudit --model hf --m
 ### 3. Run or Score via Native CLI
 ```bash
 # Live API evaluation (uses OPENAI_API_KEY, ANTHROPIC_API_KEY, or XAI_API_KEY)
-finaudit run --provider openai --model gpt-5 --routing-mode tiered_routed --out-dir logs/gpt5
+finaudit run --provider openai --model gpt-5 --routing-mode full_context --out-dir logs/full
+finaudit run --provider openai --model gpt-5 --routing-mode tiered_routed --extractor-model gpt-4.1-mini --out-dir logs/tiered
 
 # Score a predictions JSON/JSONL file deterministically
 finaudit score predictions.json
@@ -41,6 +42,12 @@ finaudit score predictions.json
 # Pin fresh SEC EDGAR filings with SHA-256 manifests
 edgar-pipeline fetch --cik 0000012927 --form 10-K --user-agent "Your Name you@example.com"
 ```
+
+The native CLI sends all task excerpts to the auditor in `full_context`. In `tiered_routed`, a cheaper model from the same provider selects evidence before the auditor answers. Invalid selections revert to the complete excerpts. Both calls count toward cost. `routing.json` records the stage models, token totals, standard USD rates and costs. `finaudit/routing.py` lists supported prices and provider defaults. The Inspect adapter's routing metadata alone does not invoke an extractor.
+
+For `finaudit export`, provide measured `cost_usd` on every prediction, or a `usage` object per prediction with `audit` and, for tiered runs, `extraction` entries. Each entry needs `input_tokens` (including cache hits), `output_tokens` (including reasoning) and optionally `cached_input_tokens`. Without complete costs the export omits the cost metric. Run each configuration in a separate output directory.
+
+`SecEdgarClient(cache_dir=..., cache_ttl_seconds=86400)` stores mutable indexes under the normalized CIK. The default cache root is `data_dir`. Use `None` for unlimited TTL, `0` for immediate expiry or `use_cache=False` for one refresh. Pinned filings remain under `data_dir` and are checked against their manifests on reuse.
 
 ---
 
@@ -55,7 +62,7 @@ edgar-pipeline fetch --cik 0000012927 --form 10-K --user-agent "Your Name you@ex
    - `selective_abstention` — Disclosures absent from or post-dating the pinned filing
    - `unit_segment_shifts` — Spin-offs, reverse splits, fiscal-year realignments, and unit scale traps
 3. **`$/1k Tasks` Tiered-Routing Pareto Frontier:** Tracks both `full_context` and `tiered_routed` runs on `silent_failure_rate` vs. `cost_per_1k_tasks_usd`.
-4. **Zero-Dummy-Data Production Guard:** Local UI development uses clearly marked fixtures (`site/public/data/`), while `site/scripts/check-no-fixtures.mjs` blocks any production deploy to `finaudit.roberttolan.com` until real measured runs replace fixtures.
+4. **Production guard:** Test data lives only in `site/tests/fixtures/`. The public bundle carries the real task taxonomy without any model rows until measured runs are available. `site/scripts/check-no-fixtures.mjs` blocks deployment of empty or example results.
 
 ---
 

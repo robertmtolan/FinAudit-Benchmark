@@ -1,9 +1,27 @@
-import { describe, expect, it } from 'vitest';
-import { DataError, parseResultsFile, parseTracesFile } from './data';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DataError, loadData, parseResultsFile, parseTracesFile } from './data';
 import { results, traces } from './fixtures.test-util';
 
+describe('loadData', () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it('does not render test inputs even if their envelope is relabeled', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(Response.json({ ...results, dataset_status: 'live' }))
+      .mockResolvedValueOnce(Response.json({ ...traces, dataset_status: 'live' })));
+    await expect(loadData()).rejects.toThrow('expected measured runs only');
+  });
+
+  it('does not render test filings or responses alongside a live results file', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(Response.json({ ...results, dataset_status: 'live', models: [] }))
+      .mockResolvedValueOnce(Response.json({ ...traces, dataset_status: 'live' })));
+    await expect(loadData()).rejects.toThrow('expected live traces only');
+  });
+});
+
 describe('parseResultsFile', () => {
-  it('accepts the shipped results file', () => {
+  it('accepts the test results file', () => {
     expect(parseResultsFile(results).models).toHaveLength(6);
   });
 
@@ -29,7 +47,7 @@ describe('parseResultsFile', () => {
 });
 
 describe('parseTracesFile', () => {
-  it('accepts the shipped traces file', () => {
+  it('accepts the test traces file', () => {
     expect(parseTracesFile(traces).traces).toHaveLength(6);
   });
 

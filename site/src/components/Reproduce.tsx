@@ -32,14 +32,14 @@ export function Reproduce() {
           </div>
           <details id="submit" className="method">
             <summary>Submit a model run</summary>
-            <p className="my-2">Use a pinned release and keep the harness logs. Add the run and traces to the two JSON files in <code>site/public/data/</code>. Run <code>npm run validate:data</code> from <code>site/</code>, then attach the logs to your pull request.</p>
+            <p className="my-2">Use a pinned release. Add the measured results, traces and exact command under <code>submissions/&lt;org&gt;_&lt;model&gt;_&lt;YYYYMMDD&gt;/</code>. Keep the harness logs and verify the bundle against the <a className="action" href={SITE.data.schema}>public schema</a>.</p>
             <a href={SITE.links.newPullRequest} className="action">Open a pull request <ExternalIcon /></a>
           </details>
         </div>
         <div id="cite" className="min-w-0 md:border-l md:border-rule md:pl-7">
           <h2 className="section-title">Cite this work</h2>
           <p className="my-4 font-serif text-lg leading-snug">
-            {SITE.author} (2027). <em>{SITE.name}: Measuring Silent Failure Rates of AI Models on Live SEC EDGAR Financial Filings.</em>
+            {SITE.author} (2026). <em>{SITE.name}: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned SEC EDGAR Filings.</em>
           </p>
           <CopyButton text={BIBTEX} label="Copy BibTeX" />
           <details className="method">

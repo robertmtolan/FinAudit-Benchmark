@@ -11,6 +11,8 @@
     <meta name="author" content="Robert Tolan" />
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="canonical" href="https://finaudit.roberttolan.com/" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Benchmark guide" />
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full methodology" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="/src/index.css" />
     <meta property="og:site_name" content="FinAudit-Benchmark" />
@@ -36,7 +38,8 @@
             "@type": "Person",
             "@id": "https://roberttolan.com/#person",
             "name": "Robert Tolan",
-            "url": "https://roberttolan.com"
+            "url": "https://roberttolan.com",
+            "sameAs": ["https://roberttolan.com", "https://github.com/robertmtolan/FinAudit-Benchmark"]
           },
           {
             "@type": "WebSite",
@@ -51,12 +54,23 @@
             "@id": "https://finaudit.roberttolan.com/#dataset",
             "name": "FinAudit-Benchmark",
             "url": "https://finaudit.roberttolan.com/",
-            "description": "Model results and audit traces for evaluating silent failures on SEC EDGAR financial filings across six failure categories. The current examples use fictional issuers, model outputs, scores and costs.",
+            "description": "Financial audit questions and reference answers grounded in SHA-256-pinned SEC EDGAR filings. Tasks test numerical accuracy and selective abstention across six accounting failure modes.",
             "creator": { "@id": "https://roberttolan.com/#person" },
+            "version": "1.0.0",
+            "temporalCoverage": "2025/2026",
+            "keywords": ["restatements", "footnote_vs_face", "non_gaap_bridges", "covenants_off_bs", "selective_abstention", "unit_segment_shifts"],
+            "measurementTechnique": "Deterministic numeric tolerance and abstention checks, with separate citation scoring",
+            "subjectOf": { "@id": "https://finaudit.roberttolan.com/#methodology" },
             "license": "https://opensource.org/licenses/MIT",
             "isAccessibleForFree": true,
             "variableMeasured": ["Silent failure rate", "Pass rate", "Abstention F1", "Citation precision", "Cost per thousand tasks"],
             "distribution": [
+              {
+                "@type": "DataDownload",
+                "name": "Pinned audit tasks and reference answers",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/robertmtolan/FinAudit-Benchmark/main/finaudit/tasks/live_tasks.json"
+              },
               {
                 "@type": "DataDownload",
                 "name": "Model results",
@@ -70,6 +84,29 @@
                 "contentUrl": "https://finaudit.roberttolan.com/data/traces.json"
               }
             ]
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://finaudit.roberttolan.com/#methodology",
+            "url": "https://finaudit.roberttolan.com/#methodology",
+            "headline": "FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned SEC EDGAR Filings",
+            "author": { "@id": "https://roberttolan.com/#person" },
+            "about": { "@id": "https://finaudit.roberttolan.com/#dataset" },
+            "inLanguage": "en",
+            "abstract": "This methodology separates unsupported financial answers from false refusals and compares the cost of full-context and tiered inference on the same filing evidence.",
+            "citation": ["https://aclanthology.org/2021.emnlp-main.300/", "https://arxiv.org/abs/2311.11944", "https://arxiv.org/abs/2402.12659", "https://www.vals.ai/benchmarks/finance_agent"]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://finaudit.roberttolan.com/#software",
+            "name": "FinAudit-Benchmark",
+            "author": { "@id": "https://roberttolan.com/#person" },
+            "codeRepository": "https://github.com/robertmtolan/FinAudit-Benchmark",
+            "license": "https://opensource.org/licenses/MIT",
+            "programmingLanguage": ["Python", "TypeScript"],
+            "runtimePlatform": "Python 3.11+",
+            "description": "SEC EDGAR ingestion, SHA-256 verification, model routing, deterministic grading and audit trace export.",
+            "about": { "@id": "https://finaudit.roberttolan.com/#dataset" }
           }
         ]
       }
@@ -86,18 +123,36 @@
         <h2 class="section-title">How often does AI <em>fail silently</em> on SEC filings?</h2>
         <p>A model can quote the right balance sheet but miss debt disclosed in a footnote. FinAudit-Benchmark tests whether AI models answer financial questions correctly and abstain when an SEC EDGAR filing lacks the evidence.</p>
         <h2 class="section-title">Six failure categories</h2>
-        <ul>
-          <li><strong>Restatements:</strong> using a figure that a later filing corrected.</li>
-          <li><strong>Footnote vs. Face:</strong> overlooking a note that changes a statement total.</li>
-          <li><strong>Non-GAAP Bridges:</strong> missing adjustments between GAAP and non-GAAP measures.</li>
-          <li><strong>Covenants &amp; Off-BS:</strong> misreading debt covenants or omitting off-balance-sheet obligations.</li>
-          <li><strong>Selective Abstention:</strong> giving an answer the filing cannot support.</li>
-          <li><strong>Unit/Segment Shifts:</strong> comparing figures across changed units or reporting segments.</li>
-        </ul>
-        <h2 class="section-title">Methodology</h2>
-        <p>Each trace ties a model response to a filing identified by accession number and SHA-256 hash. A deterministic grader checks the answer against the filing inputs, formula and numerical tolerance. It scores citations separately.</p>
-        <p>Silent failure rate is the number of wrong or unsupported answers divided by all tasks. Correct answers and justified abstentions pass. Refusing an answerable question counts as a false refusal.</p>
-        <p>The <a href="./data/results.json">model results</a> and <a href="./data/traces.json">audit traces</a> currently illustrate the <a href="./data/schema.json">data schema</a> with fictional examples. Enable JavaScript for the interactive leaderboard and trace explorer.</p>
+        <div class="overflow-x-auto">
+          <table class="reference-table">
+            <thead><tr><th scope="col">Failure mode</th><th scope="col">What the auditor must check</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>restatements</code></th><td>Use the correct revised or recast comparative figure.</td></tr>
+              <tr><th scope="row"><code>footnote_vs_face</code></th><td>Reconcile statement totals with the notes.</td></tr>
+              <tr><th scope="row"><code>non_gaap_bridges</code></th><td>Trace adjustments from GAAP to company-defined measures.</td></tr>
+              <tr><th scope="row"><code>covenants_off_bs</code></th><td>Read covenants, off-balance-sheet obligations and merger terms.</td></tr>
+              <tr><th scope="row"><code>selective_abstention</code></th><td>Decline when evidence is missing or became available only later.</td></tr>
+              <tr><th scope="row"><code>unit_segment_shifts</code></th><td>Align scale, reporting segments, periods and share splits.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="methodology" class="section-title">Methodology</h2>
+        <p>For 2025–2026 reporting periods, each SEC EDGAR document is pinned by CIK, accession, filename, byte count and SHA-256 digest. The grader checks the answer against a numeric tolerance or required abstention. It scores citations separately.</p>
+        <p><strong>Silent Failure Rate</strong> is the number of wrong or unsupported answers divided by all tasks. Correct answers and justified abstentions pass. Refusing an answerable question counts as a false refusal.</p>
+        <p><strong>$/1k Audited Tasks</strong> equals total inference cost divided by graded tasks, multiplied by 1,000. Full context sends all task excerpts to the auditor. Tiered routing pays for evidence selection and audit reasoning; it saves money only if shorter audit prompts offset selection costs.</p>
+        <h2 class="section-title">Financial AI benchmarks compared</h2>
+        <table class="reference-table">
+          <thead><tr><th scope="col">Benchmark</th><th scope="col">Task</th><th scope="col">Evaluation</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">FinAudit-Benchmark</th><td>Audit a pinned SEC filing or abstain.</td><td>Silent failures, false refusals and normalized cost by route.</td></tr>
+            <tr><th scope="row"><a href="https://arxiv.org/abs/2311.11944">FinanceBench</a></th><td>Open-book public-company questions.</td><td>Reference answers, evidence strings and manual review in the paper.</td></tr>
+            <tr><th scope="row"><a href="https://aclanthology.org/2021.emnlp-main.300/">FinQA</a></th><td>Numerical reasoning over report text and tables.</td><td>Program and execution accuracy.</td></tr>
+            <tr><th scope="row"><a href="https://arxiv.org/abs/2402.12659">FinBen</a></th><td>Financial extraction, QA, forecasting and other tasks.</td><td>Task-specific metrics across 24 tasks and 36 datasets in the original suite.</td></tr>
+            <tr><th scope="row"><a href="https://www.vals.ai/benchmarks/finance_agent">Vals AI Finance Agent</a></th><td>Tool-assisted research using EDGAR, search and retrieval.</td><td>Final-answer accuracy, cost per test, latency and tool use.</td></tr>
+          </tbody>
+        </table>
+        <p>Run <code>finaudit verify</code> to check task records. Compare original filing bytes against the <a href="https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/data/manifests">manifests</a> and follow the <a href="https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/submissions">submission guide</a>.</p>
+        <p><a href="./llms-full.txt">Full methodology</a> · <a href="./data/schema.json">Data schema</a> · <a href="./data/results.json">Results</a> · <a href="./data/traces.json">Audit traces</a></p>
       </main>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

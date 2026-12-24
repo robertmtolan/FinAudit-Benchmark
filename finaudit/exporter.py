@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Sequence
 from datetime import datetime, timezone
 from pathlib import Path
@@ -10,6 +11,7 @@ from typing import Literal
 
 from finaudit import __version__
 from finaudit.grader import aggregate_grades
+from finaudit.routing import StageUsage, calculate_cost
 from finaudit.schema import (
     FAILURE_MODE_META,
     BenchmarkTask,
@@ -38,16 +40,21 @@ def build_model_result(
     date_str: str | None = None,
     submission_url: str | None = None,
     cost_per_1k_override: float | None = None,
+    costs_known: bool = True,
 ) -> dict:
     agg = aggregate_grades(grades)
-    cost = agg["cost_per_1k_tasks_usd"] if cost_per_1k_override is None else round(float(cost_per_1k_override), 2)
+    cost = cost_per_1k_override
+    if cost is None and costs_known and grades:
+        cost = round(math.fsum(g.cost_usd for g in grades) * 1000 / len(grades), 8)
+    if cost is not None and (not math.isfinite(cost) or cost < 0):
+        raise ValueError("Run cost must be finite and nonnegative")
     return {
         "model_id": model_id,
         "display_name": display_name,
         "organization": organization,
         "access": access,
         "routing_mode": routing_mode,
-        "cost_per_1k_tasks_usd": cost,
+        **({"cost_per_1k_tasks_usd": cost} if cost is not None else {}),
         "is_fixture": is_fixture,
         "run": {
             "run_id": run_id,
@@ -74,6 +81,10 @@ def build_trace(
     run_id: str,
     is_fixture: bool = False,
 ) -> dict:
+    # The site schema uses signed deltas, while the grader compares magnitudes.
+    delta = None
+    if grade.expected_value is not None and grade.actual_value is not None:
+        delta = grade.actual_value - grade.expected_value
     return {
         "trace_id": f"{task.task_id}::{model_id}",
         "task_id": task.task_id,
@@ -130,8 +141,8 @@ def build_trace(
                 {
                     "expected": grade.expected_value,
                     "actual": grade.actual_value,
-                    "abs_delta": grade.abs_delta,
-                    "rel_delta": grade.rel_delta,
+                    "abs_delta": delta,
+                    "rel_delta": delta / abs(grade.expected_value) if grade.expected_value else grade.rel_delta,
                     "within_tolerance": bool(grade.within_tolerance),
                 }
                 if (grade.expected_value is not None and grade.actual_value is not None)
@@ -155,6 +166,7 @@ def export_site_bundle(
     traces: Sequence[dict],
     output_dir: Path | str,
     dataset_status: Literal["live", "illustrative_fixture"] = "live",
+    stage_usage: Sequence[Sequence[StageUsage]] | None = None,
 ) -> tuple[Path, Path]:
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -172,6 +184,18 @@ def export_site_bundle(
             "n_expected_abstain": sum(1 for t in fm_tasks if t.expected_behavior == "abstain"),
         })
 
+    models = list(model_results)
+    if stage_usage is not None:
+        if len(models) != 1 or len(stage_usage) != models[0]["counts"]["n_tasks"]:
+            raise ValueError("Stage usage must cover exactly one complete run")
+        model = models[0]
+        report = calculate_cost(model["routing_mode"], stage_usage)
+        if report["stages"][-1]["model"] != model["model_id"]:
+            raise ValueError("Audit model does not match run")
+        models[0] = {**model, "cost_per_1k_tasks_usd": report["cost_per_1k_tasks_usd"]}
+        report["run_id"] = model["run"]["run_id"]
+        (out / "routing.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
     results_doc = {
         "$schema": SCHEMA_URL,
         "kind": "finaudit.results",
@@ -186,7 +210,7 @@ def export_site_bundle(
             "repository": "https://github.com/robertmtolan/FinAudit-Benchmark",
         },
         "failure_modes": failure_modes,
-        "models": list(model_results),
+        "models": models,
     }
 
     traces_doc = {

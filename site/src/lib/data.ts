@@ -59,7 +59,7 @@ export function parseTracesFile(value: unknown, file: string = SITE.data.traces)
 async function fetchJson(path: string): Promise<unknown> {
   let response: Response;
   try {
-    response = await fetch(dataUrl(path), { cache: 'no-cache' });
+    response = await fetch(dataUrl(path));
   } catch {
     throw new DataError(path, 'could not be fetched');
   }
@@ -72,6 +72,14 @@ async function fetchJson(path: string): Promise<unknown> {
 }
 
 export async function loadData(): Promise<FinAuditData> {
-  const [results, traces] = await Promise.all([fetchJson(SITE.data.results), fetchJson(SITE.data.traces)]);
-  return { results: parseResultsFile(results), traces: parseTracesFile(traces) };
+  const [rawResults, rawTraces] = await Promise.all([fetchJson(SITE.data.results), fetchJson(SITE.data.traces)]);
+  const results = parseResultsFile(rawResults);
+  const traces = parseTracesFile(rawTraces);
+  if (results.dataset_status !== 'live' || results.models.some((row) => row.is_fixture !== false)) {
+    throw new DataError(SITE.data.results, 'expected measured runs only');
+  }
+  if (traces.dataset_status !== 'live' || traces.traces.some((t) => t.is_fixture !== false || t.filing.is_fixture !== false)) {
+    throw new DataError(SITE.data.traces, 'expected live traces only');
+  }
+  return { results, traces };
 }

@@ -15,10 +15,22 @@ export function Hero({ results }: { results: ResultsFile }) {
             Across <span className="tnum">{tasks.toLocaleString('en-US')}</span> tasks, this benchmark counts wrong answers given without warning.
           </p>
           <p className="byline">
-            By <strong>{SITE.author}</strong> <span>·</span> <a href={`https://${SITE.host}`}>{SITE.host}</a>
+            By <a href="https://roberttolan.com"><strong>{SITE.author}</strong></a> <span>·</span> {SITE.host}
           </p>
         </section>
-        <Frontier results={results} />
+        {results.models.length ? <Frontier results={results} /> : (
+          <aside className="plot">
+            <h2 className="kicker mb-3">Six failure modes</h2>
+            <dl className="divide-y divide-rule">
+              {results.failure_modes.map((mode) => (
+                <div className="grid gap-1 py-2 sm:grid-cols-[2fr_3fr] sm:gap-4" key={mode.id}>
+                  <dt className="text-sm font-semibold">{mode.label}</dt>
+                  <dd className="font-serif text-base leading-snug text-ink-muted">{mode.description}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        )}
       </div>
     </div>
   );

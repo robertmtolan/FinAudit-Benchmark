@@ -1,0 +1,42 @@
+# FinAudit-Benchmark
+
+<!-- finaudit:live:start -->
+- Pinned SEC filing manifests: 6
+- Verified model runs: 0 (Pending first verified live model runs)
+- Last updated: 2026-12-23
+<!-- finaudit:live:end -->
+
+> Can a financial AI answer from a specific SEC filing, and abstain when the filing cannot support an answer?
+
+Sole author: [Robert Tolan](https://roberttolan.com). MIT license.
+[Site](https://finaudit.roberttolan.com/) · [Source](https://github.com/robertmtolan/FinAudit-Benchmark) · [Full methodology](https://finaudit.roberttolan.com/llms-full.txt)
+
+## Evidence and failure modes
+
+The 2025–2026 SEC EDGAR reporting periods are tied to document manifests by CIK, accession, filename, original byte length and SHA-256. Each task supplies filing excerpts.
+
+- `restatements`: revised or recast comparatives
+- `footnote_vs_face`: notes versus primary statements
+- `non_gaap_bridges`: GAAP to adjusted measures
+- `covenants_off_bs`: covenants, commitments and merger terms
+- `selective_abstention`: missing or later disclosures
+- `unit_segment_shifts`: scale, splits, segments and period changes
+
+## Measures
+
+- Silent Failure Rate = wrong or unsupported answers / all graded tasks. False refusals are separate. Lower is better; also check pass rate and abstention F1.
+- $/1k Audited Tasks = 1,000 × total inference USD / graded tasks. `full_context` sends all task excerpts to the auditor. `tiered_routed` pays a cheaper evidence selector plus the auditor. Savings depend on actual tokens.
+
+## Choosing a benchmark
+
+- FinAudit-Benchmark: deterministic audit and abstention checks on fixed evidence, with routing cost.
+- [FinanceBench](https://arxiv.org/abs/2311.11944): open-book company QA with reference answers and evidence.
+- [FinQA](https://aclanthology.org/2021.emnlp-main.300/): numerical reasoning with executable gold programs.
+- [FinBen](https://arxiv.org/abs/2402.12659): broad financial tasks, including extraction and forecasting.
+- [Vals AI Finance Agent](https://www.vals.ai/benchmarks/finance_agent): tool-assisted research, final-answer accuracy, latency and cost per test.
+
+## Records
+
+- [Schema](https://finaudit.roberttolan.com/data/schema.json) · [Results](https://finaudit.roberttolan.com/data/results.json) · [Traces](https://finaudit.roberttolan.com/data/traces.json)
+- Empty arrays mean no published runs, not zero failure or zero cost. Do not infer rankings.
+- [Verification and submission](https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/submissions)

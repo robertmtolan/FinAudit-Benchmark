@@ -8,9 +8,8 @@ It is a fully static site: Vite, React, TypeScript and Tailwind CSS compile to a
 with no backend, no third-party requests and self-hosted fonts. The interactive results come from two
 JSON files. The search metadata and no-JavaScript summary live in `index.html`.
 
-> **The shipped data is illustrative.** `public/data/results.json` and `public/data/traces.json` are
-> schema fixtures. The six model rows, the six issuers and every figure in them are fictional, and the
-> chart, leaderboard and explorer label them as fixtures. Neither scores nor costs are measurements.
+Test inputs stay under `tests/fixtures/`, outside the public build. Empty public model and trace
+arrays show an unpublished-results notice. Production builds require nonempty, measured runs.
 
 ## Quick start
 
@@ -33,19 +32,16 @@ npm run preview    # serve the production build from dist/
 | `npm run validate:data` | Validates both data files against `schema.json` and checks their arithmetic. |
 | `npm run gen:types` | Regenerates `src/types/finaudit.ts` from `schema.json`. |
 | `npm run check:types` | Fails if the generated types are out of date with the schema. |
-| `npm run fixtures` | Regenerates the illustrative fixture data. |
+| `npm run fixtures` | Regenerates test-only data under `tests/fixtures/`. |
+| `npm run build:prod` | Validates data, runs the production guard, then builds `dist/`. |
 
 ## Plugging in live results
 
-1. Export a graded run with `finaudit-run` in the format defined by
-   [`public/data/schema.json`](public/data/schema.json).
-2. Replace `public/data/results.json` and `public/data/traces.json`.
-3. In both files set `"dataset_status": "live"`, and `"is_fixture": false` on every model, trace and
-   filing. The interactive fixture labels disappear automatically; the `notice` field can be
-   removed. When switching to live data, also update the fixture descriptions in the `Dataset`
-   JSON-LD and `<noscript>` summary in `index.html`.
-4. Run `npm run validate:data`. It must pass before the site will build.
-5. Commit and push to `main`. The Pages workflow rebuilds and republishes the site.
+1. Export a measured run with `finaudit run` or `finaudit export` using the
+   [submission guidelines](../submissions/README.md).
+2. Copy `public/data/schema.json` into the export directory for validation. Check both files
+   with `node scripts/validate-data.mjs <directory>` and `node scripts/check-no-fixtures.mjs <directory>`.
+3. Publish reviewed results and traces together in `public/data/`. Run `npm run build:prod`.
 
 For subsequent live runs, to update a site that is already deployed without rebuilding, replace
 `data/results.json` and `data/traces.json` in the published directory: the browser fetches them at
@@ -122,6 +118,12 @@ copyable text; the site does not execute the benchmark.
 
 ## Deployment
 
+For Netlify, set the base directory to `site/`. `netlify.toml` uses the guarded production
+build and proxies `/ingest` to PostHog US. Set `VITE_POSTHOG_KEY` to a public project token
+at build time only on hosts with that proxy configured. Otherwise no analytics request is made.
+The opt-in pageview has no persistent visitor ID. Cloudflare Pages and Netlify both read
+`public/_headers` from the built publish root. Other hosts need equivalent cache and security rules.
+
 `.github/workflows/deploy-pages.yml` builds and deploys on every push to `main`, and runs the same
 validation and build, without deploying, on pull requests that touch `site/`. In the GitHub repository
 settings, set **Pages → Build and deployment → Source** to **GitHub Actions** once.
@@ -141,8 +143,8 @@ site/
 │   ├── favicon.svg
 │   └── data/
 │       ├── schema.json        JSON Schema for both data files
-│       ├── results.json       leaderboard rows (illustrative fixture)
-│       └── traces.json        audit traces (illustrative fixture)
+│       ├── results.json       task taxonomy and measured leaderboard rows
+│       └── traces.json        measured audit traces
 ├── scripts/
 │   ├── validate-data.mjs      schema and consistency validation
 │   ├── generate-types.mjs     schema.json → src/types/finaudit.ts

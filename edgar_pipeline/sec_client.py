@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import random
 import re
@@ -173,10 +174,16 @@ class SecEdgarClient:
         http_client: httpx.Client | None = None,
         transport: httpx.BaseTransport | None = None,
         sleeper: Callable[[float], None] | None = None,
+        cache_dir: str | Path | None = None,
+        cache_ttl_seconds: float | None = 86400,
     ) -> None:
         resolved_ua = user_agent or os.environ.get("SEC_EDGAR_USER_AGENT")
         self.user_agent = validate_user_agent(resolved_ua)
         self.data_dir = Path(data_dir)
+        self.cache_dir = Path(cache_dir) if cache_dir is not None else self.data_dir
+        if cache_ttl_seconds is not None and (not math.isfinite(cache_ttl_seconds) or cache_ttl_seconds < 0):
+            raise ValueError("cache_ttl_seconds must be finite and nonnegative or None")
+        self.cache_ttl_seconds = cache_ttl_seconds
         self.max_retries = max_retries
         self.backoff_base = backoff_base
         self.backoff_max = backoff_max
@@ -265,31 +272,47 @@ class SecEdgarClient:
         """Return immutable cache directory: data/filings/<cik10>/<accession>/."""
         return self.data_dir / normalize_cik(cik) / normalize_accession(accession_number)
 
+    def _cached_json(self, url: str, path: Path, use_cache: bool) -> tuple[dict[str, Any], bytes]:
+        """Cache mutable indexes only. None keeps entries indefinitely; bypass refreshes them."""
+        ttl = self.cache_ttl_seconds
+        if use_cache and ttl != 0:
+            try:
+                if ttl is None or time.time() - path.stat().st_mtime < ttl:
+                    raw = path.read_bytes()
+                    data = json.loads(raw)
+                    if isinstance(data, dict):
+                        return data, raw
+            except (FileNotFoundError, UnicodeDecodeError, json.JSONDecodeError):
+                pass
+
+        raw = self._get_bytes(url, accept="application/json")
+        data = json.loads(raw)
+        if not isinstance(data, dict):
+            raise ValueError(f"Expected a JSON object from {url}")
+        _atomic_write_bytes(path, raw)
+        return data, raw
+
     def fetch_submissions(self, cik: str | int, use_cache: bool = True) -> dict[str, Any]:
         """Fetch SEC submissions JSON (`CIK{cik:010d}.json`) for a company."""
-        cik10 = normalize_cik(cik)
-        cache_path = self.data_dir / cik10 / "submissions.json"
-        if use_cache and cache_path.exists():
-            return json.loads(cache_path.read_text(encoding="utf-8"))
+        return self._submissions(normalize_cik(cik), use_cache)[0]
 
-        url = f"{SEC_DATA_BASE}/submissions/CIK{cik10}.json"
-        raw = self._get_bytes(url, accept="application/json")
-        data = json.loads(raw.decode("utf-8"))
-        _atomic_write_bytes(cache_path, raw)
-        return data
+    def _submissions(self, cik10: str, use_cache: bool) -> tuple[dict[str, Any], bytes]:
+        return self._cached_json(
+            f"{SEC_DATA_BASE}/submissions/CIK{cik10}.json",
+            self.cache_dir / cik10 / "submissions.json",
+            use_cache,
+        )
+
+    def _companyfacts(self, cik10: str, use_cache: bool) -> tuple[dict[str, Any], bytes]:
+        return self._cached_json(
+            f"{SEC_DATA_BASE}/api/xbrl/companyfacts/CIK{cik10}.json",
+            self.cache_dir / cik10 / "companyfacts.json",
+            use_cache,
+        )
 
     def fetch_companyfacts(self, cik: str | int, use_cache: bool = True) -> dict[str, Any]:
         """Fetch SEC XBRL companyfacts JSON (`api/xbrl/companyfacts/CIK{cik:010d}.json`)."""
-        cik10 = normalize_cik(cik)
-        cache_path = self.data_dir / cik10 / "companyfacts.json"
-        if use_cache and cache_path.exists():
-            return json.loads(cache_path.read_text(encoding="utf-8"))
-
-        url = f"{SEC_DATA_BASE}/api/xbrl/companyfacts/CIK{cik10}.json"
-        raw = self._get_bytes(url, accept="application/json")
-        data = json.loads(raw.decode("utf-8"))
-        _atomic_write_bytes(cache_path, raw)
-        return data
+        return self._companyfacts(normalize_cik(cik), use_cache)[0]
 
     @staticmethod
     def _iter_submission_rows(recent: dict[str, list[Any]]) -> list[dict[str, Any]]:
@@ -322,8 +345,17 @@ class SecEdgarClient:
         use_cache: bool = True,
     ) -> dict[str, Any]:
         """Locate filing metadata from SEC submissions JSON by accession or latest form."""
-        cik10 = normalize_cik(cik)
-        submissions = self.fetch_submissions(cik10, use_cache=use_cache)
+        meta, _ = self._lookup_filing(
+            normalize_cik(cik), form_type, accession_number, year_min, year_max, use_cache
+        )
+        return meta
+
+    def _lookup_filing(
+        self, cik10: str, form_type: str | None, accession_number: str | None,
+        year_min: int | None, year_max: int | None, use_cache: bool,
+    ) -> tuple[dict[str, Any], bytes]:
+        # Retain the exact index bytes used for lookup, even if another client refreshes the cache.
+        submissions, raw = self._submissions(cik10, use_cache)
         target_acc = normalize_accession(accession_number) if accession_number else None
         tickers = submissions.get("tickers") or []
         default_ticker = tickers[0] if tickers else None
@@ -382,7 +414,7 @@ class SecEdgarClient:
         for table in candidate_tables:
             found = _search_rows(table)
             if found:
-                return found
+                return found, raw
 
         # Search historical filing index files if listed by SEC submissions JSON.
         for extra_file in filings_block.get("files", []):
@@ -390,11 +422,13 @@ class SecEdgarClient:
             if not fname:
                 continue
             extra_url = f"{SEC_DATA_BASE}/submissions/{fname}"
-            extra_raw = self._get_bytes(extra_url, accept="application/json")
-            extra_table = json.loads(extra_raw.decode("utf-8"))
+            key = sha256_bytes(extra_url.encode("utf-8"))
+            extra_table, _ = self._cached_json(
+                extra_url, self.cache_dir / cik10 / f"history-{key}.json", use_cache
+            )
             found = _search_rows(extra_table)
             if found:
-                return found
+                return found, raw
 
         raise FilingNotFoundError(
             f"No filing found for CIK {cik10} "
@@ -413,13 +447,13 @@ class SecEdgarClient:
         use_submissions_cache: bool = True,
     ) -> FilingManifest:
         """Fetch, cache immutably, hash (SHA-256), and pin a filing with manifest.json."""
-        meta = self.find_filing_metadata(
-            cik=cik,
-            form_type=form_type,
-            accession_number=accession_number,
-            year_min=year_min,
-            year_max=year_max,
-            use_cache=use_submissions_cache,
+        if accession_number and use_submissions_cache:
+            pinned = self.filing_dir(cik, accession_number)
+            if (pinned / "manifest.json").exists():
+                return self.verify_manifest(pinned)
+
+        meta, submissions_bytes = self._lookup_filing(
+            normalize_cik(cik), form_type, accession_number, year_min, year_max, use_submissions_cache
         )
         cik10 = meta["cik"]
         acc = meta["accessionNumber"]
@@ -441,18 +475,9 @@ class SecEdgarClient:
         doc_path = target_dir / Path(primary_doc).name
         _atomic_write_bytes(doc_path, raw_doc)
 
-        submissions_cache = self.data_dir / cik10 / "submissions.json"
-        submissions_sha = sha256_file(submissions_cache) if submissions_cache.exists() else None
-
         companyfacts_sha: str | None = None
         if include_companyfacts:
-            cf_url = f"{SEC_DATA_BASE}/api/xbrl/companyfacts/CIK{cik10}.json"
-            cf_cache = self.data_dir / cik10 / "companyfacts.json"
-            if cf_cache.exists():
-                cf_bytes = cf_cache.read_bytes()
-            else:
-                cf_bytes = self._get_bytes(cf_url, accept="application/json")
-                _atomic_write_bytes(cf_cache, cf_bytes)
+            _, cf_bytes = self._companyfacts(cik10, use_cache=True)
             companyfacts_sha = sha256_bytes(cf_bytes)
             _atomic_write_bytes(target_dir / "companyfacts.json", cf_bytes)
 
@@ -471,7 +496,7 @@ class SecEdgarClient:
             byte_length=len(raw_doc),
             fetched_at_utc=fetched_at,
             companyfacts_sha256=companyfacts_sha,
-            submissions_sha256=submissions_sha,
+            submissions_sha256=sha256_bytes(submissions_bytes),
         )
         _write_deterministic_json(manifest_path, manifest.model_dump())
         return manifest

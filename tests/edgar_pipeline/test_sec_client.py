@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import httpx
@@ -173,3 +174,61 @@ def test_pin_filing_immutable_cache_and_tamper_detection(tmp_path: Path) -> None
         # Missing accession must raise FilingNotFoundError.
         with pytest.raises(FilingNotFoundError):
             client.find_filing_metadata(cik=SAMPLE_CIK, accession_number="0001999999-26-999999")
+
+
+def test_disk_cache_shared_across_clients_and_history(tmp_path: Path) -> None:
+    submissions = build_sample_submissions()
+    history = submissions["filings"].pop("recent")
+    submissions["filings"]["files"] = [{"name": "old-filings.json"}]
+    requests = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request.url.path)
+        return httpx.Response(200, json=history if request.url.path.endswith("old-filings.json") else submissions)
+
+    for index in range(2):
+        with SecEdgarClient(
+            "FinAudit test@example.org", data_dir=tmp_path / str(index), cache_dir=tmp_path / "shared",
+            transport=httpx.MockTransport(handler), cache_ttl_seconds=None,
+        ) as client:
+            assert client.find_filing_metadata(int(SAMPLE_CIK))["accessionNumber"] == SAMPLE_ACCESSION
+            assert len(requests) == 2
+            if index:
+                client.find_filing_metadata(SAMPLE_CIK, use_cache=False)
+                assert requests[2:] == requests[:2]
+    assert len(list((tmp_path / "shared" / SAMPLE_CIK).glob("history-*.json"))) == 1
+
+
+def test_cache_expiry_corruption_and_failed_refresh(tmp_path: Path) -> None:
+    responses = iter([b'{"revision":1}', b'{"revision":2}', b'{"revision":3}', b'bad'])
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, content=next(responses)))
+    with SecEdgarClient(
+        "FinAudit test@example.org", cache_dir=tmp_path, cache_ttl_seconds=60, transport=transport,
+    ) as client:
+        path = tmp_path / SAMPLE_CIK / "submissions.json"
+        assert client.fetch_submissions(SAMPLE_CIK)["revision"] == 1
+        assert client.fetch_submissions(int(SAMPLE_CIK))["revision"] == 1
+        os.utime(path, (1, 1))
+        assert client.fetch_submissions(SAMPLE_CIK)["revision"] == 2
+        path.write_bytes(b"{")
+        assert client.fetch_submissions(SAMPLE_CIK)["revision"] == 3
+        with pytest.raises(json.JSONDecodeError):
+            client.fetch_submissions(SAMPLE_CIK, use_cache=False)
+        assert client.fetch_submissions(SAMPLE_CIK)["revision"] == 3
+        assert list(path.parent.iterdir()) == [path]
+
+
+def test_exact_pin_survives_index_eviction_but_rechecks_bytes(tmp_path: Path) -> None:
+    raw = json.dumps(build_sample_submissions()).encode()
+    bodies = iter([raw, SAMPLE_10K_HTML.encode(), json.dumps(build_sample_companyfacts()).encode()])
+    with SecEdgarClient(
+        "FinAudit test@example.org", data_dir=tmp_path / "pins", cache_dir=tmp_path / "cache",
+        cache_ttl_seconds=0, transport=httpx.MockTransport(lambda _: httpx.Response(200, content=next(bodies))),
+    ) as client:
+        manifest = client.pin_filing(SAMPLE_CIK)
+        assert manifest.submissions_sha256 == sha256_bytes(raw)
+        (client.cache_dir / SAMPLE_CIK / "submissions.json").unlink()
+        assert client.pin_filing(SAMPLE_CIK, SAMPLE_ACCESSION) == manifest
+        (client.filing_dir(SAMPLE_CIK, SAMPLE_ACCESSION) / SAMPLE_PRIMARY_DOC).write_bytes(b"changed")
+        with pytest.raises(IntegrityError):
+            client.pin_filing(SAMPLE_CIK, SAMPLE_ACCESSION)

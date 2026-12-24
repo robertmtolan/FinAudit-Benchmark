@@ -208,7 +208,7 @@
       "properties": {
         "run_id": { "type": "string", "minLength": 1 },
         "date": { "type": "string", "format": "date" },
-        "harness": { "type": "string", "enum": ["inspect_ai", "lm-evaluation-harness"] },
+        "harness": { "type": "string", "enum": ["inspect_ai", "lm-evaluation-harness", "finaudit-cli"] },
         "harness_version": { "type": "string", "minLength": 1 },
         "finaudit_version": { "type": "string", "minLength": 1 },
         "submitted_by": { "type": "string", "enum": ["maintainer", "lab"] },

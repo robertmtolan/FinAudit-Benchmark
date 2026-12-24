@@ -1,14 +1,10 @@
-// Regenerates the illustrative fixture data in public/data/.
-//
-// Every issuer, filing, model and score produced here is fictional. The
-// fixtures exist to exercise the schema and the UI, and are replaced wholesale
-// by `finaudit-run` output for live runs.
+// Test inputs only. Never write generated examples to Vite's public directory.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const dataDir = resolve(dirname(fileURLToPath(import.meta.url)), '../public/data');
+const dataDir = resolve(dirname(fileURLToPath(import.meta.url)), '../tests/fixtures');
 
 const SCHEMA_VERSION = '1.0.0';
 const BENCHMARK_VERSION = '1.0.0-fixture';
@@ -1019,5 +1015,5 @@ for (const [name, data] of [
   ['traces.json', traces],
 ]) {
   writeFileSync(resolve(dataDir, name), `${JSON.stringify(data, null, 2)}\n`);
-  console.log(`wrote public/data/${name}`);
+  console.log(`wrote tests/fixtures/${name}`);
 }

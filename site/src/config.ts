@@ -23,14 +23,14 @@ export const COMMANDS = [
     label: 'LM Eval',
     command: 'lm_eval --tasks finaudit --model hf \\\n  --model_args pretrained=<org>/<model> \\\n  --output_path results/ --log_samples',
   },
-  { label: 'FinAudit CLI', command: 'finaudit run' },
+  { label: 'FinAudit CLI', command: 'finaudit verify\nfinaudit run --provider openai --model gpt-5 --routing-mode tiered_routed --extractor-model gpt-4.1-mini --out-dir logs/audit' },
 ] as const;
 
-export const BIBTEX = `@misc{tolan2027finaudit,
+export const BIBTEX = `@software{tolan2026finaudit,
   author = {Tolan, Robert},
-  title  = {{FinAudit-Benchmark}: Measuring Silent Failure Rates
-            of {AI} Models on Live {SEC} {EDGAR} Financial Filings},
-  year   = {2027},
+  title  = {{FinAudit-Benchmark}: Measuring Silent Failure Rate,
+            Selective Abstention, and Routing Efficiency on Pinned {SEC} {EDGAR} Filings},
+  year   = {2026},
   url    = {https://${SITE.host}},
   note   = {${REPO}. MIT License}
 }`;

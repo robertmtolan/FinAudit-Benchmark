@@ -96,7 +96,7 @@ export interface ModelResult {
 export interface RunInfo {
   run_id: string;
   date: string;
-  harness: 'inspect_ai' | 'lm-evaluation-harness';
+  harness: 'inspect_ai' | 'lm-evaluation-harness' | 'finaudit-cli';
   harness_version: string;
   finaudit_version: string;
   submitted_by: 'maintainer' | 'lab';

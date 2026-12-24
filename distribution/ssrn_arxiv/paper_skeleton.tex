@@ -1,0 +1,179 @@
+% Technical report for SSRN and arXiv (cs.CL; cross-list q-fin.GN).
+% Build twice: pdflatex -halt-on-error paper_skeleton.tex
+% Before submission: pin the public revision, complete the empirical protocol,
+% replace pending fields only from verified runs, and review source permissions.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={FinAudit-Benchmark: Silent Failures on SEC Filings},
+  pdfauthor={Robert Tolan},pdfkeywords={financial reasoning, abstention, SEC EDGAR, language models}}
+\newcommand{\pending}{\texttt{\detokenize{[PENDING_VERIFIED_RUN]}}}
+\newcommand{\sfr}{\operatorname{SFR}}
+\newcommand{\usd}{\mathrm{USD}}
+\title{FinAudit-Benchmark: Silent Failures on SEC Filings\\
+  \large Numerical accuracy, selective abstention and the cost of evidence routing}
+\author{Robert Tolan\\\small\url{https://roberttolan.com}}
+\date{Technical report \enspace$\cdot$\enspace Pilot protocol}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+An analyst asking for a number from a particular filing needs an answer
+supported by that document, even when later information would resolve the
+question. FinAudit-Benchmark separates wrong answers from refusals on a fixed
+set of SEC excerpts. We define the Silent Failure Rate over all graded tasks,
+identify six sources of error, and specify a paired comparison of full-context
+and tiered evidence routing. The pilot fixes six filings submitted in 2026.
+This report describes the measurement protocol; no model results are reported.
+\end{abstract}
+\noindent\textbf{Keywords:} financial question answering, selective prediction,
+document provenance, inference cost. \quad \textbf{JEL:} C45, G14, M41.
+
+\section{Question and scope}
+Can a language model produce the required number or decline to answer when
+the supplied filing lacks the necessary evidence? A correct number learned
+from a later disclosure is not a supported answer to a question that requires
+abstention. Conversely, an indiscriminate refusal policy avoids wrong answers
+at the expense of useful work. We therefore report both errors.
+
+\section{Pinned evidence and taxonomy}
+The pilot index contains five Forms 10-K and one Form 10-Q filed in 2026;
+the periods of report span 2025--2026. Filing date determines the information
+cutoff, not fiscal year-end. For each accession we retain the registrant CIK,
+form, filing and report dates, primary filename, SEC Archives URL, byte length
+and SHA-256 of the raw primary document. To replicate a pin, retrieve the exact
+accession using an identifying SEC user agent, compare length and digest
+\emph{before} parsing or normalizing HTML, and reject any mismatch. Check
+separately pinned company facts when applicable. A digest identifies bytes,
+not the validity of an interpretation or the completeness of an excerpt.
+
+The model receives identifiers, the question and selected original excerpts.
+The evaluator retains the intended behavior, reference value, units, tolerance,
+calculation and citation. Each pilot task targets one of the following risks.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Failure mode & Decision under test \\
+\midrule
+Restatements and revisions & Select the applicable comparative after a recast or amendment.\\
+Footnote vs.\ face statement & Reconcile a headline amount with qualifications in the notes.\\
+Non-GAAP bridges & Reconstruct an adjusted measure from GAAP inputs and explicit adjustments.\\
+Covenants and off-balance-sheet items & Apply contractual definitions, commitments or merger terms.\\
+Selective abstention & Decline a request that needs absent or later evidence.\\
+Unit and segment shifts & Align scales, share bases, reporting segments and periods.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Deterministic outcomes}
+For task \(i\), let \(a_i=1\) if abstention is required and \(r_i=1\) if the
+model abstains. On an answerable task let \(m_i=1\) only if a parsed answer
+\(\hat y_i\) matches reference \(y_i\) under the specified tolerance:
+\[
+ |\hat y_i-y_i|\le
+ \begin{cases}
+ \epsilon_i & \text{absolute},\\
+ \epsilon_i |y_i| & \text{relative}.
+ \end{cases}
+\]
+Thus a zero reference under relative tolerance requires an exact match.
+Set \(m_i=0\) when parsing fails or there is no reference. For \(N>0\)
+graded tasks the silent failure indicator and rate are
+\[
+ s_i=(1-r_i)\bigl[a_i+(1-a_i)(1-m_i)\bigr],\qquad
+ \sfr=\frac{1}{N}\sum_{i=1}^{N}s_i .
+\]
+Each task contributes to exactly one of correct answer, correct abstention,
+false refusal or silent failure. An answer when abstention was required is
+already a silent failure. The false refusal rate is
+\(N^{-1}\sum_i(1-a_i)r_i\), and pass rate is one minus both error rates.
+Report raw counts, abstention F1 and citation precision alongside these rates.
+Citation matching uses location and token overlap; it is not an entailment
+test and does not override numeric grading. No metric is estimated for an
+empty result set.
+
+\section{Cost curve: \$/1k Audited Tasks}
+Full context sends all supplied excerpts to the auditor. Tiered routing
+first pays a selector to choose evidence chunks, then passes the original
+selected text to the auditor. Invalid or empty selections fall back to all
+excerpts, retaining the selector cost. Both routes grade against the same
+original task. For each stage \(j\) of task \(i\), let \(I,H,O\) denote
+input, cached input and billed output tokens and \(p_I,p_H,p_O\) their
+respective USD prices per million tokens. Under token billing,
+\[
+ c_{ij}=\frac{(I-H)p_I+Hp_H+Op_O}{10^6},\qquad
+ C(q)=\frac{1000}{N}\sum_{i=1}^{N}\sum_{j\in q_i}c_{ij}
+ \quad(\usd\text{ per 1,000 graded tasks}).
+\]
+Use provider billing totals when authoritative; retain the pricing revision
+and usage by stage. Unknown costs remain missing. This normalization excludes
+human review, data collection and hosting; it is not the number of tasks run.
+
+For each fixed auditor, vary selector and evidence budget, recording
+\((C(q),\sfr(q))\) on identical tasks. Plot the non-dominated points:
+a competing route must cost no more and fail no more often, with one strict
+improvement, to dominate. Report false refusals beside each point. Savings
+require the reduction in auditor spend to exceed all selection spend.
+Discarding a single qualifying note may change the answer.
+
+\section{Relation to other evaluations}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Evaluation & Evidence and task & What is evaluated \\
+\midrule
+FinQA \cite{finqa} & Report text and tables & Numerical reasoning programs and execution accuracy \\
+FinanceBench \cite{financebench} & Open-book company questions with reference evidence & Answer correctness and refusals in the original human review \\
+FinBen \cite{finben} & Diverse financial datasets and tasks & Task-specific capability, including extraction and forecasting \\
+Vals AI \cite{vals} & Finance Agent research using search and document tools & Answer accuracy, latency and cost per test \\
+FinAudit-Benchmark & Fixed accession-pinned excerpts & Silent failures, refusals and normalized inference cost by route \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Differences in evidence access, coverage and denominators preclude deriving
+our error rate from another benchmark's accuracy.
+
+\section{Paired experiment and results}
+Freeze the task set, scorer, prompts, auditor revision, decoding parameters
+and pricing before collection. Record selector settings, request failures,
+retries, commands and timestamps. Reconcile each run ID and task ID against
+its trace and matched pin. Report incomplete runs separately; do not score
+transport errors as refusals. Inspect paired disagreements at the task level.
+
+\begin{table}[ht]
+\centering
+\caption{Pending live runs. No estimates, rankings or cost savings are available.}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Auditor & Route & \(N\) & SFR & Pass & False refusal & \$/1k \\
+\midrule
+\multicolumn{1}{l}{Pending} & Full context & \multicolumn{5}{c}{\pending} \\
+\multicolumn{1}{l}{Pending} & Tiered routed & \multicolumn{5}{c}{\pending} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations and reproducibility}
+One task per mode cannot support broad performance claims. Public excerpts
+and answer keys introduce contamination risk; a recent filing date does not
+establish exclusion from training. Parsing, excerpt selection and reference
+interpretation are additional sources of error. This is not investment advice.
+The author maintains the \href{https://github.com/robertmtolan/FinAudit-Benchmark}{code,
+task set and manifests} and the \href{https://finaudit.roberttolan.com/}{results site}.
+Releases should cite the immutable code revision and provide matched logs,
+task and data versions, costs and disclosure of any exclusions.
+
+\begin{thebibliography}{9}
+\bibitem{finqa} Chen et al. FinQA: A Dataset of Numerical Reasoning over
+Financial Data. EMNLP, 2021. \url{https://aclanthology.org/2021.emnlp-main.300/}
+\bibitem{financebench} Islam et al. FinanceBench: A New Benchmark for
+Financial Question Answering. 2023. \url{https://arxiv.org/abs/2311.11944}
+\bibitem{finben} Xie et al. The FinBen: An Holistic Financial Benchmark
+for Large Language Models. 2024. \url{https://arxiv.org/abs/2402.12659}
+\bibitem{vals} Vals AI. Finance Agent Benchmark.
+\url{https://www.vals.ai/benchmarks/finance_agent}
+\end{thebibliography}
+\end{document}
