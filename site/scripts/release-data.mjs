@@ -2,7 +2,7 @@
 // rehashing the original filing bytes remains the registry pipeline's job.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,6 +17,22 @@ function readJson(path) {
 
 export function releaseData() {
   const index = readJson('data/manifests/pilot_index.json');
+  const pinGateDigests = new Map();
+  const pinGatePath = resolve(root, 'tasks/pin_gate_report.json');
+  if (existsSync(pinGatePath)) {
+    const pinGateReport = readJson('tasks/pin_gate_report.json');
+    assert.equal(pinGateReport.summary.failed.length, 0, 'Pin gate report has failed tasks');
+    assert.equal(pinGateReport.summary.unchecked.length, 0, 'Pin gate report has unchecked tasks');
+    for (const task of pinGateReport.tasks) {
+      for (const f of task.filings ?? []) {
+        const set = pinGateDigests.get(f.accession_number) ?? new Set();
+        for (const entry of Object.values(f.digests ?? {})) {
+          if (entry?.sha256) set.add(entry.sha256);
+        }
+        pinGateDigests.set(f.accession_number, set);
+      }
+    }
+  }
   const pins = new Map();
   const results = readJson('site/public/data/results.json');
   const traces = readJson('site/public/data/traces.json');
@@ -79,7 +95,12 @@ export function releaseData() {
     assert.equal(trace.filing.is_fixture, false);
     const traceFilingId = trace.filing.filing_identifier ?? trace.filing.accession_number;
     const pin = pins.get(traceFilingId);
-    assert(pin && pin.sha256 === trace.filing.sha256, 'Trace does not match a verified pin');
+    const gateDigests = pinGateDigests.get(traceFilingId);
+    const matchesPin = Boolean(
+      (pin && pin.sha256 === trace.filing.sha256) ||
+      (gateDigests && gateDigests.has(trace.filing.sha256)),
+    );
+    assert(matchesPin, 'Trace does not match a verified pin');
     assert(!run.tasks.has(trace.task_id), 'Duplicate task trace');
     run.tasks.add(trace.task_id);
     if (trace.verdict.outcome === 'SILENT_FAILURE') run.failures += 1;

@@ -117,7 +117,25 @@ class ValidationTests(unittest.TestCase):
             if data.get("kind") not in ("finaudit.results", "finaudit.traces"):
                 continue
             checked += 1
-            base_data = {k: v for k, v in data.items() if k not in ("evidence_class", "withdrawals")}; self.assertEqual([error.message for error in validator(BASE).iter_errors(base_data)], [], path.name)
+            base_data = {k: v for k, v in data.items() if k not in ("evidence_class", "withdrawals")}
+            if "models" in base_data:
+                base_data["models"] = [
+                    {k: v for k, v in m.items() if k != "confidence_intervals"}
+                    for m in base_data["models"]
+                ]
+            if "traces" in base_data:
+                base_data["traces"] = [
+                    {
+                        **{k: v for k, v in t.items() if k != "additional_filings"},
+                        "filing": {k: v for k, v in t["filing"].items() if k != "sha256_basis"},
+                        "excerpts": [
+                            {k: v for k, v in ex.items() if k != "accession_number"}
+                            for ex in t.get("excerpts", [])
+                        ],
+                    }
+                    for t in base_data["traces"]
+                ]
+            self.assertEqual([error.message for error in validator(BASE).iter_errors(base_data)], [], path.name)
             self.assertEqual([error.message for error in validator(NEW).iter_errors(data)], [], path.name)
         self.assertGreaterEqual(checked, 2)
 
