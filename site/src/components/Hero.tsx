@@ -1,9 +1,13 @@
 import { SITE } from '../config';
+import type { CorpusFile } from '../lib/corpus';
 import type { ResultsFile } from '../types/finaudit';
 import { Frontier } from './Frontier';
 
-export function Hero({ results }: { results: ResultsFile }) {
-  const tasks = results.failure_modes.reduce((sum, mode) => sum + mode.n_tasks, 0);
+export function Hero({ results, corpus }: { results: ResultsFile; corpus: CorpusFile | null }) {
+  const evaluatedTasks = results.failure_modes.reduce((sum, mode) => sum + mode.n_tasks, 0);
+  const pinnedTasks = corpus?.summary.n_tasks ?? evaluatedTasks;
+  const jurisdictions = corpus?.summary.jurisdictions.length ?? 0;
+
   return (
     <div className="shell">
       <div className="lead">
@@ -11,8 +15,19 @@ export function Hero({ results }: { results: ResultsFile }) {
           <p className="kicker">Financial AI Evaluation</p>
           <h1>How often does AI <em>fail silently</em> on corporate filings?</h1>
           <p className="deck">
-            A model can cite the right balance sheet and still miss debt buried in an annual-report footnote—whether US GAAP, IFRS, J-GAAP, or K-IFRS.
-            Across <span className="tnum">{tasks.toLocaleString('en-US')}</span> tasks, this benchmark counts wrong answers given without warning.
+            A model can cite the right balance sheet and still miss debt buried in an annual-report footnote, whether under US GAAP, IFRS, J-GAAP, or K-IFRS.{' '}
+            {corpus && pinnedTasks > evaluatedTasks ? (
+              <>
+                Across <span className="tnum">{pinnedTasks.toLocaleString('en-US')}</span> SHA-256-pinned global filings in{' '}
+                <span className="tnum">{jurisdictions}</span> jurisdictions (<span className="tnum">{evaluatedTasks}</span> evaluated in the initial pilot),
+                this benchmark counts wrong answers given without warning.
+              </>
+            ) : (
+              <>
+                Across <span className="tnum">{pinnedTasks.toLocaleString('en-US')}</span> SHA-256-pinned filings,
+                this benchmark counts wrong answers given without warning.
+              </>
+            )}
           </p>
           <p className="byline">
             By <a href="https://roberttolan.com"><strong>{SITE.author}</strong></a> <span>·</span> {SITE.host}

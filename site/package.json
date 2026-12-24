@@ -20,12 +20,13 @@
     "fixtures": "node scripts/generate-fixtures.mjs",
     "refresh:geo": "node scripts/refresh-geo-assets.mjs",
     "gen:og": "node scripts/generate-og-card.mjs",
-    "release:assets": "npm run refresh:geo && npm run gen:og",
+    "release:assets": "npm run export:corpus && npm run refresh:geo && npm run gen:og",
     "gen:types": "node scripts/generate-types.mjs",
     "check:types": "node scripts/generate-types.mjs --check",
     "verify": "npm run check:types && npm run typecheck && npm test && npm run build",
     "check:no-fixtures": "node scripts/check-no-fixtures.mjs",
-    "build:prod": "npm run validate:data && npm run check:no-fixtures && npm run release:assets && vite build"
+    "build:prod": "npm run validate:data && npm run check:no-fixtures && npm run release:assets && vite build",
+    "export:corpus": "node scripts/export-corpus.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",

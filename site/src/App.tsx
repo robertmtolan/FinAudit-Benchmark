@@ -1,17 +1,20 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { CorpusExplorer } from './components/CorpusExplorer';
 import { Hero } from './components/Hero';
 import { Leaderboard } from './components/Leaderboard';
 import { MethodologyFaq } from './components/MethodologyFaq';
 import { Reproduce } from './components/Reproduce';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
+import { TechnicalReport } from './components/TechnicalReport';
 import { TraceExplorer } from './components/TraceExplorer';
 import { SITE } from './config';
+import { loadCorpus, type CorpusFile } from './lib/corpus';
 import { loadData, type FinAuditData } from './lib/data';
 
 type LoadState =
   | { status: 'loading' }
-  | { status: 'ready'; data: FinAuditData }
+  | { status: 'ready'; data: FinAuditData; corpus: CorpusFile | null }
   | { status: 'error'; message: string };
 
 function StatusPage({ title, children }: { title: string; children?: ReactNode }) {
@@ -31,9 +34,9 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    loadData().then(
-      (data) => {
-        if (!cancelled) setState({ status: 'ready', data });
+    Promise.all([loadData(), loadCorpus()]).then(
+      ([data, corpus]) => {
+        if (!cancelled) setState({ status: 'ready', data, corpus });
       },
       (error: unknown) => {
         if (!cancelled) setState({ status: 'error', message: error instanceof Error ? error.message : String(error) });
@@ -84,6 +87,7 @@ export default function App() {
   }
 
   const { results, traces } = state.data;
+  const { corpus } = state;
   return (
     <>
       <a
@@ -94,21 +98,26 @@ export default function App() {
       </a>
       <SiteHeader />
       <main id="main">
-        <Hero results={results} />
+        <Hero results={results} corpus={corpus} />
         {results.models.length ? (
           <>
             <Leaderboard results={results} traces={traces} />
+            {corpus && <CorpusExplorer corpus={corpus} />}
             <TraceExplorer results={results} traces={traces} />
           </>
         ) : (
-          <section id="leaderboard" className="shell">
-            <div className="section-bar" id="frontier">
-              <h2 id="traces">Leaderboard &amp; audit traces</h2>
-              <a className="action" href="#submit">Submit a measured run ↓</a>
-            </div>
-            <p className="deck">No verified runs have been published yet. The cost–safety chart and audit traces will appear with the first run.</p>
-          </section>
+          <>
+            <section id="leaderboard" className="shell">
+              <div className="section-bar" id="frontier">
+                <h2 id="traces">Leaderboard &amp; audit traces</h2>
+                <a className="action" href="#submit">Submit a measured run ↓</a>
+              </div>
+              <p className="deck">No verified runs have been published yet. The cost–safety chart and audit traces will appear with the first run.</p>
+            </section>
+            {corpus && <CorpusExplorer corpus={corpus} />}
+          </>
         )}
+        <TechnicalReport />
         <MethodologyFaq />
         <Reproduce />
       </main>

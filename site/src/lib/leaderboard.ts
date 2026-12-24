@@ -9,6 +9,20 @@ export interface SortState {
   direction: SortDirection;
 }
 
+export interface MetricCI {
+  low: number;
+  high: number;
+}
+
+export type ModelResultWithCI = ModelResult & {
+  confidence_intervals?: {
+    silent_failure_rate?: MetricCI;
+    pass_rate?: MetricCI;
+    abstention_f1?: MetricCI;
+    citation_precision?: MetricCI;
+  };
+};
+
 /** The leaderboard opens sorted by Silent Failure Rate, lowest first. */
 export const DEFAULT_SORT: SortState = { key: 'sfr', direction: 'asc' };
 
@@ -23,11 +37,29 @@ export const NATURAL_DIRECTION: Record<SortKey, SortDirection> = {
   cost: 'asc',
 };
 
+function compareCostAsc(a: ModelResult, b: ModelResult): number {
+  const aCost = a.cost_per_1k_tasks_usd ?? Number.POSITIVE_INFINITY;
+  const bCost = b.cost_per_1k_tasks_usd ?? Number.POSITIVE_INFINITY;
+  return aCost - bCost;
+}
+
+/** Deterministic ranking comparator: SFR ASC, Pass Rate DESC, Citation Precision DESC, Cost/1k ASC, Name ASC. */
 function compareBySfr(a: ModelResult, b: ModelResult): number {
   return (
     a.metrics.silent_failure_rate - b.metrics.silent_failure_rate ||
     b.metrics.pass_rate - a.metrics.pass_rate ||
+    b.metrics.citation_precision - a.metrics.citation_precision ||
+    compareCostAsc(a, b) ||
     a.display_name.localeCompare(b.display_name)
+  );
+}
+
+function sameRankingTuple(a: ModelResult, b: ModelResult): boolean {
+  return (
+    a.metrics.silent_failure_rate === b.metrics.silent_failure_rate &&
+    a.metrics.pass_rate === b.metrics.pass_rate &&
+    a.metrics.citation_precision === b.metrics.citation_precision &&
+    (a.cost_per_1k_tasks_usd ?? Number.POSITIVE_INFINITY) === (b.cost_per_1k_tasks_usd ?? Number.POSITIVE_INFINITY)
   );
 }
 
@@ -50,7 +82,7 @@ function compareByKey(key: SortKey, a: ModelResult, b: ModelResult): number {
   }
 }
 
-/** Sorts a copy of the rows. Ties always fall back to SFR order. */
+/** Sorts a copy of the rows. Ties always fall back to deterministic SFR tie-break order. */
 export function sortModels(models: readonly ModelResult[], sort: SortState): ModelResult[] {
   const sign = sort.direction === 'asc' ? 1 : -1;
   return [...models].sort((a, b) => {
@@ -71,13 +103,16 @@ export function filterByAccess(models: readonly ModelResult[], access: AccessFil
   return access === 'all' ? [...models] : models.filter((model) => model.access === access);
 }
 
-/** Competition ranking by SFR across every model: equal SFR shares a rank. */
+/**
+ * Deterministic ranking by (SFR ASC, Pass Rate DESC, Citation Precision DESC, Cost/1k ASC).
+ * Models share a rank only when all four metrics match.
+ */
 export function rankBySfr(models: readonly ModelResult[]): Map<string, number> {
   const ranks = new Map<string, number>();
   const ordered = [...models].sort(compareBySfr);
   ordered.forEach((model, index) => {
     const previous = ordered[index - 1];
-    const tied = previous && previous.metrics.silent_failure_rate === model.metrics.silent_failure_rate;
+    const tied = previous && sameRankingTuple(previous, model);
     ranks.set(model.model_id, tied ? (ranks.get(previous.model_id) ?? index + 1) : index + 1);
   });
   return ranks;
@@ -114,7 +149,9 @@ export function toCsv(results: ResultsFile): string {
     'abstention_precision',
     'abstention_recall',
     'citation_precision',
-    ...modes.flatMap((mode) => [`${mode.id}_silent_failure_rate`, `${mode.id}_pass_rate`]),
+    'citations_correct',
+    'citations_emitted',
+    ...modes.flatMap((mode) => [`${mode.id}_sfr`, `${mode.id}_pass_rate`]),
   ];
 
   const ranks = rankBySfr(results.models);
@@ -141,16 +178,19 @@ export function toCsv(results: ResultsFile): string {
     model.metrics.abstention_precision,
     model.metrics.abstention_recall,
     model.metrics.citation_precision,
-    ...modes.flatMap((mode) => {
-      const cell = model.by_failure_mode[mode.id];
-      return [cell.silent_failure_rate, cell.pass_rate];
-    }),
+    model.citations.correct,
+    model.citations.emitted,
+    ...modes.flatMap((mode) => [
+      model.by_failure_mode[mode.id].silent_failure_rate,
+      model.by_failure_mode[mode.id].pass_rate,
+    ]),
   ]);
 
-  return `${[header, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n')}\r\n`;
+  return [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
 }
 
 export function csvFilename(results: ResultsFile): string {
-  if (results.dataset_status === 'illustrative_fixture') return 'finaudit-results-illustrative-fixture.csv';
-  return `finaudit-results-v${results.benchmark.version}.csv`;
+  return results.dataset_status === 'illustrative_fixture'
+    ? 'finaudit-results-illustrative-fixture.csv'
+    : `finaudit-results-v${results.benchmark.version}.csv`;
 }

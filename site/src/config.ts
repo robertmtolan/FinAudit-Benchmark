@@ -6,13 +6,16 @@ export const SITE = {
   host: 'finaudit.roberttolan.com',
   license: 'MIT',
   links: {
+    home: 'https://roberttolan.com',
     repo: REPO,
     license: `${REPO}/blob/main/LICENSE`,
+    paper: `${REPO}/blob/main/docs/TECHNICAL_REPORT.md`,
     newPullRequest: `${REPO}/compare`,
   },
   data: {
     results: 'data/results.json',
     traces: 'data/traces.json',
+    corpus: 'data/corpus.json',
     schema: 'data/schema.json',
   },
 } as const;
@@ -29,7 +32,7 @@ export const COMMANDS = [
 export const BIBTEX = `@software{tolan2026finaudit,
   author = {Tolan, Robert},
   title  = {{FinAudit-Benchmark}: Measuring Silent Failure Rate,
-            Selective Abstention, and Routing Efficiency on Pinned {SEC} {EDGAR} Filings},
+            Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings},
   year   = {2026},
   url    = {https://${SITE.host}},
   note   = {${REPO}. MIT License}

@@ -1,10 +1,21 @@
 import { Fragment, useState } from 'react';
 import { SITE } from '../config';
+import { trackDatasetOrSpecDownload, trackLeaderboardModelSelect, trackLeaderboardSort } from '../lib/analytics';
 import { dataUrl } from '../lib/data';
 import { downloadText } from '../lib/download';
 import { dollars, formatDate, formatPercent, formatScore } from '../lib/format';
 import { SERIES, seriesOf } from '../lib/frontier';
-import { csvFilename, DEFAULT_SORT, nextSort, rankBySfr, sortModels, toCsv, type SortKey } from '../lib/leaderboard';
+import {
+  csvFilename,
+  DEFAULT_SORT,
+  nextSort,
+  rankBySfr,
+  sortModels,
+  toCsv,
+  type MetricCI,
+  type ModelResultWithCI,
+  type SortKey,
+} from '../lib/leaderboard';
 import { traceHash } from '../lib/traces';
 import type { ModelResult, ResultsFile, TracesFile } from '../types/finaudit';
 import { ChevronIcon, DownloadIcon } from './ui';
@@ -12,10 +23,19 @@ import { ChevronIcon, DownloadIcon } from './ui';
 const routing = (model: ModelResult) => model.routing_mode === 'tiered_routed' ? 'Tiered Routed'
   : model.routing_mode === 'full_context' ? 'Full-Context' : '—';
 
-function Redline({ rate, scale }: { rate: number; scale: number }) {
+function formatCiPercent(ci?: MetricCI): string | null {
+  if (!ci) return null;
+  return `[${formatPercent(ci.low)}, ${formatPercent(ci.high)}]`;
+}
+
+function Redline({ rate, scale, ci }: { rate: number; scale: number; ci?: MetricCI }) {
+  const ciText = formatCiPercent(ci);
   return (
-    <span className="redline">
-      <span>{formatPercent(rate)}</span>
+    <span className="redline" title={ciText ? `95% bootstrap CI: ${ciText}` : undefined}>
+      <span>
+        {formatPercent(rate)}
+        {ciText && <small className="block font-mono text-[10px] font-normal text-ink-muted">{ciText}</small>}
+      </span>
       <span aria-hidden="true"><i style={{ width: `${100 * rate / scale}%` }} /></span>
     </span>
   );
@@ -76,7 +96,7 @@ export function Leaderboard({ results, traces }: { results: ResultsFile; traces:
     const active = sort.key === key;
     return (
       <th scope="col" className={className} aria-sort={!active ? 'none' : sort.direction === 'asc' ? 'ascending' : 'descending'}>
-        <button onClick={() => setSort(nextSort(sort, key))}>
+        <button onClick={() => { const next = nextSort(sort, key); setSort(next); trackLeaderboardSort(next.key, next.direction); }}>
           {label}{active && <span aria-hidden="true"> {sort.direction === 'asc' ? '↑' : '↓'}</span>}
         </button>
       </th>
@@ -100,7 +120,7 @@ export function Leaderboard({ results, traces }: { results: ResultsFile; traces:
             <span aria-hidden="true" className="text-lg leading-none">{allOpen ? '−' : '+'}</span>
             {allOpen ? 'Collapse all' : 'Expand all'}
           </button>
-          <button className="action" onClick={() => downloadText(csvFilename(results), toCsv(results), 'text/csv;charset=utf-8')}>
+          <button className="action" onClick={() => { trackDatasetOrSpecDownload('leaderboard.csv'); downloadText(csvFilename(results), toCsv(results), 'text/csv;charset=utf-8'); }}>
             <DownloadIcon /><span className="hidden sm:inline">Download</span> CSV
           </button>
         </div>
@@ -108,7 +128,7 @@ export function Leaderboard({ results, traces }: { results: ResultsFile; traces:
       <table className="ranking">
         <thead>
           <tr>
-            <th scope="col" className="rank">#</th>
+            <th scope="col" className="rank" title="Deterministic rank: Silent Failure Rate ASC, Pass Rate DESC, Citation Precision DESC, Cost per 1k tasks ASC">#</th>
             {column('model', 'Model', 'model-name')}
             <th scope="col" className="route">Routing Mode</th>
             {column('sfr', 'Silent Failure Rate', 'sfr')}
@@ -122,17 +142,22 @@ export function Leaderboard({ results, traces }: { results: ResultsFile; traces:
         <tbody>
           {rows.map((model) => {
             const { model_id: id, metrics } = model;
+            const ci = (model as ModelResultWithCI).confidence_intervals;
+            const passCi = formatCiPercent(ci?.pass_rate);
             const open = expanded.includes(id);
             return (
               <Fragment key={id}>
-                <tr className="model-row" onClick={() => setExpanded(open ? expanded.filter((v) => v !== id) : [...expanded, id])}>
-                  <td className="rank">{ranks.get(id)}</td>
+                <tr className="model-row" onClick={() => { if (!open) trackLeaderboardModelSelect(id); setExpanded(open ? expanded.filter((v) => v !== id) : [...expanded, id]); }}>
+                  <td className="rank">#{ranks.get(id)}</td>
                   <th scope="row" className="model-name">
                     <span><i className={`symbol ${seriesOf(model)}`} title={SERIES[seriesOf(model)]} />{model.display_name}</span>
                   </th>
                   <td className="route">{routing(model)}</td>
-                  <td className="sfr"><Redline rate={metrics.silent_failure_rate} scale={scale} /></td>
-                  <td className="pass">{formatPercent(metrics.pass_rate)}</td>
+                  <td className="sfr"><Redline rate={metrics.silent_failure_rate} scale={scale} ci={ci?.silent_failure_rate} /></td>
+                  <td className="pass" title={passCi ? `95% bootstrap CI: ${passCi}` : undefined}>
+                    {formatPercent(metrics.pass_rate)}
+                    {passCi && <small className="block font-mono text-[10px] font-normal text-ink-muted">{passCi}</small>}
+                  </td>
                   <td className="extra">{formatScore(metrics.abstention_f1)}</td>
                   <td className="extra">{formatPercent(metrics.citation_precision)}</td>
                   <td className="cost">{dollars(model.cost_per_1k_tasks_usd)}</td>
@@ -148,7 +173,10 @@ export function Leaderboard({ results, traces }: { results: ResultsFile; traces:
         </tbody>
       </table>
       <div className="source-line">
-        <p>Ranked by <strong className="text-claret">Silent Failure Rate</strong> (lower is better). Select a row for the six-category ledger.</p>
+        <p>
+          Ranked by <strong className="text-claret">Silent Failure Rate</strong> (lowest first).
+          Ties break deterministically by Pass Rate, Citation Precision, and Cost per 1k tasks. Select a row for the six-category ledger.
+        </p>
         {results.dataset_status === 'illustrative_fixture' && <p>Fixture data · Fictional models, scores and costs</p>}
       </div>
       <details id="metrics" className="method">

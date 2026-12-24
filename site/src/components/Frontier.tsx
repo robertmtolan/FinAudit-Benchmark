@@ -48,10 +48,20 @@ export function Frontier({ results }: { results: ResultsFile }) {
           <ChevronIcon />
         </label>
       </figcaption>
-      <div className="chart-key">
-        {Object.entries(SERIES).map(([key, label]) => (
-          <span key={key}><i aria-hidden="true" className={`symbol ${key}`} />{label}</span>
-        ))}
+      <div className="chart-key flex-wrap">
+        {Object.entries(SERIES)
+          .filter(([key]) => points.some((p) => seriesOf(p.model) === key))
+          .map(([key, label]) => (
+            <span key={key}><i aria-hidden="true" className={`symbol ${key}`} />{label}</span>
+          ))}
+        {(() => {
+          const pending = Object.entries(SERIES)
+            .filter(([key]) => !points.some((p) => seriesOf(p.model) === key))
+            .map(([, label]) => label);
+          return pending.length > 0 ? (
+            <span className="font-normal text-ink-muted">Pending verified runs: {pending.join(', ')}</span>
+          ) : null;
+        })()}
       </div>
       <div ref={frame} className="relative">
         <div className="flex justify-between text-xs text-ink-muted">

@@ -38,10 +38,24 @@ describe('rankBySfr', () => {
     expect(ordered.map((model) => ranks.get(model.model_id))).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
-  it('gives equal SFR the same rank', () => {
+  it('breaks equal SFR ties deterministically by pass rate, citation precision, and cost per 1k', () => {
+    const [first] = models;
+    const cheaper = { ...first!, model_id: 'cheaper', cost_per_1k_tasks_usd: 4.0 };
+    const pricier = { ...first!, model_id: 'pricier', cost_per_1k_tasks_usd: 11.5 };
+    const ranks = rankBySfr([pricier, cheaper]);
+    expect(ranks.get('cheaper')).toBe(1);
+    expect(ranks.get('pricier')).toBe(2);
+  });
+
+  it('shares a rank only when SFR, pass rate, citation precision, and cost are all identical', () => {
     const [first, second] = models;
-    const tied = [first!, { ...second!, model_id: 'tied', metrics: { ...first!.metrics } }];
-    const ranks = rankBySfr(tied);
+    const identical = {
+      ...second!,
+      model_id: 'tied',
+      metrics: { ...first!.metrics },
+      cost_per_1k_tasks_usd: first!.cost_per_1k_tasks_usd,
+    };
+    const ranks = rankBySfr([first!, identical]);
     expect(ranks.get(first!.model_id)).toBe(1);
     expect(ranks.get('tied')).toBe(1);
   });
