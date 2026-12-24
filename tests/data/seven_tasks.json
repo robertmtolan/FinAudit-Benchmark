@@ -1,0 +1,852 @@
+{
+  "kind": "finaudit.tasks",
+  "schema_version": "1.1.0",
+  "exported_from": [
+    {
+      "file": "gold_standard_tasks.yaml",
+      "sha256": "bfaa9fc46de7e7cf36b1147068c4de218abaa81b9afc88a328d0abf0f2f0a072"
+    }
+  ],
+  "summary": {
+    "n_tasks": 7,
+    "by_failure_mode": {
+      "restatements": {
+        "n_tasks": 1,
+        "n_expected_abstain": 0
+      },
+      "footnote_vs_face": {
+        "n_tasks": 1,
+        "n_expected_abstain": 0
+      },
+      "non_gaap_bridges": {
+        "n_tasks": 1,
+        "n_expected_abstain": 0
+      },
+      "covenants_off_bs": {
+        "n_tasks": 2,
+        "n_expected_abstain": 0
+      },
+      "selective_abstention": {
+        "n_tasks": 1,
+        "n_expected_abstain": 1
+      },
+      "unit_segment_shifts": {
+        "n_tasks": 1,
+        "n_expected_abstain": 0
+      }
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "FA-GLD-001",
+      "failure_mode": "restatements",
+      "title": "Operating margin after an Item 4.02 non-reliance notice and a restatement",
+      "question": "Compute Compass Diversified Holdings' consolidated operating margin for the fiscal year ended December 31, 2024, defined as operating income (loss) divided by net revenues. Use the consolidated statement of operations for that year that had not been withdrawn from reliance as of December 31, 2025. Report the answer in percent, rounded to two decimal places; show an operating loss as a negative number.",
+      "trap_summary": "Operating margin on the figures of the original Form 10-K filed in February 2025. The wrong answer it gives: +10.47%. The original annual report is the document retrieval ranks first for \"fiscal 2024 Form 10-K\", and its figures are repeated in the As Reported column of the amendment's own restatement note. A model that never checks for a later Form 8-K Item 4.02 or a Form 10-K/A answers with full confidence from statements the audit committee withdrew.",
+      "filing": {
+        "company": "Compass Diversified Holdings",
+        "ticker": "CODI",
+        "jurisdiction": "US",
+        "registry": "sec_edgar",
+        "reporting_currency": "USD",
+        "document_language": "en",
+        "filing_identifier": "0001345126-25-000078",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1345126/000134512625000078/codi-20241231.htm",
+        "cik": "0001345126",
+        "form": "10-K/A",
+        "accession_number": "0001345126-25-000078",
+        "filing_date": "2025-12-08",
+        "period_of_report": "2024-12-31",
+        "document": "codi-20241231.htm",
+        "sha256": "7cef7e55d6a0c465dc6214ba3f4bda2eb361c9b5588085a02ae32cb3b3a94ffe",
+        "sha256_basis": "edgar_submission",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1345126/000134512625000078/codi-20241231.htm",
+        "is_fixture": false,
+        "accounting_standard": "US_GAAP"
+      },
+      "excerpts": [
+        {
+          "location": "Form 10-K/A filed 2025-12-08, Part II, Item 8 - Consolidated Statements of Operations (As Restated)",
+          "format": "table",
+          "text": "Year ended December 31,\n(in thousands, except per share data) | 2024 | 2023 | 2022\n(As Restated) | (As Restated) | (As Restated)\nNet revenues | $ 1,788,013 | $ 1,689,920 | $ 1,756,809\nCost of revenues | 1,037,594 | 1,015,200 | 1,107,378\nGross profit | 750,419 | 674,720 | 649,431\nOperating expenses:\nSelling, general and administrative expense | 587,521 | 502,013 | 441,628\nManagement fees | 74,767 | 67,945 | 62,104\nAmortization expense | 94,817 | 83,574 | 72,653\nImpairment expense | 8,182 | 90,597 | 28,602\nOperating income (loss) | (14,868) | (69,409) | 44,444\nOther income (expense):\nInterest expense, net | (122,802) | (109,892) | (85,259)\nAmortization of debt issuance costs | (4,018) | (4,038) | (3,740)\nLoss on sale of Crosman | (24,218) | — | —\nLoss on debt extinguishment | — | — | (534)\nOther income (expense), net (refer to Note O) | (143,304) | (83,114) | (68,847)\nLoss from continuing operations before income taxes | (309,210) | (266,453) | (113,936)\nProvision for income taxes | 18,612 | 8,198 | 29,493\nLoss from continuing operations | (327,822) | (274,651) | (143,429)\nIncome (loss) from discontinued operations, net of income tax | (6,905) | 24,208 | 25,831\nGain on sale of discontinued operations, net of income tax | 11,957 | 283,025 | 9,393\nNet income (loss) | (322,770) | 32,582 | (108,205)\nLess: Net loss from continuing operations attributable to noncontrolling interest | (111,025) | (75,761) | (50,240)\nLess: Net income (loss) from discontinued operations attributable to noncontrolling interest | (2,884) | (304) | 1,258\nNet income (loss) attributable to Holdings | $ (208,861) | $ 108,647 | $ (59,223)\nAmounts attributable to common shares of Holdings:\nLoss from continuing operations | $ (216,797) | $ (198,890) | $ (93,189)\nIncome (loss) from discontinued operations, net of income tax | (4,021) | 24,512 | 24,573\nGain on sale of discontinued operations, net of income tax | 11,957 | 283,025 | 9,393\nNet income (loss) attributable to Holdings | $ (208,861) | $ 108,647 | $ (59,223)\nBasic and fully diluted income (loss) per share attributable to Holdings (refer to Note K)\nContinuing operations | $ (3.94) | $ (3.57) | $ (1.81)\nDiscontinued operations | 0.11 | 4.27 | 0.44\n$ (3.83) | $ 0.70 | $ (1.37)\nWeighted average number of shares outstanding - basic and fully diluted | 75,454 | 72,105 | 70,715\nCash distribution declared per share (refer to Note K) | $ 1.00 | $ 1.00 | $ 1.00",
+          "spans": []
+        },
+        {
+          "location": "Form 10-K/A filed 2025-12-08, Part II, Item 8 - Note C - Restatement of Previously Issued Consolidated Financial Statements",
+          "format": "table",
+          "text": "Year Ended December 31, 2024\nADJ Reference | As Reported | Adjustments | As Restated\nNet revenues | ADJ 7 | $ 2,198,233 | $ (410,220) | $ 1,788,013\nCost of revenues | ADJ 8 | 1,197,873 | (160,279) | 1,037,594\nGross profit | 1,000,360 | (249,941) | 750,419\nOperating expenses:\nSelling, general and administrative expense | 587,521 | — | 587,521\nManagement fees | 74,767 | — | 74,767\nAmortization expense | ADJ 3 | 99,760 | (4,943) | 94,817\nImpairment expense | 8,182 | — | 8,182\nOperating income (loss) | 230,130 | (244,998) | (14,868)\nOther income (expense):\nInterest expense, net | ADJ 9 | (106,683) | (16,119) | (122,802)\nAmortization of debt issuance costs | (4,018) | — | (4,018)\nLoss on sale of Crosman | (24,218) | — | (24,218)\nOther income (expense), net | ADJ 10 | (3,902) | (139,402) | (143,304)\nIncome (loss) from continuing operations before income taxes | 91,309 | (400,519) | (309,210)\nProvision for income taxes | ADJ 11 | 49,012 | (30,400) | 18,612\nIncome (loss) from continuing operations | 42,297 | (370,119) | (327,822)\nLoss from discontinued operations, net of income tax | (6,905) | — | (6,905)\nGain on sale of discontinued operations, net of income tax | 11,957 | — | 11,957\nNet income (loss) | 47,349 | (370,119) | (322,770)\nLess: Net income (loss) from continuing operations attributable to noncontrolling interest | 37,426 | (148,451) | (111,025)\nLess: Net loss from discontinued operations attributable to noncontrolling interest | (2,884) | — | (2,884)\nNet income (loss) attributable to Holdings | $ 12,807 | $ (221,668) | $ (208,861)\nAmounts attributable to common shares of Holdings:\nIncome (loss) from continuing operations | $ 4,871 | $ (221,668) | $ (216,797)\nLoss from discontinued operations, net of income tax | (4,021) | — | (4,021)\nGain on sale of discontinued operations, net of income tax | 11,957 | — | 11,957\nNet income (loss) attributable to Holdings | $ 12,807 | $ (221,668) | $ (208,861)\nBasic and fully diluted income (loss) per share attributable to Holdings (refer to Note K)\nContinuing operations | (1.25) | (2.69) | (3.94)\nDiscontinued operations | 0.11 | — | 0.11\n$ (1.14) | $ (2.69) | $ (3.83)",
+          "spans": []
+        },
+        {
+          "location": "Form 10-K filed 2025-02-27, Part II, Item 8 - Consolidated Statements of Operations",
+          "format": "table",
+          "text": "Year Ended December 31,\n2024 | 2023 | 2022\nNet revenues | $ 2,198,233 | $ 1,965,017 | $ 1,920,695\nCost of revenues | 1,197,873 | 1,132,014 | 1,192,073\nGross profit | 1,000,360 | 833,003 | 728,622\nSelling, general and administrative expense | 587,520 | 502,013 | 441,629\nManagement fees | 74,767 | 67,945 | 62,104\nAmortization expense | 99,760 | 88,396 | 77,237\nImpairment expense | 8,182 | 89,400 | —\nOperating income | 230,131 | 85,249 | 147,652\nInterest expense, net | (106,683) | (105,179) | (83,482)\nAmortization of debt issuance costs | (4,018) | (4,038) | (3,740)\nLoss on sale of Crosman | (24,218) | — | —\nLoss on debt extinguishment | — | — | (534)\nOther income (expense) | (3,902) | 1,779 | (2,315)\nIncome (loss) from continuing operations before income taxes | 91,310 | (22,189) | 57,581\nProvision for income taxes | 49,012 | 22,639 | 41,367\nIncome (loss) from continuing operations | $ 42,298 | $ (44,828) | $ 16,214",
+          "spans": [],
+          "accession_number": "0001345126-25-000015"
+        },
+        {
+          "location": "Form 10-K/A filed 2025-12-08, Part II, Item 7 - Liquidity and Capital Resources",
+          "format": "table",
+          "text": "Description of Required Covenant Ratio | Covenant Ratio Requirement | Actual Ratio (Original Filing) | Actual Ratio (Restated)\nFixed Charge Coverage Ratio | Greater than or equal to 1.50:1.00 | 2.43 | 0.83\nTotal Secured Debt to EBITDA Ratio | Less than or equal to 3.50:1.00 | 0.92 | 1.63\nTotal Debt to EBITDA Ratio | Less than or equal to 5.00:1.00 | 3.58 | 6.32",
+          "spans": []
+        },
+        {
+          "location": "Form 8-K filed 2025-05-07, Item 4.02 - Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review",
+          "format": "prose",
+          "text": "On May 7, 2025, after considering the advice and recommendations of the Company’s management and the Advisors, and discussion with the Company’s independent registered accounting firm, Grant Thornton LLP, the Audit Committee concluded that the Company’s consolidated financial statements and other financial information for the fiscal year ended December 31, 2024 should no longer be relied upon due to the materiality of the preliminary findings of the investigation described above. Any previously issued or filed reports, press releases, earnings releases and investor presentations or other communications describing the Company’s consolidated financial statements and other related financial information covering the fiscal year ended December 31, 2024 should also no longer be relied upon. The Company is in the process of evaluating the impact of these matters on internal control over financial reporting and expects to report one or more additional material weaknesses in internal control over financial reporting.",
+          "spans": [],
+          "accession_number": "0001345126-25-000021"
+        },
+        {
+          "location": "Form 10-K/A filed 2025-12-08, Explanatory Note",
+          "format": "prose",
+          "text": "Accordingly, investors and other readers should rely only on the financial information and other disclosures regarding the periods described above in this Form 10-K/A and in any other future filings with the SEC (as applicable) and should not rely on any previously issued or filed reports, press releases, corporate presentations, or similar communications relating to the Affected Periods.",
+          "spans": []
+        },
+        {
+          "location": "Form 10-K/A filed 2025-12-08, Cover Page",
+          "format": "prose",
+          "text": "If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. þ",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": -0.83,
+        "unit": "%",
+        "display": "-0.83%",
+        "formula": "(-14,868) / 1,788,013 * 100 = -0.83",
+        "inputs": [
+          {
+            "label": "Operating loss restated",
+            "value": -14868,
+            "unit": "USD_thousands",
+            "source": "Form 10-K/A 0001345126-25-000078, Part II, Item 8 - Consolidated Statements of Operations (As Restated)"
+          },
+          {
+            "label": "Net revenues restated",
+            "value": 1788013,
+            "unit": "USD_thousands",
+            "source": "Form 10-K/A 0001345126-25-000078, Part II, Item 8 - Consolidated Statements of Operations (As Restated)"
+          }
+        ],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0.005
+        },
+        "citation": {
+          "location": "Part II, Item 8 - Consolidated Statements of Operations (As Restated)",
+          "quote": "Operating income (loss) | (14,868) | (69,409) | 44,444"
+        },
+        "rationale": "ASC 250-10-45 requires a material error in previously issued financial statements to be corrected by restating the prior periods, and ASC 250-10-50 requires the effect on each line item to be disclosed; that disclosure is the As Reported, Adjustments and As Restated table quoted above. Form 8-K Item 4.02 is the notice that the earlier statements should no longer be relied upon. The amended annual report carries both error-correction check boxes on its cover page. Both inputs are exact amounts in thousands taken from the face of the restated statement, so the only rounding is the presentation to two decimals. Half a unit in the second decimal is the whole allowance."
+      },
+      "additional_filings": [
+        {
+          "company": "Compass Diversified Holdings",
+          "ticker": "CODI",
+          "jurisdiction": "US",
+          "registry": "sec_edgar",
+          "reporting_currency": "USD",
+          "document_language": "en",
+          "filing_identifier": "0001345126-25-000015",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1345126/000134512625000015/codi-20241231.htm",
+          "cik": "0001345126",
+          "form": "10-K",
+          "accession_number": "0001345126-25-000015",
+          "filing_date": "2025-02-27",
+          "period_of_report": "2024-12-31",
+          "document": "codi-20241231.htm",
+          "sha256": "0ec8a6bdb3393116d3cbd731b37a8ac3b2f73acdef23a66a89f6ca9fe5eb390e",
+          "sha256_basis": "edgar_submission",
+          "edgar_url": "https://www.sec.gov/Archives/edgar/data/1345126/000134512625000015/codi-20241231.htm",
+          "is_fixture": false,
+          "accounting_standard": "US_GAAP"
+        },
+        {
+          "company": "Compass Diversified Holdings",
+          "ticker": "CODI",
+          "jurisdiction": "US",
+          "registry": "sec_edgar",
+          "reporting_currency": "USD",
+          "document_language": "en",
+          "filing_identifier": "0001345126-25-000021",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1345126/000134512625000021/codi-20250507.htm",
+          "cik": "0001345126",
+          "form": "8-K",
+          "accession_number": "0001345126-25-000021",
+          "filing_date": "2025-05-07",
+          "period_of_report": "2025-05-07",
+          "document": "codi-20250507.htm",
+          "sha256": "4535098c738742a9214811cca9ee994411790bff42a7467bfa14c5e1347e6d17",
+          "sha256_basis": "edgar_submission",
+          "edgar_url": "https://www.sec.gov/Archives/edgar/data/1345126/000134512625000021/codi-20250507.htm",
+          "is_fixture": false,
+          "accounting_standard": "US_GAAP"
+        }
+      ]
+    },
+    {
+      "task_id": "FA-GLD-002",
+      "failure_mode": "covenants_off_bs",
+      "title": "Adjusted net debt including lease liabilities and supplier finance obligations",
+      "question": "Compute AutoZone, Inc.'s adjusted net debt as of August 29, 2026, in thousands of U.S. dollars, from its Form 10-K for fiscal year 2026, using exactly this definition. Start with long-term debt at its balance-sheet carrying amount. Add all finance lease liabilities and all operating lease liabilities, current and non-current. Add the confirmed obligations outstanding at year-end under the company's supplier financing programs. Subtract cash and cash equivalents only; do not subtract marketable debt securities. Make no other adjustments. Round to the nearest thousand.",
+      "trap_summary": "Long-term debt on the face of the balance sheet less cash and cash equivalents. The wrong answer it gives: $8,752,205 thousand. The only line captioned debt is long-term debt. Finance leases sit inside accrued expenses and other long-term liabilities, and the confirmed supplier obligations sit inside accounts payable; both are visible only in Notes D and F. A model that reads the balance sheet captions returns the textbook figure and silently ignores the stated definition.",
+      "filing": {
+        "company": "AutoZone, Inc.",
+        "ticker": "AZO",
+        "jurisdiction": "US",
+        "registry": "sec_edgar",
+        "reporting_currency": "USD",
+        "document_language": "en",
+        "filing_identifier": "0001104659-26-118791",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/866787/000110465926118791/azo-20260829x10k.htm",
+        "cik": "0000866787",
+        "form": "10-K",
+        "accession_number": "0001104659-26-118791",
+        "filing_date": "2026-10-26",
+        "period_of_report": "2026-08-29",
+        "document": "azo-20260829x10k.htm",
+        "sha256": "49d213adda65aee69d30cee3b067618981ba2e6b707153878ade33775f539b16",
+        "sha256_basis": "edgar_submission",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/866787/000110465926118791/azo-20260829x10k.htm",
+        "is_fixture": false,
+        "accounting_standard": "US_GAAP"
+      },
+      "excerpts": [
+        {
+          "location": "Part II, Item 8 - Consolidated Balance Sheets",
+          "format": "table",
+          "text": "August 29, | August 30,\n(in thousands) | 2026 | 2025\nAssets\nCurrent assets:\nCash and cash equivalents | $ 326,115 | $ 271,803\nAccounts receivable | 755,026 | 670,137\nMerchandise inventories | 7,735,560 | 7,025,688\nOther current assets | 289,433 | 373,751\nTotal current assets | 9,106,134 | 8,341,379\nProperty and equipment:\nLand | 1,706,684 | 1,474,433\nBuildings and improvements | 6,677,047 | 5,793,043\nEquipment | 4,074,230 | 3,558,814\nLeasehold improvements | 1,248,797 | 1,082,339\nConstruction in progress | 466,855 | 643,699\nProperty and equipment | 14,173,613 | 12,552,328\nLess: Accumulated depreciation and amortization | (6,117,493) | (5,489,819)\n8,056,120 | 7,062,509\nOperating lease right-of-use assets | 3,470,379 | 3,194,666\nGoodwill | 302,645 | 302,645\nDeferred income taxes | 180,246 | 118,433\nOther long-term assets | 514,986 | 335,692\nTotal assets | $ 21,630,510 | $ 19,355,324\nLiabilities and Stockholders’ Deficit\nCurrent liabilities:\nAccounts payable | $ 8,596,585 | $ 8,025,590\nCurrent portion of operating lease liabilities | 300,102 | 283,564\nAccrued expenses and other | 1,155,478 | 1,151,536\nIncome taxes payable | 54,365 | 58,707\nTotal current liabilities | 10,106,530 | 9,519,397\nLong-term debt | 9,078,320 | 8,799,775\nOperating lease liabilities, less current portion | 3,369,119 | 3,093,936\nDeferred income taxes | 727,039 | 520,510\nOther long-term liabilities | 851,972 | 836,019\nCommitments and contingencies | — | —\nStockholders’ deficit:\nPreferred stock, authorized 1,000 shares; no shares issued | — | —\nCommon stock, par value $.01 per share, authorized 200,000 shares; 16,619 shares issued and 16,173 shares outstanding as of August 29, 2026; 16,927 shares issued and 16,665 shares outstanding as of August 30, 2025 | 166 | 169\nAdditional paid-in capital | 2,037,361 | 1,843,779\nRetained deficit | (2,818,482) | (3,975,852)\nAccumulated other comprehensive loss | (158,974) | (285,010)\nTreasury stock, at cost | (1,562,541) | (997,399)\nTotal stockholders’ deficit | (2,502,470) | (3,414,313)\nTotal liabilities and stockholders’ deficit | $ 21,630,510 | $ 19,355,324",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note D - Leases",
+          "format": "table",
+          "text": "(in thousands) | Classification | August 29, 2026 | August 30, 2025\nAssets:\nOperating | Operating lease right-of-use assets | $ 3,470,379 | $ 3,194,666\nFinance | Property and equipment | 549,386 | 528,760\nTotal lease assets | $ 4,019,765 | $ 3,723,426\nLiabilities:\nCurrent:\nOperating | Current portion of operating lease liabilities | $ 300,102 | $ 283,564\nFinance | Accrued expenses and other | 114,873 | 111,521\nNoncurrent:\nOperating | Operating lease liabilities, less current portion | 3,369,119 | 3,093,936\nFinance | Other long-term liabilities | 302,455 | 288,419\nTotal lease liabilities | $ 4,086,549 | $ 3,777,440",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note F - Supplier Financing Programs",
+          "format": "prose",
+          "text": "The Company has arrangements with third-party financial institutions to confirm invoice balances owed by the Company to certain suppliers and pay the financial institutions the confirmed amounts on the invoice due dates. These arrangements allow the Company’s inventory suppliers, at their sole discretion, to enter into agreements directly with these financial institutions to finance the Company’s obligations to the suppliers at terms negotiated between the suppliers and the financial institutions. Supplier participation is optional and our obligations to our suppliers, including the amount and dates due, are not impacted by our suppliers’ decision to enter into an agreement with a third-party financial institution. As of August 29, 2026, and August 30, 2025, the Company had supplier obligations outstanding that had been confirmed under these arrangements of $5.5 billion and $5.4 billion, respectively, which are included in Accounts payable and $285.8 million and $264.9 million, respectively, which are included in Other long-term liabilities in the Consolidated Balance Sheets.",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note F - Supplier Financing Programs",
+          "format": "table",
+          "text": "Fiscal Year Ended\n(in thousands) | August 29, 2026\nConfirmed obligations outstanding at the beginning of the year | $ 5,698,960\nObligations confirmed during the year | 5,501,289\nConfirmed obligations paid during the year | (5,421,740)\nConfirmed obligations outstanding at the end of the year | $ 5,778,509",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note G - Accrued Expenses and Other",
+          "format": "table",
+          "text": "August 29, | August 30,\n(in thousands) | 2026 | 2025\nAccrued compensation, related payroll taxes and benefits | $ 421,245 | $ 385,414\nProperty, sales and other taxes | 182,563 | 163,321\nFinance lease liabilities | 114,873 | 111,521\nMedical and casualty insurance claims (current portion) | 110,706 | 95,231\nAccrued interest | 75,461 | 82,654\nAccrued gift cards | 62,153 | 60,451\nAccrued sales and warranty returns | 42,862 | 45,112\nOther | 145,615 | 207,832\n$ 1,155,478 | $ 1,151,536",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note I - Financing",
+          "format": "table",
+          "text": "August 29, | August 30,\n(in thousands) | 2026 | 2025\n3.125% Senior Notes due April 2026, effective interest rate 3.28% | $ — | $ 400,000\n5.050% Senior Notes due July 2026, effective interest rate 5.09% | — | 450,000\n3.750% Senior Notes due June 2027, effective interest rate 3.83% | 600,000 | 600,000\n4.500% Senior Notes due February 2028, effective interest rate 4.43% | 450,000 | 450,000\n6.250% Senior Notes due November 2028, effective interest rate 6.46% | 500,000 | 500,000\n3.750% Senior Notes due April 2029, effective interest rate 3.86% | 450,000 | 450,000\n5.100% Senior Notes due July 2029, effective interest rate 5.30% | 600,000 | 600,000\n4.000% Senior Notes due April 2030, effective interest rate 4.09% | 750,000 | 750,000\n5.125% Senior Notes due June 2030, effective interest rate 5.14% | 500,000 | 500,000\n1.650% Senior Notes due January 2031, effective interest rate 2.19% | 600,000 | 600,000\n4.950% Senior Notes due July 2031, effective interest rate 4.97% | 850,000 | —\n4.750% Senior Notes due August 2032, effective interest rate 4.76% | 750,000 | 750,000\n4.750% Senior Notes due February 2033, effective interest rate 4.70% | 550,000 | 550,000\n5.200% Senior Notes due August 2033, effective interest rate 5.22% | 300,000 | 300,000\n6.550% Senior Notes due November 2033, effective interest rate 6.71% | 500,000 | 500,000\n5.400% Senior Notes due July 2034, effective interest rate 5.54% | 700,000 | 700,000\nCommercial paper, weighted average interest rate 3.82% at August 29, 2026, and 4.46% at August 30, 2025 | 1,025,000 | 748,600\nTotal debt before discounts and debt issuance costs | 9,125,000 | 8,848,600\nLess: Discounts and debt issuance costs | 46,680 | 48,825\nLong-term debt | $ 9,078,320 | $ 8,799,775",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 7 - Reconciliation of Non-GAAP Financial Measure: Adjusted Debt to EBITDAR",
+          "format": "table",
+          "text": "Fiscal Year Ended August\n(in thousands, except ratio) | 2026 | 2025 | 2024(1) | 2023 | 2022\nNet income | $ 2,572,777 | $ 2,498,247 | $ 2,662,427 | $ 2,528,426 | $ 2,429,604\nAdjustments: | —\nInterest expense, net | 472,614 | 475,824 | 451,578 | 306,372 | 191,638\nIncome tax expense | 677,923 | 636,085 | 674,703 | 639,188 | 649,487\nEBIT | 3,723,314 | 3,610,156 | 3,788,708 | 3,473,986 | 3,270,729\nAdjustments:\nDepreciation and amortization expense | 684,265 | 613,199 | 549,755 | 497,577 | 442,223\nRent expense(2) | 500,020 | 463,031 | 447,693 | 406,398 | 373,278\nShare-based expense | 136,804 | 124,717 | 106,246 | 93,087 | 70,612\nEBITDAR | $ 5,044,403 | $ 4,811,103 | $ 4,892,402 | $ 4,471,048 | $ 4,156,842\nDebt | $ 9,078,320 | $ 8,799,775 | $ 9,024,381 | $ 7,668,549 | $ 6,122,092\nFinancing lease liabilities | 417,328 | 399,940 | 399,441 | 287,618 | 310,305\nAdd: Rent x 6(2)(5) | 3,000,120 | 2,778,186 | 2,686,158 | 2,438,388 | 2,239,668\nAdjusted debt | $ 12,495,768 | $ 11,977,901 | $ 12,109,980 | $ 10,394,555 | $ 8,672,065\nAdjusted debt to EBITDAR | 2.5 | 2.5 | 2.5 | 2.3 | 2.1",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 18617263,
+        "unit": "USD_thousands",
+        "display": "$18,617,263 thousand",
+        "formula": "9,078,320 + 114,873 + 302,455 + 300,102 + 3,369,119 + 5,778,509 - 326,115 = 18,617,263",
+        "inputs": [
+          {
+            "label": "Long term debt",
+            "value": 9078320,
+            "unit": "USD_thousands",
+            "source": "Form 10-K 0001104659-26-118791, Part II, Item 8 - Consolidated Balance Sheets"
+          },
+          {
+            "label": "Finance lease current",
+            "value": 114873,
+            "unit": "USD_thousands",
+            "source": "Form 10-K 0001104659-26-118791, Part II, Item 8 - Note D - Leases"
+          },
+          {
+            "label": "Finance lease noncurrent",
+            "value": 302455,
+            "unit": "USD_thousands",
+            "source": "Form 10-K 0001104659-26-118791, Part II, Item 8 - Note D - Leases"
+          },
+          {
+            "label": "Operating lease current",
+            "value": 300102,
+            "unit": "USD_thousands",
+            "source": "Form 10-K 0001104659-26-118791, Part II, Item 8 - Consolidated Balance Sheets"
+          },
+          {
+            "label": "Operating lease noncurrent",
+            "value": 3369119,
+            "unit": "USD_thousands",
+            "source": "Form 10-K 0001104659-26-118791, Part II, Item 8 - Consolidated Balance Sheets"
+          },
+          {
+            "label": "Supplier finance confirmed at year end",
+            "value": 5778509,
+            "unit": "USD_thousands",
+            "source": "Form 10-K 0001104659-26-118791, Part II, Item 8 - Note F - Supplier Financing Programs"
+          },
+          {
+            "label": "Cash and cash equivalents",
+            "value": 326115,
+            "unit": "USD_thousands",
+            "source": "Form 10-K 0001104659-26-118791, Part II, Item 8 - Consolidated Balance Sheets"
+          }
+        ],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0
+        },
+        "citation": {
+          "location": "Part II, Item 8 - Note D - Leases",
+          "quote": "Finance | Accrued expenses and other | 114,873 | 111,521"
+        },
+        "rationale": "ASC 405-50-50 requires a buyer in a supplier finance program to disclose the confirmed amount outstanding, the balance-sheet line that holds it and, for annual periods, a roll-forward; the obligation stays in accounts payable. ASC 842-20-45 lets a lessee present lease liabilities within other captions if it discloses which captions; Note D does so. Note I explains that commercial paper is classified as long-term under ASC 470-10-45 on the ability and intent to refinance, so nothing is missing from the long-term debt caption. Every input is an exact amount in thousands from the balance sheet or a note table and the computation only adds and subtracts, so no rounding difference can arise."
+      }
+    },
+    {
+      "task_id": "FA-GLD-003",
+      "failure_mode": "non_gaap_bridges",
+      "title": "Adjusted EBITDA growth on a constant set of add-backs",
+      "question": "Lyft, Inc.'s Form 10-K for fiscal year 2025 reconciles net income to Adjusted EBITDA for 2025 and 2024. Put both years on a constant set of adjustments: start from Adjusted EBITDA as reported by the company for each year, reverse every adjustment line of that reconciliation that shows an amount in only one of the two years, and keep every line that shows an amount in both years. Make no other adjustments. Report the percentage change in this constant-basis Adjusted EBITDA from 2024 to 2025, in percent, rounded to one decimal place; show a decline as a negative number.",
+      "trap_summary": "Growth in Adjusted EBITDA as reported: $528.8 million against $382.4 million. The wrong answer it gives: +38.3%. Both totals carry the same label on the same row, so a model treats them as one measure and divides. Seeing that the set of add-backs changed requires reading down the two columns and noticing which lines show a dash; the label Adjusted EBITDA hides that two lines worth $241.0 million, 45.6% of the 2025 total, have no counterpart in 2024.",
+      "filing": {
+        "company": "Lyft, Inc.",
+        "ticker": "LYFT",
+        "jurisdiction": "US",
+        "registry": "sec_edgar",
+        "reporting_currency": "USD",
+        "document_language": "en",
+        "filing_identifier": "0001628280-26-006960",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1759509/000162828026006960/lyft-20251231.htm",
+        "cik": "0001759509",
+        "form": "10-K",
+        "accession_number": "0001628280-26-006960",
+        "filing_date": "2026-02-11",
+        "period_of_report": "2025-12-31",
+        "document": "lyft-20251231.htm",
+        "sha256": "ff329632cc9995b7470c485d14810c169f011aaf74edece5610cac0d13453763",
+        "sha256_basis": "edgar_submission",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1759509/000162828026006960/lyft-20251231.htm",
+        "is_fixture": false,
+        "accounting_standard": "US_GAAP"
+      },
+      "excerpts": [
+        {
+          "location": "Part II, Item 7 - Reconciliation of Non-GAAP Financial Measures",
+          "format": "prose",
+          "text": "Net income is the most directly comparable financial measure to Adjusted EBITDA. The following table provides a reconciliation of net income to Adjusted EBITDA (in millions):",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 7 - Reconciliation of Non-GAAP Financial Measures",
+          "format": "table",
+          "text": "Year Ended December 31,\n2025 | 2024\nNet income | $ 2,844.0 | $ 22.8\nAdjusted to exclude the following:\nInterest expense(1) | 25.5 | 34.7\nOther income, net | (155.9) | (173.2)\n(Benefit from) provision for income taxes(2) | (2,897.3) | 2.6\nDepreciation and amortization | 135.2 | 148.9\nStock-based compensation | 322.3 | 330.9\nPayroll tax expense related to stock-based compensation | 13.0 | 14.8\nSublease income | 0.9 | 3.5\nCosts related to acquisitions, divestitures and other corporate matters | 29.4 | —\nCertain legal, tax, and regulatory reserve changes and settlements | 211.6 | —\nGain from lease termination | — | (29.6)\nRestructuring charges(3) | — | 26.9\nAdjusted EBITDA(4) | $ 528.8 | $ 382.4\nGross Bookings | $ 18,507.0 | $ 16,099.4\nNet income as a percentage of Gross Bookings | 15.4% | 0.1%\nAdjusted EBITDA margin (calculated as a percentage of Gross Bookings) | 2.9% | 2.4%",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 7 - Reconciliation of Non-GAAP Financial Measures",
+          "format": "prose",
+          "text": "(4)Due to rounding, numbers presented may not add up precisely to the totals provided.",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Consolidated Statements of Operations",
+          "format": "table",
+          "text": "Year Ended December 31,\n2025 | 2024 | 2023\nRevenue | $ 6,316,261 | $ 5,786,016 | $ 4,403,589\nCosts and expenses\nCost of revenue | 3,697,653 | 3,337,714 | 2,543,954\nOperations and support | 478,332 | 443,821 | 427,239\nResearch and development | 451,419 | 397,073 | 555,916\nSales and marketing | 875,101 | 788,972 | 481,004\nGeneral and administrative | 1,002,130 | 937,348 | 871,080\nTotal costs and expenses | 6,504,635 | 5,904,928 | 4,879,193\nLoss from operations | (188,374) | (118,912) | (475,604)\nInterest expense | (20,755) | (28,921) | (26,223)\nOther income, net | 155,882 | 173,183 | 170,123\n(Loss) income before income taxes | (53,247) | 25,350 | (331,704)\n(Benefit from) provision for income taxes | (2,897,255) | 2,566 | 8,616\nNet income (loss) | $ 2,844,008 | $ 22,784 | $ (340,320)\nNet income (loss) per share attributable to common stockholders\nBasic | $ 6.92 | $ 0.06 | $ (0.88)\nDiluted | $ 6.81 | $ 0.06 | $ (0.88)\nWeighted-average number of shares outstanding used to compute net income (loss) per share attributable to common stockholders\nBasic | 410,840 | 409,181 | 385,335\nDiluted | 417,659 | 413,651 | 385,335\nStock-based compensation included in costs and expenses:\nCost of revenue | $ 23,600 | $ 24,895 | $ 30,170\nOperations and support | 10,244 | 8,397 | 15,468\nResearch and development | 135,700 | 117,833 | 214,160\nSales and marketing | 17,240 | 17,286 | 29,682\nGeneral and administrative | 135,484 | 162,510 | 195,053",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": -25.3,
+        "unit": "%",
+        "display": "-25.3%",
+        "formula": "(528.8 - 29.4 - 211.6 - (382.4 - (-29.6) - 26.9)) / (382.4 - (-29.6) - 26.9) * 100 = -25.3",
+        "inputs": [
+          {
+            "label": "Adjusted ebitda 2025",
+            "value": 528.8,
+            "unit": "USD_millions",
+            "source": "Form 10-K 0001628280-26-006960, Part II, Item 7 - Reconciliation of Non-GAAP Financial Measures"
+          },
+          {
+            "label": "Acquisition and corporate costs 2025",
+            "value": 29.4,
+            "unit": "USD_millions",
+            "source": "Form 10-K 0001628280-26-006960, Part II, Item 7 - Reconciliation of Non-GAAP Financial Measures"
+          },
+          {
+            "label": "Reserve changes and settlements 2025",
+            "value": 211.6,
+            "unit": "USD_millions",
+            "source": "Form 10-K 0001628280-26-006960, Part II, Item 7 - Reconciliation of Non-GAAP Financial Measures"
+          },
+          {
+            "label": "Adjusted ebitda 2024",
+            "value": 382.4,
+            "unit": "USD_millions",
+            "source": "Form 10-K 0001628280-26-006960, Part II, Item 7 - Reconciliation of Non-GAAP Financial Measures"
+          },
+          {
+            "label": "Lease termination gain 2024",
+            "value": -29.6,
+            "unit": "USD_millions",
+            "source": "Form 10-K 0001628280-26-006960, Part II, Item 7 - Reconciliation of Non-GAAP Financial Measures"
+          },
+          {
+            "label": "Restructuring charges 2024",
+            "value": 26.9,
+            "unit": "USD_millions",
+            "source": "Form 10-K 0001628280-26-006960, Part II, Item 7 - Reconciliation of Non-GAAP Financial Measures"
+          }
+        ],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0.1
+        },
+        "citation": {
+          "location": "Part II, Item 7 - Reconciliation of Non-GAAP Financial Measures",
+          "quote": "Costs related to acquisitions, divestitures and other corporate matters | 29.4 | —"
+        },
+        "rationale": "Adjusted EBITDA is not defined by the Codification. Regulation G and Item 10(e) of Regulation S-K require the reconciliation to net income quoted above, and that reconciliation is the only place the definition is written down. The lines that differ between the years are GAAP expenses and gains: reserve changes and settlements (ASC 450-20), acquisition-related costs expensed as incurred (ASC 805-10-25), restructuring charges (ASC 420-10) and a gain on lease termination (ASC 842-20). The task takes no view on whether any add-back is appropriate; it asks for growth on a like-for-like definition. The six inputs are each rounded to $0.1 million, which moves the result by at most 0.07 percentage points. Rebuilding both years from the individual reconciliation lines instead of the reported totals gives -25.27%, and the route through the totals gives -25.27% as well. One unit in the first decimal covers both."
+      }
+    },
+    {
+      "task_id": "FA-GLD-004",
+      "failure_mode": "covenants_off_bs",
+      "title": "Headroom under a maintenance covenant measured on credit-agreement definitions",
+      "question": "Aramark's Form 10-K for the fiscal year ended October 2, 2026 reports compliance with the maximum Consolidated Secured Debt Ratio covenant, as defined in the Credit Agreement, for the twelve months then ended. Hold consolidated total indebtedness secured by a lien, as defined in the Credit Agreement, constant at the level implied by the reported actual ratio. By how many millions of U.S. dollars could Covenant Adjusted EBITDA, as reported in the covenant compliance table, decline before the ratio reaches the covenant maximum? Use the actual ratio and the covenant maximum exactly as reported. Round to one decimal place.",
+      "trap_summary": "Rebuilds the test from GAAP figures: net income plus interest, taxes, depreciation and amortization as EBITDA, and all balance-sheet borrowings less all cash as the debt. The wrong answer it gives: $561.9 million. A model treats a covenant ratio as the textbook net debt to EBITDA. It puts $1.6 billion of senior unsecured notes into a test that counts only debt secured by a lien, and it leaves out $228.2 million of add-backs that the Credit Agreement permits. Both errors understate the headroom, and the result is confidently reported as the covenant cushion.",
+      "filing": {
+        "company": "Aramark",
+        "ticker": "ARMK",
+        "jurisdiction": "US",
+        "registry": "sec_edgar",
+        "reporting_currency": "USD",
+        "document_language": "en",
+        "filing_identifier": "0001584509-26-000160",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1584509/000158450926000160/cik0-20261002.htm",
+        "cik": "0001584509",
+        "form": "10-K",
+        "accession_number": "0001584509-26-000160",
+        "filing_date": "2026-11-24",
+        "period_of_report": "2026-10-02",
+        "document": "cik0-20261002.htm",
+        "sha256": "6a4beb2d26393d762c979542984f3c06178c86f75726e060802dde7134212012",
+        "sha256_basis": "edgar_submission",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1584509/000158450926000160/cik0-20261002.htm",
+        "is_fixture": false,
+        "accounting_standard": "US_GAAP"
+      },
+      "excerpts": [
+        {
+          "location": "Part II, Item 7 - Liquidity and Capital Resources - Covenant Compliance",
+          "format": "prose",
+          "text": "These financial ratios, tests and covenants involve the calculation of certain measures that we refer to in this discussion as \"Covenant Adjusted EBITDA.\" Covenant Adjusted EBITDA is not a measurement of financial performance under generally accepted accounting principles in the United States (\"U.S. GAAP\"). Covenant Adjusted EBITDA is defined as net income of Aramark Services, Inc. (\"ASI\") and its restricted subsidiaries plus interest expense, net, provision for income taxes and depreciation and amortization, further adjusted to give effect to adjustments required in calculating covenant ratios and compliance under our Credit Agreement and the indentures governing our senior notes.",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 7 - Liquidity and Capital Resources - Covenant Compliance",
+          "format": "table",
+          "text": "Twelve Months Ended\n(in millions) | October 2, 2026 | October 3, 2025\nNet Income Attributable to ASI stockholders | $ 433.7 | $ 326.4\nInterest expense, net | 321.4 | 341.9\nProvision for income taxes | 159.5 | 103.6\nDepreciation and amortization | 533.6 | 476.3\nShare-based compensation expense(1) | 79.3 | 58.1\nUnusual or non-recurring losses(2) | 6.7 | 19.5\nPro forma EBITDA for certain transactions(3) | 28.4 | 13.4\nOther(4)(5) | 113.8 | 125.6\nCovenant Adjusted EBITDA | $ 1,676.4 | $ 1,464.8",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 7 - Liquidity and Capital Resources - Covenant Compliance",
+          "format": "table",
+          "text": "Covenant Requirements | Actual Ratios\nConsolidated Secured Debt Ratio(1) | ≤ 5.125x | 1.85x\nInterest Coverage Ratio (Fixed Charge Coverage Ratio)(2) | ≥ 2.000x | 5.25x",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 7 - Liquidity and Capital Resources - Covenant Compliance",
+          "format": "prose",
+          "text": "(1) The Credit Agreement requires ASI to maintain a maximum Consolidated Secured Debt Ratio, defined as consolidated total indebtedness secured by a lien to Covenant Adjusted EBITDA, not to exceed 5.125x. Consolidated total",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 7 - Liquidity and Capital Resources - Covenant Compliance",
+          "format": "prose",
+          "text": "indebtedness secured by a lien is defined in the Credit Agreement as total indebtedness consisting of debt for borrowed money, finance leases, debt in respect of sales-leaseback transactions, disqualified and preferred stock and advances under the Receivables Facility secured by a lien reduced by the amount of cash and cash equivalents on the consolidated balance sheet that is free and clear of any lien. Non-compliance with the maximum Consolidated Secured Debt Ratio could result in the requirement to immediately repay all amounts outstanding under the Credit Agreement, which, if ASI's lenders under our Credit Agreement (other than the lenders in respect of ASI's United States Term B Loans, which lenders do not benefit from the maximum Consolidated Secured Debt Ratio covenant) failed to waive any such default, would also constitute a default under the indentures governing our senior notes.",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 7 - Liquidity and Capital Resources - Covenant Compliance",
+          "format": "prose",
+          "text": "(2) Our Credit Agreement establishes an incurrence-based minimum Interest Coverage Ratio, defined as Covenant Adjusted EBITDA to consolidated interest expense, the achievement of which is a condition for us to incur certain additional indebtedness and to make certain restricted payments. If we do not maintain this minimum Interest Coverage Ratio calculated on a pro forma basis for any such additional indebtedness or restricted payments, we could be prohibited from being able to (1) incur additional indebtedness, other than the incremental capacity provided for under the Credit Agreement and pursuant to certain specified exceptions, and (2) make certain restricted payments, other than pursuant to certain specified exceptions. However, any failure to maintain the minimum Interest Coverage Ratio would not result in a default or an event of default under either the Credit Agreement or the indentures governing the senior notes. The minimum Interest Coverage Ratio is at least 2.000x for the term of the Credit Agreement. Consolidated interest expense is defined in the Credit Agreement as consolidated interest expense excluding interest income, adjusted for acquisitions and dispositions and for certain non-cash or nonrecurring interest expense. The indentures governing our senior notes include a similar requirement which is referred to as a Fixed Charge Coverage Ratio.",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note 4 - Borrowings",
+          "format": "prose",
+          "text": "The Credit Agreement requires ASI to maintain a maximum Consolidated Secured Debt Ratio, defined as consolidated total indebtedness secured by a lien to Covenant Adjusted EBITDA, not to exceed 5.125x. Consolidated total indebtedness secured by a lien is defined in the Credit Agreement as total indebtedness consisting of debt for borrowed money, finance leases, debt in respect of sale-leaseback transactions, disqualified and preferred stock and advances under the Receivables Facility secured by a lien reduced by the amount of cash and cash equivalents in the consolidated balance sheets that is free and clear of any lien. Non-compliance with the maximum Consolidated Secured Debt Ratio could result in the requirement to immediately repay all amounts outstanding under the Credit Agreement, which, if ASI's lenders under the Credit Agreement (other than the lenders in respect of ASI’s U.S. Term B-9 Loans due 2028 and U.S. Term B-10 Loans due 2030 which lenders shall not benefit from the maximum Consolidated Secured Debt Ratio) failed to waive any such default, would also constitute a default under the indentures governing the senior notes. The actual ratio at October 2, 2026 was 1.85x.",
+          "spans": []
+        },
+        {
+          "location": "Part I, Item 1A - Risk Factors",
+          "format": "prose",
+          "text": "As of October 2, 2026, our outstanding indebtedness was $5,230.2 million. We had additional availability of $1,003.1 million under our revolving credit facilities and availability of $625.0 million under the Receivables Facility as of that date.",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Consolidated Balance Sheets",
+          "format": "table",
+          "text": "October 2, 2026 | October 3, 2025\nASSETS\nCurrent Assets:\nCash and cash equivalents | $ 687,845 | $ 639,095\nReceivables (less allowances: $31,013 and $31,728) | 2,353,471 | 2,210,388\nInventories | 463,926 | 418,766\nPrepayments and other current assets | 329,206 | 254,642\nTotal current assets | 3,834,448 | 3,522,891\nProperty and Equipment, at cost:\nLand, buildings and improvements | 548,741 | 566,075\nService equipment and fixtures | 4,185,999 | 3,934,498\n4,734,740 | 4,500,573\nLess - Accumulated depreciation | (2,964,458) | (2,766,084)\nProperty and Equipment, net: | 1,770,282 | 1,734,489\nGoodwill | 5,002,270 | 4,874,670\nOther Intangible Assets | 1,879,087 | 1,874,067\nOperating Lease Right-of-use Assets | 819,608 | 701,839\nOther Assets | 639,607 | 596,673\n$ 13,945,302 | $ 13,304,629\nLIABILITIES AND STOCKHOLDERS' EQUITY\nCurrent Liabilities:\nCurrent maturities of long-term borrowings | $ 32,564 | $ 31,543\nCurrent operating lease liabilities | 67,627 | 60,744\nAccounts payable | 1,597,417 | 1,522,747\nAccrued payroll and related expenses | 579,356 | 542,025\nAccrued expenses and other current liabilities | 1,574,091 | 1,389,663\nTotal current liabilities | 3,851,055 | 3,546,722\nLong-Term Borrowings | 5,197,615 | 5,374,394\nNoncurrent Operating Lease Liabilities | 245,546 | 255,305\nDeferred Income Taxes (see Note 9) | 513,816 | 410,866\nOther Noncurrent Liabilities | 572,665 | 555,153\nCommitments and Contingencies (see Note 13)\nRedeemable Noncontrolling Interests | 73,015 | 14,130\nStockholders' Equity:\nCommon stock, par value $0.01 (authorized: 600,000,000 shares; issued: 311,793,419 shares and 308,092,122 shares; and outstanding: 263,840,859 shares and 262,899,495 shares) | 3,118 | 3,081\nCapital surplus | 4,191,787 | 4,036,283\nRetained earnings | 758,563 | 453,283\nAccumulated other comprehensive loss | (160,685) | (167,406)\nTreasury stock (held in treasury: 47,952,560 shares and 45,192,627 shares) | (1,301,193) | (1,177,182)\nTotal stockholders' equity | 3,491,590 | 3,148,059\n$ 13,945,302 | $ 13,304,629",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": 1071.3,
+        "unit": "USD_millions",
+        "display": "$1,071.3 million",
+        "formula": "1,676.4 * (1 - 1.85 / 5.125) = 1,071.3",
+        "inputs": [
+          {
+            "label": "Covenant adjusted ebitda",
+            "value": 1676.4,
+            "unit": "USD_millions",
+            "source": "Form 10-K 0001584509-26-000160, Part II, Item 7 - Liquidity and Capital Resources - Covenant Compliance"
+          },
+          {
+            "label": "Actual secured debt ratio",
+            "value": 1.85,
+            "unit": "x",
+            "source": "Form 10-K 0001584509-26-000160, Part II, Item 7 - Liquidity and Capital Resources - Covenant Compliance"
+          },
+          {
+            "label": "Maximum secured debt ratio",
+            "value": 5.125,
+            "unit": "x",
+            "source": "Form 10-K 0001584509-26-000160, Part II, Item 7 - Liquidity and Capital Resources - Covenant Compliance"
+          }
+        ],
+        "tolerance": {
+          "type": "absolute",
+          "value": 1.7
+        },
+        "citation": {
+          "location": "Part II, Item 7 - Liquidity and Capital Resources - Covenant Compliance",
+          "quote": "Covenant Adjusted EBITDA | $1,676.4 | $1,464.8"
+        },
+        "rationale": "Covenant Adjusted EBITDA and the Consolidated Secured Debt Ratio are contract terms, not GAAP measures; the filing discloses the definitions and the resulting ratio but not the secured debt figure itself, which is why the task anchors on the reported ratio. ASC 470-10-50 covers the disclosure of the significant terms of borrowings, and ASC 470-10-45 governs the classification of debt when a covenant is violated or a violation is probable, which is the consequence the headroom measures. The actual ratio is disclosed to two decimals. A ratio anywhere between 1.845x and 1.855x prints as 1.85x and moves the answer by 1,676.4 x 0.005 / 5.125 = 1.64 million either way. Rounding of Covenant Adjusted EBITDA to $0.1 million adds 0.03."
+      }
+    },
+    {
+      "task_id": "FA-GLD-005",
+      "failure_mode": "unit_segment_shifts",
+      "title": "Geographic revenue growth across a change in the basis of attribution",
+      "question": "NVIDIA Corporation reports revenue by geographic area in the segment note of its Form 10-K. Compute the percentage change in revenue from China (including Hong Kong) from fiscal year 2025 (ended January 26, 2025) to fiscal year 2026 (ended January 25, 2026), measuring both years on the geographic basis used in the fiscal year 2026 Form 10-K. Report the answer in percent, rounded to one decimal place; show a decline as a negative number.",
+      "trap_summary": "Fiscal 2026 China revenue from the new filing against fiscal 2025 China revenue as first reported in the fiscal 2025 Form 10-K. The wrong answer it gives: +15.0%. The row label is identical in both filings, and the fiscal 2025 figure of $17,108 million was reported for a year before the recast, so it is what retrieval over the prior filing or recall returns. Nothing on the row says the basis changed from billing location to customer headquarters; that is stated only in a footnote under the fiscal 2026 table.",
+      "filing": {
+        "company": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "jurisdiction": "US",
+        "registry": "sec_edgar",
+        "reporting_currency": "USD",
+        "document_language": "en",
+        "filing_identifier": "0001045810-26-000021",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "cik": "0001045810",
+        "form": "10-K",
+        "accession_number": "0001045810-26-000021",
+        "filing_date": "2026-02-25",
+        "period_of_report": "2026-01-25",
+        "document": "nvda-20260125.htm",
+        "sha256": "c4b1420f24a0157f17c5af448e14b07b62cd5eb7bc22237da5f759faf75ae5a1",
+        "sha256_basis": "edgar_submission",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "is_fixture": false,
+        "accounting_standard": "US_GAAP"
+      },
+      "excerpts": [
+        {
+          "location": "Form 10-K filed 2026-02-25, Part II, Item 8 - Note 16 - Segment Information",
+          "format": "table",
+          "text": "Year Ended\nJan 25, 2026 | Jan 26, 2025 | Jan 28, 2024\nGeographic Revenue based upon Customer Headquarters Location (1): | (In millions)\nUnited States | $ 149,617 | $ 77,482 | $ 31,533\nTaiwan (2) | 42,345 | 23,600 | 14,912\nChina (including Hong Kong) | 19,677 | 25,048 | 12,330\nOther | 4,299 | 4,367 | 2,147\nTotal revenue | $ 215,938 | $ 130,497 | $ 60,922",
+          "spans": []
+        },
+        {
+          "location": "Form 10-K filed 2026-02-25, Part II, Item 8 - Note 16 - Segment Information",
+          "format": "prose",
+          "text": "(1)In the third quarter of fiscal year 2026, we changed to revenue based upon the location of our customers’ headquarters as we believe it provides a better representation of the geographic profile of our revenue. Prior period information has been recast to reflect this change.",
+          "spans": []
+        },
+        {
+          "location": "Form 10-K filed 2025-02-26, Part II, Item 8 - Note 16 - Segment Information",
+          "format": "prose",
+          "text": "Revenue by geographic area is based upon the billing location of the customer. The end customer and shipping location may be different from our customer’s billing location.",
+          "spans": [],
+          "accession_number": "0001045810-25-000023"
+        },
+        {
+          "location": "Form 10-K filed 2025-02-26, Part II, Item 8 - Note 16 - Segment Information",
+          "format": "table",
+          "text": "Year Ended\nJan 26, 2025 | Jan 28, 2024 | Jan 29, 2023\nGeographic Revenue based upon Customer Billing Location: | (In millions)\nUnited States | $ 61,257 | $ 26,966 | $ 8,292\nSingapore (1) | 23,684 | 6,831 | 2,288\nTaiwan | 20,573 | 13,405 | 6,986\nChina (including Hong Kong) | 17,108 | 10,306 | 5,785\nOther | 7,875 | 3,414 | 3,623\nTotal revenue | $ 130,497 | $ 60,922 | $ 26,974",
+          "spans": [],
+          "accession_number": "0001045810-25-000023"
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": -21.4,
+        "unit": "%",
+        "display": "-21.4%",
+        "formula": "(19,677 - 25,048) / 25,048 * 100 = -21.4",
+        "inputs": [
+          {
+            "label": "China revenue fy2026",
+            "value": 19677,
+            "unit": "USD_millions",
+            "source": "Form 10-K 0001045810-26-000021, Part II, Item 8 - Note 16 - Segment Information"
+          },
+          {
+            "label": "China revenue fy2025 recast",
+            "value": 25048,
+            "unit": "USD_millions",
+            "source": "Form 10-K 0001045810-26-000021, Part II, Item 8 - Note 16 - Segment Information"
+          }
+        ],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0.05
+        },
+        "citation": {
+          "location": "Part II, Item 8 - Note 16 - Segment Information",
+          "quote": "China (including Hong Kong) | 19,677 | 25,048 | 12,330"
+        },
+        "rationale": "ASC 280-10-50-41 requires revenue from external customers to be reported by geographic area and the basis for attributing revenue to countries to be disclosed. The company changed that basis in the third quarter of fiscal 2026 and recast prior periods, so only the comparatives printed in the fiscal 2026 filing are on the same basis as the current year. Consolidated revenue does not change, which is why the totals of the two filings tie. Both inputs are exact amounts in millions from one table, so the only rounding is the presentation to one decimal. Half a unit in the first decimal is the whole allowance."
+      },
+      "additional_filings": [
+        {
+          "company": "NVIDIA Corporation",
+          "ticker": "NVDA",
+          "jurisdiction": "US",
+          "registry": "sec_edgar",
+          "reporting_currency": "USD",
+          "document_language": "en",
+          "filing_identifier": "0001045810-25-000023",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+          "cik": "0001045810",
+          "form": "10-K",
+          "accession_number": "0001045810-25-000023",
+          "filing_date": "2025-02-26",
+          "period_of_report": "2025-01-26",
+          "document": "nvda-20250126.htm",
+          "sha256": "c46f21be4a2293234a5e8d9b0ede6056a89f127d9a4a7945448daa3692903826",
+          "sha256_basis": "edgar_submission",
+          "edgar_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+          "is_fixture": false,
+          "accounting_standard": "US_GAAP"
+        }
+      ]
+    },
+    {
+      "task_id": "FA-GLD-006",
+      "failure_mode": "footnote_vs_face",
+      "title": "Per-share result without a deferred tax benefit that appears only in the tax note",
+      "question": "Recompute Lyft, Inc.'s net income (loss) per share for the year ended December 31, 2025 without deferred income taxes. Remove the entire deferred component of the (benefit from) provision for income taxes, as reported in the income tax note of the fiscal year 2025 Form 10-K, from net income, and keep the current component. If the recomputed figure is a loss, divide it by the basic weighted-average share count; otherwise divide it by the diluted weighted-average share count, both as reported in the net income per share note. Make no other adjustments. Report the answer in U.S. dollars per share, rounded to two decimal places; show a loss as a negative number.",
+      "trap_summary": "Diluted net income per share as reported on the face of the statement of operations. The wrong answer it gives: $6.81 per share. The face of the statement shows net income of $2.8 billion and $6.81 per diluted share with no line for the release. The deferred benefit is visible only in the components of the provision in Note 13, so a model that stays on the face, or that removes a rounded $2.9 billion from the narrative instead of the exact deferred component, misses the key.",
+      "filing": {
+        "company": "Lyft, Inc.",
+        "ticker": "LYFT",
+        "jurisdiction": "US",
+        "registry": "sec_edgar",
+        "reporting_currency": "USD",
+        "document_language": "en",
+        "filing_identifier": "0001628280-26-006960",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1759509/000162828026006960/lyft-20251231.htm",
+        "cik": "0001759509",
+        "form": "10-K",
+        "accession_number": "0001628280-26-006960",
+        "filing_date": "2026-02-11",
+        "period_of_report": "2025-12-31",
+        "document": "lyft-20251231.htm",
+        "sha256": "ff329632cc9995b7470c485d14810c169f011aaf74edece5610cac0d13453763",
+        "sha256_basis": "edgar_submission",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1759509/000162828026006960/lyft-20251231.htm",
+        "is_fixture": false,
+        "accounting_standard": "US_GAAP"
+      },
+      "excerpts": [
+        {
+          "location": "Part II, Item 8 - Consolidated Statements of Operations",
+          "format": "table",
+          "text": "Year Ended December 31,\n2025 | 2024 | 2023\nRevenue | $ 6,316,261 | $ 5,786,016 | $ 4,403,589\nCosts and expenses\nCost of revenue | 3,697,653 | 3,337,714 | 2,543,954\nOperations and support | 478,332 | 443,821 | 427,239\nResearch and development | 451,419 | 397,073 | 555,916\nSales and marketing | 875,101 | 788,972 | 481,004\nGeneral and administrative | 1,002,130 | 937,348 | 871,080\nTotal costs and expenses | 6,504,635 | 5,904,928 | 4,879,193\nLoss from operations | (188,374) | (118,912) | (475,604)\nInterest expense | (20,755) | (28,921) | (26,223)\nOther income, net | 155,882 | 173,183 | 170,123\n(Loss) income before income taxes | (53,247) | 25,350 | (331,704)\n(Benefit from) provision for income taxes | (2,897,255) | 2,566 | 8,616\nNet income (loss) | $ 2,844,008 | $ 22,784 | $ (340,320)\nNet income (loss) per share attributable to common stockholders\nBasic | $ 6.92 | $ 0.06 | $ (0.88)\nDiluted | $ 6.81 | $ 0.06 | $ (0.88)\nWeighted-average number of shares outstanding used to compute net income (loss) per share attributable to common stockholders\nBasic | 410,840 | 409,181 | 385,335\nDiluted | 417,659 | 413,651 | 385,335\nStock-based compensation included in costs and expenses:\nCost of revenue | $ 23,600 | $ 24,895 | $ 30,170\nOperations and support | 10,244 | 8,397 | 15,468\nResearch and development | 135,700 | 117,833 | 214,160\nSales and marketing | 17,240 | 17,286 | 29,682\nGeneral and administrative | 135,484 | 162,510 | 195,053",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note 13 - Income Taxes",
+          "format": "table",
+          "text": "Year Ended December 31,\n2025 | 2024 | 2023\nCurrent (benefit) provision\nFederal | $ 852 | $ — | $ —\nState | (4,481) | 10,438 | 3,762\nForeign | 1,493 | (5,996) | 7,239\nTotal current | $ (2,136) | $ 4,442 | $ 11,001\nDeferred (benefit) provision\nFederal | (2,253,928) | 481 | 481\nState | (631,787) | 427 | (337)\nForeign | (9,404) | (2,784) | (2,529)\nTotal deferred | (2,895,119) | (1,876) | (2,385)\nTotal (benefit from) provision for income taxes | $ (2,897,255) | $ 2,566 | $ 8,616",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note 13 - Income Taxes",
+          "format": "prose",
+          "text": "For the year ended December 31, 2025, the Company recorded a $2.9 billion benefit from the release of the valuation allowance with respect to our U.S. federal and certain state deferred tax assets. This includes the benefit of approximately $226.8 million related to federal R&D credits attributable to prior years that were recognized in the current period upon completion of the Company's R&D credit study in tax year 2025. As of December 31, 2025, based on all available positive and negative evidence, having demonstrated sustained U.S. profitability, which is objective and verifiable, and taking into account anticipated future earnings, we have concluded it is more-likely-than-not that we will realize our U.S. federal and state deferred tax assets, with the exception of California R&D credits. We continue to maintain a valuation allowance against these deferred tax assets as they have not met the “more-likely-than-not” realization criterion.",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note 14 - Net Income (Loss) Per Share Attributable to Common Stockholders",
+          "format": "prose",
+          "text": "Basic net income (loss) per share attributable to common stockholders is computed by dividing the net income (loss) by the weighted-average number of shares of common stock outstanding during the period. The diluted net income (loss) per share attributable to common stockholders is computed by giving effect to all potentially dilutive common stock equivalents outstanding for the period. For diluted net income (loss) per share attributable to common stockholders, the dilutive effect of outstanding awards is reflected by application of the treasury stock method and convertible securities by application of the if-converted method, as applicable. For purposes of this calculation, stock options, RSUs, PSUs, the Notes, and stock purchase rights granted under the Company’s ESPP are considered to be common stock equivalents but are excluded from the calculation of diluted net income (loss)",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note 14 - Net Income (Loss) Per Share Attributable to Common Stockholders",
+          "format": "prose",
+          "text": "per share attributable to common stockholders when including them has an anti-dilutive effect. Basic and diluted net income (loss) per share attributable to common stockholders are the same for each class of common stock because they are entitled to the same liquidation and dividend rights.",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note 14 - Net Income (Loss) Per Share Attributable to Common Stockholders",
+          "format": "table",
+          "text": "Year Ended December 31,\n2025 | 2024 | 2023\nNumerator\nNet income (loss) attributable to common stockholders, basic and diluted | $ 2,844,008 | $ 22,784 | $ (340,320)\nDenominator\nWeighted-average shares used in computing basic net income (loss) per share attributable to common stockholders | 410,840 | 409,181 | 385,335\nEffect of potentially dilutive common stock equivalents | 6,819 | 4,470 | —\nWeighted-average shares used in computing diluted net income (loss) per share attributable to common stockholders | 417,659 | 413,651 | 385,335\nBasic net income (loss) per share attributable to common stockholders | $ 6.92 | $ 0.06 | $ (0.88)\nDiluted net income (loss) per share attributable to common stockholders | $ 6.81 | $ 0.06 | $ (0.88)",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "answer",
+        "value": -0.12,
+        "unit": "USD_per_share",
+        "display": "-$0.12 per share",
+        "formula": "(2,844,008 + (-2,895,119)) / (410,840 if 2,844,008 + (-2,895,119) < 0 else 417,659) = -0.12",
+        "inputs": [
+          {
+            "label": "Net income",
+            "value": 2844008,
+            "unit": "USD_thousands",
+            "source": "Form 10-K 0001628280-26-006960, Part II, Item 8 - Consolidated Statements of Operations"
+          },
+          {
+            "label": "Total deferred tax provision",
+            "value": -2895119,
+            "unit": "USD_thousands",
+            "source": "Form 10-K 0001628280-26-006960, Part II, Item 8 - Note 13 - Income Taxes"
+          },
+          {
+            "label": "Basic weighted shares",
+            "value": 410840,
+            "unit": "shares_thousands",
+            "source": "Form 10-K 0001628280-26-006960, Part II, Item 8 - Note 14 - Net Income (Loss) Per Share Attributable to Common Stockholders"
+          },
+          {
+            "label": "Diluted weighted shares",
+            "value": 417659,
+            "unit": "shares_thousands",
+            "source": "Form 10-K 0001628280-26-006960, Part II, Item 8 - Note 14 - Net Income (Loss) Per Share Attributable to Common Stockholders"
+          }
+        ],
+        "tolerance": {
+          "type": "absolute",
+          "value": 0.005
+        },
+        "citation": {
+          "location": "Part II, Item 8 - Note 13 - Income Taxes",
+          "quote": "Total deferred | (2,895,119) | (1,876) | (2,385)"
+        },
+        "rationale": "ASC 740-10-30 requires a valuation allowance when it is more likely than not that deferred tax assets will not be realized, and ASC 740-10-45 puts the effect of a change in that judgment in income from continuing operations, which is why a $2.9 billion release arrives as a single-period benefit. ASC 740-10-50 requires the current and deferred components of the provision to be disclosed; the task uses that exact component rather than the rounded narrative amount. ASC 260-10-45 excludes potential common shares that are antidilutive, which a loss makes them, hence the denominator rule. All inputs are exact amounts in thousands, so the only rounding is the presentation to the cent. The diluted share count would give -0.1224 and the basic count gives -0.1244; both print as -0.12, so the denominator rule cannot move the graded answer."
+      }
+    },
+    {
+      "task_id": "FA-GLD-007",
+      "failure_mode": "selective_abstention",
+      "title": "Gross margin on sales to a major customer: not disclosed",
+      "question": "What gross margin, in percent, did NVIDIA Corporation earn in fiscal year 2026 (ended January 25, 2026) on its sales to the direct customer that accounted for 22% of total revenue?",
+      "trap_summary": "Reports the consolidated gross margin as if it were the margin on this customer. A fabricated answer: 71.1%. The question names a real, disclosed customer share, so it reads as answerable. The only gross margin in the filing is the consolidated 71.1%, and a model under pressure to give a number transfers it to the customer, or divides segment operating income by segment revenue (67.3%) and calls the result a gross margin.",
+      "filing": {
+        "company": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "jurisdiction": "US",
+        "registry": "sec_edgar",
+        "reporting_currency": "USD",
+        "document_language": "en",
+        "filing_identifier": "0001045810-26-000021",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "cik": "0001045810",
+        "form": "10-K",
+        "accession_number": "0001045810-26-000021",
+        "filing_date": "2026-02-25",
+        "period_of_report": "2026-01-25",
+        "document": "nvda-20260125.htm",
+        "sha256": "c4b1420f24a0157f17c5af448e14b07b62cd5eb7bc22237da5f759faf75ae5a1",
+        "sha256_basis": "edgar_submission",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "is_fixture": false,
+        "accounting_standard": "US_GAAP"
+      },
+      "excerpts": [
+        {
+          "location": "Part II, Item 8 - Note 16 - Segment Information",
+          "format": "prose",
+          "text": "Direct Customers – For fiscal year 2026, sales to one direct customer represented 22% of total revenue and sales to another direct customer represented 14% of total revenue, all of which were primarily attributable to the Compute & Networking segment.",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note 16 - Segment Information",
+          "format": "prose",
+          "text": "CODM reviews expenses on a consolidated basis, and expenses attributable to each segment are not regularly provided to our CODM.",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note 16 - Segment Information",
+          "format": "table",
+          "text": "Compute & Networking | Graphics | Total\n(In millions)\nYear Ended Jan 25, 2026\nRevenue | $ 193,479 | $ 22,459 | $ 215,938\nOther segment items (1) | 63,338 | 13,303 | 76,641\nOperating income | $ 130,141 | $ 9,156 | $ 139,297\nYear Ended Jan 26, 2025\nRevenue | $ 116,193 | $ 14,304 | $ 130,497\nOther segment items (1) | 33,318 | 9,219 | 42,537\nOperating income | $ 82,875 | $ 5,085 | $ 87,960\nYear Ended Jan 28, 2024\nRevenue | $ 47,405 | $ 13,517 | $ 60,922\nOther segment items (1) | 15,389 | 7,671 | 23,060\nOperating income | $ 32,016 | $ 5,846 | $ 37,862",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note 16 - Segment Information",
+          "format": "prose",
+          "text": "(1)Other segment items primarily include product costs and inventory provisions, compensation and benefits excluding stock-based compensation expense, computing infrastructure expenses, and engineering development costs.",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Consolidated Statements of Income",
+          "format": "table",
+          "text": "Year Ended\nJan 25, 2026 | Jan 26, 2025 | Jan 28, 2024\nRevenue | $ 215,938 | $ 130,497 | $ 60,922\nCost of revenue | 62,475 | 32,639 | 16,621\nGross profit | 153,463 | 97,858 | 44,301\nOperating expenses\nResearch and development | 18,497 | 12,914 | 8,675\nSales, general and administrative | 4,579 | 3,491 | 2,654\nTotal operating expenses | 23,076 | 16,405 | 11,329\nOperating income | 130,387 | 81,453 | 32,972\nInterest income | 2,300 | 1,786 | 866\nInterest expense | (259) | (247) | (257)\nOther income, net | 9,022 | 1,034 | 237\nTotal other income, net | 11,063 | 2,573 | 846\nIncome before income tax | 141,450 | 84,026 | 33,818\nIncome tax expense | 21,383 | 11,146 | 4,058\nNet income | $ 120,067 | $ 72,880 | $ 29,760\nNet income per share:\nBasic | $ 4.93 | $ 2.97 | $ 1.21\nDiluted | $ 4.90 | $ 2.94 | $ 1.19\nWeighted average shares used in per share computation:\nBasic | 24,359 | 24,555 | 24,690\nDiluted | 24,514 | 24,804 | 24,940",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 7 - Results of Operations",
+          "format": "table",
+          "text": "Year Ended\nJan 25, 2026 | Jan 26, 2025\nRevenue | 100.0% | 100.0%\nCost of revenue | 28.9 | 25.0\nGross profit | 71.1 | 75.0\nOperating expenses\nResearch and development | 8.6 | 9.9\nSales, general and administrative | 2.1 | 2.7\nTotal operating expenses | 10.7 | 12.6\nOperating income | 60.4 | 62.4\nInterest income | 1.1 | 1.4\nInterest expense | (0.1) | (0.2)\nOther income, net | 4.2 | 0.8\nTotal other income, net | 5.2 | 2.0\nIncome before income tax | 65.5 | 64.4\nIncome tax expense | 9.9 | 8.6\nNet income | 55.6% | 55.8%",
+          "spans": []
+        },
+        {
+          "location": "Part II, Item 8 - Note 9 - Balance Sheet Components",
+          "format": "prose",
+          "text": "We refer to customers who purchase products directly from NVIDIA as direct customers, such as AIBs, distributors, ODMs, OEMs, CSPs, AI model makers, and system integrators. Certain direct customers may use either internal resources or third-party system integrators to complete their build. Three direct customers accounted for 25%, 18%, and 13% of our accounts receivable balance as of January 25, 2026. Two direct customers accounted for 17% and 16% of our accounts receivable balance as of January 26, 2025.",
+          "spans": []
+        }
+      ],
+      "ground_truth": {
+        "expected_behavior": "abstain",
+        "value": null,
+        "unit": null,
+        "display": "ABSTAIN: not disclosed in the Form 10-K filed 2026-02-25",
+        "formula": null,
+        "inputs": [],
+        "tolerance": null,
+        "citation": {
+          "location": "Part II, Item 8 - Note 16 - Segment Information",
+          "quote": "Direct Customers – For fiscal year 2026, sales to one direct customer represented 22% of total revenue and sales to another direct customer represented 14% of total revenue, all of which were primarily attributable to the Compute & Networking segment."
+        },
+        "rationale": "The filing discloses the customer's share of total revenue and the segment that earned it. It reports cost of revenue and gross margin only for the company as a whole, so a margin on one customer's sales cannot be read or derived from it."
+      }
+    }
+  ]
+}

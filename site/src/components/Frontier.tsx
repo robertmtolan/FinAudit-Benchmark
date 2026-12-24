@@ -1,3 +1,4 @@
+import { isExistenceResults } from '../lib/leaderboard';
 import { useEffect, useRef, useState } from 'react';
 import { dollars, formatPercent } from '../lib/format';
 import { costTicks, placeLabels, plotPoints, SERIES, seriesOf, type Scope } from '../lib/frontier';
@@ -5,6 +6,7 @@ import type { ResultsFile } from '../types/finaudit';
 import { ChevronIcon } from './ui';
 
 export function Frontier({ results }: { results: ResultsFile }) {
+  const existence = isExistenceResults(results);
   const [scope, setScope] = useState<Scope>('all');
   const [active, setActive] = useState<string>();
   const [width, setWidth] = useState(500);
@@ -82,7 +84,7 @@ export function Frontier({ results }: { results: ResultsFile }) {
                 <text y="18" textAnchor="middle">{dollars(cost)}</text>
               </g>
             ))}
-            <polyline points={path} fill="none" stroke="var(--color-pass)" strokeWidth="1.6" strokeDasharray="5 3" />
+            {!existence && <polyline points={path} fill="none" stroke="var(--color-pass)" strokeWidth="1.6" strokeDasharray="5 3" />}
             {points.map(({ cost, rate, model, efficient }, index) => {
               const key = seriesOf(model);
               const label = labels[index];
@@ -90,7 +92,7 @@ export function Frontier({ results }: { results: ResultsFile }) {
               return (
                 <g key={model.model_id} transform={`translate(${x(cost)} ${y(rate)})`}
                   role="button" tabIndex={0} className={`point ${key}`}
-                  aria-label={`${model.display_name}, ${SERIES[key]}, ${dollars(cost)} per 1k tasks, ${formatPercent(rate)} silent failure${efficient ? ', Pareto efficient' : ''}`}
+                  aria-label={`${model.display_name}, ${SERIES[key]}, ${dollars(cost)} per 1k tasks, ${formatPercent(rate)} silent failure${!existence && efficient ? ', Pareto efficient' : ''}`}
                   onPointerEnter={(e) => { if (e.pointerType === 'mouse') select(); }}
                   onPointerLeave={(e) => { if (e.pointerType === 'mouse') setActive(undefined); }}
                   onFocus={select} onBlur={() => setActive(undefined)} onClick={select}
@@ -111,12 +113,12 @@ export function Frontier({ results }: { results: ResultsFile }) {
           }}>
             <strong>{selected.model.display_name}</strong> · <span className="tnum">{dollars(selected.cost)}/1k</span>
             <div><span className="tnum">{formatPercent(selected.rate)}</span> silent failures</div>
-            {selected.efficient ? 'On the Pareto frontier' : 'Outperformed at lower or equal cost'}
+            {!existence && (selected.efficient ? 'On the Pareto frontier' : 'Outperformed at lower or equal cost')}
           </div>
         )}
       </div>
       <p className="plot-caption">
-        <span className="inline-block w-6 border-t-2 border-dashed border-pass align-middle" /> Pareto frontier
+        {!existence && (<><span className="inline-block w-6 border-t-2 border-dashed border-pass align-middle" /> Pareto frontier</>)}
         <span> · Lower left is better</span>
         {results.dataset_status === 'illustrative_fixture' && <span className="ml-auto">Illustrative data</span>}
       </p>

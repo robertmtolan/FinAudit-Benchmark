@@ -2,7 +2,7 @@
 // Do not edit by hand: change the schema and run `npm run gen:types`.
 
 /**
- * Canonical output format of `finaudit run`. A data file is either a leaderboard results file (kind = finaudit.results) or an audit-trace file (kind = finaudit.traces).
+ * Canonical output format of `finaudit-run`. A data file is either a leaderboard results file (kind = finaudit.results) or an audit-trace file (kind = finaudit.traces).
  */
 export type FinAuditDataFile = ResultsFile | TracesFile;
 /**
@@ -25,6 +25,10 @@ export type ModelAccess = 'frontier' | 'open_weights';
  * A proportion in [0, 1].
  */
 export type Rate = number;
+/**
+ * A proportion in [0, 1].
+ */
+export type Rate1 = number;
 /**
  * Canonical primary-filing registry identifier.
  */
@@ -68,6 +72,11 @@ export interface ResultsFile {
    */
   failure_modes: [FailureMode, FailureMode, FailureMode, FailureMode, FailureMode, FailureMode];
   models: ModelResult[];
+  /**
+   * existence: fewer than 30 tasks were graded; the table shows that a failure can happen and does not rank models. comparative: 30 tasks or more.
+   */
+  evidence_class?: 'existence' | 'comparative';
+  withdrawals?: Withdrawal[];
 }
 export interface BenchmarkInfo {
   name: string;
@@ -108,6 +117,7 @@ export interface ModelResult {
   counts: OutcomeCounts;
   citations: CitationCounts;
   by_failure_mode: FailureModeBreakdown;
+  confidence_intervals?: RateIntervals;
 }
 export interface RunInfo {
   run_id: string;
@@ -165,6 +175,58 @@ export interface FailureModeResult {
   pass_rate: Rate;
 }
 /**
+ * Intervals on the rates of one run. A rate of zero on few tasks is a count, not a rate.
+ */
+export interface RateIntervals {
+  confidence: number;
+  /**
+   * Two-sided intervals are Wilson score intervals.
+   */
+  method: 'wilson';
+  silent_failure_rate: Interval;
+  pass_rate?: Interval;
+  false_refusal_rate?: Interval;
+  silent_failure_upper_bound: Rate1;
+}
+/**
+ * A two-sided interval on a proportion.
+ */
+export interface Interval {
+  low: Rate;
+  high: Rate;
+}
+/**
+ * Runs that were published and later withdrawn. The record stays when the rows go.
+ */
+export interface Withdrawal {
+  withdrawn_at: string;
+  reason: string;
+  /**
+   * SHA-256 of the results file as it was published.
+   */
+  results_sha256?: string;
+  /**
+   * SHA-256 of the traces file as it was published.
+   */
+  traces_sha256?: string;
+  /**
+   * @minItems 1
+   */
+  runs: [
+    {
+      run_id: string;
+      model_id: string;
+      display_name?: string;
+    },
+    ...{
+      run_id: string;
+      model_id: string;
+      display_name?: string;
+    }[]
+  ];
+  tasks?: string[];
+}
+/**
  * data/traces.json — per-task forensic records (one model response graded against one pinned filing). Drives the Audit-Trace Explorer.
  */
 export interface TracesFile {
@@ -207,6 +269,10 @@ export interface Trace {
   ground_truth: GroundTruth;
   model_output: ModelOutput;
   verdict: Verdict;
+  /**
+   * Other filings the task draws on, each pinned like `filing`. An excerpt names its filing by `accession_number`.
+   */
+  additional_filings?: Filing[];
 }
 /**
  * The SHA-256-pinned primary regulatory filing a task is graded against (year-agnostic, global).
@@ -256,7 +322,7 @@ export interface Filing {
    */
   document: string;
   /**
-   * SHA-256 of the pinned document bytes, lowercase hex.
+   * SHA-256 of the pinned bytes, lowercase hex. `sha256_basis` says which bytes.
    */
   sha256: string;
   /**
@@ -267,6 +333,10 @@ export interface Filing {
    * True when the issuer and filing are fictional schema fixtures.
    */
   is_fixture: boolean;
+  /**
+   * The bytes `sha256` covers. edgar_submission: the filing's complete submission text file. edgar_document: `document` as filed, taken out of that file. A file written before 1.1.0 does not say.
+   */
+  sha256_basis?: 'edgar_submission' | 'edgar_document';
 }
 export interface Excerpt {
   /**
@@ -279,6 +349,10 @@ export interface Excerpt {
   format: 'prose' | 'table';
   text: string;
   spans: ExcerptSpan[];
+  /**
+   * The filing the excerpt is taken from, when it is one of `additional_filings` and not `filing`.
+   */
+  accession_number?: string;
 }
 /**
  * A highlighted character range of an excerpt's text: [start, end). trap = text that invites the wrong answer; evidence = text the ground truth rests on.

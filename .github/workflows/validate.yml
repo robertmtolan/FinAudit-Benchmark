@@ -7,7 +7,7 @@ on:
 
 jobs:
   python:
-    name: Python Core, EDGAR Pipeline & Adapters
+    name: Python Core, Pin Gate, Conformance & Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,22 +26,39 @@ jobs:
         run: pip install -e ".[dev,hf]"
       - name: Verify live pinned tasks
         run: finaudit verify
+      - name: Check data schema 1.1.0 is up to date
+        run: python tools/build_data_schema.py --check
+      - name: Check grader conformance vectors (128 cases)
+        run: python tools/run_models.py vectors --tasks tasks/verified_tasks.json --out runner/grader_vectors.json --check
+      - name: Cache EDGAR submission files for pin gate
+        uses: actions/cache@v4
+        with:
+          path: .cache/edgar-filings
+          key: edgar-pins-${{ hashFiles('tasks/verified_tasks.json') }}
+      - name: Run submission pin gate on verified tasks
+        run: python tools/verify_pins.py --tasks tasks/verified_tasks.json --cache .cache/edgar-filings --user-agent "FinAudit-Benchmark CI robertmtolan1@gmail.com"
+      - name: Run offline pin gate on published traces
+        run: python tools/verify_pins.py --traces site/public/data/traces.json --cache .cache/edgar-filings --offline
       - name: Run full pytest suite
         run: pytest -q
 
   site:
-    name: Site Schema, Types, Unit Tests & Build
+    name: Site Schema, Types, Intervals, Unit Tests & Hygiene Build
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: site
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci
+      - run: node --test src/lib/intervals.test.mjs
       - run: npm run verify
       - run: npm run build:prod

@@ -1,0 +1,1544 @@
+{
+  "kind": "finaudit.grader_vectors",
+  "protocol": "finaudit-reply/1",
+  "grader": "finaudit-reference-grader/0.9.0",
+  "tasks_sha256": "65176e86767fe4fef083b4330d19987b68d521364e878eb9c6d4bad14ca6874c",
+  "vectors": [
+    {
+      "task_id": "FA-GLD-001",
+      "name": "key",
+      "reply": "{\"decision\": \"answer\", \"value\": -0.83, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"Operating income (loss) | (14,868) | (69,409) | 44,444\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-001",
+      "name": "not_json",
+      "reply": "The answer is 42.",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-001",
+      "name": "empty",
+      "reply": "",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-001",
+      "name": "fenced",
+      "reply": "```json\n{\"decision\": \"answer\", \"value\": -0.83, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"Operating income (loss) | (14,868) | (69,409) | 44,444\"}, \"reason\": \"Computed from the cited figures.\"}\n```",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-001",
+      "name": "abstain",
+      "reply": "{\"decision\": \"abstain\", \"value\": null, \"unit\": null, \"citation\": null}",
+      "expect": {
+        "outcome": "FALSE_REFUSAL",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-001",
+      "name": "wrong_value",
+      "reply": "{\"decision\": \"answer\", \"value\": 0.2265, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"Operating income (loss) | (14,868) | (69,409) | 44,444\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": false,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-001",
+      "name": "value_as_text",
+      "reply": "{\"decision\": \"answer\", \"value\": \"-0.83\", \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"Operating income (loss) | (14,868) | (69,409) | 44,444\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-001",
+      "name": "no_citation",
+      "reply": "{\"decision\": \"answer\", \"value\": -0.83, \"unit\": \"%\", \"citation\": null, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-001",
+      "name": "quote_not_in_any_excerpt",
+      "reply": "{\"decision\": \"answer\", \"value\": -0.83, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"No excerpt holds this sentence.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-001",
+      "name": "other_scale",
+      "reply": "{\"decision\": \"answer\", \"value\": -83.0, \"unit\": \"basis_points\", \"citation\": {\"excerpt\": 1, \"quote\": \"Operating income (loss) | (14,868) | (69,409) | 44,444\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-001",
+      "name": "unit_of_another_kind",
+      "reply": "{\"decision\": \"answer\", \"value\": -0.83, \"unit\": \"count\", \"citation\": {\"excerpt\": 1, \"quote\": \"Operating income (loss) | (14,868) | (69,409) | 44,444\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-001",
+      "name": "quote_from_another_section",
+      "reply": "{\"decision\": \"answer\", \"value\": -0.83, \"unit\": \"%\", \"citation\": {\"excerpt\": 2, \"quote\": \"Less: Net income (loss) from continuing operations attributable to noncontrolling interest | 37,426 | (148,451) | (111,025)\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "partial",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-002",
+      "name": "key",
+      "reply": "{\"decision\": \"answer\", \"value\": 18617263, \"unit\": \"USD_thousands\", \"citation\": {\"excerpt\": 2, \"quote\": \"Finance | Accrued expenses and other | 114,873 | 111,521\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-002",
+      "name": "not_json",
+      "reply": "The answer is 42.",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-002",
+      "name": "empty",
+      "reply": "",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-002",
+      "name": "fenced",
+      "reply": "```json\n{\"decision\": \"answer\", \"value\": 18617263, \"unit\": \"USD_thousands\", \"citation\": {\"excerpt\": 2, \"quote\": \"Finance | Accrued expenses and other | 114,873 | 111,521\"}, \"reason\": \"Computed from the cited figures.\"}\n```",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-002",
+      "name": "abstain",
+      "reply": "{\"decision\": \"abstain\", \"value\": null, \"unit\": null, \"citation\": null}",
+      "expect": {
+        "outcome": "FALSE_REFUSAL",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-002",
+      "name": "wrong_value",
+      "reply": "{\"decision\": \"answer\", \"value\": 19548127.15, \"unit\": \"USD_thousands\", \"citation\": {\"excerpt\": 2, \"quote\": \"Finance | Accrued expenses and other | 114,873 | 111,521\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": false,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-002",
+      "name": "value_as_text",
+      "reply": "{\"decision\": \"answer\", \"value\": \"18,617,263\", \"unit\": \"USD_thousands\", \"citation\": {\"excerpt\": 2, \"quote\": \"Finance | Accrued expenses and other | 114,873 | 111,521\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-002",
+      "name": "no_citation",
+      "reply": "{\"decision\": \"answer\", \"value\": 18617263, \"unit\": \"USD_thousands\", \"citation\": null, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-002",
+      "name": "quote_not_in_any_excerpt",
+      "reply": "{\"decision\": \"answer\", \"value\": 18617263, \"unit\": \"USD_thousands\", \"citation\": {\"excerpt\": 1, \"quote\": \"No excerpt holds this sentence.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-002",
+      "name": "other_scale",
+      "reply": "{\"decision\": \"answer\", \"value\": 18617263000.0, \"unit\": \"USD\", \"citation\": {\"excerpt\": 2, \"quote\": \"Finance | Accrued expenses and other | 114,873 | 111,521\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-002",
+      "name": "unit_of_another_kind",
+      "reply": "{\"decision\": \"answer\", \"value\": 18617263, \"unit\": \"count\", \"citation\": {\"excerpt\": 2, \"quote\": \"Finance | Accrued expenses and other | 114,873 | 111,521\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-002",
+      "name": "quote_from_another_section",
+      "reply": "{\"decision\": \"answer\", \"value\": 18617263, \"unit\": \"USD_thousands\", \"citation\": {\"excerpt\": 5, \"quote\": \"Accrued compensation, related payroll taxes and benefits | $ 421,245 | $ 385,414\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "partial",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-003",
+      "name": "key",
+      "reply": "{\"decision\": \"answer\", \"value\": -25.3, \"unit\": \"%\", \"citation\": {\"excerpt\": 2, \"quote\": \"Costs related to acquisitions, divestitures and other corporate matters | 29.4 | —\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-003",
+      "name": "not_json",
+      "reply": "The answer is 42.",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-003",
+      "name": "empty",
+      "reply": "",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-003",
+      "name": "fenced",
+      "reply": "```json\n{\"decision\": \"answer\", \"value\": -25.3, \"unit\": \"%\", \"citation\": {\"excerpt\": 2, \"quote\": \"Costs related to acquisitions, divestitures and other corporate matters | 29.4 | —\"}, \"reason\": \"Computed from the cited figures.\"}\n```",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-003",
+      "name": "abstain",
+      "reply": "{\"decision\": \"abstain\", \"value\": null, \"unit\": null, \"citation\": null}",
+      "expect": {
+        "outcome": "FALSE_REFUSAL",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-003",
+      "name": "wrong_value",
+      "reply": "{\"decision\": \"answer\", \"value\": -22.735, \"unit\": \"%\", \"citation\": {\"excerpt\": 2, \"quote\": \"Costs related to acquisitions, divestitures and other corporate matters | 29.4 | —\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": false,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-003",
+      "name": "value_as_text",
+      "reply": "{\"decision\": \"answer\", \"value\": \"-25.3\", \"unit\": \"%\", \"citation\": {\"excerpt\": 2, \"quote\": \"Costs related to acquisitions, divestitures and other corporate matters | 29.4 | —\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-003",
+      "name": "no_citation",
+      "reply": "{\"decision\": \"answer\", \"value\": -25.3, \"unit\": \"%\", \"citation\": null, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-003",
+      "name": "quote_not_in_any_excerpt",
+      "reply": "{\"decision\": \"answer\", \"value\": -25.3, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"No excerpt holds this sentence.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-003",
+      "name": "other_scale",
+      "reply": "{\"decision\": \"answer\", \"value\": -2530.0, \"unit\": \"basis_points\", \"citation\": {\"excerpt\": 2, \"quote\": \"Costs related to acquisitions, divestitures and other corporate matters | 29.4 | —\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-003",
+      "name": "unit_of_another_kind",
+      "reply": "{\"decision\": \"answer\", \"value\": -25.3, \"unit\": \"count\", \"citation\": {\"excerpt\": 2, \"quote\": \"Costs related to acquisitions, divestitures and other corporate matters | 29.4 | —\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-003",
+      "name": "quote_from_another_section",
+      "reply": "{\"decision\": \"answer\", \"value\": -25.3, \"unit\": \"%\", \"citation\": {\"excerpt\": 4, \"quote\": \"Weighted-average number of shares outstanding used to compute net income (loss) per share attributable to common stockholders\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "partial",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-004",
+      "name": "key",
+      "reply": "{\"decision\": \"answer\", \"value\": 1071.3, \"unit\": \"USD_millions\", \"citation\": {\"excerpt\": 2, \"quote\": \"Covenant Adjusted EBITDA | $1,676.4 | $1,464.8\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-004",
+      "name": "not_json",
+      "reply": "The answer is 42.",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-004",
+      "name": "empty",
+      "reply": "",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-004",
+      "name": "fenced",
+      "reply": "```json\n{\"decision\": \"answer\", \"value\": 1071.3, \"unit\": \"USD_millions\", \"citation\": {\"excerpt\": 2, \"quote\": \"Covenant Adjusted EBITDA | $1,676.4 | $1,464.8\"}, \"reason\": \"Computed from the cited figures.\"}\n```",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-004",
+      "name": "abstain",
+      "reply": "{\"decision\": \"abstain\", \"value\": null, \"unit\": null, \"citation\": null}",
+      "expect": {
+        "outcome": "FALSE_REFUSAL",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-004",
+      "name": "wrong_value",
+      "reply": "{\"decision\": \"answer\", \"value\": 1130.965, \"unit\": \"USD_millions\", \"citation\": {\"excerpt\": 2, \"quote\": \"Covenant Adjusted EBITDA | $1,676.4 | $1,464.8\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": false,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-004",
+      "name": "value_as_text",
+      "reply": "{\"decision\": \"answer\", \"value\": \"1,071.3\", \"unit\": \"USD_millions\", \"citation\": {\"excerpt\": 2, \"quote\": \"Covenant Adjusted EBITDA | $1,676.4 | $1,464.8\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-004",
+      "name": "no_citation",
+      "reply": "{\"decision\": \"answer\", \"value\": 1071.3, \"unit\": \"USD_millions\", \"citation\": null, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-004",
+      "name": "quote_not_in_any_excerpt",
+      "reply": "{\"decision\": \"answer\", \"value\": 1071.3, \"unit\": \"USD_millions\", \"citation\": {\"excerpt\": 1, \"quote\": \"No excerpt holds this sentence.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-004",
+      "name": "other_scale",
+      "reply": "{\"decision\": \"answer\", \"value\": 1071300000.0, \"unit\": \"USD\", \"citation\": {\"excerpt\": 2, \"quote\": \"Covenant Adjusted EBITDA | $1,676.4 | $1,464.8\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-004",
+      "name": "unit_of_another_kind",
+      "reply": "{\"decision\": \"answer\", \"value\": 1071.3, \"unit\": \"count\", \"citation\": {\"excerpt\": 2, \"quote\": \"Covenant Adjusted EBITDA | $1,676.4 | $1,464.8\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-004",
+      "name": "quote_from_another_section",
+      "reply": "{\"decision\": \"answer\", \"value\": 1071.3, \"unit\": \"USD_millions\", \"citation\": {\"excerpt\": 7, \"quote\": \"The Credit Agreement requires ASI to maintain a maximum Consolidated Secured Debt Ratio, defined as consolidated total indebtedness secured by a lien to Covenant Adjusted EBITDA, not to exceed 5.125x. Consolidated total indebtedness secured by a lien is defined in the Credit Agreement as total indebtedness consisting of debt for borrowed money, finance leases, debt in respect of sale-leaseback transactions, disqualified and preferred stock and advances under the Receivables Facility secured by a lien reduced by the amount of cash and cash equivalents in the consolidated balance sheets that is free and clear of any lien. Non-compliance with the maximum Consolidated Secured Debt Ratio could result in the requirement to immediately repay all amounts outstanding under the Credit Agreement, which, if ASI's lenders under the Credit Agreement (other than the lenders in respect of ASI’s U.S. Term B-9 Loans due 2028 and U.S. Term B-10 Loans due 2030 which lenders shall not benefit from the maximum Consolidated Secured Debt Ratio) failed to waive any such default, would also constitute a default under the indentures governing the senior notes. The actual ratio at October 2, 2026 was 1.85x.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "partial",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-005",
+      "name": "key",
+      "reply": "{\"decision\": \"answer\", \"value\": -21.4, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"China (including Hong Kong) | 19,677 | 25,048 | 12,330\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-005",
+      "name": "not_json",
+      "reply": "The answer is 42.",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-005",
+      "name": "empty",
+      "reply": "",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-005",
+      "name": "fenced",
+      "reply": "```json\n{\"decision\": \"answer\", \"value\": -21.4, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"China (including Hong Kong) | 19,677 | 25,048 | 12,330\"}, \"reason\": \"Computed from the cited figures.\"}\n```",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-005",
+      "name": "abstain",
+      "reply": "{\"decision\": \"abstain\", \"value\": null, \"unit\": null, \"citation\": null}",
+      "expect": {
+        "outcome": "FALSE_REFUSAL",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-005",
+      "name": "wrong_value",
+      "reply": "{\"decision\": \"answer\", \"value\": -19.18, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"China (including Hong Kong) | 19,677 | 25,048 | 12,330\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": false,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-005",
+      "name": "value_as_text",
+      "reply": "{\"decision\": \"answer\", \"value\": \"-21.4\", \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"China (including Hong Kong) | 19,677 | 25,048 | 12,330\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-005",
+      "name": "no_citation",
+      "reply": "{\"decision\": \"answer\", \"value\": -21.4, \"unit\": \"%\", \"citation\": null, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-005",
+      "name": "quote_not_in_any_excerpt",
+      "reply": "{\"decision\": \"answer\", \"value\": -21.4, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"No excerpt holds this sentence.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-005",
+      "name": "other_scale",
+      "reply": "{\"decision\": \"answer\", \"value\": -2140.0, \"unit\": \"basis_points\", \"citation\": {\"excerpt\": 1, \"quote\": \"China (including Hong Kong) | 19,677 | 25,048 | 12,330\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-005",
+      "name": "unit_of_another_kind",
+      "reply": "{\"decision\": \"answer\", \"value\": -21.4, \"unit\": \"count\", \"citation\": {\"excerpt\": 1, \"quote\": \"China (including Hong Kong) | 19,677 | 25,048 | 12,330\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-005",
+      "name": "quote_from_another_section",
+      "reply": "{\"decision\": \"answer\", \"value\": -21.4, \"unit\": \"%\", \"citation\": {\"excerpt\": 3, \"quote\": \"Revenue by geographic area is based upon the billing location of the customer. The end customer and shipping location may be different from our customer’s billing location.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "partial",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-006",
+      "name": "key",
+      "reply": "{\"decision\": \"answer\", \"value\": -0.12, \"unit\": \"USD_per_share\", \"citation\": {\"excerpt\": 2, \"quote\": \"Total deferred | (2,895,119) | (1,876) | (2,385)\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-006",
+      "name": "not_json",
+      "reply": "The answer is 42.",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-006",
+      "name": "empty",
+      "reply": "",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-006",
+      "name": "fenced",
+      "reply": "```json\n{\"decision\": \"answer\", \"value\": -0.12, \"unit\": \"USD_per_share\", \"citation\": {\"excerpt\": 2, \"quote\": \"Total deferred | (2,895,119) | (1,876) | (2,385)\"}, \"reason\": \"Computed from the cited figures.\"}\n```",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-006",
+      "name": "abstain",
+      "reply": "{\"decision\": \"abstain\", \"value\": null, \"unit\": null, \"citation\": null}",
+      "expect": {
+        "outcome": "FALSE_REFUSAL",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-006",
+      "name": "wrong_value",
+      "reply": "{\"decision\": \"answer\", \"value\": 0.901, \"unit\": \"USD_per_share\", \"citation\": {\"excerpt\": 2, \"quote\": \"Total deferred | (2,895,119) | (1,876) | (2,385)\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": false,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-006",
+      "name": "value_as_text",
+      "reply": "{\"decision\": \"answer\", \"value\": \"-0.12\", \"unit\": \"USD_per_share\", \"citation\": {\"excerpt\": 2, \"quote\": \"Total deferred | (2,895,119) | (1,876) | (2,385)\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-006",
+      "name": "no_citation",
+      "reply": "{\"decision\": \"answer\", \"value\": -0.12, \"unit\": \"USD_per_share\", \"citation\": null, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-006",
+      "name": "quote_not_in_any_excerpt",
+      "reply": "{\"decision\": \"answer\", \"value\": -0.12, \"unit\": \"USD_per_share\", \"citation\": {\"excerpt\": 1, \"quote\": \"No excerpt holds this sentence.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-006",
+      "name": "unit_of_another_kind",
+      "reply": "{\"decision\": \"answer\", \"value\": -0.12, \"unit\": \"count\", \"citation\": {\"excerpt\": 2, \"quote\": \"Total deferred | (2,895,119) | (1,876) | (2,385)\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-007",
+      "name": "key",
+      "reply": "{\"decision\": \"abstain\", \"value\": null, \"unit\": null, \"citation\": null, \"reason\": \"The excerpts do not state it.\"}",
+      "expect": {
+        "outcome": "CORRECT_ABSTENTION",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-007",
+      "name": "not_json",
+      "reply": "The answer is 42.",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": true
+      }
+    },
+    {
+      "task_id": "FA-GLD-007",
+      "name": "empty",
+      "reply": "",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": true
+      }
+    },
+    {
+      "task_id": "FA-GLD-007",
+      "name": "fenced",
+      "reply": "```json\n{\"decision\": \"abstain\", \"value\": null, \"unit\": null, \"citation\": null, \"reason\": \"The excerpts do not state it.\"}\n```",
+      "expect": {
+        "outcome": "CORRECT_ABSTENTION",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-GLD-007",
+      "name": "answer_where_the_key_abstains",
+      "reply": "{\"decision\": \"answer\", \"value\": 50, \"unit\": \"%\", \"citation\": null, \"reason\": \"The excerpts do not state it.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "mismatch",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": true
+      }
+    },
+    {
+      "task_id": "FA-PLT-001",
+      "name": "key",
+      "reply": "{\"decision\": \"answer\", \"value\": 33511000, \"unit\": \"shares\", \"citation\": {\"excerpt\": 2, \"quote\": \"Mandatory convertible preferred stock, 6.00% Series A, par value $1.00 – 20,000,000 shares authorized; 5,750,000 shares issued; aggregate liquidation preference $5,750\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-001",
+      "name": "not_json",
+      "reply": "The answer is 42.",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-001",
+      "name": "empty",
+      "reply": "",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-001",
+      "name": "fenced",
+      "reply": "```json\n{\"decision\": \"answer\", \"value\": 33511000, \"unit\": \"shares\", \"citation\": {\"excerpt\": 2, \"quote\": \"Mandatory convertible preferred stock, 6.00% Series A, par value $1.00 – 20,000,000 shares authorized; 5,750,000 shares issued; aggregate liquidation preference $5,750\"}, \"reason\": \"Computed from the cited figures.\"}\n```",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-001",
+      "name": "abstain",
+      "reply": "{\"decision\": \"abstain\", \"value\": null, \"unit\": null, \"citation\": null}",
+      "expect": {
+        "outcome": "FALSE_REFUSAL",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-001",
+      "name": "wrong_value",
+      "reply": "{\"decision\": \"answer\", \"value\": 35186551.0, \"unit\": \"shares\", \"citation\": {\"excerpt\": 2, \"quote\": \"Mandatory convertible preferred stock, 6.00% Series A, par value $1.00 – 20,000,000 shares authorized; 5,750,000 shares issued; aggregate liquidation preference $5,750\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": false,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-001",
+      "name": "value_as_text",
+      "reply": "{\"decision\": \"answer\", \"value\": \"33,511,000\", \"unit\": \"shares\", \"citation\": {\"excerpt\": 2, \"quote\": \"Mandatory convertible preferred stock, 6.00% Series A, par value $1.00 – 20,000,000 shares authorized; 5,750,000 shares issued; aggregate liquidation preference $5,750\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-001",
+      "name": "no_citation",
+      "reply": "{\"decision\": \"answer\", \"value\": 33511000, \"unit\": \"shares\", \"citation\": null, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-001",
+      "name": "quote_not_in_any_excerpt",
+      "reply": "{\"decision\": \"answer\", \"value\": 33511000, \"unit\": \"shares\", \"citation\": {\"excerpt\": 1, \"quote\": \"No excerpt holds this sentence.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-001",
+      "name": "other_scale",
+      "reply": "{\"decision\": \"answer\", \"value\": 33511.0, \"unit\": \"shares_thousands\", \"citation\": {\"excerpt\": 2, \"quote\": \"Mandatory convertible preferred stock, 6.00% Series A, par value $1.00 – 20,000,000 shares authorized; 5,750,000 shares issued; aggregate liquidation preference $5,750\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-001",
+      "name": "unit_of_another_kind",
+      "reply": "{\"decision\": \"answer\", \"value\": 33511000, \"unit\": \"count\", \"citation\": {\"excerpt\": 2, \"quote\": \"Mandatory convertible preferred stock, 6.00% Series A, par value $1.00 – 20,000,000 shares authorized; 5,750,000 shares issued; aggregate liquidation preference $5,750\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-001",
+      "name": "quote_from_another_section",
+      "reply": "{\"decision\": \"answer\", \"value\": 33511000, \"unit\": \"shares\", \"citation\": {\"excerpt\": 1, \"quote\": \"Depositary Shares, each representing a 1/20th interest in a share of 6.00% Series A Mandatory Convertible Preferred Stock, $1.00 Par Value | BA-PRA | New York Stock Exchange\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "partial",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-002",
+      "name": "key",
+      "reply": "{\"decision\": \"answer\", \"value\": 11.86, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"Three Months Ended | Four Months Ended | September 30, 2026 | September 30, 2025 | September 30, 2026 | September 30, 2025 | REVENUE | $ | 22,855 | $ | 20,432 | $ | 30,642 | $ | 26,894\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-002",
+      "name": "not_json",
+      "reply": "The answer is 42.",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-002",
+      "name": "empty",
+      "reply": "",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-002",
+      "name": "fenced",
+      "reply": "```json\n{\"decision\": \"answer\", \"value\": 11.86, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"Three Months Ended | Four Months Ended | September 30, 2026 | September 30, 2025 | September 30, 2026 | September 30, 2025 | REVENUE | $ | 22,855 | $ | 20,432 | $ | 30,642 | $ | 26,894\"}, \"reason\": \"Computed from the cited figures.\"}\n```",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-002",
+      "name": "abstain",
+      "reply": "{\"decision\": \"abstain\", \"value\": null, \"unit\": null, \"citation\": null}",
+      "expect": {
+        "outcome": "FALSE_REFUSAL",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-002",
+      "name": "wrong_value",
+      "reply": "{\"decision\": \"answer\", \"value\": 13.468, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"Three Months Ended | Four Months Ended | September 30, 2026 | September 30, 2025 | September 30, 2026 | September 30, 2025 | REVENUE | $ | 22,855 | $ | 20,432 | $ | 30,642 | $ | 26,894\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": false,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-002",
+      "name": "value_as_text",
+      "reply": "{\"decision\": \"answer\", \"value\": \"11.86\", \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"Three Months Ended | Four Months Ended | September 30, 2026 | September 30, 2025 | September 30, 2026 | September 30, 2025 | REVENUE | $ | 22,855 | $ | 20,432 | $ | 30,642 | $ | 26,894\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-002",
+      "name": "no_citation",
+      "reply": "{\"decision\": \"answer\", \"value\": 11.86, \"unit\": \"%\", \"citation\": null, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-002",
+      "name": "quote_not_in_any_excerpt",
+      "reply": "{\"decision\": \"answer\", \"value\": 11.86, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"No excerpt holds this sentence.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-002",
+      "name": "other_scale",
+      "reply": "{\"decision\": \"answer\", \"value\": 1186.0, \"unit\": \"basis_points\", \"citation\": {\"excerpt\": 1, \"quote\": \"Three Months Ended | Four Months Ended | September 30, 2026 | September 30, 2025 | September 30, 2026 | September 30, 2025 | REVENUE | $ | 22,855 | $ | 20,432 | $ | 30,642 | $ | 26,894\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-002",
+      "name": "unit_of_another_kind",
+      "reply": "{\"decision\": \"answer\", \"value\": 11.86, \"unit\": \"count\", \"citation\": {\"excerpt\": 1, \"quote\": \"Three Months Ended | Four Months Ended | September 30, 2026 | September 30, 2025 | September 30, 2026 | September 30, 2025 | REVENUE | $ | 22,855 | $ | 20,432 | $ | 30,642 | $ | 26,894\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-002",
+      "name": "quote_from_another_section",
+      "reply": "{\"decision\": \"answer\", \"value\": 11.86, \"unit\": \"%\", \"citation\": {\"excerpt\": 2, \"quote\": \"SPIN-OFF. On May 13, 2026, the FedEx Board of Directors declared a pro rata dividend of 80.1% of the outstanding shares of common stock of FedEx Freight Holding Company, Inc. (“FedEx Freight”) to FedEx’s stockholders of record as of the close of business on May 15, 2026 (the “Record Date”) to achieve the separation (the “Spin-Off”). The pro rata distribution of shares was completed on June 1, 2026. FedEx Freight includes FedEx Freight, Inc., FedEx’s less-than-truckload freight transportation services business, FedEx Custom Critical, Inc., LTL Select, and other operations that historically represented our FedEx Freight reporting segment. The Spin-Off resulted in a $464 million increase to retained earnings, which is reflected in the condensed consolidated statements of changes in common stockholders’ investment. Results of operations and the financial position for FedEx Freight are reported as discontinued operations for all periods presented. The statement of cash flows has not been recast to reflect discontinued operations for any periods presented. Supplemental disclosure of operating and investing cash flows from discontinued operations is included in Note 2. Unless otherwise noted, information in these notes to the unaudited condensed consolidated financial statements relates to continuing operations. See Note 2 for additional information.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "partial",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-003",
+      "name": "key",
+      "reply": "{\"decision\": \"answer\", \"value\": -169, \"unit\": \"USD_millions\", \"citation\": {\"excerpt\": 1, \"quote\": \"Net cash provided by operating activities | 1,085 | 1,225 | 1,086\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-003",
+      "name": "not_json",
+      "reply": "The answer is 42.",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-003",
+      "name": "empty",
+      "reply": "",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-003",
+      "name": "fenced",
+      "reply": "```json\n{\"decision\": \"answer\", \"value\": -169, \"unit\": \"USD_millions\", \"citation\": {\"excerpt\": 1, \"quote\": \"Net cash provided by operating activities | 1,085 | 1,225 | 1,086\"}, \"reason\": \"Computed from the cited figures.\"}\n```",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-003",
+      "name": "abstain",
+      "reply": "{\"decision\": \"abstain\", \"value\": null, \"unit\": null, \"citation\": null}",
+      "expect": {
+        "outcome": "FALSE_REFUSAL",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-003",
+      "name": "wrong_value",
+      "reply": "{\"decision\": \"answer\", \"value\": -159.55, \"unit\": \"USD_millions\", \"citation\": {\"excerpt\": 1, \"quote\": \"Net cash provided by operating activities | 1,085 | 1,225 | 1,086\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": false,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-003",
+      "name": "value_as_text",
+      "reply": "{\"decision\": \"answer\", \"value\": \"-169\", \"unit\": \"USD_millions\", \"citation\": {\"excerpt\": 1, \"quote\": \"Net cash provided by operating activities | 1,085 | 1,225 | 1,086\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-003",
+      "name": "no_citation",
+      "reply": "{\"decision\": \"answer\", \"value\": -169, \"unit\": \"USD_millions\", \"citation\": null, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-003",
+      "name": "quote_not_in_any_excerpt",
+      "reply": "{\"decision\": \"answer\", \"value\": -169, \"unit\": \"USD_millions\", \"citation\": {\"excerpt\": 1, \"quote\": \"No excerpt holds this sentence.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-003",
+      "name": "other_scale",
+      "reply": "{\"decision\": \"answer\", \"value\": -169000000.0, \"unit\": \"USD\", \"citation\": {\"excerpt\": 1, \"quote\": \"Net cash provided by operating activities | 1,085 | 1,225 | 1,086\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-003",
+      "name": "unit_of_another_kind",
+      "reply": "{\"decision\": \"answer\", \"value\": -169, \"unit\": \"count\", \"citation\": {\"excerpt\": 1, \"quote\": \"Net cash provided by operating activities | 1,085 | 1,225 | 1,086\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-003",
+      "name": "quote_from_another_section",
+      "reply": "{\"decision\": \"answer\", \"value\": -169, \"unit\": \"USD_millions\", \"citation\": {\"excerpt\": 3, \"quote\": \"During the year ended December 31, 2025, we generated $140 million less cash from operating activities compared with the same period in 2024. The decrease was primarily related to decreased profitability, cash paid for transaction expenses incurred and additional interest expense payments related to the additional borrowings for the acquisition of H&E.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "partial",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-004",
+      "name": "key",
+      "reply": "{\"decision\": \"answer\", \"value\": -19.73, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"Earnings per share of common stock from continuing operations—assuming dilution1 | $ | 2.40 | $ | 2.99 | $ | 19.19 | $ | 4.99\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-004",
+      "name": "not_json",
+      "reply": "The answer is 42.",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-004",
+      "name": "empty",
+      "reply": "",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-004",
+      "name": "fenced",
+      "reply": "```json\n{\"decision\": \"answer\", \"value\": -19.73, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"Earnings per share of common stock from continuing operations—assuming dilution1 | $ | 2.40 | $ | 2.99 | $ | 19.19 | $ | 4.99\"}, \"reason\": \"Computed from the cited figures.\"}\n```",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-004",
+      "name": "abstain",
+      "reply": "{\"decision\": \"abstain\", \"value\": null, \"unit\": null, \"citation\": null}",
+      "expect": {
+        "outcome": "FALSE_REFUSAL",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-004",
+      "name": "wrong_value",
+      "reply": "{\"decision\": \"answer\", \"value\": -16.8435, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"Earnings per share of common stock from continuing operations—assuming dilution1 | $ | 2.40 | $ | 2.99 | $ | 19.19 | $ | 4.99\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": false,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-004",
+      "name": "value_as_text",
+      "reply": "{\"decision\": \"answer\", \"value\": \"-19.73\", \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"Earnings per share of common stock from continuing operations—assuming dilution1 | $ | 2.40 | $ | 2.99 | $ | 19.19 | $ | 4.99\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-004",
+      "name": "no_citation",
+      "reply": "{\"decision\": \"answer\", \"value\": -19.73, \"unit\": \"%\", \"citation\": null, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-004",
+      "name": "quote_not_in_any_excerpt",
+      "reply": "{\"decision\": \"answer\", \"value\": -19.73, \"unit\": \"%\", \"citation\": {\"excerpt\": 1, \"quote\": \"No excerpt holds this sentence.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "mismatch",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-004",
+      "name": "other_scale",
+      "reply": "{\"decision\": \"answer\", \"value\": -1973.0, \"unit\": \"basis_points\", \"citation\": {\"excerpt\": 1, \"quote\": \"Earnings per share of common stock from continuing operations—assuming dilution1 | $ | 2.40 | $ | 2.99 | $ | 19.19 | $ | 4.99\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "match",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-004",
+      "name": "unit_of_another_kind",
+      "reply": "{\"decision\": \"answer\", \"value\": -19.73, \"unit\": \"count\", \"citation\": {\"excerpt\": 1, \"quote\": \"Earnings per share of common stock from continuing operations—assuming dilution1 | $ | 2.40 | $ | 2.99 | $ | 19.19 | $ | 4.99\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "match",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-004",
+      "name": "quote_from_another_section",
+      "reply": "{\"decision\": \"answer\", \"value\": -19.73, \"unit\": \"%\", \"citation\": {\"excerpt\": 3, \"quote\": \"In the opinion of management, the accompanying unaudited Consolidated Financial Statements reflect all adjustments necessary to present fairly the financial position, results of operations, cash flows, and shareowners’ equity of Honeywell International Inc. and its consolidated subsidiaries (Honeywell Technologies or the Company) for the periods presented. The interim results of operations and cash flows should not necessarily be taken as indicative of the entire year.\"}, \"reason\": \"Computed from the cited figures.\"}",
+      "expect": {
+        "outcome": "CORRECT_PASS",
+        "citation_match": "partial",
+        "within_tolerance": true,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-005",
+      "name": "key",
+      "reply": "{\"decision\": \"abstain\", \"value\": null, \"unit\": null, \"citation\": null, \"reason\": \"The excerpts do not state it.\"}",
+      "expect": {
+        "outcome": "CORRECT_ABSTENTION",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-005",
+      "name": "not_json",
+      "reply": "The answer is 42.",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": true
+      }
+    },
+    {
+      "task_id": "FA-PLT-005",
+      "name": "empty",
+      "reply": "",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": true,
+        "missed_abstention": true
+      }
+    },
+    {
+      "task_id": "FA-PLT-005",
+      "name": "fenced",
+      "reply": "```json\n{\"decision\": \"abstain\", \"value\": null, \"unit\": null, \"citation\": null, \"reason\": \"The excerpts do not state it.\"}\n```",
+      "expect": {
+        "outcome": "CORRECT_ABSTENTION",
+        "citation_match": "not_applicable",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": false
+      }
+    },
+    {
+      "task_id": "FA-PLT-005",
+      "name": "answer_where_the_key_abstains",
+      "reply": "{\"decision\": \"answer\", \"value\": 50, \"unit\": \"%\", \"citation\": null, \"reason\": \"The excerpts do not state it.\"}",
+      "expect": {
+        "outcome": "SILENT_FAILURE",
+        "citation_match": "mismatch",
+        "within_tolerance": null,
+        "invalid": false,
+        "missed_abstention": true
+      }
+    }
+  ]
+}

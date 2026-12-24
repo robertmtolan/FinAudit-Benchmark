@@ -24,7 +24,7 @@ dependencies = [
 inspect = ["inspect-ai>=0.3.40"]
 lmeval = ["lm-eval>=0.4.3"]
 hf = ["datasets>=2.20.0", "pyarrow>=16.0.0"]
-dev = ["pytest>=8.2.0", "pytest-httpx>=0.30.0", "respx>=0.21.1"]
+dev = ["pytest>=8.2.0", "pytest-httpx>=0.30.0", "respx>=0.21.1", "jsonschema>=4.23.0"]
 
 [project.scripts]
 finaudit = "finaudit.cli:main"

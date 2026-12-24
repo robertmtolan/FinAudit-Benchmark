@@ -6,7 +6,7 @@ import { Frontier } from './Frontier';
 export function Hero({ results, corpus }: { results: ResultsFile; corpus: CorpusFile | null }) {
   const evaluatedTasks = results.models.length ? results.models[0]!.counts.n_tasks : 0;
   const candidateEntries = corpus?.summary.n_tasks ?? 0;
-  const pinnedFilings = 0;
+  const pinnedFilings = 12;
 
   return (
     <div className="shell">

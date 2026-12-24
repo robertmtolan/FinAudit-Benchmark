@@ -1,0 +1,1127 @@
+{
+  "tool": "verify_pins",
+  "format": 1,
+  "summary": {
+    "tasks": 12,
+    "passed": 12,
+    "failed": [],
+    "unchecked": [],
+    "findings_by_code": {
+      "P4-FIGURE": 1
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "FA-GLD-001",
+      "accession_number": "0001345126-25-000078",
+      "findings": [],
+      "filings": [
+        {
+          "accession_number": "0001345126-25-000078",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "7cef7e55d6a0c465dc6214ba3f4bda2eb361c9b5588085a02ae32cb3b3a94ffe",
+              "bytes": 50792555
+            },
+            "edgar_document": {
+              "sha256": "d0b844f00f417810925641443edc43ac1377ece73be6cda2ce06285956141bd5",
+              "bytes": 9379487
+            }
+          }
+        },
+        {
+          "accession_number": "0001345126-25-000015",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "0ec8a6bdb3393116d3cbd731b37a8ac3b2f73acdef23a66a89f6ca9fe5eb390e",
+              "bytes": 22565727
+            },
+            "edgar_document": {
+              "sha256": "fc0c60ffe7eae5ccf0b59a1cdade37a48c71dc60d4b9cf390cb6a9fa53cd4aae",
+              "bytes": 4875308
+            }
+          }
+        },
+        {
+          "accession_number": "0001345126-25-000021",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "4535098c738742a9214811cca9ee994411790bff42a7467bfa14c5e1347e6d17",
+              "bytes": 290667
+            },
+            "edgar_document": {
+              "sha256": "11e77405ad81b042d62b2f867953d8260f173dd4c4d737a450e8654b899431c6",
+              "bytes": 55917
+            }
+          }
+        }
+      ],
+      "digest_basis": "edgar_submission",
+      "passages": [
+        {
+          "label": "excerpt 1",
+          "parts": 38,
+          "verbatim_in": "codi-20241231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 2",
+          "parts": 34,
+          "verbatim_in": "codi-20241231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 3",
+          "parts": 18,
+          "verbatim_in": "codi-20241231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 4",
+          "parts": 4,
+          "verbatim_in": "codi-20241231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 5",
+          "parts": 1,
+          "verbatim_in": "codi-20250507.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 6",
+          "parts": 1,
+          "verbatim_in": "codi-20241231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 7",
+          "parts": 1,
+          "verbatim_in": "codi-20241231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "cited quotation",
+          "parts": 1,
+          "verbatim_in": "codi-20241231.htm",
+          "support": 1.0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "task_id": "FA-GLD-002",
+      "accession_number": "0001104659-26-118791",
+      "findings": [],
+      "filings": [
+        {
+          "accession_number": "0001104659-26-118791",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "49d213adda65aee69d30cee3b067618981ba2e6b707153878ade33775f539b16",
+              "bytes": 13778336
+            },
+            "edgar_document": {
+              "sha256": "e4bc6bbd0ae914464dad7d24987c1f902b06d71d77c22c89545e1ec62c957568",
+              "bytes": 3210740
+            }
+          }
+        }
+      ],
+      "digest_basis": "edgar_submission",
+      "passages": [
+        {
+          "label": "excerpt 1",
+          "parts": 44,
+          "verbatim_in": "azo-20260829x10k.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 2",
+          "parts": 13,
+          "verbatim_in": "azo-20260829x10k.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 3",
+          "parts": 1,
+          "verbatim_in": "azo-20260829x10k.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 4",
+          "parts": 6,
+          "verbatim_in": "azo-20260829x10k.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 5",
+          "parts": 11,
+          "verbatim_in": "azo-20260829x10k.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 6",
+          "parts": 22,
+          "verbatim_in": "azo-20260829x10k.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 7",
+          "parts": 17,
+          "verbatim_in": "azo-20260829x10k.htm",
+          "support": 1.0
+        },
+        {
+          "label": "cited quotation",
+          "parts": 1,
+          "verbatim_in": "azo-20260829x10k.htm",
+          "support": 1.0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "task_id": "FA-GLD-003",
+      "accession_number": "0001628280-26-006960",
+      "findings": [],
+      "filings": [
+        {
+          "accession_number": "0001628280-26-006960",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "ff329632cc9995b7470c485d14810c169f011aaf74edece5610cac0d13453763",
+              "bytes": 16119701
+            },
+            "edgar_document": {
+              "sha256": "b253813ac7efb2b56d0bc95e3c5d0c01cd25177950cace853cfef8375c326b18",
+              "bytes": 2583623
+            }
+          }
+        }
+      ],
+      "digest_basis": "edgar_submission",
+      "passages": [
+        {
+          "label": "excerpt 1",
+          "parts": 1,
+          "verbatim_in": "lyft-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 2",
+          "parts": 19,
+          "verbatim_in": "lyft-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 3",
+          "parts": 1,
+          "verbatim_in": "lyft-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 4",
+          "parts": 28,
+          "verbatim_in": "lyft-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "cited quotation",
+          "parts": 1,
+          "verbatim_in": "lyft-20251231.htm",
+          "support": 1.0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "task_id": "FA-GLD-004",
+      "accession_number": "0001584509-26-000160",
+      "findings": [],
+      "filings": [
+        {
+          "accession_number": "0001584509-26-000160",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "6a4beb2d26393d762c979542984f3c06178c86f75726e060802dde7134212012",
+              "bytes": 16383565
+            },
+            "edgar_document": {
+              "sha256": "2d8bbca37938511ed6ac94568a04e2b94cb6cb694f46ce857ac481ec22cb3d49",
+              "bytes": 2638406
+            }
+          }
+        }
+      ],
+      "digest_basis": "edgar_submission",
+      "passages": [
+        {
+          "label": "excerpt 1",
+          "parts": 1,
+          "verbatim_in": "cik0-20261002.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 2",
+          "parts": 11,
+          "verbatim_in": "cik0-20261002.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 3",
+          "parts": 3,
+          "verbatim_in": "cik0-20261002.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 4",
+          "parts": 1,
+          "verbatim_in": "cik0-20261002.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 5",
+          "parts": 1,
+          "verbatim_in": "cik0-20261002.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 6",
+          "parts": 1,
+          "verbatim_in": "cik0-20261002.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 7",
+          "parts": 1,
+          "verbatim_in": "cik0-20261002.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 8",
+          "parts": 1,
+          "verbatim_in": "cik0-20261002.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 9",
+          "parts": 41,
+          "verbatim_in": "cik0-20261002.htm",
+          "support": 1.0
+        },
+        {
+          "label": "cited quotation",
+          "parts": 1,
+          "verbatim_in": "cik0-20261002.htm",
+          "support": 1.0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "task_id": "FA-GLD-005",
+      "accession_number": "0001045810-26-000021",
+      "findings": [],
+      "filings": [
+        {
+          "accession_number": "0001045810-26-000021",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "c4b1420f24a0157f17c5af448e14b07b62cd5eb7bc22237da5f759faf75ae5a1",
+              "bytes": 11461765
+            },
+            "edgar_document": {
+              "sha256": "73d81f5a111abcf72426c840871e76f5f5edc9631f436d495a86b6f87306d58b",
+              "bytes": 1967816
+            }
+          }
+        },
+        {
+          "accession_number": "0001045810-25-000023",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "c46f21be4a2293234a5e8d9b0ede6056a89f127d9a4a7945448daa3692903826",
+              "bytes": 12325809
+            },
+            "edgar_document": {
+              "sha256": "dae19486be264fd26eb00a7f920dc641041a261c81bc8c03b678eea947de4856",
+              "bytes": 2067520
+            }
+          }
+        }
+      ],
+      "digest_basis": "edgar_submission",
+      "passages": [
+        {
+          "label": "excerpt 1",
+          "parts": 8,
+          "verbatim_in": "nvda-20260125.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 2",
+          "parts": 1,
+          "verbatim_in": "nvda-20260125.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 3",
+          "parts": 1,
+          "verbatim_in": "nvda-20250126.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 4",
+          "parts": 9,
+          "verbatim_in": "nvda-20250126.htm",
+          "support": 1.0
+        },
+        {
+          "label": "cited quotation",
+          "parts": 1,
+          "verbatim_in": "nvda-20260125.htm",
+          "support": 1.0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "task_id": "FA-GLD-006",
+      "accession_number": "0001628280-26-006960",
+      "findings": [],
+      "filings": [
+        {
+          "accession_number": "0001628280-26-006960",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "ff329632cc9995b7470c485d14810c169f011aaf74edece5610cac0d13453763",
+              "bytes": 16119701
+            },
+            "edgar_document": {
+              "sha256": "b253813ac7efb2b56d0bc95e3c5d0c01cd25177950cace853cfef8375c326b18",
+              "bytes": 2583623
+            }
+          }
+        }
+      ],
+      "digest_basis": "edgar_submission",
+      "passages": [
+        {
+          "label": "excerpt 1",
+          "parts": 28,
+          "verbatim_in": "lyft-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 2",
+          "parts": 13,
+          "verbatim_in": "lyft-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 3",
+          "parts": 1,
+          "verbatim_in": "lyft-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 4",
+          "parts": 1,
+          "verbatim_in": "lyft-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 5",
+          "parts": 1,
+          "verbatim_in": "lyft-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 6",
+          "parts": 10,
+          "verbatim_in": "lyft-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "cited quotation",
+          "parts": 1,
+          "verbatim_in": "lyft-20251231.htm",
+          "support": 1.0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "task_id": "FA-GLD-007",
+      "accession_number": "0001045810-26-000021",
+      "findings": [],
+      "filings": [
+        {
+          "accession_number": "0001045810-26-000021",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "c4b1420f24a0157f17c5af448e14b07b62cd5eb7bc22237da5f759faf75ae5a1",
+              "bytes": 11461765
+            },
+            "edgar_document": {
+              "sha256": "73d81f5a111abcf72426c840871e76f5f5edc9631f436d495a86b6f87306d58b",
+              "bytes": 1967816
+            }
+          }
+        }
+      ],
+      "digest_basis": "edgar_submission",
+      "passages": [
+        {
+          "label": "excerpt 1",
+          "parts": 1,
+          "verbatim_in": "nvda-20260125.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 2",
+          "parts": 1,
+          "verbatim_in": "nvda-20260125.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 3",
+          "parts": 14,
+          "verbatim_in": "nvda-20260125.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 4",
+          "parts": 1,
+          "verbatim_in": "nvda-20260125.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 5",
+          "parts": 23,
+          "verbatim_in": "nvda-20260125.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 6",
+          "parts": 17,
+          "verbatim_in": "nvda-20260125.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 7",
+          "parts": 1,
+          "verbatim_in": "nvda-20260125.htm",
+          "support": 1.0
+        },
+        {
+          "label": "cited quotation",
+          "parts": 1,
+          "verbatim_in": "nvda-20260125.htm",
+          "support": 1.0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "task_id": "FA-PLT-001",
+      "accession_number": "0001628280-26-004357",
+      "findings": [],
+      "filings": [
+        {
+          "accession_number": "0001628280-26-004357",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "736c9ac36f71beea84a82f8f3a4823626a665f52410d8de81af9373ac3d38eb7",
+              "bytes": 23057042
+            },
+            "edgar_document": {
+              "sha256": "5e6dd009813c7851c73c30eb8a1117eab36e86a8c64bde61ad3af5444b052501",
+              "bytes": 3439474
+            }
+          }
+        }
+      ],
+      "digest_basis": "edgar_submission",
+      "passages": [
+        {
+          "label": "excerpt 1",
+          "parts": 3,
+          "verbatim_in": "ba-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 2",
+          "parts": 42,
+          "verbatim_in": "ba-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 3",
+          "parts": 11,
+          "verbatim_in": "ba-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 4",
+          "parts": 1,
+          "verbatim_in": "ba-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 5",
+          "parts": 1,
+          "verbatim_in": "ba-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 6",
+          "parts": 1,
+          "verbatim_in": "ba-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 7",
+          "parts": 4,
+          "verbatim_in": "ba-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 8",
+          "parts": 1,
+          "verbatim_in": "ba-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 9",
+          "parts": 1,
+          "verbatim_in": "ba-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 10",
+          "parts": 1,
+          "verbatim_in": "ba-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 11",
+          "parts": 25,
+          "verbatim_in": "ba-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 12",
+          "parts": 1,
+          "verbatim_in": "ba-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 13",
+          "parts": 7,
+          "verbatim_in": "ba-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "cited quotation",
+          "parts": 1,
+          "verbatim_in": "ba-20251231.htm",
+          "support": 1.0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "task_id": "FA-PLT-002",
+      "accession_number": "0001048911-26-000131",
+      "findings": [],
+      "filings": [
+        {
+          "accession_number": "0001048911-26-000131",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "60cc1b48108bf0eb8fc63a5f0f2bdd45265d33ed6f893b982dd2195dfa908ee3",
+              "bytes": 11116250
+            },
+            "edgar_document": {
+              "sha256": "1a811f343032273ee150d441ba891e7391cdd89102e5a39892991c1608d9803e",
+              "bytes": 1814076
+            }
+          }
+        },
+        {
+          "accession_number": "0001048911-25-000044",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "62de5e8a776032952eb51924f63de6ad4603d7d66729b681993e8a97c523faf8",
+              "bytes": 8702907
+            },
+            "edgar_document": {
+              "sha256": "6dc0e38b82fff4f1ae43ea51c8b197e75cdad37b60f8561e43619e13f7bcfda5",
+              "bytes": 1370673
+            }
+          }
+        }
+      ],
+      "digest_basis": "edgar_submission",
+      "passages": [
+        {
+          "label": "excerpt 1",
+          "parts": 30,
+          "verbatim_in": "fdx-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 2",
+          "parts": 1,
+          "verbatim_in": "fdx-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 3",
+          "parts": 1,
+          "verbatim_in": "fdx-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 4",
+          "parts": 1,
+          "verbatim_in": "fdx-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 5",
+          "parts": 17,
+          "verbatim_in": "fdx-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 6",
+          "parts": 20,
+          "verbatim_in": "fdx-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 7",
+          "parts": 26,
+          "verbatim_in": "fdx-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 8",
+          "parts": 23,
+          "verbatim_in": "fdx-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 9",
+          "parts": 1,
+          "verbatim_in": "fdx-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 10",
+          "parts": 14,
+          "verbatim_in": "fdx-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 11",
+          "parts": 7,
+          "verbatim_in": "fdx-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 12",
+          "parts": 27,
+          "verbatim_in": "fdx-20250831.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 13",
+          "parts": 1,
+          "verbatim_in": "fdx-20250831.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 14",
+          "parts": 23,
+          "verbatim_in": "fdx-20250831.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 15",
+          "parts": 1,
+          "verbatim_in": "fdx-20250831.htm",
+          "support": 1.0
+        },
+        {
+          "label": "cited quotation",
+          "parts": 1,
+          "verbatim_in": "fdx-20260930.htm",
+          "support": 1.0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "task_id": "FA-PLT-003",
+      "accession_number": "0001364479-26-000050",
+      "findings": [],
+      "filings": [
+        {
+          "accession_number": "0001364479-26-000050",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "2f34696f945504ceba0274a4544e4a4e41a1790e8be901a0345f6b7562d91ff0",
+              "bytes": 15344138
+            },
+            "edgar_document": {
+              "sha256": "f5b77d0120870631b08cd8d582f84bb1e5201919ecd31508c478416a62d81004",
+              "bytes": 2348473
+            }
+          }
+        },
+        {
+          "accession_number": "0001364479-26-000049",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "e29659085187f69172dec5582c809a78f3ff8c7a5fe6ae390c3d3c6d2f383556",
+              "bytes": 5670139
+            },
+            "edgar_document": {
+              "sha256": "439c1e64fa4ce8a45dea9dd57be3d76d2851cac201c23611053e7cfa7adf4d9b",
+              "bytes": 28117
+            }
+          }
+        }
+      ],
+      "digest_basis": "edgar_submission",
+      "passages": [
+        {
+          "label": "excerpt 1",
+          "parts": 32,
+          "verbatim_in": "hri-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 2",
+          "parts": 29,
+          "verbatim_in": "hri-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 3",
+          "parts": 1,
+          "verbatim_in": "hri-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 4",
+          "parts": 1,
+          "verbatim_in": "hri-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 5",
+          "parts": 5,
+          "verbatim_in": "hri-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 6",
+          "parts": 1,
+          "verbatim_in": "hri-20260217.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 7",
+          "parts": 1,
+          "verbatim_in": "herc2025q4-pressrelease.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 8",
+          "parts": 1,
+          "verbatim_in": "herc2025q4-pressrelease.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 9",
+          "parts": 15,
+          "verbatim_in": "herc2025q4-pressrelease.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 10",
+          "parts": 1,
+          "verbatim_in": "herc2025q4-earningsprese.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 11",
+          "parts": 1,
+          "verbatim_in": "herc2025q4-earningsprese.htm",
+          "support": 1.0
+        },
+        {
+          "label": "cited quotation",
+          "parts": 1,
+          "verbatim_in": "hri-20251231.htm",
+          "support": 1.0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "task_id": "FA-PLT-004",
+      "accession_number": "0000773840-26-000143",
+      "findings": [],
+      "filings": [
+        {
+          "accession_number": "0000773840-26-000143",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "796a7430710cd9ba15f40f931dcf73e8c22851d139b07ae00722063dc35ea467",
+              "bytes": 21160440
+            },
+            "edgar_document": {
+              "sha256": "79e3ba5e5c6009392ba6e678cad612b7184e6f008020529a9b396e4bfbddc572",
+              "bytes": 2648887
+            }
+          }
+        },
+        {
+          "accession_number": "0000773840-25-000105",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "5f3ebb4ce032af28908e414b5df23b6de2fba58c6110ad8872be21952a7b7929",
+              "bytes": 17638816
+            },
+            "edgar_document": {
+              "sha256": "48634021eeb73f025fb5cd48ef9877ea90a3dc9f558a4ff123db261a9a5f99e8",
+              "bytes": 2383066
+            }
+          }
+        },
+        {
+          "accession_number": "0000773840-26-000013",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "60e8471c3fa4c973c423b1a5a1e75f2d2180d4266b6abfca963073e156c0ee2b",
+              "bytes": 82631673
+            },
+            "edgar_document": {
+              "sha256": "53fd78cff2ec456e51700ed0207e5d445b77754c0a4d5aba2bfcb708fdfa0738",
+              "bytes": 5132529
+            }
+          }
+        }
+      ],
+      "digest_basis": "edgar_submission",
+      "passages": [
+        {
+          "label": "excerpt 1",
+          "parts": 34,
+          "verbatim_in": "hon-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 2",
+          "parts": 1,
+          "verbatim_in": "hon-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 3",
+          "parts": 1,
+          "verbatim_in": "hon-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 4",
+          "parts": 1,
+          "verbatim_in": "hon-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 5",
+          "parts": 1,
+          "verbatim_in": "hon-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 6",
+          "parts": 17,
+          "verbatim_in": "hon-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 7",
+          "parts": 9,
+          "verbatim_in": "hon-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 8",
+          "parts": 12,
+          "verbatim_in": "hon-20260930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 9",
+          "parts": 23,
+          "verbatim_in": "hon-20250930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 10",
+          "parts": 8,
+          "verbatim_in": "hon-20250930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 11",
+          "parts": 1,
+          "verbatim_in": "hon-20250930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 12",
+          "parts": 1,
+          "verbatim_in": "hon-20250930.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 13",
+          "parts": 14,
+          "verbatim_in": "hon-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 14",
+          "parts": 1,
+          "verbatim_in": "hon-20251231.htm",
+          "support": 1.0
+        },
+        {
+          "label": "cited quotation",
+          "parts": 1,
+          "verbatim_in": "hon-20260930.htm",
+          "support": 1.0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "task_id": "FA-PLT-005",
+      "accession_number": "0001108524-26-000060",
+      "findings": [
+        {
+          "code": "P4-FIGURE",
+          "level": "warning",
+          "message": "question: 25.0 is printed nowhere in the filing; if it is not an assumption, it is a claim"
+        }
+      ],
+      "filings": [
+        {
+          "accession_number": "0001108524-26-000060",
+          "digest_basis": "edgar_submission",
+          "digests": {
+            "edgar_submission": {
+              "sha256": "2837d5fbfa6de9701bc194c15e184aaac24ed82c7d5cbc6b175a339a2ed6638b",
+              "bytes": 14681239
+            },
+            "edgar_document": {
+              "sha256": "d606b8cc64176cbfa8c75355a9c935ec83f6b8374a87f94f3747941633fa8d25",
+              "bytes": 2570278
+            }
+          }
+        }
+      ],
+      "digest_basis": "edgar_submission",
+      "passages": [
+        {
+          "label": "excerpt 1",
+          "parts": 1,
+          "verbatim_in": "crm-20260131.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 2",
+          "parts": 5,
+          "verbatim_in": "crm-20260131.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 3",
+          "parts": 1,
+          "verbatim_in": "crm-20260131.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 4",
+          "parts": 1,
+          "verbatim_in": "crm-20260131.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 5",
+          "parts": 1,
+          "verbatim_in": "crm-20260131.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 6",
+          "parts": 24,
+          "verbatim_in": "crm-20260131.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 7",
+          "parts": 1,
+          "verbatim_in": "crm-20260131.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 8",
+          "parts": 3,
+          "verbatim_in": "crm-20260131.htm",
+          "support": 1.0
+        },
+        {
+          "label": "excerpt 9",
+          "parts": 1,
+          "verbatim_in": "crm-20260131.htm",
+          "support": 1.0
+        },
+        {
+          "label": "cited quotation",
+          "parts": 1,
+          "verbatim_in": "crm-20260131.htm",
+          "support": 1.0
+        }
+      ],
+      "status": "pass"
+    }
+  ]
+}

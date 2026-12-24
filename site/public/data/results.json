@@ -1,7 +1,7 @@
 {
   "$schema": "https://finaudit.roberttolan.com/data/schema.json",
   "kind": "finaudit.results",
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "dataset_status": "live",
   "generated_at": "2026-12-24T07:05:51Z",
   "benchmark": {
@@ -55,5 +55,6 @@
       "n_expected_abstain": 0
     }
   ],
-  "models": []
+  "models": [],
+  "evidence_class": "existence"
 }

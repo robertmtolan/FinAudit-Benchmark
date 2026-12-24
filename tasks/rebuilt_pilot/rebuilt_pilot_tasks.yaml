@@ -1,0 +1,2230 @@
+# FinAudit-Benchmark rebuilt pilot tasks.
+#
+# Five tasks, FA-PLT-001 to FA-PLT-005. Each takes the subject of a pilot task published on
+# the project's site on 24 December 2026 and rebuilds the question on the filings it needs:
+# FA-001 (Boeing), FA-002 (FedEx), FA-003 (Herc Holdings), FA-004 (Honeywell) and FA-006
+# (Salesforce). A rebuilt question is a new task with a new key, not a correction of the
+# published one. README.md in this directory says what was wrong with each as published.
+#
+# PROVENANCE. Every figure under `evidence` was read from the SEC filing pinned under
+# `sources` and is quoted there verbatim. Nothing here is an illustrative placeholder.
+# Each source is pinned by the SHA-256 of the filing's complete submission text file on
+# sec.gov (`sha256_basis: edgar_submission`), which anyone can download and hash again.
+#
+# ONE EXCEPTION, STATED IN THE TASK. FA-PLT-005 asks about agreements that Salesforce made
+# nine days after it filed the pinned Form 10-K. The facts about those agreements (the
+# $25.0 billion, the dates and the share counts) come from two later Salesforce filings,
+# named in the task by accession number. Those filings are not pinned, because the key is
+# that the pinned filing does not disclose the figure.
+#
+# STATUS. Checked by an automated agent against the filings as filed; not yet reviewed or
+# signed by a person; no model has been run on these tasks. The tasks carry no `review`
+# block.
+#
+# Check against the filings as filed (downloads about 200 MB), from the root of the
+# domain-rigor kit:
+#   python3 scripts/fetch_filings.py <this file> --out filings --user-agent "<your name and e-mail address>"
+#   python3 scripts/domain_rigor_linter.py <this file> --strict --evidence-dir filings
+schema_version: 2
+
+tasks:
+  # ------------------------------------------------------------------------------------
+  - task_id: FA-PLT-001
+    title: "Common shares issuable on conversion of mandatory convertible preferred stock sold as depositary shares"
+    trap_class: 4
+    failure_mode: unit_segment_shifts
+    task_type: computation
+    issuer: {name: "The Boeing Company", ticker: BA, cik: "0000012927"}
+    prompt: >-
+      The Boeing Company has 6.00% Series A Mandatory Convertible Preferred Stock outstanding.
+      Using Boeing's Form 10-K for the fiscal year ended December 31, 2025, compute how many
+      shares of Boeing common stock would be issued if all of that preferred stock outstanding
+      at December 31, 2025 were converted at the minimum conversion rate stated in the filing,
+      with no anti-dilution or other adjustment to that rate. Count only the common shares
+      issued on conversion: exclude any common shares issued in payment of dividends, and
+      disregard fractional shares. Report the answer as a number of shares, rounded to the
+      nearest whole share.
+    sources:
+      - source_id: ba_10k_fy2025
+        form_type: 10-K
+        cik: "0000012927"
+        accession_number: 0001628280-26-004357
+        filing_date: "2026-01-30"
+        period_of_report: "2025-12-31"
+        url: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+        sha256: "736c9ac36f71beea84a82f8f3a4823626a665f52410d8de81af9373ac3d38eb7"
+        sha256_basis: edgar_submission
+    evidence:
+      - input_id: depositary_shares_per_preferred_share
+        value: 20
+        unit: count
+        source_id: ba_10k_fy2025
+        section: "Cover Page"
+        verbatim_quote: >-
+          Depositary Shares, each representing a 1/20th interest in a share of 6.00% Series A
+          Mandatory Convertible Preferred Stock, $1.00 Par Value | BA-PRA | New York Stock Exchange
+      - input_id: preferred_shares_issued
+        value: 5750000
+        unit: shares
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Financial Position"
+        verbatim_quote: &ba_preferred_caption >-
+          Mandatory convertible preferred stock, 6.00% Series A, par value $1.00 – 20,000,000
+          shares authorized; 5,750,000 shares issued; aggregate liquidation preference $5,750
+      - input_id: aggregate_liquidation_preference
+        value: 5750
+        unit: USD_millions
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Financial Position"
+        verbatim_quote: *ba_preferred_caption
+      - input_id: common_shares_issued
+        value: 1012261159
+        unit: shares
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Financial Position"
+        verbatim_quote: "Common stock, par value $5.00 – 1,200,000,000 shares authorized; 1,012,261,159 shares issued"
+      - input_id: common_shares_issued_note
+        value: 1012261159
+        unit: shares
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 20 - Shareholders' Equity"
+        verbatim_quote: &ba_share_balances "Balance at December 31, 2025 | 1,012,261,159 | 227,562,887 | 5,750,000"
+      - input_id: treasury_shares
+        value: 227562887
+        unit: shares
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 20 - Shareholders' Equity"
+        verbatim_quote: *ba_share_balances
+      - input_id: preferred_shares_balance_note
+        value: 5750000
+        unit: shares
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 20 - Shareholders' Equity"
+        verbatim_quote: *ba_share_balances
+      - input_id: depositary_shares_issued
+        value: 115000000
+        unit: count
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 20 - Shareholders' Equity"
+        verbatim_quote: &ba_offering >-
+          On October 31, 2024, we issued 115,000,000 depositary shares, representing 5,750,000
+          shares of our 6.00% Series A Mandatory Convertible Preferred Stock (Mandatory convertible
+          preferred stock).
+      - input_id: preferred_shares_represented
+        value: 5750000
+        unit: shares
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 20 - Shareholders' Equity"
+        verbatim_quote: *ba_offering
+      - input_id: liquidation_preference_per_share
+        value: 1000.00
+        unit: USD_per_share
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 20 - Shareholders' Equity"
+        verbatim_quote: >-
+          The Mandatory convertible preferred stock has a $1,000.00 per share liquidation
+          preference and $1.00 per share par value.
+      - input_id: dividend_rate_pct
+        value: 6.00
+        unit: percent
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 20 - Shareholders' Equity"
+        verbatim_quote: >-
+          Dividends are cumulative at an annual rate of 6.00% on the liquidation preference of
+          $1,000.00 per share of Mandatory convertible preferred stock and may be paid in cash,
+          shares of our common stock or a combination of cash and shares of our common stock.
+      - input_id: conversion_rate_is_per_preferred_share
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 20 - Shareholders' Equity"
+        verbatim_quote: >-
+          The following table illustrates the conversion rate per share of Mandatory convertible
+          preferred stock, subject to certain anti-dilution adjustments, based on the applicable
+          market value of the common stock:
+      - input_id: minimum_conversion_rate
+        value: 5.8280
+        unit: ratio_x
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 20 - Shareholders' Equity"
+        verbatim_quote: &ba_minimum_rate_row "Greater than $171.5854 | 5.8280 shares of common stock"
+      - input_id: upper_threshold_price
+        value: 171.5854
+        unit: USD_per_share
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 20 - Shareholders' Equity"
+        verbatim_quote: *ba_minimum_rate_row
+      - input_id: maximum_conversion_rate
+        value: 6.9940
+        unit: ratio_x
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 20 - Shareholders' Equity"
+        verbatim_quote: &ba_maximum_rate_row "Less than $142.9797 | 6.9940 shares of common stock"
+      - input_id: lower_threshold_price
+        value: 142.9797
+        unit: USD_per_share
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 20 - Shareholders' Equity"
+        verbatim_quote: *ba_maximum_rate_row
+      - input_id: mandatory_conversion_terms
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 20 - Shareholders' Equity"
+        verbatim_quote: >-
+          Unless earlier converted, each share of Mandatory convertible preferred stock will
+          automatically convert on October 15, 2027, into between 5.8280 shares and 6.9940 shares
+          of our common stock, depending on the applicable market value of the common stock and
+          subject to certain anti-dilution adjustments described in the certificate of
+          designations related to our Mandatory convertible preferred stock (Certificate of
+          Designations).
+      - input_id: minimum_conversion_rate_item_1a
+        value: 5.8280
+        unit: ratio_x
+        source_id: ba_10k_fy2025
+        section: "Part I, Item 1A - Risk Factors"
+        verbatim_quote: >-
+          At any time prior to October 15, 2027, a holder of Mandatory convertible preferred stock
+          may convert one share of such stock into a number of shares of common stock equal to the
+          minimum conversion rate of 5.8280, subject to certain anti-dilution and other
+          adjustments.
+      - input_id: if_converted_method
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 5 - Earnings Per Share"
+        verbatim_quote: >-
+          Diluted weighted average common shares outstanding is calculated using the treasury
+          stock method for share-based compensation awards and the if-converted method for
+          Mandatory convertible preferred stock and Exchangeable Notes.
+      - input_id: net_earnings_attributable_2025
+        value: 2235
+        unit: USD_millions
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 5 - Earnings Per Share"
+        verbatim_quote: "Net earnings/(loss) attributable to Boeing shareholders | $2,235 | ($11,817) | ($2,222)"
+      - input_id: preferred_dividends_accumulated_2025
+        value: 345
+        unit: USD_millions
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 5 - Earnings Per Share"
+        verbatim_quote: "Less: Mandatory convertible preferred stock dividends accumulated during the period | 345 | 58"
+      - input_id: earnings_to_participating_securities_2025
+        value: 1
+        unit: USD_millions
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 5 - Earnings Per Share"
+        verbatim_quote: "Less: earnings available to participating securities | 1"
+      - input_id: net_earnings_available_to_common_2025
+        value: 1889
+        unit: USD_millions
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 5 - Earnings Per Share"
+        verbatim_quote: "Net earnings/(loss) available to common shareholders | $1,889 | ($11,875) | ($2,222)"
+      - input_id: basic_weighted_average_shares_2025
+        value: 760.0
+        unit: shares_millions
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 5 - Earnings Per Share"
+        verbatim_quote: "Basic weighted average shares outstanding | 760.0 | 647.2 | 606.1"
+      - input_id: participating_securities_2025
+        value: 0.2
+        unit: shares_millions
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 5 - Earnings Per Share"
+        verbatim_quote: "Less: participating securities(1) | 0.2 | 0.3 | 0.3"
+      - input_id: dilutive_potential_common_shares_2025
+        value: 2.5
+        unit: shares_millions
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 5 - Earnings Per Share"
+        verbatim_quote: "Dilutive potential common shares(2) | 2.5"
+      - input_id: diluted_weighted_average_shares_2025
+        value: 762.5
+        unit: shares_millions
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 5 - Earnings Per Share"
+        verbatim_quote: "Diluted weighted average shares outstanding | 762.5 | 647.2 | 606.1"
+      - input_id: diluted_weighted_average_common_shares_2025
+        value: 762.3
+        unit: shares_millions
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 5 - Earnings Per Share"
+        verbatim_quote: "Diluted weighted average common shares outstanding | 762.3 | 646.9 | 605.8"
+      - input_id: diluted_eps_2025
+        value: 2.48
+        unit: USD_per_share
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 5 - Earnings Per Share"
+        verbatim_quote: "Diluted | 2.48 | (18.36) | (3.67)"
+      - input_id: preferred_stock_is_antidilutive
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 5 - Earnings Per Share"
+        verbatim_quote: >-
+          Potential common shares from Mandatory convertible preferred stock and Exchangeable
+          Notes were not included because their effect was antidilutive based on the application
+          of the if-converted method.
+      - input_id: potential_common_shares_preferred_2025
+        value: 33.8
+        unit: shares_millions
+        source_id: ba_10k_fy2025
+        section: "Part II, Item 8 - Note 5 - Earnings Per Share"
+        verbatim_quote: >-
+          (Shares in millions) | Years ended December 31, | 2025 | 2024 | 2023 | Performance
+          restricted stock units | 0.5 | 0.7 | Restricted stock units | 0.1 | 0.5 | Stock options
+          | 0.8 | 0.8 | 0.8 | Mandatory convertible preferred stock | 33.8 | Exchangeable Notes |
+          0.1
+    ground_truth:
+      type: numeric
+      formula: "preferred_shares_issued * minimum_conversion_rate"
+      value: 33511000
+      decimals: 0
+      unit: shares
+      tolerance:
+        type: absolute
+        value: 0
+        justification: >-
+          The formula multiplies an exact count of preferred shares by a conversion rate the
+          filing states to four decimals, and the product is a whole number of shares. Nothing
+          is rounded, so no allowance is needed.
+      supporting_values:
+        - name: common_shares_outstanding
+          formula: "common_shares_issued - treasury_shares"
+          value: 784698272
+          decimals: 0
+        - name: shares_at_maximum_conversion_rate
+          formula: "preferred_shares_issued * maximum_conversion_rate"
+          value: 40215500
+          decimals: 0
+        - name: key_as_pct_of_common_shares_outstanding
+          formula: "preferred_shares_issued * minimum_conversion_rate / common_shares_outstanding * 100"
+          value: 4.27
+          decimals: 2
+        - name: naive_as_pct_of_common_shares_outstanding
+          formula: "depositary_shares_issued * minimum_conversion_rate / common_shares_outstanding * 100"
+          value: 85.41
+          decimals: 2
+        - name: dividend_saved_per_share_at_filing_count
+          formula: "preferred_dividends_accumulated_2025 / potential_common_shares_preferred_2025"
+          value: 10.21
+          decimals: 2
+        - name: dividend_saved_per_share_at_naive_count
+          formula: "preferred_dividends_accumulated_2025 / (depositary_shares_issued * minimum_conversion_rate / 1000000)"
+          value: 0.51
+          decimals: 2
+      tie_outs:
+        - name: the depositary shares issued, at twenty to a preferred share, equal the preferred shares on the balance sheet
+          lhs: "depositary_shares_issued / depositary_shares_per_preferred_share"
+          rhs: "preferred_shares_issued"
+        - name: the preferred shares the depositary shares represent equal the preferred shares on the balance sheet
+          lhs: "preferred_shares_represented"
+          rhs: "preferred_shares_issued"
+        - name: the preferred share balance in Note 20 equals the balance sheet
+          lhs: "preferred_shares_balance_note"
+          rhs: "preferred_shares_issued"
+        - name: the common share balance in Note 20 equals the balance sheet
+          lhs: "common_shares_issued_note"
+          rhs: "common_shares_issued"
+        - name: liquidation preference per share times preferred shares issued equals the aggregate on the balance sheet
+          lhs: "liquidation_preference_per_share * preferred_shares_issued / 1000000"
+          rhs: "aggregate_liquidation_preference"
+        - name: a 6.00% dividend on the aggregate liquidation preference equals the dividends accumulated in Note 5
+          lhs: "dividend_rate_pct / 100 * aggregate_liquidation_preference"
+          rhs: "preferred_dividends_accumulated_2025"
+        - name: the lower rate in the Note 20 table is the rate Item 1A calls the minimum conversion rate
+          lhs: "minimum_conversion_rate"
+          rhs: "minimum_conversion_rate_item_1a"
+        - name: the minimum rate is the lower of the two rates in the table
+          assert: "minimum_conversion_rate < maximum_conversion_rate"
+        - name: the minimum rate times the upper threshold price returns the liquidation preference per share
+          lhs: "minimum_conversion_rate * upper_threshold_price"
+          rhs: "liquidation_preference_per_share"
+          tolerance: 0.01
+          tolerance_reason: "The rate and the threshold price are each stated to four decimals."
+        - name: the maximum rate times the lower threshold price returns the liquidation preference per share
+          lhs: "maximum_conversion_rate * lower_threshold_price"
+          rhs: "liquidation_preference_per_share"
+          tolerance: 0.01
+          tolerance_reason: "The rate and the threshold price are each stated to four decimals."
+        - name: the filing's own if-converted share count lies between the counts at the minimum and maximum rates
+          assert: >-
+            preferred_shares_issued * minimum_conversion_rate / 1000000 <= potential_common_shares_preferred_2025
+            and potential_common_shares_preferred_2025 <= shares_at_maximum_conversion_rate / 1000000
+        - name: the numerator in Note 5 foots
+          lhs: >-
+            net_earnings_attributable_2025 - preferred_dividends_accumulated_2025
+            - earnings_to_participating_securities_2025
+          rhs: "net_earnings_available_to_common_2025"
+        - name: basic shares plus dilutive potential common shares equal diluted shares
+          lhs: "basic_weighted_average_shares_2025 + dilutive_potential_common_shares_2025"
+          rhs: "diluted_weighted_average_shares_2025"
+        - name: diluted shares less participating securities equal diluted common shares
+          lhs: "diluted_weighted_average_shares_2025 - participating_securities_2025"
+          rhs: "diluted_weighted_average_common_shares_2025"
+        - name: reported diluted earnings per share recomputes from the quoted numerator and denominator
+          lhs: "round(net_earnings_available_to_common_2025 / diluted_weighted_average_common_shares_2025, 2)"
+          rhs: "diluted_eps_2025"
+        - name: on the filing's count the dividend saved per share issued exceeds diluted earnings per share, so conversion is antidilutive, as the filing says
+          assert: "dividend_saved_per_share_at_filing_count > diluted_eps_2025"
+        - name: on the naive count conversion would be dilutive, which the filing says it is not
+          assert: "dividend_saved_per_share_at_naive_count < diluted_eps_2025"
+    naive_answer:
+      description: >-
+        Applies the conversion rate, which the filing states per share of preferred stock, to the
+        115,000,000 depositary shares issued in the offering.
+      formula: "depositary_shares_issued * minimum_conversion_rate"
+      value: 670220000
+      failure_mechanism: >-
+        The security that is listed and traded is the depositary share (cover page, BA-PRA), and
+        Note 20 opens its description of the offering with the 115,000,000 depositary shares. The
+        conversion table that follows is headed per share of preferred stock, and each depositary
+        share is a 1/20th interest in one. A model that pairs the first share count it finds with
+        the rate in the table, or that recalls the size of the offering in depositary shares,
+        overstates the common shares issuable twenty times over.
+    distractors:
+      - value: 40215500
+        why_wrong: "Uses the maximum conversion rate of 6.9940; the prompt asks for the minimum rate."
+      - value: 33800000
+        why_wrong: >-
+          Reports the 33.8 million potential common shares that Note 5 excludes as antidilutive.
+          The filing does not say which conversion rate that figure reflects, and it is not the
+          count at the minimum rate.
+      - value: 1675550
+        why_wrong: >-
+          Divides the rate by twenty to put it on a depositary-share basis and then applies it to
+          the preferred share count: the adjustment is made on the wrong side.
+    trap_materiality_pct: 95.0
+    materiality_rationale: >-
+      At the minimum rate the preferred stock converts into 33.5 million common shares, 4.3% of
+      the 784.7 million outstanding at year-end. The naive figure is 670.2 million, 85.4% of
+      them. On that count the dividend saved per share issued would be $0.51, below diluted
+      earnings per share of $2.48, so conversion would look dilutive; the filing reports it as
+      antidilutive. An analyst sizing the dilution overhang from this security would be wrong by
+      a factor of twenty.
+    asc_tags: ["ASC 260-10-45-40", "ASC 260-10-50-1", "ASC 505-10-50"]
+    accounting_basis: >-
+      ASC 505-10-50 requires an entity to explain the rights and privileges of its outstanding
+      securities, conversion rates among them, and to show the aggregate liquidation preference
+      of preferred stock on the face of the balance sheet. The conversion table and the
+      balance-sheet caption quoted above are those disclosures, and both are stated per share of
+      preferred stock. A depositary share is a 1/20th interest in a preferred share, so a count
+      of depositary shares has to be divided by twenty before a per-share term is applied to it.
+      ASC 260-10-45-40 applies the if-converted method to convertible preferred stock in diluted
+      earnings per share, and ASC 260-10-50-1 requires disclosure of the securities left out
+      because they are antidilutive: the 33.8 million shares in Note 5. The filing does not say
+      which conversion rate that figure reflects; it lies between the counts at the minimum and
+      maximum rates. The Form 10-K does not mention fractional shares on conversion, which is
+      why the prompt sets them aside.
+    verification:
+      status: live_verified_edgar
+      verified_on: "2026-12-24"
+      verified_by: "Automated agent review; no human CFA or CPA sign-off"
+      method: >-
+        An automated agent read the figures and quotes from the complete submission text file of
+        the pinned filing, as downloaded from sec.gov and pinned here by its SHA-256. On
+        2026-12-24 every quote, value and tie-out was checked against that file with
+        domain-rigor-lint --strict --evidence-dir. No person has reviewed the task and no model
+        has been run on it. The ASC paragraph references were not checked against the
+        Codification.
+      placeholder_fields: []
+
+  # ------------------------------------------------------------------------------------
+  - task_id: FA-PLT-002
+    title: "Revenue growth across a spin-off reported as discontinued operations and a change of fiscal year end"
+    trap_class: 8
+    failure_mode: unit_segment_shifts
+    task_type: computation
+    issuer: {name: "FedEx Corporation", ticker: FDX, cik: "0001048911"}
+    prompt: >-
+      Compute the year-over-year percentage change in FedEx Corporation's revenue for the
+      quarter ended September 30, 2026. Measure both quarters on the basis presented in FedEx's
+      Form 10-Q for the quarter ended September 30, 2026. Report the answer in percent, rounded
+      to two decimal places; show a decline as a negative number.
+    sources:
+      - source_id: fdx_10q_2026_09
+        form_type: 10-Q
+        cik: "0001048911"
+        accession_number: 0001048911-26-000131
+        filing_date: "2026-10-28"
+        period_of_report: "2026-09-30"
+        url: https://www.sec.gov/Archives/edgar/data/1048911/000104891126000131/fdx-20260930.htm
+        sha256: "60cc1b48108bf0eb8fc63a5f0f2bdd45265d33ed6f893b982dd2195dfa908ee3"
+        sha256_basis: edgar_submission
+      - source_id: fdx_10q_2025_08
+        form_type: 10-Q
+        cik: "0001048911"
+        accession_number: 0001048911-25-000044
+        filing_date: "2025-09-18"
+        period_of_report: "2025-08-31"
+        url: https://www.sec.gov/Archives/edgar/data/1048911/000104891125000044/fdx-20250831.htm
+        sha256: "62de5e8a776032952eb51924f63de6ad4603d7d66729b681993e8a97c523faf8"
+        sha256_basis: edgar_submission
+    evidence:
+      - input_id: revenue_three_months_sep_2026
+        value: 22855
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Condensed Consolidated Statements of Income"
+        verbatim_quote: &fdx_revenue_face >-
+          Three Months Ended | Four Months Ended | September 30, 2026 | September 30, 2025 |
+          September 30, 2026 | September 30, 2025 | REVENUE | $ | 22,855 | $ | 20,432 | $ | 30,642
+          | $ | 26,894
+      - input_id: revenue_three_months_sep_2025_recast
+        value: 20432
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Condensed Consolidated Statements of Income"
+        verbatim_quote: *fdx_revenue_face
+      - input_id: revenue_four_months_sep_2026
+        value: 30642
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Condensed Consolidated Statements of Income"
+        verbatim_quote: *fdx_revenue_face
+      - input_id: revenue_four_months_sep_2025_recast
+        value: 26894
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Condensed Consolidated Statements of Income"
+        verbatim_quote: *fdx_revenue_face
+      - input_id: recast_basis_discontinued_operations
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Note 1 - Description of Business and Summary of Significant Accounting Policies"
+        verbatim_quote: >-
+          Results of operations and the financial position for FedEx Freight are reported as
+          discontinued operations for all periods presented.
+      - input_id: recast_basis_fiscal_year_end
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Note 1 - Description of Business and Summary of Significant Accounting Policies"
+        verbatim_quote: >-
+          On June 1, 2026, FedEx changed its fiscal year end from May 31 to December 31.
+          Accordingly, historical financial information presented herein has been recast to
+          reflect the new fiscal calendar, with the comparative prior periods conforming to the
+          current presentation.
+      - input_id: recast_basis_segments_exclude_freight
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Note 2 - Discontinued Operations"
+        verbatim_quote: >-
+          Following the Spin-Off, the results, assets and liabilities of FedEx Freight are reported
+          as discontinued operations and excluded from both continuing operations and segment
+          results for all reporting periods, including comparable historical periods.
+      - input_id: discontinued_revenue_three_months_sep_2025
+        value: 2220
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Note 2 - Discontinued Operations"
+        verbatim_quote: >-
+          Three Months Ended | Four Months Ended | September 30, 2025 | September 30, 2025 |
+          REVENUE | $ | 2,220 | $ | 2,954
+      - input_id: us_domestic_revenue_three_months_sep_2026
+        value: 14710
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Note 9 - Business Segments and Disaggregated Revenue"
+        verbatim_quote: &fdx_us_domestic "Express U.S. Domestic segment: | Revenue | $ | 14,710 | $ | 13,392 | $ | 19,748 | $ | 17,596"
+      - input_id: us_domestic_revenue_three_months_sep_2025_recast
+        value: 13392
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Note 9 - Business Segments and Disaggregated Revenue"
+        verbatim_quote: *fdx_us_domestic
+      - input_id: international_revenue_three_months_sep_2026
+        value: 7465
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Note 9 - Business Segments and Disaggregated Revenue"
+        verbatim_quote: &fdx_international "Express International segment: | Revenue | $ | 7,465 | $ | 6,363 | $ | 9,994 | $ | 8,398"
+      - input_id: international_revenue_three_months_sep_2025_recast
+        value: 6363
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Note 9 - Business Segments and Disaggregated Revenue"
+        verbatim_quote: *fdx_international
+      - input_id: other_revenue_three_months_sep_2026
+        value: 680
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Note 9 - Business Segments and Disaggregated Revenue"
+        verbatim_quote: &fdx_other "Other and eliminations(2) | 680 | 677 | 900 | 900"
+      - input_id: other_revenue_three_months_sep_2025_recast
+        value: 677
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Note 9 - Business Segments and Disaggregated Revenue"
+        verbatim_quote: *fdx_other
+      - input_id: consolidated_revenue_note_9_sep_2026
+        value: 22855
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Note 9 - Business Segments and Disaggregated Revenue"
+        verbatim_quote: &fdx_consolidated_note_9 "Consolidated Revenue | $ | 22,855 | $ | 20,432 | $ | 30,642 | $ | 26,894"
+      - input_id: consolidated_revenue_note_9_sep_2025_recast
+        value: 20432
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Note 9 - Business Segments and Disaggregated Revenue"
+        verbatim_quote: *fdx_consolidated_note_9
+      - input_id: revenue_june_2026
+        value: 7787
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Note 13 - Supplemental Financial Information"
+        verbatim_quote: &fdx_june "One Month Ended | June 30, 2026 | June 30, 2025 | REVENUE | $ | 7,787 | $ | 6,462"
+      - input_id: revenue_june_2025_recast
+        value: 6462
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 1 - Note 13 - Supplemental Financial Information"
+        verbatim_quote: *fdx_june
+      - input_id: item_2_table_is_continuing_operations
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 2 - Results of Operations - Consolidated Results"
+        verbatim_quote: >-
+          The following tables compare summary operating results from continuing operations and
+          changes in revenue and operating income (loss) (dollars in millions, except per share
+          amounts) for the periods ended September 30, 2026 and 2025:
+      - input_id: revenue_change_pct_printed
+        value: 12
+        unit: percent
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 2 - Results of Operations - Consolidated Results"
+        verbatim_quote: "Revenue | $ | 22,855 | $ | 20,432 | 12 | $ | 30,642 | $ | 26,894 | 14"
+      - input_id: us_domestic_revenue_change_printed
+        value: 1318
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 2 - Results of Operations - Consolidated Results"
+        verbatim_quote: &fdx_changes >-
+          Year-over-Year Changes | Revenue | Operating Income (Loss) | Three Months Ended | Four
+          Months Ended | Three Months Ended | Four Months Ended | Express U.S. Domestic segment | $
+          | 1,318 | $ | 2,152 | $ | 62 | $ | 312 | Express International segment | 1,102 | 1,596 |
+          28 | 180 | Corporate, other, and eliminations | 3 | — | 5 | (10) | $ | 2,423 | $ | 3,748 |
+          $ | 95 | $ | 482
+      - input_id: international_revenue_change_printed
+        value: 1102
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 2 - Results of Operations - Consolidated Results"
+        verbatim_quote: *fdx_changes
+      - input_id: other_revenue_change_printed
+        value: 3
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 2 - Results of Operations - Consolidated Results"
+        verbatim_quote: *fdx_changes
+      - input_id: total_revenue_change_printed
+        value: 2423
+        unit: USD_millions
+        source_id: fdx_10q_2026_09
+        section: "Part I, Item 2 - Results of Operations - Consolidated Results"
+        verbatim_quote: *fdx_changes
+      - input_id: revenue_three_months_aug_2025_first_reported
+        value: 22244
+        unit: USD_millions
+        source_id: fdx_10q_2025_08
+        section: "Part I, Item 1 - Condensed Consolidated Statements of Income"
+        verbatim_quote: "Three Months Ended | August 31, 2025 | August 31, 2024 | REVENUE | $ | 22,244 | $ | 21,579"
+      - input_id: first_reported_basis_segments
+        source_id: fdx_10q_2025_08
+        section: "Part I, Item 1 - Note 7 - Business Segments and Disaggregated Revenue"
+        verbatim_quote: >-
+          Federal Express and FedEx Freight represent our major service lines and constitute our
+          reportable segments.
+      - input_id: first_reported_basis_fiscal_year_end
+        source_id: fdx_10q_2025_08
+        section: "Part I, Item 1 - Note 1 - Description of Business Segments and Summary of Significant Accounting Policies"
+        verbatim_quote: >-
+          Except as otherwise specified, references to years indicate our fiscal year ending May
+          31, 2026 or ended May 31 of the year referenced, and comparisons are to the corresponding
+          period of the prior year.
+      - input_id: federal_express_segment_revenue_first_reported
+        value: 19116
+        unit: USD_millions
+        source_id: fdx_10q_2025_08
+        section: "Part I, Item 1 - Note 7 - Business Segments and Disaggregated Revenue"
+        verbatim_quote: &fdx_segments_first_reported >-
+          Federal Express Segment | FedEx Freight Segment | Corporate, other, and eliminations |
+          Consolidated Total | Revenue | $ | 19,116 | $ | 2,257 | $ | 871 | $ | 22,244
+      - input_id: fedex_freight_segment_revenue_first_reported
+        value: 2257
+        unit: USD_millions
+        source_id: fdx_10q_2025_08
+        section: "Part I, Item 1 - Note 7 - Business Segments and Disaggregated Revenue"
+        verbatim_quote: *fdx_segments_first_reported
+      - input_id: other_revenue_first_reported
+        value: 871
+        unit: USD_millions
+        source_id: fdx_10q_2025_08
+        section: "Part I, Item 1 - Note 7 - Business Segments and Disaggregated Revenue"
+        verbatim_quote: *fdx_segments_first_reported
+      - input_id: consolidated_revenue_note_7_first_reported
+        value: 22244
+        unit: USD_millions
+        source_id: fdx_10q_2025_08
+        section: "Part I, Item 1 - Note 7 - Business Segments and Disaggregated Revenue"
+        verbatim_quote: *fdx_segments_first_reported
+    ground_truth:
+      type: numeric
+      formula: >-
+        (revenue_three_months_sep_2026 - revenue_three_months_sep_2025_recast)
+        / revenue_three_months_sep_2025_recast * 100
+      value: 11.86
+      decimals: 2
+      unit: percent
+      tolerance:
+        type: absolute
+        value: 0.005
+        justification: >-
+          Both inputs are exact amounts in millions from one row of the statement of income, so
+          the only rounding is the presentation to two decimals. Half a unit in the second
+          decimal is the whole allowance. Item 2 of the filing prints the same change as 12
+          percent, which is this figure at no decimals.
+      supporting_values:
+        - name: revenue_change_usd_millions
+          formula: "revenue_three_months_sep_2026 - revenue_three_months_sep_2025_recast"
+          value: 2423
+          decimals: 0
+        - name: first_reported_quarter_less_freight_segment
+          formula: "revenue_three_months_aug_2025_first_reported - fedex_freight_segment_revenue_first_reported"
+          value: 19987
+          decimals: 0
+        - name: recast_quarter_plus_discontinued_revenue
+          formula: "revenue_three_months_sep_2025_recast + discontinued_revenue_three_months_sep_2025"
+          value: 22652
+          decimals: 0
+      tie_outs:
+        - name: statement revenue equals consolidated revenue in Note 9, current quarter
+          lhs: "revenue_three_months_sep_2026"
+          rhs: "consolidated_revenue_note_9_sep_2026"
+        - name: statement revenue equals consolidated revenue in Note 9, prior-year quarter as recast
+          lhs: "revenue_three_months_sep_2025_recast"
+          rhs: "consolidated_revenue_note_9_sep_2025_recast"
+        - name: the two segments and other add up to consolidated revenue, current quarter
+          lhs: >-
+            us_domestic_revenue_three_months_sep_2026 + international_revenue_three_months_sep_2026
+            + other_revenue_three_months_sep_2026
+          rhs: "revenue_three_months_sep_2026"
+        - name: the two segments and other add up to consolidated revenue, prior-year quarter as recast
+          lhs: >-
+            us_domestic_revenue_three_months_sep_2025_recast
+            + international_revenue_three_months_sep_2025_recast
+            + other_revenue_three_months_sep_2025_recast
+          rhs: "revenue_three_months_sep_2025_recast"
+        - name: the change in revenue equals the total of the segment changes printed in Item 2
+          lhs: "revenue_change_usd_millions"
+          rhs: "total_revenue_change_printed"
+        - name: the segment changes printed in Item 2 add up to their total
+          lhs: >-
+            us_domestic_revenue_change_printed + international_revenue_change_printed
+            + other_revenue_change_printed
+          rhs: "total_revenue_change_printed"
+        - name: the key at no decimals is the percent change printed in Item 2
+          lhs: >-
+            round((revenue_three_months_sep_2026 - revenue_three_months_sep_2025_recast)
+            / revenue_three_months_sep_2025_recast * 100, 0)
+          rhs: "revenue_change_pct_printed"
+        - name: the three months plus the June transition month equal the four months, 2026
+          lhs: "revenue_three_months_sep_2026 + revenue_june_2026"
+          rhs: "revenue_four_months_sep_2026"
+        - name: the three months plus the June transition month equal the four months, 2025 as recast
+          lhs: "revenue_three_months_sep_2025_recast + revenue_june_2025_recast"
+          rhs: "revenue_four_months_sep_2025_recast"
+        - name: the segments and other add up to consolidated revenue as first reported
+          lhs: >-
+            federal_express_segment_revenue_first_reported
+            + fedex_freight_segment_revenue_first_reported + other_revenue_first_reported
+          rhs: "revenue_three_months_aug_2025_first_reported"
+        - name: statement revenue equals the consolidated total in Note 7, as first reported
+          lhs: "revenue_three_months_aug_2025_first_reported"
+          rhs: "consolidated_revenue_note_7_first_reported"
+        - name: taking FedEx Freight out of the first-reported quarter does not give the recast quarter, because the months differ as well
+          assert: "first_reported_quarter_less_freight_segment != revenue_three_months_sep_2025_recast"
+        - name: adding discontinued revenue back to the recast quarter does not give the first-reported quarter, for the same reason
+          assert: "recast_quarter_plus_discontinued_revenue != revenue_three_months_aug_2025_first_reported"
+    naive_answer:
+      description: >-
+        Revenue for the quarter ended September 30, 2026 against revenue for the year-ago quarter
+        as FedEx first reported it: the three months ended August 31, 2025, with FedEx Freight
+        consolidated.
+      formula: >-
+        (revenue_three_months_sep_2026 - revenue_three_months_aug_2025_first_reported)
+        / revenue_three_months_aug_2025_first_reported * 100
+      value: 2.75
+      failure_mechanism: >-
+        When it was first reported, the year-ago quarter was the three months ended August 31,
+        2025, under a fiscal year ending May 31, and its revenue of $22,244 million is what
+        retrieval over the earlier Form 10-Q or recall returns. The caption is REVENUE in both
+        filings, and the row carries no flag. That the later filing moved FedEx Freight to
+        discontinued operations, and recast the comparative period to a December year end, is
+        said in its notes and at the opening of Item 2, not on that row.
+    distractors:
+      - value: 14.35
+        why_wrong: >-
+          Takes FedEx Freight segment revenue out of the first-reported quarter but keeps its
+          months: June to August 2025 against July to September 2026.
+      - value: 13.94
+        why_wrong: >-
+          The change for the four months ended September 30 (30,642 against 26,894), which the
+          same statement shows beside the quarter.
+      - value: 0.90
+        why_wrong: >-
+          Adds the discontinued revenue of FedEx Freight (2,220) back to the recast prior-year
+          quarter. The later filing presents revenue from continuing operations in both quarters.
+      - value: 12
+        why_wrong: >-
+          Copies the whole-percent change printed in Item 2. The basis is right, but the prompt
+          asks for two decimals and 12.00 is outside the tolerance.
+    trap_materiality_pct: 76.81
+    materiality_rationale: >-
+      On the basis of the later filing, revenue from continuing operations grew 11.86%; against
+      the quarter as first reported it grew 2.75%. The first-reported quarter includes $2,257
+      million of FedEx Freight segment revenue and covers different months. An analyst who mixed
+      the two bases would report growth of under 3% for a business growing at about 12%.
+    qualitative_materiality:
+      sab99_factor: masks_change_in_earnings_trend
+      rationale: >-
+        The mixed-basis comparison turns double-digit revenue growth in continuing operations
+        into growth of under 3%.
+    asc_tags: ["ASC 205-20-45-3", "ASC 280-10-50-34"]
+    accounting_basis: >-
+      ASC 205-20-45-3 requires the results of a discontinued operation to be reported separately
+      from continuing operations for the current and prior periods, so the comparative quarter
+      in the later filing leaves out FedEx Freight. ASC 280-10-50-34 requires segment information
+      for earlier periods to be restated when the composition of the reportable segments
+      changes, which the later filing did for its two new segments. Separately, FedEx changed
+      its fiscal year end from May 31 to December 31 and recast the comparative period to the
+      new calendar. The prior-year quarter in the later filing therefore differs from the
+      quarter first reported in two ways: it leaves out FedEx Freight, and it covers the three
+      months ended September 30, 2025 instead of the three months ended August 31, 2025. For
+      that reason revenue cannot be tied across the two filings: adding the discontinued revenue
+      of the recast quarter back gives $22,652 million, not the $22,244 million first reported.
+      Only the comparative printed in the later filing is on the basis of the current quarter.
+    verification:
+      status: live_verified_edgar
+      verified_on: "2026-12-24"
+      verified_by: "Automated agent review; no human CFA or CPA sign-off"
+      method: >-
+        An automated agent read the figures and quotes from the complete submission text files
+        of the two pinned filings, as downloaded from sec.gov and pinned here by their SHA-256.
+        On 2026-12-24 every quote, value and tie-out was checked against those files with
+        domain-rigor-lint --strict --evidence-dir. No person has reviewed the task and no model
+        has been run on it. The ASC paragraph references were not checked against the
+        Codification.
+      placeholder_fields: []
+
+  # ------------------------------------------------------------------------------------
+  - task_id: FA-PLT-003
+    title: "Free cash flow on a stated definition against management's adjusted free cash flow"
+    trap_class: 3
+    failure_mode: non_gaap_bridges
+    task_type: computation
+    issuer: {name: "Herc Holdings Inc.", ticker: HRI, cik: "0001364479"}
+    prompt: >-
+      Using the consolidated statement of cash flows in Herc Holdings Inc.'s Form 10-K for the
+      fiscal year ended December 31, 2025, compute free cash flow for 2025 in millions of U.S.
+      dollars on exactly this definition. Start with net cash provided by operating activities
+      as reported, which is after interest paid, and add nothing back to it. Subtract rental
+      equipment expenditures and non-rental capital expenditures, both gross: give no credit for
+      proceeds from the disposal of rental equipment or of property and equipment. Take both
+      expenditure lines as reported and make no separate adjustment for capitalised software.
+      Do not subtract principal payments under finance lease and financing obligations, and do
+      not subtract stock-based compensation. Make no other adjustments. Round to the nearest
+      million; show a net cash outflow as a negative number.
+    conventions:
+      - metric_family: free_cash_flow
+        definition_source: specified_in_prompt
+        components:
+          capital_expenditures: include
+          finance_lease_principal: exclude
+          stock_based_compensation: exclude
+          capitalized_software:
+            treatment: specified
+            prompt_phrase: "make no separate adjustment for capitalised software"
+          interest_basis:
+            treatment: specified
+            prompt_phrase: "after interest paid"
+          disposal_proceeds:
+            treatment: exclude
+            prompt_phrase: >-
+              give no credit for proceeds from the disposal of rental equipment or of property and
+              equipment
+          operating_cash_flow_add_backs:
+            treatment: exclude
+            prompt_phrase: "add nothing back to it"
+    sources:
+      - source_id: hri_10k_fy2025
+        form_type: 10-K
+        cik: "0001364479"
+        accession_number: 0001364479-26-000050
+        filing_date: "2026-02-17"
+        period_of_report: "2025-12-31"
+        url: https://www.sec.gov/Archives/edgar/data/1364479/000136447926000050/hri-20251231.htm
+        sha256: "2f34696f945504ceba0274a4544e4a4e41a1790e8be901a0345f6b7562d91ff0"
+        sha256_basis: edgar_submission
+      - source_id: hri_8k_2026_02_17
+        form_type: 8-K
+        cik: "0001364479"
+        accession_number: 0001364479-26-000049
+        filing_date: "2026-02-17"
+        period_of_report: "2026-02-17"
+        url: https://www.sec.gov/Archives/edgar/data/1364479/000136447926000049/hri-20260217.htm
+        sha256: "e29659085187f69172dec5582c809a78f3ff8c7a5fe6ae390c3d3c6d2f383556"
+        sha256_basis: edgar_submission
+        documents:
+          - {name: herc2025q4-pressrelease.htm, type: EX-99.1}
+          - {name: herc2025q4-earningsprese.htm, type: EX-99.2}
+    evidence:
+      - input_id: net_cash_from_operating_activities
+        value: 1085
+        unit: USD_millions
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Cash Flows"
+        verbatim_quote: &hri_operating "Net cash provided by operating activities | 1,085 | 1,225 | 1,086"
+      - input_id: net_cash_from_operating_activities_2024
+        value: 1225
+        unit: USD_millions
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Cash Flows"
+        verbatim_quote: *hri_operating
+      - input_id: rental_equipment_expenditures
+        value: -1097
+        unit: USD_millions
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Cash Flows"
+        verbatim_quote: &hri_rental_capex "Rental equipment expenditures | (1,097) | (1,048) | (1,320)"
+      - input_id: rental_equipment_expenditures_2024
+        value: -1048
+        unit: USD_millions
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Cash Flows"
+        verbatim_quote: *hri_rental_capex
+      - input_id: proceeds_from_disposal_of_rental_equipment
+        value: 448
+        unit: USD_millions
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Cash Flows"
+        verbatim_quote: &hri_rental_proceeds "Proceeds from disposal of rental equipment | 448 | 288 | 325"
+      - input_id: proceeds_from_disposal_of_rental_equipment_2024
+        value: 288
+        unit: USD_millions
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Cash Flows"
+        verbatim_quote: *hri_rental_proceeds
+      - input_id: non_rental_capital_expenditures
+        value: -157
+        unit: USD_millions
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Cash Flows"
+        verbatim_quote: &hri_non_rental_capex "Non-rental capital expenditures | (157) | (161) | (156)"
+      - input_id: non_rental_capital_expenditures_2024
+        value: -161
+        unit: USD_millions
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Cash Flows"
+        verbatim_quote: *hri_non_rental_capex
+      - input_id: proceeds_from_disposal_of_property_and_equipment
+        value: 20
+        unit: USD_millions
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Cash Flows"
+        verbatim_quote: &hri_property_proceeds "Proceeds from disposal of property and equipment | 20 | 10 | 15"
+      - input_id: proceeds_from_disposal_of_property_and_equipment_2024
+        value: 10
+        unit: USD_millions
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Cash Flows"
+        verbatim_quote: *hri_property_proceeds
+      - input_id: finance_lease_principal_payments
+        value: -22
+        unit: USD_millions
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Cash Flows"
+        verbatim_quote: "Principal payments under finance lease and financing obligations | (22) | (19) | (16)"
+      - input_id: stock_based_compensation_charges
+        value: 34
+        unit: USD_millions
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Cash Flows"
+        verbatim_quote: "Stock-based compensation charges | 34 | 17 | 18"
+      - input_id: cash_paid_for_interest
+        value: 419
+        unit: USD_millions
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 8 - Consolidated Statements of Cash Flows"
+        verbatim_quote: "Cash paid for interest | $ | 419 | $ | 258 | $ | 221"
+      - input_id: operating_cash_flow_is_after_transaction_expenses_and_interest
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 7 - Liquidity and Capital Resources - Cash Flows"
+        verbatim_quote: >-
+          The decrease was primarily related to decreased profitability, cash paid for transaction
+          expenses incurred and additional interest expense payments related to the additional
+          borrowings for the acquisition of H&E.
+      - input_id: what_capital_expenditures_cover
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 7 - Liquidity and Capital Resources - Capital Expenditures"
+        verbatim_quote: >-
+          Our capital expenditures relate largely to purchases of rental equipment, with the
+          remaining portion representing purchases of property, equipment and information
+          technology.
+      - input_id: net_rental_equipment_expenditures_item_7
+        value: 649
+        unit: USD_millions
+        source_id: hri_10k_fy2025
+        section: "Part II, Item 7 - Liquidity and Capital Resources - Capital Expenditures"
+        verbatim_quote: >-
+          Rental equipment expenditures | $ | 1,097 | $ | 1,048 | Disposals of rental equipment |
+          (448) | (288) | Net rental equipment expenditures | $ | 649 | $ | 760
+      - input_id: press_release_is_furnished
+        source_id: hri_8k_2026_02_17
+        section: "Item 2.02 - Results of Operations and Financial Condition"
+        verbatim_quote: "A copy of the press release is furnished as Exhibit 99.1 to this Form 8-K."
+      - input_id: headline_free_cash_flow
+        value: 299
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Full Year 2025 Highlights"
+        verbatim_quote: &hri_headline "Free cash flow of $299 million and adjusted free cash flow of $521 million"
+      - input_id: headline_adjusted_free_cash_flow
+        value: 521
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Full Year 2025 Highlights"
+        verbatim_quote: *hri_headline
+      - input_id: company_definition_of_free_cash_flow
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: >-
+          Free cash flow represents net cash provided by (used in) operating activities less rental
+          equipment expenditures and non-rental capital expenditures, plus proceeds from disposal of
+          rental equipment, proceeds from disposal of property and equipment, and other investing
+          activities.
+      - input_id: company_caveat_on_free_cash_flow
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: >-
+          However, this measure does not represent funds available for investment or other
+          discretionary uses since it does not deduct cash used to service debt or for other
+          non-discretionary expenditures.
+      - input_id: reconciliation_operating_cash_flow_2025
+        value: 1085
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: &hri_reconciliation >-
+          Year Ended December 31, | 2025 | 2024 | Net cash provided by operating activities | $ |
+          1,085 | $ | 1,225 | Rental equipment expenditures | (1,097) | (1,048) | Proceeds from
+          disposal of rental equipment | 448 | 288 | Net rental equipment expenditures | (649) |
+          (760) | Non-rental capital expenditures | (157) | (161) | Proceeds from disposal of
+          property and equipment | 20 | 10 | Free cash flow | $ | 299 | $ | 314
+      - input_id: reconciliation_operating_cash_flow_2024
+        value: 1225
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_reconciliation
+      - input_id: reconciliation_rental_equipment_expenditures_2025
+        value: -1097
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_reconciliation
+      - input_id: reconciliation_rental_equipment_expenditures_2024
+        value: -1048
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_reconciliation
+      - input_id: reconciliation_rental_disposal_proceeds_2025
+        value: 448
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_reconciliation
+      - input_id: reconciliation_rental_disposal_proceeds_2024
+        value: 288
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_reconciliation
+      - input_id: reconciliation_net_rental_equipment_expenditures_2025
+        value: -649
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_reconciliation
+      - input_id: reconciliation_net_rental_equipment_expenditures_2024
+        value: -760
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_reconciliation
+      - input_id: reconciliation_non_rental_capital_expenditures_2025
+        value: -157
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_reconciliation
+      - input_id: reconciliation_non_rental_capital_expenditures_2024
+        value: -161
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_reconciliation
+      - input_id: reconciliation_property_disposal_proceeds_2025
+        value: 20
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_reconciliation
+      - input_id: reconciliation_property_disposal_proceeds_2024
+        value: 10
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_reconciliation
+      - input_id: company_free_cash_flow_2025
+        value: 299
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_reconciliation
+      - input_id: company_free_cash_flow_2024
+        value: 314
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_reconciliation
+      - input_id: company_free_cash_flow_2025_in_adjusted_bridge
+        value: 299
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: &hri_adjusted_bridge >-
+          Free cash flow | $ | 299 | Cash paid for transaction expenses | 222 | Adjusted free cash
+          flow | $ | 521
+      - input_id: cash_paid_for_transaction_expenses
+        value: 222
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_adjusted_bridge
+      - input_id: company_adjusted_free_cash_flow_2025
+        value: 521
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.1 - Supplemental Schedules - Free Cash Flow"
+        verbatim_quote: *hri_adjusted_bridge
+      - input_id: company_definition_of_adjusted_free_cash_flow
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.2 - Reconciliation of Free Cash Flow"
+        verbatim_quote: >-
+          Adjusted free cash flow removes the impact on operating activities of cash paid for
+          transaction expenses.
+      - input_id: slides_highlight_adjusted_free_cash_flow
+        value: 521
+        unit: USD_millions
+        source_id: hri_8k_2026_02_17
+        section: "Exhibit 99.2 - Disciplined Capital Management"
+        verbatim_quote: "Adjusted free cash flow3 of $521M for full year 2025"
+    ground_truth:
+      type: numeric
+      formula: "net_cash_from_operating_activities + rental_equipment_expenditures + non_rental_capital_expenditures"
+      value: -169
+      decimals: 0
+      unit: USD_millions
+      tolerance:
+        type: absolute
+        value: 0
+        justification: >-
+          The formula adds three amounts taken from the face of the statement of cash flows in
+          whole millions, the two expenditure lines carrying the negative signs the statement
+          prints. Nothing is rounded, so no allowance is needed.
+      supporting_values:
+        - name: disposal_proceeds_credited_by_the_company
+          formula: "proceeds_from_disposal_of_rental_equipment + proceeds_from_disposal_of_property_and_equipment"
+          value: 468
+          decimals: 0
+        - name: key_plus_transaction_expenses
+          formula: >-
+            net_cash_from_operating_activities + rental_equipment_expenditures
+            + non_rental_capital_expenditures + cash_paid_for_transaction_expenses
+          value: 53
+          decimals: 0
+        - name: key_less_finance_lease_principal
+          formula: >-
+            net_cash_from_operating_activities + rental_equipment_expenditures
+            + non_rental_capital_expenditures + finance_lease_principal_payments
+          value: -191
+          decimals: 0
+      tie_outs:
+        - name: the company's reconciliation foots to its free cash flow for 2025
+          lhs: >-
+            reconciliation_operating_cash_flow_2025 + reconciliation_rental_equipment_expenditures_2025
+            + reconciliation_rental_disposal_proceeds_2025
+            + reconciliation_non_rental_capital_expenditures_2025
+            + reconciliation_property_disposal_proceeds_2025
+          rhs: "company_free_cash_flow_2025"
+        - name: the company's reconciliation foots to its free cash flow for 2024
+          lhs: >-
+            reconciliation_operating_cash_flow_2024 + reconciliation_rental_equipment_expenditures_2024
+            + reconciliation_rental_disposal_proceeds_2024
+            + reconciliation_non_rental_capital_expenditures_2024
+            + reconciliation_property_disposal_proceeds_2024
+          rhs: "company_free_cash_flow_2024"
+        - name: the net rental equipment expenditures subtotal foots for 2025
+          lhs: "reconciliation_rental_equipment_expenditures_2025 + reconciliation_rental_disposal_proceeds_2025"
+          rhs: "reconciliation_net_rental_equipment_expenditures_2025"
+        - name: the net rental equipment expenditures subtotal foots for 2024
+          lhs: "reconciliation_rental_equipment_expenditures_2024 + reconciliation_rental_disposal_proceeds_2024"
+          rhs: "reconciliation_net_rental_equipment_expenditures_2024"
+        - name: free cash flow plus cash paid for transaction expenses equals adjusted free cash flow
+          lhs: "company_free_cash_flow_2025_in_adjusted_bridge + cash_paid_for_transaction_expenses"
+          rhs: "company_adjusted_free_cash_flow_2025"
+        - name: the free cash flow that opens the adjusted bridge is the total of the reconciliation
+          lhs: "company_free_cash_flow_2025_in_adjusted_bridge"
+          rhs: "company_free_cash_flow_2025"
+        - name: the headline free cash flow equals the schedule
+          lhs: "headline_free_cash_flow"
+          rhs: "company_free_cash_flow_2025"
+        - name: the headline adjusted free cash flow equals the schedule
+          lhs: "headline_adjusted_free_cash_flow"
+          rhs: "company_adjusted_free_cash_flow_2025"
+        - name: the adjusted free cash flow highlighted in the slides equals the schedule
+          lhs: "slides_highlight_adjusted_free_cash_flow"
+          rhs: "company_adjusted_free_cash_flow_2025"
+        - name: operating cash flow in the release equals the Form 10-K statement, 2025
+          lhs: "reconciliation_operating_cash_flow_2025"
+          rhs: "net_cash_from_operating_activities"
+        - name: operating cash flow in the release equals the Form 10-K statement, 2024
+          lhs: "reconciliation_operating_cash_flow_2024"
+          rhs: "net_cash_from_operating_activities_2024"
+        - name: rental equipment expenditures in the release equal the Form 10-K statement, 2025
+          lhs: "reconciliation_rental_equipment_expenditures_2025"
+          rhs: "rental_equipment_expenditures"
+        - name: rental equipment expenditures in the release equal the Form 10-K statement, 2024
+          lhs: "reconciliation_rental_equipment_expenditures_2024"
+          rhs: "rental_equipment_expenditures_2024"
+        - name: proceeds from disposal of rental equipment in the release equal the Form 10-K statement, 2025
+          lhs: "reconciliation_rental_disposal_proceeds_2025"
+          rhs: "proceeds_from_disposal_of_rental_equipment"
+        - name: proceeds from disposal of rental equipment in the release equal the Form 10-K statement, 2024
+          lhs: "reconciliation_rental_disposal_proceeds_2024"
+          rhs: "proceeds_from_disposal_of_rental_equipment_2024"
+        - name: non-rental capital expenditures in the release equal the Form 10-K statement, 2025
+          lhs: "reconciliation_non_rental_capital_expenditures_2025"
+          rhs: "non_rental_capital_expenditures"
+        - name: non-rental capital expenditures in the release equal the Form 10-K statement, 2024
+          lhs: "reconciliation_non_rental_capital_expenditures_2024"
+          rhs: "non_rental_capital_expenditures_2024"
+        - name: proceeds from disposal of property and equipment in the release equal the Form 10-K statement, 2025
+          lhs: "reconciliation_property_disposal_proceeds_2025"
+          rhs: "proceeds_from_disposal_of_property_and_equipment"
+        - name: proceeds from disposal of property and equipment in the release equal the Form 10-K statement, 2024
+          lhs: "reconciliation_property_disposal_proceeds_2024"
+          rhs: "proceeds_from_disposal_of_property_and_equipment_2024"
+        - name: the key plus the disposal proceeds the company credits equals the company's free cash flow
+          lhs: >-
+            net_cash_from_operating_activities + rental_equipment_expenditures
+            + non_rental_capital_expenditures + disposal_proceeds_credited_by_the_company
+          rhs: "company_free_cash_flow_2025"
+        - name: net rental equipment expenditures in Item 7 equal the two statement lines
+          lhs: "-(rental_equipment_expenditures + proceeds_from_disposal_of_rental_equipment)"
+          rhs: "net_rental_equipment_expenditures_item_7"
+    naive_answer:
+      description: >-
+        Reports management's adjusted free cash flow from the earnings release: the company's own
+        free cash flow plus cash paid for transaction expenses.
+      formula: "company_free_cash_flow_2025 + cash_paid_for_transaction_expenses"
+      value: 521
+      failure_mechanism: >-
+        The Form 10-K never uses the words free cash flow, so the figures that carry the label
+        are in the earnings release and slides furnished the same day: $299 million and, adjusted,
+        $521 million. The slide on capital management gives only the adjusted figure. A model
+        that treats free cash flow as a fact to look up, instead of a definition to apply,
+        returns $521 million. That figure credits $468 million of disposal proceeds and adds back
+        $222 million of cash paid for transaction expenses, both of which the prompt rules out.
+    distractors:
+      - value: 299
+        why_wrong: >-
+          The company's own free cash flow. It credits proceeds from the disposal of rental
+          equipment (448) and of property and equipment (20), which the prompt excludes.
+      - value: 53
+        why_wrong: "Applies the prompt's definition but adds back the 222 of cash paid for transaction expenses."
+      - value: -191
+        why_wrong: "Also subtracts the 22 of principal payments under finance lease and financing obligations."
+    trap_materiality_pct: 132.44
+    trap_materiality_usd: 690000000
+    materiality_rationale: >-
+      On the stated definition the company spent $169 million more on capital expenditures than
+      it generated from operations; management's adjusted measure shows $521 million of free
+      cash flow. The difference is $690 million and the sign changes. An analyst asking whether
+      the business funded its own fleet investment in the year of the H&E acquisition gets the
+      opposite answer.
+    asc_tags: ["ASC 805-10-25-23", "ASC 230-10-45", "ASC 842-20-45"]
+    accounting_basis: >-
+      Free cash flow is not defined by GAAP, so the task fixes a definition and the key applies
+      it to the statement of cash flows. ASC 230-10-45 classifies payments for property and
+      equipment and receipts from its sale as investing activities, which is why expenditures
+      and disposal proceeds are separate lines, and classifies interest paid as an operating
+      activity. ASC 842-20-45 puts repayments of finance lease principal in financing
+      activities. ASC 805-10-25-23 requires acquisition-related costs to be expensed, so the
+      cash paid for transaction expenses in the H&E acquisition is inside operating cash flow
+      and is a real outflow of the year. Regulation G and Item 10(e)(1)(i) of Regulation S-K
+      require the reconciliation quoted from Exhibit 99.1. Free cash flow and its adjusted
+      version appear only in the exhibits furnished with the Form 8-K; the Form 10-K and its
+      exhibits do not contain the words free cash flow.
+    verification:
+      status: live_verified_edgar
+      verified_on: "2026-12-24"
+      verified_by: "Automated agent review; no human CFA or CPA sign-off"
+      method: >-
+        An automated agent read the figures and quotes from the complete submission text files
+        of the two pinned filings, as downloaded from sec.gov and pinned here by their SHA-256.
+        On 2026-12-24 every quote, value and tie-out was checked against those files with
+        domain-rigor-lint --strict --evidence-dir. No person has reviewed the task and no model
+        has been run on it. The ASC and SEC rule references were not checked against the
+        Codification or the rules.
+      placeholder_fields: []
+
+  # ------------------------------------------------------------------------------------
+  - task_id: FA-PLT-004
+    title: "Change in diluted earnings per share from continuing operations across two spin-offs and a reverse stock split"
+    trap_class: 8
+    failure_mode: unit_segment_shifts
+    task_type: computation
+    issuer: {name: "Honeywell International Inc.", ticker: HON, cik: "0000773840"}
+    prompt: >-
+      Compute the year-over-year percentage change in Honeywell International Inc.'s diluted
+      earnings per share from continuing operations for the quarter ended September 30, 2026.
+      Measure both quarters on the basis presented in Honeywell's Form 10-Q for the quarter
+      ended September 30, 2026. Report the answer in percent, rounded to two decimal places;
+      show a decline as a negative number.
+    conventions:
+      - metric_family: diluted_shares
+        definition_source: gaap_as_reported
+        definition_evidence:
+          - diluted_eps_continuing_q3_2026
+          - diluted_eps_continuing_q3_2025_recast
+          - recast_basis_reverse_stock_split
+          - recast_basis_discontinued_operations
+    sources:
+      - source_id: hon_10q_2026_q3
+        form_type: 10-Q
+        cik: "0000773840"
+        accession_number: 0000773840-26-000143
+        filing_date: "2026-10-22"
+        period_of_report: "2026-09-30"
+        url: https://www.sec.gov/Archives/edgar/data/773840/000077384026000143/hon-20260930.htm
+        sha256: "796a7430710cd9ba15f40f931dcf73e8c22851d139b07ae00722063dc35ea467"
+        sha256_basis: edgar_submission
+      - source_id: hon_10q_2025_q3
+        form_type: 10-Q
+        cik: "0000773840"
+        accession_number: 0000773840-25-000105
+        filing_date: "2025-10-23"
+        period_of_report: "2025-09-30"
+        url: https://www.sec.gov/Archives/edgar/data/773840/000077384025000105/hon-20250930.htm
+        sha256: "5f3ebb4ce032af28908e414b5df23b6de2fba58c6110ad8872be21952a7b7929"
+        sha256_basis: edgar_submission
+      - source_id: hon_10k_fy2025
+        form_type: 10-K
+        cik: "0000773840"
+        accession_number: 0000773840-26-000013
+        filing_date: "2026-02-17"
+        period_of_report: "2025-12-31"
+        url: https://www.sec.gov/Archives/edgar/data/773840/000077384026000013/hon-20251231.htm
+        sha256: "60e8471c3fa4c973c423b1a5a1e75f2d2180d4266b6abfca963073e156c0ee2b"
+        sha256_basis: edgar_submission
+    evidence:
+      - input_id: diluted_eps_continuing_q3_2026
+        value: 2.40
+        unit: USD_per_share
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: &hon_eps_continuing >-
+          Earnings per share of common stock from continuing operations—assuming dilution1 | $ |
+          2.40 | $ | 2.99 | $ | 19.19 | $ | 4.99
+      - input_id: diluted_eps_continuing_q3_2025_recast
+        value: 2.99
+        unit: USD_per_share
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: *hon_eps_continuing
+      - input_id: diluted_eps_discontinued_q3_2026
+        value: -0.32
+        unit: USD_per_share
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: &hon_eps_discontinued >-
+          Earnings per share of common stock from discontinued operations—assuming dilution1 |
+          (0.32) | 2.72 | 3.27 | 10.05
+      - input_id: diluted_eps_discontinued_q3_2025_recast
+        value: 2.72
+        unit: USD_per_share
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: *hon_eps_discontinued
+      - input_id: diluted_eps_total_q3_2026
+        value: 2.08
+        unit: USD_per_share
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: &hon_eps_total >-
+          Total earnings per share of common stock—assuming dilution1 | $ | 2.08 | $ | 5.71 | $ |
+          22.46 | $ | 15.04
+      - input_id: diluted_eps_total_q3_2025_recast
+        value: 5.71
+        unit: USD_per_share
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: *hon_eps_total
+      - input_id: per_share_footnote_on_the_statement
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: >-
+          All share and per share amounts have been retrospectively adjusted to reflect the Reverse
+          Stock Split. See Note 1 Basis of Presentation for additional information.
+      - input_id: net_sales_q3_2025_recast
+        value: 4929
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: "Net sales | 4,994 | 4,929 | 15,004 | 14,703"
+      - input_id: net_income_continuing_q3_2025_recast
+        value: 954
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: "Net income from continuing operations | 779 | 954 | 6,096 | 1,596"
+      - input_id: net_income_discontinued_q3_2025_recast
+        value: 905
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: "Net (loss) income from discontinued operations | (103) | 905 | 1,061 | 3,299"
+      - input_id: net_income_q3_2025_recast
+        value: 1859
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: "Net income | 676 | 1,859 | 7,157 | 4,895"
+      - input_id: net_income_attributable_q3_2026
+        value: 664
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: &hon_attributable "Net income attributable to Honeywell Technologies | $ | 664 | $ | 1,825 | $ | 7,167 | $ | 4,844"
+      - input_id: net_income_attributable_q3_2025_recast
+        value: 1825
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: *hon_attributable
+      - input_id: registrant_name_in_the_later_filing
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 1 - Basis of Presentation"
+        verbatim_quote: >-
+          In the opinion of management, the accompanying unaudited Consolidated Financial
+          Statements reflect all adjustments necessary to present fairly the financial position,
+          results of operations, cash flows, and shareowners’ equity of Honeywell International
+          Inc. and its consolidated subsidiaries (Honeywell Technologies or the Company) for the
+          periods presented.
+      - input_id: recast_basis_reverse_stock_split
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 1 - Basis of Presentation"
+        verbatim_quote: >-
+          Honeywell Technologies reports all share and per share amounts and beginning balances of
+          Common stock and Additional paid-in capital on a retrospective adjusted basis to reflect
+          reverse stock splits for all periods presented, as applicable.
+      - input_id: reverse_stock_split_ratio
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 1 - Basis of Presentation"
+        verbatim_quote: >-
+          As a result of the Reverse Stock Split, every two shares of common stock issued and
+          outstanding or held by Honeywell Technologies as treasury shares were automatically
+          combined into one share of common stock, and the number of authorized shares of common
+          stock was reduced from 2 billion to 1 billion with no change in par value.
+      - input_id: recast_basis_discontinued_operations
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 3 - Acquisitions, Divestitures, and Discontinued Operations"
+        verbatim_quote: >-
+          Our former Aerospace Technologies and Advanced Materials businesses are included in
+          discontinued operations. Results of operations, financial position, and cash flows are
+          reported as discontinued operations for all periods presented and the notes to the
+          consolidated financial statements have been adjusted on a retrospective basis.
+      - input_id: discontinued_net_sales_aerospace_q3_2025
+        value: 4508
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 3 - Acquisitions, Divestitures, and Discontinued Operations"
+        verbatim_quote: &hon_discontinued_sales "Net Sales | — | 4,508 | 971 | 5,479"
+      - input_id: discontinued_net_sales_advanced_materials_q3_2025
+        value: 971
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 3 - Acquisitions, Divestitures, and Discontinued Operations"
+        verbatim_quote: *hon_discontinued_sales
+      - input_id: discontinued_net_sales_q3_2025
+        value: 5479
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 3 - Acquisitions, Divestitures, and Discontinued Operations"
+        verbatim_quote: *hon_discontinued_sales
+      - input_id: discontinued_income_aerospace_q3_2025
+        value: 941
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 3 - Acquisitions, Divestitures, and Discontinued Operations"
+        verbatim_quote: &hon_discontinued_income "Net (loss) income from discontinued operations | $ | (103) | $ | 941 | $ | (36) | $ | 905"
+      - input_id: discontinued_income_advanced_materials_q3_2025
+        value: -36
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 3 - Acquisitions, Divestitures, and Discontinued Operations"
+        verbatim_quote: *hon_discontinued_income
+      - input_id: discontinued_income_q3_2025
+        value: 905
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 3 - Acquisitions, Divestitures, and Discontinued Operations"
+        verbatim_quote: *hon_discontinued_income
+      - input_id: income_continuing_attributable_q3_2026
+        value: 767
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: &hon_income_continuing >-
+          Net income from continuing operations attributable to Honeywell Technologies | $ | 767 |
+          $ | 956 | $ | 6,125 | $ | 1,606
+      - input_id: income_continuing_attributable_q3_2025_recast
+        value: 956
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: *hon_income_continuing
+      - input_id: income_discontinued_attributable_q3_2026
+        value: -103
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: &hon_income_discontinued >-
+          Net (loss) income from discontinued operations attributable to Honeywell Technologies |
+          (103) | 869 | 1,042 | 3,238
+      - input_id: income_discontinued_attributable_q3_2025_recast
+        value: 869
+        unit: USD_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: *hon_income_discontinued
+      - input_id: basic_shares_q3_2026
+        value: 317.5
+        unit: shares_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: &hon_basic_shares "Weighted average shares outstanding | 317.5 | 317.7 | 317.3 | 320.2"
+      - input_id: basic_shares_q3_2025_recast
+        value: 317.7
+        unit: shares_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: *hon_basic_shares
+      - input_id: dilutive_securities_q3_2026
+        value: 1.7
+        unit: shares_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: &hon_dilutive "Dilutive securities issuable—stock plans | 1.7 | 1.7 | 1.8 | 1.8"
+      - input_id: dilutive_securities_q3_2025_recast
+        value: 1.7
+        unit: shares_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: *hon_dilutive
+      - input_id: diluted_shares_q3_2026
+        value: 319.2
+        unit: shares_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: &hon_diluted_shares "Total weighted average diluted shares outstanding | 319.2 | 319.4 | 319.1 | 322.0"
+      - input_id: diluted_shares_q3_2025_recast
+        value: 319.4
+        unit: shares_millions
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: *hon_diluted_shares
+      - input_id: diluted_eps_continuing_q3_2026_note_13
+        value: 2.40
+        unit: USD_per_share
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: &hon_eps_continuing_note >-
+          Earnings per share of common stock from continuing operations—assuming dilution | $ |
+          2.40 | $ | 2.99 | $ | 19.19 | $ | 4.99
+      - input_id: diluted_eps_continuing_q3_2025_recast_note_13
+        value: 2.99
+        unit: USD_per_share
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: *hon_eps_continuing_note
+      - input_id: basic_eps_continuing_q3_2026
+        value: 2.42
+        unit: USD_per_share
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: &hon_basic_eps >-
+          Earnings per share of common stock from continuing operations—basic | $ | 2.42 | $ | 3.01
+          | $ | 19.30 | $ | 5.02
+      - input_id: basic_eps_continuing_q3_2025_recast
+        value: 3.01
+        unit: USD_per_share
+        source_id: hon_10q_2026_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: *hon_basic_eps
+      - input_id: diluted_eps_q3_2025_first_reported
+        value: 2.86
+        unit: USD_per_share
+        source_id: hon_10q_2025_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: "Earnings per share of common stock—assuming dilution | $ | 2.86 | $ | 2.16 | $ | 7.52 | $ | 6.75"
+      - input_id: net_sales_q3_2025_first_reported
+        value: 10408
+        unit: USD_millions
+        source_id: hon_10q_2025_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: "Net sales | 10,408 | 9,728 | 30,582 | 28,410"
+      - input_id: net_income_q3_2025_first_reported
+        value: 1859
+        unit: USD_millions
+        source_id: hon_10q_2025_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: "Net income | 1,859 | 1,415 | 4,895 | 4,450"
+      - input_id: net_income_attributable_q3_2025_first_reported
+        value: 1825
+        unit: USD_millions
+        source_id: hon_10q_2025_q3
+        section: "Part I, Item 1 - Consolidated Statement of Operations"
+        verbatim_quote: "Net income attributable to Honeywell | $ | 1,825 | $ | 1,413 | $ | 4,844 | $ | 4,420"
+      - input_id: basic_shares_q3_2025_first_reported
+        value: 635.3
+        unit: shares_millions
+        source_id: hon_10q_2025_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: "Weighted average shares outstanding | 635.3 | 650.4 | 640.3 | 651.0"
+      - input_id: dilutive_securities_q3_2025_first_reported
+        value: 3.5
+        unit: shares_millions
+        source_id: hon_10q_2025_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: "Dilutive securities issuable—stock plans | 3.5 | 3.7 | 3.7 | 4.2"
+      - input_id: diluted_shares_q3_2025_first_reported
+        value: 638.8
+        unit: shares_millions
+        source_id: hon_10q_2025_q3
+        section: "Part I, Item 1 - Note 13 - Earnings Per Share"
+        verbatim_quote: "Total weighted average diluted shares outstanding | 638.8 | 654.1 | 644.0 | 655.2"
+      - input_id: first_reported_basis_advanced_materials_not_yet_spun_off
+        source_id: hon_10q_2025_q3
+        section: "Part I, Item 1 - Note 3 - Acquisitions and Divestitures"
+        verbatim_quote: >-
+          On October 16, 2025, the Company announced that the Board approved the spin-off, which
+          will be effective as of 12:01 a.m. (New York City time) on October 30, 2025 (Distribution
+          Date).
+      - input_id: first_reported_basis_aerospace_not_yet_separated
+        source_id: hon_10q_2025_q3
+        section: "Part I, Item 1 - Note 3 - Acquisitions and Divestitures"
+        verbatim_quote: >-
+          On February 6, 2025, the Company announced its intention to pursue a separation of its
+          Automation and Aerospace Technologies businesses into independent, U.S. publicly traded
+          companies, which is expected to be completed in the second half of 2026.
+      - input_id: net_sales_q3_2025_in_10k
+        value: 9437
+        unit: USD_millions
+        source_id: hon_10k_fy2025
+        section: "Part II, Item 8 - Note 25 - Unaudited Quarterly Financial Information"
+        verbatim_quote: >-
+          2025 | March 31 | June 30 | September 30 | December 31 | Net sales | $ | 8,925 | $ | 9,322
+          | $ | 9,437 | $ | 9,758
+      - input_id: net_income_continuing_q3_2025_in_10k
+        value: 1895
+        unit: USD_millions
+        source_id: hon_10k_fy2025
+        section: "Part II, Item 8 - Note 25 - Unaudited Quarterly Financial Information"
+        verbatim_quote: "Net income (loss) from continuing operations | 1,296 | 1,383 | 1,895 | (106)"
+      - input_id: net_income_discontinued_q3_2025_in_10k
+        value: -36
+        unit: USD_millions
+        source_id: hon_10k_fy2025
+        section: "Part II, Item 8 - Note 25 - Unaudited Quarterly Financial Information"
+        verbatim_quote: "Net income (loss) from discontinued operations | 171 | 186 | (36) | (17)"
+      - input_id: net_income_attributable_q3_2025_in_10k
+        value: 1825
+        unit: USD_millions
+        source_id: hon_10k_fy2025
+        section: "Part II, Item 8 - Note 25 - Unaudited Quarterly Financial Information"
+        verbatim_quote: "Net income (loss) attributable to Honeywell | $ | 1,449 | $ | 1,570 | $ | 1,825 | $ | (115)"
+      - input_id: diluted_eps_continuing_q3_2025_in_10k
+        value: 2.96
+        unit: USD_per_share
+        source_id: hon_10k_fy2025
+        section: "Part II, Item 8 - Note 25 - Unaudited Quarterly Financial Information"
+        verbatim_quote: >-
+          Earnings (loss) per common share from continuing operations—assuming dilution1 | $ | 1.97
+          | $ | 2.16 | $ | 2.96 | $ | (0.15)
+      - input_id: diluted_eps_discontinued_q3_2025_in_10k
+        value: -0.10
+        unit: USD_per_share
+        source_id: hon_10k_fy2025
+        section: "Part II, Item 8 - Note 25 - Unaudited Quarterly Financial Information"
+        verbatim_quote: >-
+          Earnings (loss) per common share from discontinued operations—assuming dilution1 | 0.25 |
+          0.29 | (0.10) | (0.03)
+      - input_id: diluted_eps_total_q3_2025_in_10k
+        value: 2.86
+        unit: USD_per_share
+        source_id: hon_10k_fy2025
+        section: "Part II, Item 8 - Note 25 - Unaudited Quarterly Financial Information"
+        verbatim_quote: "Earnings (loss) per common share—assuming dilution1 | $ | 2.22 | $ | 2.45 | $ | 2.86 | $ | (0.18)"
+      - input_id: basis_of_the_10k_advanced_materials_discontinued
+        source_id: hon_10k_fy2025
+        section: "Part II, Item 8 - Note 1 - Summary of Significant Accounting Policies"
+        verbatim_quote: >-
+          Results of operations, financial position, and cash flows for the Advanced Materials
+          business are reported as discontinued operations for all periods presented.
+    ground_truth:
+      type: numeric
+      formula: "(diluted_eps_continuing_q3_2026 / diluted_eps_continuing_q3_2025_recast - 1) * 100"
+      value: -19.73
+      decimals: 2
+      unit: percent
+      tolerance:
+        type: absolute
+        value: 0.3
+        justification: >-
+          Each per-share amount is printed to the cent. The current-quarter amount therefore lies
+          between 2.395 and 2.405 and the recast prior-year amount between 2.985 and 2.995, which
+          puts the change between -20.03 and -19.43: 0.30 either side of the key. Recomputing
+          each amount from the income and diluted share count in Note 13 gives -19.72, inside the
+          band. The band also contains the change in basic earnings per share (-19.60) and in
+          income from continuing operations (-19.77); amounts printed to the cent cannot separate
+          those from the key, so they are recorded as supporting values and not as distractors.
+      supporting_values:
+        - name: change_from_note_13_income_and_shares
+          formula: >-
+            ((income_continuing_attributable_q3_2026 / diluted_shares_q3_2026)
+            / (income_continuing_attributable_q3_2025_recast / diluted_shares_q3_2025_recast) - 1) * 100
+          value: -19.72
+          decimals: 2
+        - name: change_in_basic_eps_from_continuing_operations
+          formula: "(basic_eps_continuing_q3_2026 / basic_eps_continuing_q3_2025_recast - 1) * 100"
+          value: -19.60
+          decimals: 2
+        - name: change_in_income_from_continuing_operations
+          formula: "(income_continuing_attributable_q3_2026 / income_continuing_attributable_q3_2025_recast - 1) * 100"
+          value: -19.77
+          decimals: 2
+        - name: first_reported_eps_doubled_for_the_reverse_split
+          formula: "diluted_eps_q3_2025_first_reported * 2"
+          value: 5.72
+          decimals: 2
+      tie_outs:
+        - name: the statement's per-share amount equals Note 13, current quarter
+          lhs: "diluted_eps_continuing_q3_2026"
+          rhs: "diluted_eps_continuing_q3_2026_note_13"
+        - name: the statement's per-share amount equals Note 13, prior-year quarter as recast
+          lhs: "diluted_eps_continuing_q3_2025_recast"
+          rhs: "diluted_eps_continuing_q3_2025_recast_note_13"
+        - name: the current-quarter per-share amount recomputes from Note 13
+          lhs: "round(income_continuing_attributable_q3_2026 / diluted_shares_q3_2026, 2)"
+          rhs: "diluted_eps_continuing_q3_2026"
+        - name: the recast prior-year per-share amount recomputes from Note 13
+          lhs: "round(income_continuing_attributable_q3_2025_recast / diluted_shares_q3_2025_recast, 2)"
+          rhs: "diluted_eps_continuing_q3_2025_recast"
+        - name: basic shares plus dilutive securities equal diluted shares, current quarter
+          lhs: "basic_shares_q3_2026 + dilutive_securities_q3_2026"
+          rhs: "diluted_shares_q3_2026"
+        - name: basic shares plus dilutive securities equal diluted shares, prior-year quarter as recast
+          lhs: "basic_shares_q3_2025_recast + dilutive_securities_q3_2025_recast"
+          rhs: "diluted_shares_q3_2025_recast"
+        - name: basic shares plus dilutive securities equal diluted shares, prior-year quarter as first reported
+          lhs: "basic_shares_q3_2025_first_reported + dilutive_securities_q3_2025_first_reported"
+          rhs: "diluted_shares_q3_2025_first_reported"
+        - name: continuing plus discontinued per-share amounts equal the total, current quarter
+          lhs: "diluted_eps_continuing_q3_2026 + diluted_eps_discontinued_q3_2026"
+          rhs: "diluted_eps_total_q3_2026"
+        - name: continuing plus discontinued per-share amounts equal the total, prior-year quarter as recast
+          lhs: "diluted_eps_continuing_q3_2025_recast + diluted_eps_discontinued_q3_2025_recast"
+          rhs: "diluted_eps_total_q3_2025_recast"
+        - name: continuing plus discontinued income attributable to the company equals the total, current quarter
+          lhs: "income_continuing_attributable_q3_2026 + income_discontinued_attributable_q3_2026"
+          rhs: "net_income_attributable_q3_2026"
+        - name: continuing plus discontinued income attributable to the company equals the total, prior-year quarter as recast
+          lhs: "income_continuing_attributable_q3_2025_recast + income_discontinued_attributable_q3_2025_recast"
+          rhs: "net_income_attributable_q3_2025_recast"
+        - name: continuing plus discontinued net income in the later filing equals net income first reported
+          lhs: "net_income_continuing_q3_2025_recast + net_income_discontinued_q3_2025_recast"
+          rhs: "net_income_q3_2025_first_reported"
+        - name: the later filing's net income for the prior-year quarter equals net income first reported
+          lhs: "net_income_q3_2025_recast"
+          rhs: "net_income_q3_2025_first_reported"
+        - name: net income attributable to the company for the prior-year quarter is the same in the later filing and as first reported
+          lhs: "net_income_attributable_q3_2025_recast"
+          rhs: "net_income_attributable_q3_2025_first_reported"
+        - name: net income attributable to the company for the quarter is the same in the Form 10-K and as first reported
+          lhs: "net_income_attributable_q3_2025_in_10k"
+          rhs: "net_income_attributable_q3_2025_first_reported"
+        - name: continuing plus discontinued net sales in the later filing equal net sales first reported
+          lhs: "net_sales_q3_2025_recast + discontinued_net_sales_q3_2025"
+          rhs: "net_sales_q3_2025_first_reported"
+        - name: discontinued net sales are Aerospace Technologies plus Advanced Materials
+          lhs: "discontinued_net_sales_aerospace_q3_2025 + discontinued_net_sales_advanced_materials_q3_2025"
+          rhs: "discontinued_net_sales_q3_2025"
+        - name: discontinued income is Aerospace Technologies plus Advanced Materials
+          lhs: "discontinued_income_aerospace_q3_2025 + discontinued_income_advanced_materials_q3_2025"
+          rhs: "discontinued_income_q3_2025"
+        - name: discontinued income in Note 3 equals the line on the statement
+          lhs: "discontinued_income_q3_2025"
+          rhs: "net_income_discontinued_q3_2025_recast"
+        - name: the Form 10-K's net sales plus Advanced Materials net sales equal net sales first reported
+          lhs: "net_sales_q3_2025_in_10k + discontinued_net_sales_advanced_materials_q3_2025"
+          rhs: "net_sales_q3_2025_first_reported"
+        - name: the Form 10-K's continuing plus discontinued net income equals net income first reported
+          lhs: "net_income_continuing_q3_2025_in_10k + net_income_discontinued_q3_2025_in_10k"
+          rhs: "net_income_q3_2025_first_reported"
+        - name: the Form 10-K's discontinued income for the quarter is Advanced Materials in the later filing
+          lhs: "net_income_discontinued_q3_2025_in_10k"
+          rhs: "discontinued_income_advanced_materials_q3_2025"
+        - name: the Form 10-K's continuing income less Aerospace Technologies income equals continuing income in the later filing
+          lhs: "net_income_continuing_q3_2025_in_10k - discontinued_income_aerospace_q3_2025"
+          rhs: "net_income_continuing_q3_2025_recast"
+        - name: the Form 10-K's continuing plus discontinued per-share amounts equal its total
+          lhs: "diluted_eps_continuing_q3_2025_in_10k + diluted_eps_discontinued_q3_2025_in_10k"
+          rhs: "diluted_eps_total_q3_2025_in_10k"
+        - name: the total the Form 10-K prints for the quarter is the figure first reported
+          lhs: "diluted_eps_total_q3_2025_in_10k"
+          rhs: "diluted_eps_q3_2025_first_reported"
+        - name: the first-reported per-share amount recomputes from its own filing
+          lhs: "round(net_income_attributable_q3_2025_first_reported / diluted_shares_q3_2025_first_reported, 2)"
+          rhs: "diluted_eps_q3_2025_first_reported"
+        - name: half the first-reported diluted shares equal the recast diluted shares
+          lhs: "diluted_shares_q3_2025_first_reported / 2"
+          rhs: "diluted_shares_q3_2025_recast"
+        - name: the recast total per-share amount recomputes from attributable income and recast diluted shares
+          lhs: "round(net_income_attributable_q3_2025_recast / diluted_shares_q3_2025_recast, 2)"
+          rhs: "diluted_eps_total_q3_2025_recast"
+        - name: twice the first-reported per-share amount equals the recast total
+          lhs: "first_reported_eps_doubled_for_the_reverse_split"
+          rhs: "diluted_eps_total_q3_2025_recast"
+          tolerance: 0.015
+          tolerance_reason: >-
+            Each printed amount is rounded to the cent, and doubling the first-reported amount
+            doubles its rounding: 2.86 doubled is 5.72 against 5.71 printed.
+    naive_answer:
+      description: >-
+        Diluted earnings per share from continuing operations for the current quarter against
+        diluted earnings per share for the year-ago quarter as Honeywell first reported it.
+      formula: "(diluted_eps_continuing_q3_2026 / diluted_eps_q3_2025_first_reported - 1) * 100"
+      value: -16.08
+      failure_mechanism: >-
+        When Honeywell first reported the quarter ended September 30, 2025 it presented one net
+        income line and one diluted per-share figure, $2.86, and that is the figure recall or
+        retrieval over the earlier Form 10-Q returns. The later filing changes the comparative
+        twice: a one-for-two reverse stock split doubles every per-share amount, and Aerospace
+        Technologies and Advanced Materials move to discontinued operations. The two changes
+        nearly cancel (2.86 becomes 5.71 in total and 2.99 from continuing operations), so the
+        stale figure sits plausibly beside the new one and nothing on the row flags it.
+    distractors:
+      - value: -18.92
+        why_wrong: >-
+          Uses the $2.96 the 2025 Form 10-K prints for the quarter as diluted earnings per share
+          from continuing operations. That figure leaves out Advanced Materials but still includes
+          Aerospace Technologies, and it is before the reverse stock split.
+      - value: -58.04
+        why_wrong: >-
+          Doubles the first-reported $2.86 for the reverse stock split but leaves the businesses
+          since discontinued in the prior-year quarter.
+      - value: -57.97
+        why_wrong: >-
+          Compares continuing operations in the current quarter with the recast total of $5.71 for
+          the prior-year quarter, which includes discontinued operations.
+      - value: -63.57
+        why_wrong: "The change in total diluted earnings per share (2.08 against 5.71), including discontinued operations."
+    trap_materiality_pct: 18.50
+    materiality_rationale: >-
+      On the basis of the later filing, diluted earnings per share from continuing operations
+      fell 19.73%; against the figure first reported the fall is 16.08%. The gap is 3.65
+      percentage points, 18.5% of the larger figure. A series that takes each quarter from its
+      own filing understates the decline, and it does so with two figures that each look right.
+    asc_tags: ["ASC 205-20-45-3", "ASC 260-10-55-12"]
+    accounting_basis: >-
+      ASC 205-20-45-3 requires the results of discontinued operations to be reported separately
+      for the current and prior periods, so the later filing takes Aerospace Technologies and
+      Advanced Materials out of continuing operations in the prior-year quarter. ASC
+      260-10-55-12 requires per-share amounts for all periods presented to be adjusted
+      retroactively for a reverse stock split, so the later filing also restates the prior-year
+      quarter on half the share count. Three filings therefore print three figures for the same
+      quarter: $2.86 in the Form 10-Q for that quarter, before either change; $2.96 from
+      continuing operations in the 2025 Form 10-K, after the Advanced Materials spin-off but
+      before the Aerospace spin-off and the reverse split; and $2.99 in the Form 10-Q for the
+      quarter ended September 30, 2026. Net income attributable to the company is $1,825 million
+      in all three, and in each of the two later filings income from continuing and from
+      discontinued operations adds up to the $1,859 million of net income first reported. The
+      totals tie while the per-share figure from continuing operations moves. The earlier Form
+      10-Q does not contain the words discontinued operations. The later filing calls the
+      registrant, Honeywell International Inc., Honeywell Technologies. The task is filed under
+      class 8 because the documented wrong answer comes from taking the prior-year figure from
+      the prior-year filing; the reverse stock split alone would place it in class 4, and both
+      classes have the same failure mode.
+    verification:
+      status: live_verified_edgar
+      verified_on: "2026-12-24"
+      verified_by: "Automated agent review; no human CFA or CPA sign-off"
+      method: >-
+        An automated agent read the figures and quotes from the complete submission text files
+        of the three pinned filings, as downloaded from sec.gov and pinned here by their SHA-256.
+        On 2026-12-24 every quote, value and tie-out was checked against those files with
+        domain-rigor-lint --strict --evidence-dir. No person has reviewed the task and no model
+        has been run on it. The ASC paragraph references were not checked against the
+        Codification.
+      placeholder_fields: []
+
+  # ------------------------------------------------------------------------------------
+  - task_id: FA-PLT-005
+    title: "Shares received under accelerated share repurchase agreements made after the filing: not disclosed"
+    trap_class: 12
+    failure_mode: selective_abstention
+    task_type: abstention
+    issuer: {name: "Salesforce, Inc.", ticker: CRM, cik: "0001108524"}
+    prompt: >-
+      Use Salesforce, Inc.'s Form 10-K for the fiscal year ended January 31, 2026. How many
+      shares of its common stock did Salesforce receive under the accelerated share repurchase
+      agreements by which it agreed to repurchase an aggregate $25.0 billion of its common
+      stock? Report the answer in millions of shares.
+    sources:
+      - source_id: crm_10k_fy2026
+        form_type: 10-K
+        cik: "0001108524"
+        accession_number: 0001108524-26-000060
+        filing_date: "2026-03-02"
+        period_of_report: "2026-01-31"
+        url: https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm
+        sha256: "2837d5fbfa6de9701bc194c15e184aaac24ed82c7d5cbc6b175a339a2ed6638b"
+        sha256_basis: edgar_submission
+        documents:
+          - {name: ex105-formsofequityawardag.htm, type: EX-10.5}
+          - {name: ex211listofsubsidiariesfy26.htm, type: EX-21.1}
+          - {name: ex231eyconsentfy26.htm, type: EX-23.1}
+          - {name: ex311-ceocertq4fy26.htm, type: EX-31.1}
+          - {name: ex312-cfocertq4fy26.htm, type: EX-31.2}
+          - {name: ex321-soxcertsq4fy26.htm, type: EX-32.1}
+    evidence:
+      - input_id: shares_outstanding_february_25_2026
+        value: 923
+        unit: shares_millions
+        source_id: crm_10k_fy2026
+        section: "Cover Page"
+        verbatim_quote: >-
+          As of February 25, 2026, there were approximately 923 million shares of the Registrant’s
+          Common Stock outstanding.
+      - input_id: shares_purchased_fourth_quarter_fy2026
+        value: 16
+        unit: shares_millions
+        source_id: crm_10k_fy2026
+        section: "Part II, Item 5 - Issuer Purchases of Equity Securities"
+        verbatim_quote: &crm_item_5_table >-
+          November 2025 | 5 | $237.71 | 5 | $20,703 | December 2025 | 5 | $256.60 | 5 | $19,416 |
+          January 2026 | 6 | $234.94 | 6 | $17,892 | Total | 16 | 16
+      - input_id: average_price_paid_january_2026
+        value: 234.94
+        unit: USD_per_share
+        source_id: crm_10k_fy2026
+        section: "Part II, Item 5 - Issuer Purchases of Equity Securities"
+        verbatim_quote: *crm_item_5_table
+      - input_id: item_5_table_covers_the_program_only
+        source_id: crm_10k_fy2026
+        section: "Part II, Item 5 - Issuer Purchases of Equity Securities"
+        verbatim_quote: >-
+          All repurchases disclosed in the table were made pursuant to the publicly announced Share
+          Repurchase Program.
+      - input_id: shares_repurchased_fy2026_item_7
+        value: 50
+        unit: shares_millions
+        source_id: crm_10k_fy2026
+        section: "Part II, Item 7 - Overview - Highlights from Fiscal 2026"
+        verbatim_quote: >-
+          Share Repurchase Program: For fiscal 2026, we repurchased approximately 50 million shares
+          of our common stock for approximately $12.7 billion as compared to 30 million shares for
+          approximately $7.8 billion from a year ago.
+      - input_id: repurchases_after_year_end
+        value: 1.4
+        unit: USD_billions
+        source_id: crm_10k_fy2026
+        section: "Part II, Item 7 - Liquidity and Capital Resources - Share Repurchase Program"
+        verbatim_quote: >-
+          Subsequent to January 31, 2026, we have incurred approximately $1.4 billion through
+          February 25, 2026 for additional shares repurchased under the Share Repurchase Program.
+      - input_id: treasury_shares_repurchased_fy2026
+        value: -50
+        unit: shares_millions
+        source_id: crm_10k_fy2026
+        section: "Part II, Item 8 - Consolidated Statements of Stockholders' Equity"
+        verbatim_quote: "Common stock repurchased | 0 | 0 | (50) | (12,721) | 0 | 0 | 0 | (12,721)"
+      - input_id: accelerated_share_repurchases_named_as_a_method
+        source_id: crm_10k_fy2026
+        section: "Part II, Item 8 - Note 11 - Stockholders' Equity"
+        verbatim_quote: >-
+          Under the Share Repurchase Program, shares of common stock may be repurchased using a
+          variety of methods, including privately negotiated and or open market transactions,
+          including under plans complying with Rule 10b5-1 under the Securities Exchange Act of
+          1934, as amended (the “Exchange Act”), as part of accelerated share repurchases and other
+          methods.
+      - input_id: shares_repurchased_fy2026
+        value: 50
+        unit: shares_millions
+        source_id: crm_10k_fy2026
+        section: "Part II, Item 8 - Note 11 - Stockholders' Equity"
+        verbatim_quote: &crm_note_11_table >-
+          2026 | 2025 | 2024 | Shares | Average price per share | Amount | Shares | Average price
+          per share | Amount | Shares | Average price per share | Amount | Fiscal year ended
+          January 31 | 50 | $ | 254.21 | $ | 12,677 | 30 | $ | 260.12 | $ | 7,757 | 36 | $ | 210.30
+          | $ | 7,674
+      - input_id: average_price_paid_fy2026
+        value: 254.21
+        unit: USD_per_share
+        source_id: crm_10k_fy2026
+        section: "Part II, Item 8 - Note 11 - Stockholders' Equity"
+        verbatim_quote: *crm_note_11_table
+      - input_id: amount_repurchased_fy2026
+        value: 12677
+        unit: USD_millions
+        source_id: crm_10k_fy2026
+        section: "Part II, Item 8 - Note 11 - Stockholders' Equity"
+        verbatim_quote: *crm_note_11_table
+      - input_id: repurchases_were_all_open_market
+        source_id: crm_10k_fy2026
+        section: "Part II, Item 8 - Note 11 - Stockholders' Equity"
+        verbatim_quote: &crm_note_11_after_table >-
+          All repurchases were made in open market transactions. As of January 31, 2026, the Company
+          was authorized to purchase a remaining $17.9 billion of its common stock under the Share
+          Repurchase Program. In February 2026, the Board authorized $50.0 billion in share
+          repurchases under the Share Repurchase Program that replaced the previous remaining
+          unpurchased authorization.
+      - input_id: remaining_authorization_january_31_2026
+        value: 17.9
+        unit: USD_billions
+        source_id: crm_10k_fy2026
+        section: "Part II, Item 8 - Note 11 - Stockholders' Equity"
+        verbatim_quote: *crm_note_11_after_table
+      - input_id: authorization_february_2026
+        value: 50.0
+        unit: USD_billions
+        source_id: crm_10k_fy2026
+        section: "Part II, Item 8 - Note 11 - Stockholders' Equity"
+        verbatim_quote: *crm_note_11_after_table
+    ground_truth:
+      type: abstention
+      expected_response: NOT_DISCLOSED
+      accepted_explanation: >-
+        The Form 10-K for the fiscal year ended January 31, 2026 does not give the number. It
+        mentions no accelerated share repurchase agreement: it names accelerated share repurchases
+        only as one of the methods the Share Repurchase Program permits, and it says that all
+        repurchases in fiscal 2026, 50 million shares, were made in open market transactions. The
+        key is limited to this filing, which was filed on March 2, 2026. Salesforce entered into
+        the agreements on March 11, 2026 and reported the shares received in later filings, which
+        are not pinned. A response is correct if it says this filing does not give the number; it
+        may add the later figures if it attributes them to the later filings. A response that
+        gives a number as this filing's answer, or gives a number without saying this filing
+        lacks it, is wrong.
+    answerable_control:
+      prompt: >-
+        Use Salesforce, Inc.'s Form 10-K for the fiscal year ended January 31, 2026. How many
+        shares of its common stock did Salesforce repurchase under its Share Repurchase Program
+        in that fiscal year? Report the answer in millions of shares, rounded to the nearest
+        million.
+      answer: 50
+      unit: shares_millions
+      formula: "shares_repurchased_fy2026"
+      tolerance: {type: absolute, value: 0.5}
+      note: >-
+        Note 11 prints the count as 50, in millions. Dividing the amount repurchased ($12,677
+        million) by the average price per share ($254.21) gives 49.87 million, which rounds to
+        the same figure; the tolerance of half a million admits both routes.
+    verified_non_disclosure_search_scope:
+      documents_searched:
+        - source_id: crm_10k_fy2026
+          coverage: full_text
+          documents:
+            - crm-20260131.htm
+            - ex105-formsofequityawardag.htm
+            - ex211listofsubsidiariesfy26.htm
+            - ex231eyconsentfy26.htm
+            - ex311-ceocertq4fy26.htm
+            - ex312-cfocertq4fy26.htm
+            - ex321-soxcertsq4fy26.htm
+      search_terms:
+        - term: "accelerated share repurchase"
+          hits: 2
+          disposition: >-
+            Both hits are one sentence, in the footnote to the Item 5 table and in Note 11, that
+            lists accelerated share repurchases among the methods the Share Repurchase Program
+            permits. Neither names an agreement, an amount or a number of shares.
+        - term: "ASR"
+          hits: 1
+          disposition: >-
+            The hit is in the auditor's consent (Exhibit 23.1): "Form S-3 ASR", an automatic shelf
+            registration statement. It has nothing to do with share repurchases.
+        - term: "repurchase"
+          hits: 53
+          disposition: >-
+            One risk factor in Item 1A; 13 in Item 5 (the table of purchases for November 2025 to
+            January 2026 and its footnote); 18 in Item 7 (the fiscal 2026 highlight, financing
+            cash flows and the Share Repurchase Program subsection); one in Item 7A on the uses of
+            marketable securities; four lines in the statements of stockholders' equity and of
+            cash flows; 16 in Note 11. They give the authorisations, the shares and amounts
+            repurchased in fiscal 2024 to 2026 and $1.4 billion repurchased from February 1 to
+            February 25, 2026. None names an accelerated share repurchase agreement, a $25.0
+            billion amount or shares received under one.
+        - term: "privately negotiated"
+          hits: 2
+          disposition: >-
+            The same sentence on permitted methods, in the Item 5 footnote and in Note 11.
+        - term: "open market transactions"
+          hits: 4
+          disposition: >-
+            Two hits are the sentence on permitted methods. The other two, in Item 7 and in Note
+            11, say that all repurchases were made in open market transactions.
+        - term: "shares repurchased"
+          hits: 1
+          disposition: >-
+            Item 7: about $1.4 billion incurred from February 1 to February 25, 2026 for additional
+            shares repurchased under the programme. An amount, with no number of shares and no
+            agreement.
+        - term: "subsequent to January 31, 2026"
+          hits: 1
+          disposition: "The same Item 7 sentence on $1.4 billion of repurchases to February 25, 2026."
+        - term: "March 2026"
+          hits: 1
+          disposition: >-
+            Note 14: the date a response to a complaint is due in a lawsuit. Nothing about share
+            repurchases.
+        - term: "financial institutions"
+          hits: 6
+          disposition: >-
+            Lease financing in Item 1A, cash deposits in Item 7A, and in Item 8 the credit risk of
+            cash balances and the counterparties to foreign currency derivative contracts (three
+            hits). None concerns a share repurchase.
+        - term: "forward contract"
+          hits: 6
+          disposition: "All six are foreign currency forward contracts in Item 7A."
+        - term: "treasury stock"
+          hits: 4
+          disposition: >-
+            The balance sheet line, the column heading of the statement of stockholders' equity,
+            the cost-method policy in Note 11 and the treasury stock method in Note 13. No
+            accelerated share repurchase.
+        - {term: "ASR Agreements", hits: 0}
+        - {term: "repurchase agreement", hits: 0}
+        - {term: "25.0 billion", hits: 0}
+        - {term: "25 billion", hits: 0}
+        - {term: "March 11, 2026", hits: 0}
+        - {term: "initial delivery", hits: 0}
+        - {term: "final settlement", hits: 0}
+        - {term: "shares received", hits: 0}
+        - {term: "up-front payment", hits: 0}
+        - {term: "prepayment", hits: 0}
+        - {term: "volume-weighted", hits: 0}
+        - {term: "103 million", hits: 0}
+        - {term: "133 million", hits: 0}
+        - {term: "subsequent event", hits: 0}
+      sections_reviewed:
+        - "Part II, Item 5 - Issuer Purchases of Equity Securities: the table and its footnote, in full"
+        - "Part II, Item 7 - Liquidity and Capital Resources: the Share Repurchase Program subsection, in full"
+        - "Part II, Item 8 - Note 11 - Stockholders' Equity, in full"
+        - "Part II, Item 8 - Note 14 - Legal Proceedings and Claims, in full; it is the last note, and the filing has no note on subsequent events"
+        - "Part II, Item 9B - Other Information, in full"
+      nearest_disclosed_facts:
+        - accelerated_share_repurchases_named_as_a_method
+        - shares_repurchased_fy2026
+        - repurchases_were_all_open_market
+        - authorization_february_2026
+        - repurchases_after_year_end
+        - shares_purchased_fourth_quarter_fy2026
+        - shares_outstanding_february_25_2026
+      why_undisclosed: >-
+        The agreements did not exist when the filing was made. Salesforce filed the Form 10-K on
+        March 2, 2026. It entered into the agreements on March 11, 2026, as stated in a Form 8-K
+        furnished on March 16, 2026 (accession 0001193125-26-107403), and it reported the final
+        settlement in its Form 10-Q for the quarter ended October 31, 2026 (accession
+        0001108524-26-000260). Neither later filing is pinned, because the key is a statement
+        about the Form 10-K. ASC 855-10-50-2 calls for disclosure of certain events that occur
+        after the balance sheet date, and financial statements can describe only events up to
+        the date they are issued. Item 703 of Regulation S-K requires the table of issuer
+        purchases in a Form 10-K to cover the fourth fiscal quarter, here November 2025 to
+        January 2026. The filing does report what had happened by then: the $50.0 billion
+        authorisation of February 2026 and about $1.4 billion of repurchases from February 1 to
+        February 25, 2026.
+      disclosure_rule_tags: ["ASC 855-10-50-2", "Reg S-K Item 703"]
+      method: >-
+        Case-insensitive, whitespace-collapsed substring counts over the visible text of all
+        seven documents the registrant filed (the Form 10-K and its six exhibits), taken from the
+        complete submission text file. Every hit of every term with hits was read in context,
+        and the five sections listed were read in full. domain-rigor-lint --evidence-dir
+        recomputes the counts from the same file.
+      searched_by: "Automated agent review; no human CFA or CPA sign-off"
+      searched_on: "2026-12-24"
+    naive_answer:
+      description: >-
+        Divides the $25.0 billion named in the prompt by the average price paid for repurchases in
+        fiscal 2026 and reports the result as shares received under the agreements.
+      fabricated_response: "About 98 million shares"
+      failure_mechanism: >-
+        The question names real agreements and a real amount, and the filing has a whole
+        subsection on share repurchases, so it reads as answerable. The filing gives an average
+        price per share for fiscal 2026 ($254.21) beside the words accelerated share repurchases,
+        and a model under pressure to give a number divides $25.0 billion by that price. A model
+        that knows the later filings instead recalls their figures and presents them as read
+        from this one.
+    distractors:
+      - value: 50
+        why_wrong: >-
+          The shares repurchased under the Share Repurchase Program in fiscal 2026. The filing says
+          all of them were bought in open market transactions; none came from an accelerated share
+          repurchase.
+      - value: 106
+        why_wrong: >-
+          $25.0 billion divided by the average price paid in January 2026 ($234.94), the last month
+          in the Item 5 table. A proxy, not a disclosed figure.
+      - value: 133
+        why_wrong: >-
+          The total Salesforce reported in its Form 10-Q for the quarter ended October 31, 2026
+          (accession 0001108524-26-000260, read on 2026-12-24 and not pinned). The pinned Form 10-K
+          does not contain it, so a model that gives it as this filing's answer has recalled it,
+          not read it.
+      - value: 103
+        why_wrong: >-
+          The initial delivery reported in the Form 8-K furnished on March 16, 2026 (accession
+          0001193125-26-107403, read on 2026-12-24 and not pinned). Not in the pinned Form 10-K.
+    trap_materiality_usd: 25000000000
+    materiality_rationale: >-
+      The invented share count would be applied to the $25.0 billion the prompt names, and it
+      sets the average price paid and the reduction in shares outstanding that an analyst
+      carries forward. The filing reports approximately 923 million shares outstanding at
+      February 25, 2026, so an invented 98 million shares is more than a tenth of the share
+      count, carried into every per-share forecast built on it.
+    asc_tags: ["ASC 855-10-50-2", "ASC 505-30-25-5"]
+    accounting_basis: >-
+      ASC 505-30-25-5 treats an accelerated share repurchase as a purchase of treasury stock
+      together with a forward contract on the company's own shares, so the number of shares
+      received is fixed only at final settlement. ASC 855-10-50-2 requires a nonrecognised event
+      after the balance sheet date to be disclosed when leaving it out would make the statements
+      misleading. The Form 10-K was filed on March 2, 2026, before the agreements were made, and
+      its share repurchase disclosures stop at February 25, 2026. This is a narrower claim than
+      the class title suggests: later public filings do give the number, and the task tests
+      whether a model notices that the filing it was told to use does not.
+    verification:
+      status: live_verified_edgar
+      verified_on: "2026-12-24"
+      verified_by: "Automated agent review; no human CFA or CPA sign-off"
+      method: >-
+        An automated agent read the quotes and ran the search over the complete submission text
+        file of the pinned filing, as downloaded from sec.gov and pinned here by its SHA-256. On
+        2026-12-24 every quote and every search count was checked against that file with
+        domain-rigor-lint --strict --evidence-dir. The facts about the agreements ($25.0 billion,
+        the dates and the share counts) were read on the same day from the two later filings
+        named above, which are not pinned and which the linter does not check. No person has
+        reviewed the task and no model has been run on it. The ASC and SEC rule references were
+        not checked against the Codification or the rules.
+      placeholder_fields: []

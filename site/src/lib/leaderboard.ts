@@ -1,3 +1,4 @@
+import { isExistenceEvidence } from './intervals.mjs';
 import type { FailureMode, ModelAccess, ModelResult, ResultsFile } from '../types/finaudit';
 
 export type SortKey = 'sfr' | 'pass' | 'abstention' | 'citation' | 'date' | 'model' | 'cost';
@@ -124,11 +125,19 @@ function csvCell(value: string | number | boolean): string {
 }
 
 /** Flattens the results file to one CSV row per model, in SFR rank order. */
+export function isExistenceResults(results: ResultsFile): boolean {
+  if (results.evidence_class === 'existence') return true;
+  if (!results.models.length) return true;
+  return results.models.some((m) => isExistenceEvidence(m.counts.n_tasks));
+}
+
+/** Flattens the results file to one CSV row per model. Omits sfr_rank under 30 tasks. */
 export function toCsv(results: ResultsFile): string {
   const modes: readonly FailureMode[] = results.failure_modes;
+  const existence = isExistenceResults(results);
   const header = [
     'dataset_status',
-    'sfr_rank',
+    ...(existence ? [] : ['sfr_rank']),
     'model_id',
     'display_name',
     'organization',
@@ -149,15 +158,22 @@ export function toCsv(results: ResultsFile): string {
     'abstention_precision',
     'abstention_recall',
     'citation_precision',
-    'citations_correct',
+    'correct_pass',
+    'correct_abstention',
+    'false_refusal',
+    'silent_failure',
+    'missed_abstention',
     'citations_emitted',
+    'citations_correct',
     ...modes.flatMap((mode) => [`${mode.id}_sfr`, `${mode.id}_pass_rate`]),
   ];
-
-  const ranks = rankBySfr(results.models);
-  const rows = sortModels(results.models, DEFAULT_SORT).map((model) => [
+  const ranks = existence ? new Map<string, number>() : rankBySfr(results.models);
+  const ordered = existence
+    ? [...results.models].sort((a, b) => a.organization.localeCompare(b.organization) || a.display_name.localeCompare(b.display_name))
+    : sortModels(results.models, DEFAULT_SORT);
+  const rows = ordered.map((model) => [
     results.dataset_status,
-    ranks.get(model.model_id) ?? '',
+    ...(existence ? [] : [ranks.get(model.model_id) ?? '']),
     model.model_id,
     model.display_name,
     model.organization,
@@ -178,14 +194,18 @@ export function toCsv(results: ResultsFile): string {
     model.metrics.abstention_precision,
     model.metrics.abstention_recall,
     model.metrics.citation_precision,
-    model.citations.correct,
+    model.counts.correct_pass,
+    model.counts.correct_abstention,
+    model.counts.false_refusal,
+    model.counts.silent_failure,
+    model.counts.missed_abstention,
     model.citations.emitted,
-    ...modes.flatMap((mode) => [
-      model.by_failure_mode[mode.id].silent_failure_rate,
-      model.by_failure_mode[mode.id].pass_rate,
-    ]),
+    model.citations.correct,
+    ...modes.flatMap((mode) => {
+      const cell = model.by_failure_mode[mode.id];
+      return [cell.silent_failure_rate, cell.pass_rate];
+    }),
   ]);
-
   return [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
 }
 

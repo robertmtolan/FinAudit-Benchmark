@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://finaudit.roberttolan.com/data/schema.json",
   "title": "FinAuditDataFile",
-  "description": "Canonical output format of `finaudit run`. A data file is either a leaderboard results file (kind = finaudit.results) or an audit-trace file (kind = finaudit.traces).",
+  "description": "Canonical output format of `finaudit-run`. A data file is either a leaderboard results file (kind = finaudit.results) or an audit-trace file (kind = finaudit.traces).",
   "oneOf": [
     {
       "$ref": "#/$defs/ResultsFile"
@@ -63,6 +63,20 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/ModelResult"
+          }
+        },
+        "evidence_class": {
+          "description": "existence: fewer than 30 tasks were graded; the table shows that a failure can happen and does not rank models. comparative: 30 tasks or more.",
+          "type": "string",
+          "enum": [
+            "existence",
+            "comparative"
+          ]
+        },
+        "withdrawals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Withdrawal"
           }
         }
       }
@@ -501,6 +515,9 @@
               "$ref": "#/$defs/FailureModeResult"
             }
           }
+        },
+        "confidence_intervals": {
+          "$ref": "#/$defs/RateIntervals"
         }
       }
     },
@@ -593,7 +610,7 @@
           "minLength": 1
         },
         "sha256": {
-          "description": "SHA-256 of the pinned document bytes, lowercase hex.",
+          "description": "SHA-256 of the pinned bytes, lowercase hex. `sha256_basis` says which bytes.",
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
         },
@@ -605,6 +622,14 @@
         "is_fixture": {
           "description": "True when the issuer and filing are fictional schema fixtures.",
           "type": "boolean"
+        },
+        "sha256_basis": {
+          "description": "The bytes `sha256` covers. edgar_submission: the filing's complete submission text file. edgar_document: `document` as filed, taken out of that file. A file written before 1.1.0 does not say.",
+          "type": "string",
+          "enum": [
+            "edgar_submission",
+            "edgar_document"
+          ]
         }
       }
     },
@@ -672,6 +697,11 @@
           "items": {
             "$ref": "#/$defs/ExcerptSpan"
           }
+        },
+        "accession_number": {
+          "description": "The filing the excerpt is taken from, when it is one of `additional_filings` and not `filing`.",
+          "type": "string",
+          "pattern": "^\\d{10}-\\d{2}-\\d{6}$"
         }
       }
     },
@@ -1083,6 +1113,13 @@
         },
         "verdict": {
           "$ref": "#/$defs/Verdict"
+        },
+        "additional_filings": {
+          "description": "Other filings the task draws on, each pinned like `filing`. An excerpt names its filing by `accession_number`.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Filing"
+          }
         }
       }
     },
@@ -1113,6 +1150,121 @@
         "HKFRS",
         "UK_FRS"
       ]
+    },
+    "Interval": {
+      "description": "A two-sided interval on a proportion.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "low",
+        "high"
+      ],
+      "properties": {
+        "low": {
+          "$ref": "#/$defs/Rate"
+        },
+        "high": {
+          "$ref": "#/$defs/Rate"
+        }
+      }
+    },
+    "RateIntervals": {
+      "description": "Intervals on the rates of one run. A rate of zero on few tasks is a count, not a rate.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "confidence",
+        "method",
+        "silent_failure_rate",
+        "silent_failure_upper_bound"
+      ],
+      "properties": {
+        "confidence": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "method": {
+          "description": "Two-sided intervals are Wilson score intervals.",
+          "const": "wilson"
+        },
+        "silent_failure_rate": {
+          "$ref": "#/$defs/Interval"
+        },
+        "pass_rate": {
+          "$ref": "#/$defs/Interval"
+        },
+        "false_refusal_rate": {
+          "$ref": "#/$defs/Interval"
+        },
+        "silent_failure_upper_bound": {
+          "description": "One-sided exact (Clopper-Pearson) upper bound on the silent failure rate at `confidence`.",
+          "$ref": "#/$defs/Rate"
+        }
+      }
+    },
+    "Withdrawal": {
+      "description": "Runs that were published and later withdrawn. The record stays when the rows go.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "withdrawn_at",
+        "reason",
+        "runs"
+      ],
+      "properties": {
+        "withdrawn_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "results_sha256": {
+          "description": "SHA-256 of the results file as it was published.",
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "traces_sha256": {
+          "description": "SHA-256 of the traces file as it was published.",
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "runs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "run_id",
+              "model_id"
+            ],
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "model_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "display_name": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   }
 }

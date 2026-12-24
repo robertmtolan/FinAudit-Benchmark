@@ -39,7 +39,7 @@ const SECTIONS = [
     num: '07',
     title: 'Pilot Withdrawal and Roadmap to v1.0',
     summary:
-      'Three pilot runs were withdrawn on 24 December 2026: their six tasks did not match the pinned filings. 0 tasks are published with a question, a key and excerpts that pass both checks. 93 further entries are listed as candidates. Version 1.0 will hold 100 public tasks and a sealed set of 24.',
+      'Three pilot runs were withdrawn on 24 December 2026: their six tasks did not match the pinned filings. 12 tasks are published with a question, a key and excerpts, and pass both checks. 93 further entries are listed as candidates. Version 1.0 will hold 100 public tasks and a sealed set of 24.',
   },
 ] as const;
 

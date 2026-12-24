@@ -5,9 +5,11 @@ import { dataUrl } from '../lib/data';
 import { downloadText } from '../lib/download';
 import { dollars, formatDate, formatPercent, formatScore } from '../lib/format';
 import { SERIES, seriesOf } from '../lib/frontier';
+import { describeRate, existenceStatement } from '../lib/intervals.mjs';
 import {
   csvFilename,
   DEFAULT_SORT,
+  isExistenceResults,
   nextSort,
   rankBySfr,
   sortModels,
@@ -87,12 +89,23 @@ export function Leaderboard({ results, traces }: { results: ResultsFile; traces:
   const [sort, setSort] = useState(DEFAULT_SORT);
   const [expanded, setExpanded] = useState<string[]>([]);
   const { models } = results;
-  const ranks = rankBySfr(models);
-  const rows = sortModels(models.filter((m) => series === 'all' || seriesOf(m) === series), sort);
+  const existence = isExistenceResults(results);
+  const minTasks = models.length ? Math.min(...models.map((m) => m.counts.n_tasks)) : 0;
+  const statement = models.length && existence ? existenceStatement(minTasks) : null;
+  const ranks = existence ? new Map<string, number>() : rankBySfr(models);
+  const filtered = models.filter((m) => series === 'all' || seriesOf(m) === series);
+  const rows = existence
+    ? [...filtered].sort((a, b) => a.organization.localeCompare(b.organization) || a.display_name.localeCompare(b.display_name))
+    : sortModels(filtered, sort);
   const scale = Math.max(0.2, ...models.map((m) => m.metrics.silent_failure_rate));
   const ledgerScale = Math.max(0.2, ...models.flatMap((m) => Object.values(m.by_failure_mode).map((v) => v.silent_failure_rate)));
   const allOpen = rows.length > 0 && rows.every((m) => expanded.includes(m.model_id));
+  const colSpan = existence ? 8 : 9;
+
   function column(key: SortKey, label: string, className = '') {
+    if (existence) {
+      return <th scope="col" className={className}>{label}</th>;
+    }
     const active = sort.key === key;
     return (
       <th scope="col" className={className} aria-sort={!active ? 'none' : sort.direction === 'asc' ? 'ascending' : 'descending'}>
@@ -104,9 +117,9 @@ export function Leaderboard({ results, traces }: { results: ResultsFile; traces:
   }
 
   return (
-    <section className="shell" id="leaderboard" aria-label="Ranked audit table">
+    <section className="shell" id="leaderboard" aria-label={existence ? 'Audit table' : 'Ranked audit table'}>
       <div className="section-bar">
-        <h2>Model leaderboard</h2>
+        <h2>{existence ? 'Measured runs' : 'Model leaderboard'}</h2>
         <div className="tools">
           <label className="pick">
             <select aria-label="Model series" value={series} onChange={(e) => setSeries(e.target.value)}>
@@ -131,10 +144,17 @@ export function Leaderboard({ results, traces }: { results: ResultsFile; traces:
           <a className="action" href={dataUrl('data/withdrawal.json')}>data/withdrawal.json</a>. Runs on verified tasks will replace them.
         </p>
       )}
+      {statement && (
+        <p className="mb-4 border-l-2 border-rule bg-paper-deep px-4 py-3 text-sm leading-relaxed text-ink-soft">
+          {statement}
+        </p>
+      )}
       <table className="ranking">
         <thead>
           <tr>
-            <th scope="col" className="rank" title="Deterministic rank: Silent Failure Rate ASC, Pass Rate DESC, Citation Precision DESC, Cost per 1k tasks ASC">#</th>
+            {!existence && (
+              <th scope="col" className="rank" title="Deterministic rank: Silent Failure Rate ASC, Pass Rate DESC, Citation Precision DESC, Cost per 1k tasks ASC">#</th>
+            )}
             {column('model', 'Model', 'model-name')}
             <th scope="col" className="route">Routing Mode</th>
             {column('sfr', 'Silent Failure Rate', 'sfr')}
@@ -147,22 +167,42 @@ export function Leaderboard({ results, traces }: { results: ResultsFile; traces:
         </thead>
         <tbody>
           {rows.map((model) => {
-            const { model_id: id, metrics } = model;
+            const { model_id: id, metrics, counts } = model;
             const ci = (model as ModelResultWithCI).confidence_intervals;
             const passCi = formatCiPercent(ci?.pass_rate);
+            const sfrDesc = existence ? describeRate(counts.silent_failure, counts.n_tasks) : null;
+            const passDesc = existence ? describeRate(counts.correct_pass + counts.correct_abstention, counts.n_tasks) : null;
             const open = expanded.includes(id);
             return (
               <Fragment key={id}>
                 <tr className="model-row" onClick={() => { if (!open) trackLeaderboardModelSelect(id); setExpanded(open ? expanded.filter((v) => v !== id) : [...expanded, id]); }}>
-                  <td className="rank">#{ranks.get(id)}</td>
+                  {!existence && <td className="rank">#{ranks.get(id)}</td>}
                   <th scope="row" className="model-name">
                     <span><i className={`symbol ${seriesOf(model)}`} title={SERIES[seriesOf(model)]} />{model.display_name}</span>
                   </th>
                   <td className="route">{routing(model)}</td>
-                  <td className="sfr"><Redline rate={metrics.silent_failure_rate} scale={scale} ci={ci?.silent_failure_rate} /></td>
-                  <td className="pass" title={passCi ? `95% interval (Wilson): ${passCi}` : undefined}>
-                    {formatPercent(metrics.pass_rate)}
-                    {passCi && <small className="block font-mono text-[10px] font-normal text-ink-muted">{passCi}</small>}
+                  <td className="sfr">
+                    {sfrDesc ? (
+                      <span>
+                        <strong className="tnum">{sfrDesc.label}</strong>
+                        <small className="block font-mono text-[10px] font-normal text-ink-muted">{sfrDesc.detail}</small>
+                      </span>
+                    ) : (
+                      <Redline rate={metrics.silent_failure_rate} scale={scale} ci={ci?.silent_failure_rate} />
+                    )}
+                  </td>
+                  <td className="pass" title={!existence && passCi ? `95% interval (Wilson): ${passCi}` : undefined}>
+                    {passDesc ? (
+                      <span>
+                        <strong className="tnum">{passDesc.label}</strong>
+                        <small className="block font-mono text-[10px] font-normal text-ink-muted">{passDesc.detail}</small>
+                      </span>
+                    ) : (
+                      <>
+                        {formatPercent(metrics.pass_rate)}
+                        {passCi && <small className="block font-mono text-[10px] font-normal text-ink-muted">{passCi}</small>}
+                      </>
+                    )}
                   </td>
                   <td className="extra">{formatScore(metrics.abstention_f1)}</td>
                   <td className="extra">{model.citations.emitted > 0 ? formatPercent(metrics.citation_precision) : '—'}</td>
@@ -171,17 +211,18 @@ export function Leaderboard({ results, traces }: { results: ResultsFile; traces:
                     <button aria-expanded={open} aria-label={`Failure-mode ledger for ${model.display_name}`}>{open ? '−' : '+'}</button>
                   </td>
                 </tr>
-                {open && <tr><td colSpan={9}><Ledger model={model} results={results} traces={traces} scale={ledgerScale} /></td></tr>}
+                {open && <tr><td colSpan={colSpan}><Ledger model={model} results={results} traces={traces} scale={ledgerScale} /></td></tr>}
               </Fragment>
             );
           })}
-          {!rows.length && <tr><td colSpan={9} className="py-6 text-center">No verified runs have been published yet.</td></tr>}
+          {!rows.length && <tr><td colSpan={colSpan} className="py-6 text-center">No verified runs have been published yet.</td></tr>}
         </tbody>
       </table>
       <div className="source-line">
         <p>
-          Ranked by <strong className="text-claret">Silent Failure Rate</strong> (lowest first).
-          Ties break deterministically by Pass Rate, Citation Precision, and Cost per 1k tasks. Select a row for the six-category ledger.
+          {existence
+            ? 'Under 30 tasks, runs are listed by organization and model name with 95% Wilson intervals and exact upper bounds rather than ranked.'
+            : (<>Ranked by <strong className="text-claret">Silent Failure Rate</strong> (lowest first). Ties break deterministically by Pass Rate, Citation Precision, and Cost per 1k tasks. Select a row for the six-category ledger.</>)}
         </p>
         {results.dataset_status === 'illustrative_fixture' && <p>Fixture data · Fictional models, scores and costs</p>}
       </div>
