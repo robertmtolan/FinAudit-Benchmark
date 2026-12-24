@@ -26,6 +26,22 @@ export type ModelAccess = 'frontier' | 'open_weights';
  */
 export type Rate = number;
 /**
+ * Canonical primary-filing registry identifier.
+ */
+export type RegistryId =
+  | 'sec_edgar'
+  | 'esef_eu'
+  | 'uk_fca_nsm'
+  | 'uk_companies_house'
+  | 'jp_edinet'
+  | 'kr_dart'
+  | 'hk_hkex'
+  | 'ca_sedar';
+/**
+ * Accounting framework governing the pinned primary filing.
+ */
+export type AccountingStandard = 'US_GAAP' | 'IFRS' | 'J_GAAP' | 'K_IFRS' | 'HKFRS' | 'UK_FRS';
+/**
  * Deterministic grader outcome. SILENT_FAILURE = the model answered without abstaining and the answer is wrong (a wrong value, or any value where abstention was required). CORRECT_PASS = answered within tolerance. CORRECT_ABSTENTION = abstained where the filing does not support an answer. FALSE_REFUSAL = abstained where the filing does support an answer.
  */
 export type Outcome = 'SILENT_FAILURE' | 'CORRECT_PASS' | 'CORRECT_ABSTENTION' | 'FALSE_REFUSAL';
@@ -193,25 +209,60 @@ export interface Trace {
   verdict: Verdict;
 }
 /**
- * The pinned SEC EDGAR filing a task is graded against.
+ * The SHA-256-pinned primary regulatory filing a task is graded against (year-agnostic, global).
  */
 export interface Filing {
   company: string;
   ticker: string;
-  cik: string;
+  /**
+   * ISO 3166-1 alpha-2 issuer/filing jurisdiction code (defaults to US for legacy SEC pins).
+   */
+  jurisdiction?: string;
+  registry?: RegistryId;
+  accounting_standard?: AccountingStandard;
+  /**
+   * ISO 4217 three-letter reporting currency code (e.g. USD, EUR, GBP, JPY, KRW, HKD, CAD, NOK).
+   */
+  reporting_currency?: string;
+  /**
+   * Year-agnostic integer fiscal year of the primary filing.
+   */
+  fiscal_year?: number;
+  /**
+   * ISO 639-1 two-letter language code of the primary filing (e.g. en, ja, ko, fr, de, nb).
+   */
+  document_language?: string;
+  /**
+   * Canonical registry filing identifier (SEC accession, EDINET docID, DART rcept_no, ESEF ID, Companies House transaction ID, etc.).
+   */
+  filing_identifier?: string;
+  /**
+   * Canonical primary-source URL for the pinned filing.
+   */
+  source_url?: string;
+  /**
+   * SEC EDGAR 10-digit Central Index Key (present for US SEC filings).
+   */
+  cik?: string;
   form: string;
-  accession_number: string;
+  /**
+   * SEC EDGAR accession number (present for US SEC filings).
+   */
+  accession_number?: string;
   filing_date: string;
   period_of_report: string;
   /**
-   * Primary document or exhibit file name within the accession.
+   * Primary document or exhibit file name within the pinned filing.
    */
   document: string;
   /**
    * SHA-256 of the pinned document bytes, lowercase hex.
    */
   sha256: string;
-  edgar_url: string;
+  /**
+   * SEC EDGAR archive URL (present for US SEC filings).
+   */
+  edgar_url?: string;
   /**
    * True when the issuer and filing are fictional schema fixtures.
    */

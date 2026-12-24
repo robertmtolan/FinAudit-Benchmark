@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { OUTCOMES } from '../lib/outcomes';
 import {
-  ALL, countByOutcome, EMPTY_FILTERS, filterTraces, isFiltered, OUTCOME_ORDER,
-  traceHash, traceIdFromHash, uniqueSorted, type TraceFilters,
+  ALL, countByOutcome, EMPTY_FILTERS, filingFiscalYear, filingJurisdiction, filingStandard,
+  filingStandardLabel, filterTraces, isFiltered, OUTCOME_ORDER, traceHash, traceIdFromHash,
+  uniqueSorted, type TraceFilters,
 } from '../lib/traces';
-import type { ResultsFile, TracesFile } from '../types/finaudit';
+import type { ResultsFile, Trace, TracesFile } from '../types/finaudit';
 import { TraceDetail } from './TraceDetail';
 import { ChevronIcon, CopyButton } from './ui';
 
@@ -65,6 +66,9 @@ export function TraceExplorer({ results, traces: file }: { results: ResultsFile;
       </header>
       <div className="filters">
         {filter('failureMode', 'failure modes', results.failure_modes.map((m) => [m.id, m.label]))}
+        {filter('jurisdiction', 'jurisdictions', uniqueSorted(traces.map((t) => filingJurisdiction(t.filing))).map((code) => [code, code]))}
+        {filter('accountingStandard', 'standards', uniqueSorted(traces.map((t) => filingStandard(t.filing))).map((std) => [std, filingStandardLabel({ accounting_standard: std } as Trace['filing'])]))}
+        {filter('fiscalYear', 'fiscal years', uniqueSorted(traces.map((t) => String(filingFiscalYear(t.filing)))).reverse().map((fy) => [fy, `FY${fy}`]))}
         {filter('company', 'issuers', uniqueSorted(traces.map((t) => t.filing.company)).map((name) => [name, name]))}
         {filter('form', 'forms', uniqueSorted(traces.map((t) => t.filing.form)).map((form) => [form, form]))}
         {filter('modelId', 'models', uniqueSorted(traces.map((t) => t.model_id)).map((id) => [id, modelName(id)]))}

@@ -8,7 +8,8 @@ const { pins, runs } = releaseData();
 const width = 1200;
 const height = 630;
 const status = runs.length ? 'LIVE' : 'PENDING';
-const summary = `${pins.length} pinned SEC filings. ${runs.length} verified model runs. ${runs.length ? '' : pending}`;
+const jurisdictions = [...new Set(pins.map((p) => p.jurisdiction ?? 'US'))].sort().join(', ');
+const summary = `${pins.length} pinned primary filings (${jurisdictions}). ${runs.length} verified model runs. ${runs.length ? '' : pending}`;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <title>FinAudit-Benchmark by Robert Tolan</title>
   <desc>${summary}</desc>
@@ -17,11 +18,11 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <g text-anchor="middle" fill="#111" font-family="Georgia,serif" font-weight="bold">
     <text x="600" y="118" font-size="88">FinAudit-Benchmark</text>
     <text x="600" y="284" font-size="90">How often does AI</text>
-    <text x="600" y="382" font-size="88"><tspan fill="#B11A2B" font-style="italic">fail silently</tspan> on SEC filings?</text>
+    <text x="600" y="382" font-size="88"><tspan fill="#B11A2B" font-style="italic">fail silently</tspan> on filings?</text>
   </g>
   <path d="M455 480V510M919 480V510" stroke="#aaa" stroke-width="2"/>
   <g text-anchor="middle" fill="#111" font-family="monospace" font-size="24" font-weight="bold">
-    <text x="256" y="504">${pins.length} PINNED SEC FILINGS</text>
+    <text x="256" y="504">${pins.length} PINNED FILINGS</text>
     <text x="687" y="504">${runs.length} VERIFIED MODEL RUNS</text>
     <text x="1030" y="504" fill="#B11A2B">${status}</text>
   </g>

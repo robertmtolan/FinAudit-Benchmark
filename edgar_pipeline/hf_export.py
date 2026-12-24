@@ -144,7 +144,7 @@ configs:
 
 # FinAudit-Benchmark (v{version})
 
-**FinAudit-Benchmark** is an audit-grade, deterministically verified financial reasoning benchmark built directly from **2025–2026 SEC EDGAR filings**.
+**FinAudit-Benchmark** is a year-agnostic, audit-grade, deterministically verified financial reasoning benchmark built directly from **SHA-256-pinned global primary regulatory filings** (SEC EDGAR, EU/EEA ESEF, UK FCA NSM & Companies House, Japan EDINET, Korea DART, Hong Kong HKEXnews, and Canada SEDAR+).
 
 - **Author:** Robert Tolan
 - **Repository:** [github.com/robertmtolan/FinAudit-Benchmark](https://github.com/robertmtolan/FinAudit-Benchmark)

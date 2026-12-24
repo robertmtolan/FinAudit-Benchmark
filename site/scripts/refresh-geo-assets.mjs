@@ -7,9 +7,19 @@ const { date, pins, runs } = releaseData();
 const guides = ['llms.txt', 'llms-full.txt'];
 const start = '<!-- finaudit:live:start -->';
 const end = '<!-- finaudit:live:end -->';
+
+const jurisdictions = [...new Set(pins.map((pin) => pin.jurisdiction ?? 'US'))].sort();
+const reportYears = [...new Set(
+  pins.map((pin) => Number((pin.report_date ?? pin.period_of_report ?? pin.filing_date).slice(0, 4))).filter(Number.isFinite),
+)].sort((a, b) => a - b);
+const yearSpan = reportYears.length > 1
+  ? `FY${reportYears[0]}–FY${reportYears.at(-1)}`
+  : (reportYears.length === 1 ? `FY${reportYears[0]}` : 'Year-agnostic');
+
 const metadata = [
   start,
-  `- Pinned SEC filing manifests: ${pins.length}`,
+  `- Pinned primary filing manifests: ${pins.length} (${jurisdictions.join(', ')}; ${yearSpan})`,
+  `- Supported global registries: 8 (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, HKEXnews, Canada SEDAR+)`,
   `- Verified model runs: ${runs.length}${runs.length ? '' : ` (${pending})`}`,
   `- Last updated: ${date}`,
   end,
@@ -34,7 +44,7 @@ function refreshGuide(name) {
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', ...guides].map(path => `  <url>
+${['', ...guides].map((path) => `  <url>
     <loc>${site}${path}</loc>
     <lastmod>${date}</lastmod>
   </url>`).join('\n')}
@@ -44,19 +54,19 @@ ${['', ...guides].map(path => `  <url>
 const forms = new Map();
 for (const pin of pins) forms.set(pin.form_type, (forms.get(pin.form_type) ?? 0) + 1);
 const breakdown = [...forms].sort().map(([form, count]) => `${count} × ${form}`).join(', ');
-const years = [...new Set(pins.map(pin => pin.filing_date.slice(0, 4)))].sort().join(', ');
-const evidence = `${pins.length} SHA-256-pinned SEC filings (${breakdown}), filed in ${years}.`;
+const filingYears = [...new Set(pins.map((pin) => pin.filing_date.slice(0, 4)))].sort().join(', ');
+const evidence = `${pins.length} SHA-256-pinned primary filings (${breakdown}; ${jurisdictions.join(', ')}), filed in ${filingYears} (${yearSpan}).`;
 const graded = runs.reduce((n, row) => n + row.counts.n_tasks, 0);
 const failures = runs.reduce((n, row) => n + row.counts.silent_failure, 0);
 const status = runs.length
   ? `${runs.length} verified live model run${runs.length === 1 ? '' : 's'}. Across all runs: ${failures} silent failures in ${graded} graded responses.`
   : `${pending}.`;
 const thread = [
-  '1/ When a number is missing from an SEC filing, will AI say so? I built FinAudit-Benchmark to test when a model answers, when it abstains and when it gets the number wrong.',
-  `2/ ${evidence} Each pin records the accession, document name and digest so you can check the exact source behind a question.`,
+  '1/ When a number is missing from a corporate filing, will AI say so? I built FinAudit-Benchmark — a year-agnostic, global primary-filing eval — to test when models answer, abstain, or fail silently.',
+  `2/ ${evidence} Each pin records the registry identifier, document name and SHA-256 digest so you can verify the exact source behind every question.`,
   `3/ ${status} Explore the evidence and grading rules: ${site}`,
 ];
-assert(thread.every(post => post.length <= 280), 'Shorten the thread before release');
+assert(thread.every((post) => post.length <= 280), 'Shorten the thread before release');
 const brief = `# FinAudit-Benchmark | ${date}
 
 Drafts by Robert Tolan for human review. Nothing has been posted.
@@ -67,7 +77,7 @@ ${thread.join('\n\n')}
 
 ## LinkedIn
 
-A fluent answer can hide a bad number. I built FinAudit-Benchmark to check whether financial AI can reconcile a filing’s numbers and decline to answer when evidence is missing.
+A fluent answer can hide a bad number. I built FinAudit-Benchmark as a year-agnostic, multi-jurisdiction benchmark to check whether financial AI can reconcile primary regulatory filings (US GAAP, IFRS, J-GAAP, K-IFRS) and decline to answer when evidence is missing.
 
 ${evidence} Silent Failure Rate counts wrong or unsupported answers across all graded tasks. I track false refusals separately, because refusing every question would hide the problem.
 
@@ -75,11 +85,11 @@ ${status} Read the methodology and check the source records: ${site}
 
 ## Hacker News
 
-Show HN: FinAudit-Benchmark – Can AI tell when an SEC filing lacks an answer?
+Show HN: FinAudit-Benchmark – Can AI tell when a corporate filing lacks an answer?
 
 ${site}
 
-I’m Robert Tolan. I built a deterministic benchmark for numerical answers and abstention on fixed SEC excerpts. ${evidence} ${status} I’d welcome feedback on which filing disclosures make the best tests of when to abstain.
+I’m Robert Tolan. I built a deterministic, year-agnostic benchmark for numerical answers and abstention on SHA-256-pinned global primary filings. ${evidence} ${status} I’d welcome feedback on which cross-border filing disclosures make the best tests of when to abstain.
 `;
 
 for (const [path, content] of guides.map(refreshGuide)) writeFileSync(path, content);

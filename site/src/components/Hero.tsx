@@ -9,9 +9,9 @@ export function Hero({ results }: { results: ResultsFile }) {
       <div className="lead">
         <section>
           <p className="kicker">Financial AI Evaluation</p>
-          <h1>How often does AI <em>fail silently</em> on SEC filings?</h1>
+          <h1>How often does AI <em>fail silently</em> on corporate filings?</h1>
           <p className="deck">
-            A model can cite the right balance sheet and still miss debt buried in a 10-K footnote.
+            A model can cite the right balance sheet and still miss debt buried in an annual-report footnote—whether US GAAP, IFRS, J-GAAP, or K-IFRS.
             Across <span className="tnum">{tasks.toLocaleString('en-US')}</span> tasks, this benchmark counts wrong answers given without warning.
           </p>
           <p className="byline">

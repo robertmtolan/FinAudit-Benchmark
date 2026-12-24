@@ -1,7 +1,8 @@
 # FinAudit-Benchmark: methodology and data dictionary
 
 <!-- finaudit:live:start -->
-- Pinned SEC filing manifests: 6
+- Pinned primary filing manifests: 6 (US; FY2025–FY2026)
+- Supported global registries: 8 (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, HKEXnews, Canada SEDAR+)
 - Verified model runs: 3
 - Last updated: 2026-12-24
 <!-- finaudit:live:end -->
@@ -20,7 +21,7 @@ Traces: https://finaudit.roberttolan.com/data/traces.json
 
 FinAudit-Benchmark evaluates whether financial AI gives a supportable number or abstains on the evidence available at filing time. It is not a test of how well an agent searches the open web. The pilot has six tasks, one per failure mode. That small set cannot establish broad model superiority.
 
-The SEC EDGAR documents in the pilot were filed in 2026 and cover 2025–2026 reporting periods. The filing date and period of report are distinct fields. Each manifest records the issuer CIK, accession number, form, filing date, report date, primary document, source URL, byte length and SHA-256 digest. Check the original document bytes before HTML parsing or text normalization. A changed byte sequence is not interchangeable with the pinned version. The digest identifies the document; it does not prove the reference answer is correct.
+FinAudit-Benchmark is year-agnostic and global across 8 primary regulatory registries (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, Hong Kong HKEXnews, and Canada SEDAR+) and 6 accounting standards (US_GAAP, IFRS, J_GAAP, K_IFRS, HKFRS, UK_FRS). The filing date, period of report, and integer fiscal year are distinct fields derived dynamically from each filing rather than locked to any calendar year. Each manifest records the jurisdiction, registry, accounting standard, reporting currency, canonical filing identifier (such as SEC accession, EDINET docID, DART rcept_no, or ESEF ID), form, filing date, period of report, primary document, source URL, byte length and SHA-256 digest. Check the original document bytes before HTML parsing or text normalization. A changed byte sequence is not interchangeable with the pinned version. The digest identifies the document; it does not prove the reference answer is correct.
 
 The pipeline caches mutable SEC submissions and historical indexes separately from immutable pins. An exact accession hit rechecks the local primary document and any pinned company facts against the manifest. The benchmark prompt contains the company, filing identifiers, digest, excerpts and question. Expected behavior, reference value, formula, tolerance and rationale are grading inputs, not prompt hints.
 

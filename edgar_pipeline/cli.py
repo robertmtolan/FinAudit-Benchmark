@@ -35,7 +35,7 @@ def main() -> None:
 @click.option("--form", "form_type", default="10-K", show_default=True, help="SEC form type (10-K, 10-Q, 8-K, DEF 14A).")
 @click.option("--ticker", default=None, help="Optional ticker override.")
 @click.option("--year-min", type=int, default=None, help="Minimum filing year filter (e.g. 2025).")
-@click.option("--year-max", type=int, default=None, help="Maximum filing year filter (e.g. 2026).")
+@click.option("--year-max", type=int, default=None, help="Optional maximum filing year filter (year-agnostic).")
 @click.option(
     "--data-dir",
     type=click.Path(path_type=Path),

@@ -1,19 +1,20 @@
 # FinAudit-Benchmark
 
 <!-- finaudit:live:start -->
-- Pinned SEC filing manifests: 6
+- Pinned primary filing manifests: 6 (US; FY2025–FY2026)
+- Supported global registries: 8 (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, HKEXnews, Canada SEDAR+)
 - Verified model runs: 3
 - Last updated: 2026-12-24
 <!-- finaudit:live:end -->
 
-> Can a financial AI answer from a specific SEC filing, and abstain when the filing cannot support an answer?
+> Can a financial AI answer from a specific SHA-256-pinned global primary filing (any fiscal year, US GAAP / IFRS / J-GAAP / K-IFRS), and abstain when the filing cannot support an answer?
 
 Sole author: [Robert Tolan](https://roberttolan.com). MIT license.
 [Site](https://finaudit.roberttolan.com/) · [Source](https://github.com/robertmtolan/FinAudit-Benchmark) · [Full methodology](https://finaudit.roberttolan.com/llms-full.txt)
 
 ## Evidence and failure modes
 
-The 2025–2026 SEC EDGAR reporting periods are tied to document manifests by CIK, accession, filename, original byte length and SHA-256. Each task supplies filing excerpts.
+FinAudit-Benchmark is year-agnostic and multi-jurisdiction, supporting 8 global primary registries (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, Hong Kong HKEXnews, and Canada SEDAR+). Every document manifest records the canonical registry identifier, jurisdiction, accounting standard, reporting currency, fiscal year, filename, original byte length and SHA-256 digest. Each task supplies verbatim filing excerpts.
 
 - `restatements`: revised or recast comparatives
 - `footnote_vs_face`: notes versus primary statements

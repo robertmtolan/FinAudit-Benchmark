@@ -77,7 +77,7 @@ For `finaudit export`, provide measured `cost_usd` on every prediction, or a `us
 ```text
 FinAudit-Benchmark/
 ├── finaudit/                # Core harness, deterministic verifier, 6-category grader, CLI
-│   ├── tasks/               # Live 2025-2026 SHA-256-pinned SEC EDGAR tasks (FA-001..FA-006)
+│   ├── tasks/               # Live SHA-256-pinned primary-filing tasks (year-agnostic, global schema; initial pilot FA-001..FA-006)
 │   └── adapters/            # inspect_ai & lm-evaluation-harness adapters
 ├── edgar_pipeline/          # SEC EDGAR ingestion, SHA-256 pinning, XBRL/HTML verifier, HF export
 ├── data/manifests/          # Committed lightweight SHA-256 manifests for live SEC filings
@@ -95,7 +95,7 @@ FinAudit-Benchmark/
 ```bibtex
 @software{tolan2026finaudit,
   author       = {Tolan, Robert},
-  title        = {FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned SEC EDGAR Filings},
+  title        = {FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings},
   year         = {2026},
   version      = {1.0.0},
   url          = {https://finaudit.roberttolan.com},

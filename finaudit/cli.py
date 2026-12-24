@@ -22,6 +22,7 @@ from finaudit.cursor_agent import (
 )
 from finaudit.exporter import build_model_result, build_trace, export_site_bundle
 from finaudit.grader import aggregate_grades, grade_prediction
+from finaudit.registries import list_registries
 from finaudit.routing import Route, StageUsage, price_for
 from finaudit.schema import ModelPrediction, RoutingMode
 from finaudit.tasks import load_tasks
@@ -36,10 +37,25 @@ def main() -> None:
 @main.command("list-tasks")
 @click.option("--tasks", "tasks_path", type=click.Path(path_type=Path), default=None)
 def list_tasks_cmd(tasks_path: Path | None) -> None:
-    """List pinned SEC EDGAR benchmark tasks."""
+    """List pinned global primary-filing benchmark tasks."""
     tasks = load_tasks(tasks_path)
     for t in tasks:
-        click.echo(f"{t.task_id} | {t.failure_mode.value:<20} | {t.filing.ticker:<5} | {t.filing.form:<5} | {t.filing.accession_number} | {t.title}")
+        fid = t.filing.filing_identifier or t.filing.accession_number or "-"
+        click.echo(
+            f"{t.task_id} | {t.filing.jurisdiction:<2} | {t.filing.accounting_standard.value:<7} | FY{t.filing.fiscal_year} | "
+            f"{t.failure_mode.value:<20} | {t.filing.ticker:<6} | {t.filing.form:<8} | {fid} | {t.title}"
+        )
+
+
+@main.command("registries")
+def registries_cmd() -> None:
+    """List all supported global primary-filing registries."""
+    for row in list_registries():
+        auth = row["auth_env_var"] or "none (public)"
+        click.echo(
+            f"{row['registry']:<19} | {row['default_jurisdiction']:<2} | {row['default_standard']:<7} | "
+            f"{row['default_currency']:<3} | {row['default_language']:<2} | auth: {auth:<24} | {row['display_name']}"
+        )
 
 
 @main.command("verify")
@@ -52,7 +68,14 @@ def verify_cmd(tasks_path: Path | None) -> None:
     if fixtures:
         click.echo(f"ERROR: Fixture tasks found in live set: {fixtures}", err=True)
         sys.exit(1)
-    click.echo(f"OK: {len(tasks)} live pinned SEC EDGAR tasks verified across {len(fms)} failure modes: {', '.join(fms)}")
+    jurisdictions = sorted({t.filing.jurisdiction for t in tasks})
+    standards = sorted({t.filing.accounting_standard.value for t in tasks})
+    years = sorted({t.filing.fiscal_year for t in tasks if t.filing.fiscal_year is not None})
+    year_span = f"FY{years[0]}" if len(years) == 1 else (f"FY{years[0]}-FY{years[-1]}" if years else "unbounded")
+    click.echo(
+        f"OK: {len(tasks)} live pinned tasks verified ({year_span}; jurisdictions: {', '.join(jurisdictions)}; "
+        f"standards: {', '.join(standards)}; {len(fms)} failure modes: {', '.join(fms)})"
+    )
 
 
 @main.command("score")
@@ -125,7 +148,7 @@ def run_cmd(
     agent_bin: Path | None,
     out_dir: Path,
 ) -> None:
-    """Run live model evaluation against pinned SEC EDGAR tasks."""
+    """Run live model evaluation against pinned global primary-filing tasks."""
     all_tasks = load_tasks(tasks_path)
     parsed_ids = [t.strip() for t in task_ids.split(",")] if task_ids is not None else None
     try:

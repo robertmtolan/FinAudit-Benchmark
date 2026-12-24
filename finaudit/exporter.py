@@ -95,7 +95,7 @@ def build_trace(
         "title": task.title,
         "question": task.question,
         "trap_summary": task.trap_summary,
-        "filing": task.filing.model_dump(),
+        "filing": task.filing.model_dump(mode="json", exclude_none=True),
         "excerpts": [
             {
                 "location": ex.location,

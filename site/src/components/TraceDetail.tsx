@@ -1,23 +1,37 @@
 import { formatDate, formatNumber, formatPercent, formatSigned } from '../lib/format';
 import { CITATION_MATCH, EXCERPT_ROLES, OUTCOMES, RESPONSE_ROLES } from '../lib/outcomes';
+import {
+  filingCurrency,
+  filingFiscalYear,
+  filingIdentifier,
+  filingJurisdiction,
+  filingRegistryLabel,
+  filingSourceUrl,
+  filingStandardLabel,
+} from '../lib/traces';
 import type { Trace } from '../types/finaudit';
 import { Figures, HighlightedText, RoleLegend, SpanNotes } from './Highlighted';
 import { CopyButton, ExternalIcon } from './ui';
 
 function Exhibit({ trace }: { trace: Trace }) {
   const { filing } = trace;
+  const registryLabel = filingRegistryLabel(filing);
+  const idLabel = filing.registry && filing.registry !== 'sec_edgar' ? 'Filing ID' : 'Accession #';
   return (
-    <section className="exhibit" aria-label="Pinned SEC filing">
+    <section className="exhibit" aria-label="Pinned primary filing">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="kicker">Pinned SEC filing</h4>
-        <a className="action" target="_blank" rel="noreferrer" href={filing.edgar_url}>
-          {filing.is_fixture ? 'EDGAR search' : 'SEC EDGAR'} <ExternalIcon />
+        <h4 className="kicker">Pinned primary filing · {filingJurisdiction(filing)} · {filingStandardLabel(filing)}</h4>
+        <a className="action" target="_blank" rel="noreferrer" href={filingSourceUrl(filing)}>
+          {filing.is_fixture ? 'Registry search' : registryLabel} <ExternalIcon />
         </a>
       </div>
       <p className="my-2 font-serif text-xl font-semibold">{filing.ticker} · {filing.company}</p>
-      <p>Form {filing.form} · Filed {formatDate(filing.filing_date)} · <span className="whitespace-nowrap">Period ended {formatDate(filing.period_of_report)}</span></p>
+      <p>
+        Form {filing.form} · FY{filingFiscalYear(filing)} · {filingCurrency(filing)} · Filed {formatDate(filing.filing_date)} ·{' '}
+        <span className="whitespace-nowrap">Period ended {formatDate(filing.period_of_report)}</span>
+      </p>
       <div className="my-2 flex flex-wrap justify-between gap-1">
-        <p>Accession # <span className="tnum">{filing.accession_number}</span></p>
+        <p>{idLabel} <span className="tnum">{filingIdentifier(filing)}</span></p>
         <CopyButton text={filing.sha256} label="Copy hash" />
       </div>
       <p className="tnum text-xs break-all text-ink-muted">SHA-256 · {filing.sha256}</p>

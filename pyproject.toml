@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "finaudit-benchmark"
 version = "1.0.0"
-description = "FinAudit-Benchmark: Deterministic, SHA-256-pinned SEC EDGAR benchmark measuring Silent Failure Rate, selective abstention, and $/1k-task routing efficiency for financial AI."
+description = "FinAudit-Benchmark: Year-agnostic, global multi-jurisdiction, SHA-256-pinned primary-filing benchmark measuring Silent Failure Rate, selective abstention, and $/1k-task routing efficiency for financial AI."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.11"
 authors = [{name = "Robert Tolan", email = "robertmtolan1@gmail.com"}]
-keywords = ["finance", "benchmark", "sec-edgar", "llm-evaluation", "silent-failure-rate", "inspect-ai", "lm-eval"]
+keywords = ["finance", "benchmark", "sec-edgar", "esef", "edinet", "dart", "ifrs", "us-gaap", "llm-evaluation", "silent-failure-rate", "inspect-ai", "lm-eval"]
 dependencies = [
     "httpx>=0.27.0",
     "pydantic>=2.7.0",

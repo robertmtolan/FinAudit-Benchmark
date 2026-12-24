@@ -1,7 +1,7 @@
 import { SITE } from '../config';
 
 const comparisons = [
-  ['FinAudit-Benchmark', SITE.links.repo, 'Audit a pinned SEC filing or abstain.', 'Silent failures, false refusals and cost per 1,000 tasks by route.'],
+  ['FinAudit-Benchmark', SITE.links.repo, 'Audit a SHA-256-pinned global primary filing or abstain (year-agnostic).', 'Silent failures, false refusals and cost per 1,000 tasks by route.'],
   ['FinanceBench', 'https://arxiv.org/abs/2311.11944', 'Answer open-book questions about public companies.', 'Reference answers and evidence passages; the paper reviews answers and refusals.'],
   ['FinQA', 'https://aclanthology.org/2021.emnlp-main.300/', 'Calculate answers from report tables and text.', 'Program accuracy and the result of executing each calculation.'],
   ['FinBen', 'https://arxiv.org/abs/2402.12659', 'Test financial skills from extraction to forecasting.', 'Task-specific metrics across 24 tasks and 36 datasets in the original suite.'],
@@ -13,7 +13,7 @@ export function MethodologyFaq() {
     <section id="methodology" className="shell mt-10" aria-labelledby="method-title">
       <header className="section-bar">
         <h2 id="method-title">Methodology &amp; FAQ</h2>
-        <a className="action" href={`${SITE.links.repo}/tree/main/data/manifests`}>Inspect the SEC manifests ↗</a>
+        <a className="action" href={`${SITE.links.repo}/tree/main/data/manifests`}>Inspect the filing manifests ↗</a>
       </header>
       <div className="faq grid gap-7 lg:grid-cols-[1fr_1.45fr]">
         <div className="space-y-5 lg:border-r lg:border-rule lg:pr-7">
@@ -37,7 +37,7 @@ export function MethodologyFaq() {
           </div>
           <div>
             <h3>How do I verify and submit a run?</h3>
-            <p>Run <code>finaudit verify</code> to check the task records. Match each original EDGAR document’s
+            <p>Run <code>finaudit verify</code> to check the task records. Match each original primary filing’s
               SHA-256 and byte count to its manifest. <a href="#reproduce">Run the harness</a> and submit
               <code> results.json</code>, <code>traces.json</code> and <code>run_command.txt</code> in a
               {' '}<a href={`${SITE.links.repo}/tree/main/submissions`}>submission pull request</a>.</p>
@@ -45,9 +45,11 @@ export function MethodologyFaq() {
         </div>
         <div className="min-w-0">
           <h3>How does FinAudit-Benchmark compare?</h3>
-          <p>FinAudit asks whether a number was supportable on the filing date. The 2025–2026 reporting
-            periods are pinned by accession and SHA-256. A deterministic grader checks numeric tolerance
-            or required abstention. It scores citation matches separately.</p>
+          <p>FinAudit is year-agnostic and multi-jurisdiction: it asks whether a number was supportable on the
+            filing date across any fiscal year and primary registry (SEC EDGAR, EU/EEA ESEF, UK FCA NSM &amp;
+            Companies House, Japan EDINET, Korea DART, HKEXnews, and Canada SEDAR+). Every document is pinned by
+            canonical registry identifier and SHA-256. A deterministic grader checks numeric tolerance or required
+            abstention and scores citation matches separately.</p>
           <div className="overflow-x-auto">
             <table className="reference-table min-w-[32rem]">
               <caption className="sr-only">FinAudit-Benchmark vs FinanceBench, FinQA, FinBen and Vals AI Finance Agent</caption>

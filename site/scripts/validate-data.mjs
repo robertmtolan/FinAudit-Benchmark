@@ -141,6 +141,12 @@ if (errors.length === 0) {
     if (traces.dataset_status === 'live' && (trace.is_fixture || trace.filing.is_fixture)) {
       fail(`${where}: is_fixture is true but dataset_status is live`);
     }
+    if (!trace.filing.filing_identifier && !trace.filing.accession_number) {
+      fail(`${where}: filing requires filing_identifier or accession_number`);
+    }
+    if (!trace.filing.source_url && !trace.filing.edgar_url) {
+      fail(`${where}: filing requires source_url or edgar_url`);
+    }
 
     const checkSpans = (text, spans, label) => {
       let previousEnd = 0;

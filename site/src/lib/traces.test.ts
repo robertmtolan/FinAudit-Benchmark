@@ -4,6 +4,14 @@ import {
   EMPTY_FILTERS,
   OUTCOME_ORDER,
   countByOutcome,
+  filingCurrency,
+  filingFiscalYear,
+  filingIdentifier,
+  filingJurisdiction,
+  filingRegistryLabel,
+  filingSourceUrl,
+  filingStandard,
+  filingStandardLabel,
   filterTraces,
   isFiltered,
   traceHash,
@@ -71,5 +79,41 @@ describe('trace deep links', () => {
     expect(traceIdFromHash('#leaderboard')).toBeNull();
     expect(traceIdFromHash('#trace=')).toBeNull();
     expect(traceIdFromHash('#trace=%E0%A4%A')).toBeNull();
+  });
+});
+
+describe('global multi-jurisdiction and year-agnostic filing metadata', () => {
+  it('defaults legacy US SEC traces cleanly and filters by jurisdiction, standard, and fiscal year', () => {
+    const sample = traces[0]!;
+    expect(filingJurisdiction(sample.filing)).toBe('US');
+    expect(filingStandard(sample.filing)).toBe('US_GAAP');
+    expect(filingStandardLabel(sample.filing)).toBe('US GAAP');
+    expect(filingRegistryLabel(sample.filing)).toBe('SEC EDGAR');
+    expect(filingCurrency(sample.filing)).toBe('USD');
+    expect(filingFiscalYear(sample.filing)).toBe(Number(sample.filing.period_of_report.slice(0, 4)));
+    expect(filingIdentifier(sample.filing)).toBe(sample.filing.accession_number);
+    expect(filingSourceUrl(sample.filing)).toBe(sample.filing.edgar_url);
+
+    const exUsTrace = {
+      ...sample,
+      trace_id: 'FA-EU-001::test',
+      task_id: 'FA-EU-001',
+      filing: {
+        ...sample.filing,
+        jurisdiction: 'NO',
+        registry: 'esef_eu' as const,
+        accounting_standard: 'IFRS' as const,
+        reporting_currency: 'NOK',
+        fiscal_year: 2022,
+        filing_identifier: 'esef-9001',
+        source_url: 'https://filings.xbrl.org/549300/2022/report.xhtml',
+      },
+    };
+    const combined = [...traces, exUsTrace];
+    expect(filterTraces(combined, { ...EMPTY_FILTERS, jurisdiction: 'NO' })).toHaveLength(1);
+    expect(filterTraces(combined, { ...EMPTY_FILTERS, accountingStandard: 'IFRS' })).toHaveLength(1);
+    expect(filterTraces(combined, { ...EMPTY_FILTERS, fiscalYear: '2022' })).toHaveLength(1);
+    expect(filingRegistryLabel(exUsTrace.filing)).toBe('EU / EEA ESEF');
+    expect(filingIdentifier(exUsTrace.filing)).toBe('esef-9001');
   });
 });

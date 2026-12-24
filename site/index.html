@@ -57,7 +57,7 @@
             "description": "Financial audit questions and reference answers grounded in SHA-256-pinned SEC EDGAR filings. Tasks test numerical accuracy and selective abstention across six accounting failure modes.",
             "creator": { "@id": "https://roberttolan.com/#person" },
             "version": "1.0.0",
-            "temporalCoverage": "2025/2026",
+            "spatialCoverage": "Global (US, EU/EEA, GB, JP, KR, HK, CA)",
             "keywords": ["restatements", "footnote_vs_face", "non_gaap_bridges", "covenants_off_bs", "selective_abstention", "unit_segment_shifts"],
             "measurementTechnique": "Deterministic numeric tolerance and abstention checks, with separate citation scoring",
             "subjectOf": { "@id": "https://finaudit.roberttolan.com/#methodology" },
@@ -144,7 +144,7 @@
         <table class="reference-table">
           <thead><tr><th scope="col">Benchmark</th><th scope="col">Task</th><th scope="col">Evaluation</th></tr></thead>
           <tbody>
-            <tr><th scope="row">FinAudit-Benchmark</th><td>Audit a pinned SEC filing or abstain.</td><td>Silent failures, false refusals and normalized cost by route.</td></tr>
+            <tr><th scope="row">FinAudit-Benchmark</th><td>Audit a SHA-256-pinned global primary filing or abstain (year-agnostic).</td><td>Silent failures, false refusals and normalized cost by route.</td></tr>
             <tr><th scope="row"><a href="https://arxiv.org/abs/2311.11944">FinanceBench</a></th><td>Open-book public-company questions.</td><td>Reference answers, evidence strings and manual review in the paper.</td></tr>
             <tr><th scope="row"><a href="https://aclanthology.org/2021.emnlp-main.300/">FinQA</a></th><td>Numerical reasoning over report text and tables.</td><td>Program and execution accuracy.</td></tr>
             <tr><th scope="row"><a href="https://arxiv.org/abs/2402.12659">FinBen</a></th><td>Financial extraction, QA, forecasting and other tasks.</td><td>Task-specific metrics across 24 tasks and 36 datasets in the original suite.</td></tr>

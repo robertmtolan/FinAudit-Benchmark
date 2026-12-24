@@ -39,7 +39,7 @@ export function Reproduce() {
         <div id="cite" className="min-w-0 md:border-l md:border-rule md:pl-7">
           <h2 className="section-title">Cite this work</h2>
           <p className="my-4 font-serif text-lg leading-snug">
-            {SITE.author} (2026). <em>{SITE.name}: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned SEC EDGAR Filings.</em>
+            {SITE.author} (2026). <em>{SITE.name}: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings.</em>
           </p>
           <CopyButton text={BIBTEX} label="Copy BibTeX" />
           <details className="method">

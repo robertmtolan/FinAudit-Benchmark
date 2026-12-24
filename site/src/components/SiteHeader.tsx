@@ -5,7 +5,7 @@ export function SiteHeader() {
   return (
     <header id="top" className="shell">
       <div className="masthead">
-        <p>v1.0 <span>·</span> SEC EDGAR 2025–2026</p>
+        <p>v1.0 <span>·</span> Global Primary Filings</p>
         <a className="nameplate" href="#top">{SITE.name}</a>
         <div className="flex items-center justify-end gap-4">
           <a href={SITE.links.license} className="hidden sm:block">{SITE.license} License</a>
