@@ -6,7 +6,13 @@
 - **Author:** [Robert Tolan](https://roberttolan.com) (`robertmtolan1@gmail.com`)
 - **License:** MIT
 
-> When an AI financial analyst reads raw SEC filings and is wrong, does it stop and abstain—or does it silently emit a plausible, hyperlinked, wrong number?
+## Motivation
+
+This evaluation framework tracks how quickly agents are catching up to seasoned sector specialists. Sooner or later they will surpass them. Where humans sit in the investing stack after that is an open question, though 95% of the traditional analyst role is clearly on its way out.
+
+Reading filings properly is not a textbook exercise. It is where real credit and equity work breaks, when a model trusts a superseded table, misses a debt basket in the footnotes, or states a wrong number with complete confidence. Learning to read those nuances is part of how machines become market wizards. Though agents can be trained on GAAP and IFRS methodology, they usually don't have the context on statement interpretation one picks up in a sell-side or buy-side seat.
+
+My background covers both top-down and bottom-up investing, alongside a number of confidential evaluation projects across investing and journalism. The motivation behind FinAudit is that the gap between a model that sounds fluent on an earnings call and one you can actually trust with capital is still wide, and few are measuring it in public in a systematic way.
 
 ---
 
