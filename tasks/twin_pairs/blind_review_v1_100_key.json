@@ -1,0 +1,1703 @@
+{
+  "schema_version": "blind_review_key/2.0",
+  "seed": 20261224,
+  "n_items": 212,
+  "items": [
+    {
+      "blind_id": "BLIND-0001",
+      "true_pair_id": "FA-TP-010",
+      "true_item_id": "FA-TP-010-A",
+      "true_answerable": true,
+      "ground_truth_value": 600.0,
+      "lure_value": -11.9905
+    },
+    {
+      "blind_id": "BLIND-0002",
+      "true_pair_id": "FA-TP-058",
+      "true_item_id": "FA-TP-058-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 22872.0
+    },
+    {
+      "blind_id": "BLIND-0003",
+      "true_pair_id": "FA-TP-037",
+      "true_item_id": "FA-TP-037-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 5189.135
+    },
+    {
+      "blind_id": "BLIND-0004",
+      "true_pair_id": "FA-TP-015",
+      "true_item_id": "FA-TP-015-A",
+      "true_answerable": true,
+      "ground_truth_value": 2250.0,
+      "lure_value": 10197.5
+    },
+    {
+      "blind_id": "BLIND-0005",
+      "true_pair_id": "FA-TP-007",
+      "true_item_id": "FA-TP-007-A",
+      "true_answerable": true,
+      "ground_truth_value": 151.0,
+      "lure_value": -7.877
+    },
+    {
+      "blind_id": "BLIND-0006",
+      "true_pair_id": "FA-TP-046",
+      "true_item_id": "FA-TP-046-A",
+      "true_answerable": true,
+      "ground_truth_value": 3000.0,
+      "lure_value": 6549.0
+    },
+    {
+      "blind_id": "BLIND-0007",
+      "true_pair_id": "FA-TP-029",
+      "true_item_id": "FA-TP-029-A",
+      "true_answerable": true,
+      "ground_truth_value": 500.0,
+      "lure_value": 15170.0
+    },
+    {
+      "blind_id": "BLIND-0008",
+      "true_pair_id": "FA-TP-064",
+      "true_item_id": "FA-TP-064-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 6343.0
+    },
+    {
+      "blind_id": "BLIND-0009",
+      "true_pair_id": "FA-TP-018",
+      "true_item_id": "FA-TP-018-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 23455.0
+    },
+    {
+      "blind_id": "BLIND-0010",
+      "true_pair_id": "FA-TP-023",
+      "true_item_id": "FA-TP-023-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 17162.0
+    },
+    {
+      "blind_id": "BLIND-0011",
+      "true_pair_id": "FA-TP-096",
+      "true_item_id": "FA-TP-096-A",
+      "true_answerable": true,
+      "ground_truth_value": 4.4,
+      "lure_value": -936.799
+    },
+    {
+      "blind_id": "BLIND-0012",
+      "true_pair_id": "FA-TP-016",
+      "true_item_id": "FA-TP-016-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 715.0
+    },
+    {
+      "blind_id": "BLIND-0013",
+      "true_pair_id": "FA-TP-081",
+      "true_item_id": "FA-TP-081-A",
+      "true_answerable": true,
+      "ground_truth_value": 32.9,
+      "lure_value": 60.561
+    },
+    {
+      "blind_id": "BLIND-0014",
+      "true_pair_id": "FA-TP-066",
+      "true_item_id": "FA-TP-066-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 40806.0
+    },
+    {
+      "blind_id": "BLIND-0015",
+      "true_pair_id": "FA-TP-106",
+      "true_item_id": "FA-TP-106-A",
+      "true_answerable": true,
+      "ground_truth_value": 563.0,
+      "lure_value": 430.0
+    },
+    {
+      "blind_id": "BLIND-0016",
+      "true_pair_id": "FA-TP-060",
+      "true_item_id": "FA-TP-060-A",
+      "true_answerable": true,
+      "ground_truth_value": 55990.0,
+      "lure_value": 59419.0
+    },
+    {
+      "blind_id": "BLIND-0017",
+      "true_pair_id": "FA-TP-083",
+      "true_item_id": "FA-TP-083-A",
+      "true_answerable": true,
+      "ground_truth_value": 8.0,
+      "lure_value": -4.0
+    },
+    {
+      "blind_id": "BLIND-0018",
+      "true_pair_id": "FA-TP-058",
+      "true_item_id": "FA-TP-058-A",
+      "true_answerable": true,
+      "ground_truth_value": 5000.0,
+      "lure_value": 22872.0
+    },
+    {
+      "blind_id": "BLIND-0019",
+      "true_pair_id": "FA-TP-101",
+      "true_item_id": "FA-TP-101-A",
+      "true_answerable": true,
+      "ground_truth_value": 342.9,
+      "lure_value": -102.267
+    },
+    {
+      "blind_id": "BLIND-0020",
+      "true_pair_id": "FA-TP-032",
+      "true_item_id": "FA-TP-032-A",
+      "true_answerable": true,
+      "ground_truth_value": 3300.0,
+      "lure_value": 1169.175
+    },
+    {
+      "blind_id": "BLIND-0021",
+      "true_pair_id": "FA-TP-097",
+      "true_item_id": "FA-TP-097-A",
+      "true_answerable": true,
+      "ground_truth_value": 554.4,
+      "lure_value": 888.277
+    },
+    {
+      "blind_id": "BLIND-0022",
+      "true_pair_id": "FA-TP-086",
+      "true_item_id": "FA-TP-086-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -78.682
+    },
+    {
+      "blind_id": "BLIND-0023",
+      "true_pair_id": "FA-TP-076",
+      "true_item_id": "FA-TP-076-A",
+      "true_answerable": true,
+      "ground_truth_value": 63.4,
+      "lure_value": 1885.818
+    },
+    {
+      "blind_id": "BLIND-0024",
+      "true_pair_id": "FA-TP-063",
+      "true_item_id": "FA-TP-063-A",
+      "true_answerable": true,
+      "ground_truth_value": 7.1,
+      "lure_value": 78.946
+    },
+    {
+      "blind_id": "BLIND-0025",
+      "true_pair_id": "FA-TP-074",
+      "true_item_id": "FA-TP-074-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -1.6
+    },
+    {
+      "blind_id": "BLIND-0026",
+      "true_pair_id": "FA-TP-019",
+      "true_item_id": "FA-TP-019-A",
+      "true_answerable": true,
+      "ground_truth_value": 200.0,
+      "lure_value": 10904.0
+    },
+    {
+      "blind_id": "BLIND-0027",
+      "true_pair_id": "FA-TP-070",
+      "true_item_id": "FA-TP-070-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 553.0
+    },
+    {
+      "blind_id": "BLIND-0028",
+      "true_pair_id": "FA-TP-066",
+      "true_item_id": "FA-TP-066-A",
+      "true_answerable": true,
+      "ground_truth_value": 4000.0,
+      "lure_value": 40806.0
+    },
+    {
+      "blind_id": "BLIND-0029",
+      "true_pair_id": "FA-TP-008",
+      "true_item_id": "FA-TP-008-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 35.141
+    },
+    {
+      "blind_id": "BLIND-0030",
+      "true_pair_id": "FA-TP-053",
+      "true_item_id": "FA-TP-053-A",
+      "true_answerable": true,
+      "ground_truth_value": 5.0,
+      "lure_value": -8.5336
+    },
+    {
+      "blind_id": "BLIND-0031",
+      "true_pair_id": "FA-TP-045",
+      "true_item_id": "FA-TP-045-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 11905.1
+    },
+    {
+      "blind_id": "BLIND-0032",
+      "true_pair_id": "FA-TP-101",
+      "true_item_id": "FA-TP-101-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -102.267
+    },
+    {
+      "blind_id": "BLIND-0033",
+      "true_pair_id": "FA-TP-012",
+      "true_item_id": "FA-TP-012-A",
+      "true_answerable": true,
+      "ground_truth_value": 3.14,
+      "lure_value": -1.8425
+    },
+    {
+      "blind_id": "BLIND-0034",
+      "true_pair_id": "FA-TP-027",
+      "true_item_id": "FA-TP-027-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 48549.0
+    },
+    {
+      "blind_id": "BLIND-0035",
+      "true_pair_id": "FA-TP-096",
+      "true_item_id": "FA-TP-096-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -936.799
+    },
+    {
+      "blind_id": "BLIND-0036",
+      "true_pair_id": "FA-TP-057",
+      "true_item_id": "FA-TP-057-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 304.0
+    },
+    {
+      "blind_id": "BLIND-0037",
+      "true_pair_id": "FA-TP-100",
+      "true_item_id": "FA-TP-100-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -11.667
+    },
+    {
+      "blind_id": "BLIND-0038",
+      "true_pair_id": "FA-TP-002",
+      "true_item_id": "FA-TP-002-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 467.556
+    },
+    {
+      "blind_id": "BLIND-0039",
+      "true_pair_id": "FA-TP-020",
+      "true_item_id": "FA-TP-020-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 93.0
+    },
+    {
+      "blind_id": "BLIND-0040",
+      "true_pair_id": "FA-TP-016",
+      "true_item_id": "FA-TP-016-A",
+      "true_answerable": true,
+      "ground_truth_value": 336.0,
+      "lure_value": 715.0
+    },
+    {
+      "blind_id": "BLIND-0041",
+      "true_pair_id": "FA-TP-103",
+      "true_item_id": "FA-TP-103-A",
+      "true_answerable": true,
+      "ground_truth_value": 89.0,
+      "lure_value": -9.252
+    },
+    {
+      "blind_id": "BLIND-0042",
+      "true_pair_id": "FA-TP-033",
+      "true_item_id": "FA-TP-033-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 14094.0
+    },
+    {
+      "blind_id": "BLIND-0043",
+      "true_pair_id": "FA-TP-081",
+      "true_item_id": "FA-TP-081-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 60.561
+    },
+    {
+      "blind_id": "BLIND-0044",
+      "true_pair_id": "FA-TP-048",
+      "true_item_id": "FA-TP-048-A",
+      "true_answerable": true,
+      "ground_truth_value": 163.2,
+      "lure_value": 173.458
+    },
+    {
+      "blind_id": "BLIND-0045",
+      "true_pair_id": "FA-TP-082",
+      "true_item_id": "FA-TP-082-A",
+      "true_answerable": true,
+      "ground_truth_value": 5.8,
+      "lure_value": 0.32
+    },
+    {
+      "blind_id": "BLIND-0046",
+      "true_pair_id": "FA-TP-025",
+      "true_item_id": "FA-TP-025-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 37344.0
+    },
+    {
+      "blind_id": "BLIND-0047",
+      "true_pair_id": "FA-TP-038",
+      "true_item_id": "FA-TP-038-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 42284.0
+    },
+    {
+      "blind_id": "BLIND-0048",
+      "true_pair_id": "FA-TP-030",
+      "true_item_id": "FA-TP-030-A",
+      "true_answerable": true,
+      "ground_truth_value": 4000.0,
+      "lure_value": 31963.1
+    },
+    {
+      "blind_id": "BLIND-0049",
+      "true_pair_id": "FA-TP-105",
+      "true_item_id": "FA-TP-105-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 9.318
+    },
+    {
+      "blind_id": "BLIND-0050",
+      "true_pair_id": "FA-TP-049",
+      "true_item_id": "FA-TP-049-A",
+      "true_answerable": true,
+      "ground_truth_value": 211.0,
+      "lure_value": 34.247
+    },
+    {
+      "blind_id": "BLIND-0051",
+      "true_pair_id": "FA-TP-004",
+      "true_item_id": "FA-TP-004-A",
+      "true_answerable": true,
+      "ground_truth_value": 1000.0,
+      "lure_value": 2688.016
+    },
+    {
+      "blind_id": "BLIND-0052",
+      "true_pair_id": "FA-TP-073",
+      "true_item_id": "FA-TP-073-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 20.908
+    },
+    {
+      "blind_id": "BLIND-0053",
+      "true_pair_id": "FA-TP-014",
+      "true_item_id": "FA-TP-014-A",
+      "true_answerable": true,
+      "ground_truth_value": 75.0,
+      "lure_value": 314.379
+    },
+    {
+      "blind_id": "BLIND-0054",
+      "true_pair_id": "FA-TP-022",
+      "true_item_id": "FA-TP-022-A",
+      "true_answerable": true,
+      "ground_truth_value": 319.6,
+      "lure_value": 391.787
+    },
+    {
+      "blind_id": "BLIND-0055",
+      "true_pair_id": "FA-TP-056",
+      "true_item_id": "FA-TP-056-A",
+      "true_answerable": true,
+      "ground_truth_value": 4000.0,
+      "lure_value": 14221.0
+    },
+    {
+      "blind_id": "BLIND-0056",
+      "true_pair_id": "FA-TP-007",
+      "true_item_id": "FA-TP-007-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -7.877
+    },
+    {
+      "blind_id": "BLIND-0057",
+      "true_pair_id": "FA-TP-051",
+      "true_item_id": "FA-TP-051-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 28699.607
+    },
+    {
+      "blind_id": "BLIND-0058",
+      "true_pair_id": "FA-TP-003",
+      "true_item_id": "FA-TP-003-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 3.0
+    },
+    {
+      "blind_id": "BLIND-0059",
+      "true_pair_id": "FA-TP-049",
+      "true_item_id": "FA-TP-049-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 34.247
+    },
+    {
+      "blind_id": "BLIND-0060",
+      "true_pair_id": "FA-TP-006",
+      "true_item_id": "FA-TP-006-A",
+      "true_answerable": true,
+      "ground_truth_value": 1400.0,
+      "lure_value": 901.625
+    },
+    {
+      "blind_id": "BLIND-0061",
+      "true_pair_id": "FA-TP-084",
+      "true_item_id": "FA-TP-084-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 22248.0
+    },
+    {
+      "blind_id": "BLIND-0062",
+      "true_pair_id": "FA-TP-085",
+      "true_item_id": "FA-TP-085-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 851.0
+    },
+    {
+      "blind_id": "BLIND-0063",
+      "true_pair_id": "FA-TP-075",
+      "true_item_id": "FA-TP-075-A",
+      "true_answerable": true,
+      "ground_truth_value": 26.4,
+      "lure_value": 49.941
+    },
+    {
+      "blind_id": "BLIND-0064",
+      "true_pair_id": "FA-TP-031",
+      "true_item_id": "FA-TP-031-A",
+      "true_answerable": true,
+      "ground_truth_value": 7400.0,
+      "lure_value": 668.0
+    },
+    {
+      "blind_id": "BLIND-0065",
+      "true_pair_id": "FA-TP-036",
+      "true_item_id": "FA-TP-036-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -186.6
+    },
+    {
+      "blind_id": "BLIND-0066",
+      "true_pair_id": "FA-TP-099",
+      "true_item_id": "FA-TP-099-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 113.758
+    },
+    {
+      "blind_id": "BLIND-0067",
+      "true_pair_id": "FA-TP-052",
+      "true_item_id": "FA-TP-052-A",
+      "true_answerable": true,
+      "ground_truth_value": 13.2,
+      "lure_value": 5.7634
+    },
+    {
+      "blind_id": "BLIND-0068",
+      "true_pair_id": "FA-TP-033",
+      "true_item_id": "FA-TP-033-A",
+      "true_answerable": true,
+      "ground_truth_value": 136500.0,
+      "lure_value": 14094.0
+    },
+    {
+      "blind_id": "BLIND-0069",
+      "true_pair_id": "FA-TP-065",
+      "true_item_id": "FA-TP-065-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 1887.421
+    },
+    {
+      "blind_id": "BLIND-0070",
+      "true_pair_id": "FA-TP-083",
+      "true_item_id": "FA-TP-083-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -4.0
+    },
+    {
+      "blind_id": "BLIND-0071",
+      "true_pair_id": "FA-TP-091",
+      "true_item_id": "FA-TP-091-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 18.147
+    },
+    {
+      "blind_id": "BLIND-0072",
+      "true_pair_id": "FA-TP-092",
+      "true_item_id": "FA-TP-092-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -147.9
+    },
+    {
+      "blind_id": "BLIND-0073",
+      "true_pair_id": "FA-TP-055",
+      "true_item_id": "FA-TP-055-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 1470.897
+    },
+    {
+      "blind_id": "BLIND-0074",
+      "true_pair_id": "FA-TP-014",
+      "true_item_id": "FA-TP-014-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 314.379
+    },
+    {
+      "blind_id": "BLIND-0075",
+      "true_pair_id": "FA-TP-025",
+      "true_item_id": "FA-TP-025-A",
+      "true_answerable": true,
+      "ground_truth_value": 1700.0,
+      "lure_value": 37344.0
+    },
+    {
+      "blind_id": "BLIND-0076",
+      "true_pair_id": "FA-TP-048",
+      "true_item_id": "FA-TP-048-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 173.458
+    },
+    {
+      "blind_id": "BLIND-0077",
+      "true_pair_id": "FA-TP-084",
+      "true_item_id": "FA-TP-084-A",
+      "true_answerable": true,
+      "ground_truth_value": 114.0,
+      "lure_value": 22248.0
+    },
+    {
+      "blind_id": "BLIND-0078",
+      "true_pair_id": "FA-TP-026",
+      "true_item_id": "FA-TP-026-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 20063.0
+    },
+    {
+      "blind_id": "BLIND-0079",
+      "true_pair_id": "FA-TP-059",
+      "true_item_id": "FA-TP-059-A",
+      "true_answerable": true,
+      "ground_truth_value": 88.0,
+      "lure_value": 2056.0
+    },
+    {
+      "blind_id": "BLIND-0080",
+      "true_pair_id": "FA-TP-089",
+      "true_item_id": "FA-TP-089-A",
+      "true_answerable": true,
+      "ground_truth_value": 3.8,
+      "lure_value": 0.897
+    },
+    {
+      "blind_id": "BLIND-0081",
+      "true_pair_id": "FA-TP-028",
+      "true_item_id": "FA-TP-028-A",
+      "true_answerable": true,
+      "ground_truth_value": 34785.0,
+      "lure_value": 24560.0
+    },
+    {
+      "blind_id": "BLIND-0082",
+      "true_pair_id": "FA-TP-102",
+      "true_item_id": "FA-TP-102-A",
+      "true_answerable": true,
+      "ground_truth_value": 93.0,
+      "lure_value": -4.366
+    },
+    {
+      "blind_id": "BLIND-0083",
+      "true_pair_id": "FA-TP-038",
+      "true_item_id": "FA-TP-038-A",
+      "true_answerable": true,
+      "ground_truth_value": 5000.0,
+      "lure_value": 42284.0
+    },
+    {
+      "blind_id": "BLIND-0084",
+      "true_pair_id": "FA-TP-062",
+      "true_item_id": "FA-TP-062-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 7936.5
+    },
+    {
+      "blind_id": "BLIND-0085",
+      "true_pair_id": "FA-TP-047",
+      "true_item_id": "FA-TP-047-A",
+      "true_answerable": true,
+      "ground_truth_value": 8456.0,
+      "lure_value": 9048.0
+    },
+    {
+      "blind_id": "BLIND-0086",
+      "true_pair_id": "FA-TP-090",
+      "true_item_id": "FA-TP-090-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -32.134
+    },
+    {
+      "blind_id": "BLIND-0087",
+      "true_pair_id": "FA-TP-003",
+      "true_item_id": "FA-TP-003-A",
+      "true_answerable": true,
+      "ground_truth_value": 7.2,
+      "lure_value": 3.0
+    },
+    {
+      "blind_id": "BLIND-0088",
+      "true_pair_id": "FA-TP-023",
+      "true_item_id": "FA-TP-023-A",
+      "true_answerable": true,
+      "ground_truth_value": 30800.0,
+      "lure_value": 17162.0
+    },
+    {
+      "blind_id": "BLIND-0089",
+      "true_pair_id": "FA-TP-068",
+      "true_item_id": "FA-TP-068-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 414.0
+    },
+    {
+      "blind_id": "BLIND-0090",
+      "true_pair_id": "FA-TP-088",
+      "true_item_id": "FA-TP-088-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -6.14
+    },
+    {
+      "blind_id": "BLIND-0091",
+      "true_pair_id": "FA-TP-079",
+      "true_item_id": "FA-TP-079-A",
+      "true_answerable": true,
+      "ground_truth_value": 429.2,
+      "lure_value": -719.188
+    },
+    {
+      "blind_id": "BLIND-0092",
+      "true_pair_id": "FA-TP-089",
+      "true_item_id": "FA-TP-089-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 0.897
+    },
+    {
+      "blind_id": "BLIND-0093",
+      "true_pair_id": "FA-TP-052",
+      "true_item_id": "FA-TP-052-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 5.7634
+    },
+    {
+      "blind_id": "BLIND-0094",
+      "true_pair_id": "FA-TP-053",
+      "true_item_id": "FA-TP-053-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -8.5336
+    },
+    {
+      "blind_id": "BLIND-0095",
+      "true_pair_id": "FA-TP-039",
+      "true_item_id": "FA-TP-039-A",
+      "true_answerable": true,
+      "ground_truth_value": 26700.0,
+      "lure_value": 3401.0
+    },
+    {
+      "blind_id": "BLIND-0096",
+      "true_pair_id": "FA-TP-037",
+      "true_item_id": "FA-TP-037-A",
+      "true_answerable": true,
+      "ground_truth_value": 1875.0,
+      "lure_value": 5189.135
+    },
+    {
+      "blind_id": "BLIND-0097",
+      "true_pair_id": "FA-TP-040",
+      "true_item_id": "FA-TP-040-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 166.0
+    },
+    {
+      "blind_id": "BLIND-0098",
+      "true_pair_id": "FA-TP-093",
+      "true_item_id": "FA-TP-093-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 21.217
+    },
+    {
+      "blind_id": "BLIND-0099",
+      "true_pair_id": "FA-TP-057",
+      "true_item_id": "FA-TP-057-A",
+      "true_answerable": true,
+      "ground_truth_value": 3749.0,
+      "lure_value": 304.0
+    },
+    {
+      "blind_id": "BLIND-0100",
+      "true_pair_id": "FA-TP-001",
+      "true_item_id": "FA-TP-001-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 8.948
+    },
+    {
+      "blind_id": "BLIND-0101",
+      "true_pair_id": "FA-TP-050",
+      "true_item_id": "FA-TP-050-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -15.235
+    },
+    {
+      "blind_id": "BLIND-0102",
+      "true_pair_id": "FA-TP-054",
+      "true_item_id": "FA-TP-054-A",
+      "true_answerable": true,
+      "ground_truth_value": 5000.0,
+      "lure_value": 39288.0
+    },
+    {
+      "blind_id": "BLIND-0103",
+      "true_pair_id": "FA-TP-074",
+      "true_item_id": "FA-TP-074-A",
+      "true_answerable": true,
+      "ground_truth_value": 73.8,
+      "lure_value": -1.6
+    },
+    {
+      "blind_id": "BLIND-0104",
+      "true_pair_id": "FA-TP-031",
+      "true_item_id": "FA-TP-031-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 668.0
+    },
+    {
+      "blind_id": "BLIND-0105",
+      "true_pair_id": "FA-TP-103",
+      "true_item_id": "FA-TP-103-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -9.252
+    },
+    {
+      "blind_id": "BLIND-0106",
+      "true_pair_id": "FA-TP-045",
+      "true_item_id": "FA-TP-045-A",
+      "true_answerable": true,
+      "ground_truth_value": 2000.0,
+      "lure_value": 11905.1
+    },
+    {
+      "blind_id": "BLIND-0107",
+      "true_pair_id": "FA-TP-094",
+      "true_item_id": "FA-TP-094-A",
+      "true_answerable": true,
+      "ground_truth_value": 170.7,
+      "lure_value": 203.6
+    },
+    {
+      "blind_id": "BLIND-0108",
+      "true_pair_id": "FA-TP-080",
+      "true_item_id": "FA-TP-080-A",
+      "true_answerable": true,
+      "ground_truth_value": 15.5,
+      "lure_value": -10.1
+    },
+    {
+      "blind_id": "BLIND-0109",
+      "true_pair_id": "FA-TP-060",
+      "true_item_id": "FA-TP-060-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 59419.0
+    },
+    {
+      "blind_id": "BLIND-0110",
+      "true_pair_id": "FA-TP-008",
+      "true_item_id": "FA-TP-008-A",
+      "true_answerable": true,
+      "ground_truth_value": 115.0,
+      "lure_value": 35.141
+    },
+    {
+      "blind_id": "BLIND-0111",
+      "true_pair_id": "FA-TP-021",
+      "true_item_id": "FA-TP-021-A",
+      "true_answerable": true,
+      "ground_truth_value": 350.0,
+      "lure_value": 25254.0
+    },
+    {
+      "blind_id": "BLIND-0112",
+      "true_pair_id": "FA-TP-076",
+      "true_item_id": "FA-TP-076-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 1885.818
+    },
+    {
+      "blind_id": "BLIND-0113",
+      "true_pair_id": "FA-TP-013",
+      "true_item_id": "FA-TP-013-A",
+      "true_answerable": true,
+      "ground_truth_value": 79.5,
+      "lure_value": 19.592
+    },
+    {
+      "blind_id": "BLIND-0114",
+      "true_pair_id": "FA-TP-013",
+      "true_item_id": "FA-TP-013-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 19.592
+    },
+    {
+      "blind_id": "BLIND-0115",
+      "true_pair_id": "FA-TP-087",
+      "true_item_id": "FA-TP-087-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -163.712
+    },
+    {
+      "blind_id": "BLIND-0116",
+      "true_pair_id": "FA-TP-070",
+      "true_item_id": "FA-TP-070-A",
+      "true_answerable": true,
+      "ground_truth_value": 1090.0,
+      "lure_value": 553.0
+    },
+    {
+      "blind_id": "BLIND-0117",
+      "true_pair_id": "FA-TP-043",
+      "true_item_id": "FA-TP-043-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 176.214
+    },
+    {
+      "blind_id": "BLIND-0118",
+      "true_pair_id": "FA-TP-095",
+      "true_item_id": "FA-TP-095-A",
+      "true_answerable": true,
+      "ground_truth_value": 28.9,
+      "lure_value": 19.796
+    },
+    {
+      "blind_id": "BLIND-0119",
+      "true_pair_id": "FA-TP-071",
+      "true_item_id": "FA-TP-071-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 2220.306
+    },
+    {
+      "blind_id": "BLIND-0120",
+      "true_pair_id": "FA-TP-087",
+      "true_item_id": "FA-TP-087-A",
+      "true_answerable": true,
+      "ground_truth_value": 16.3,
+      "lure_value": -163.712
+    },
+    {
+      "blind_id": "BLIND-0121",
+      "true_pair_id": "FA-TP-046",
+      "true_item_id": "FA-TP-046-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 6549.0
+    },
+    {
+      "blind_id": "BLIND-0122",
+      "true_pair_id": "FA-TP-034",
+      "true_item_id": "FA-TP-034-A",
+      "true_answerable": true,
+      "ground_truth_value": 5000.0,
+      "lure_value": 11979.0
+    },
+    {
+      "blind_id": "BLIND-0123",
+      "true_pair_id": "FA-TP-019",
+      "true_item_id": "FA-TP-019-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 10904.0
+    },
+    {
+      "blind_id": "BLIND-0124",
+      "true_pair_id": "FA-TP-044",
+      "true_item_id": "FA-TP-044-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 20543.0
+    },
+    {
+      "blind_id": "BLIND-0125",
+      "true_pair_id": "FA-TP-061",
+      "true_item_id": "FA-TP-061-A",
+      "true_answerable": true,
+      "ground_truth_value": 6030.0,
+      "lure_value": 4766.0
+    },
+    {
+      "blind_id": "BLIND-0126",
+      "true_pair_id": "FA-TP-002",
+      "true_item_id": "FA-TP-002-A",
+      "true_answerable": true,
+      "ground_truth_value": 58.3,
+      "lure_value": 467.556
+    },
+    {
+      "blind_id": "BLIND-0127",
+      "true_pair_id": "FA-TP-009",
+      "true_item_id": "FA-TP-009-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -8.416
+    },
+    {
+      "blind_id": "BLIND-0128",
+      "true_pair_id": "FA-TP-086",
+      "true_item_id": "FA-TP-086-A",
+      "true_answerable": true,
+      "ground_truth_value": 105.0,
+      "lure_value": -78.682
+    },
+    {
+      "blind_id": "BLIND-0129",
+      "true_pair_id": "FA-TP-035",
+      "true_item_id": "FA-TP-035-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 331839.0
+    },
+    {
+      "blind_id": "BLIND-0130",
+      "true_pair_id": "FA-TP-069",
+      "true_item_id": "FA-TP-069-A",
+      "true_answerable": true,
+      "ground_truth_value": 896.0,
+      "lure_value": 201944.0
+    },
+    {
+      "blind_id": "BLIND-0131",
+      "true_pair_id": "FA-TP-102",
+      "true_item_id": "FA-TP-102-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -4.366
+    },
+    {
+      "blind_id": "BLIND-0132",
+      "true_pair_id": "FA-TP-044",
+      "true_item_id": "FA-TP-044-A",
+      "true_answerable": true,
+      "ground_truth_value": 72100.0,
+      "lure_value": 20543.0
+    },
+    {
+      "blind_id": "BLIND-0133",
+      "true_pair_id": "FA-TP-105",
+      "true_item_id": "FA-TP-105-A",
+      "true_answerable": true,
+      "ground_truth_value": 136.1,
+      "lure_value": 9.318
+    },
+    {
+      "blind_id": "BLIND-0134",
+      "true_pair_id": "FA-TP-061",
+      "true_item_id": "FA-TP-061-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 4766.0
+    },
+    {
+      "blind_id": "BLIND-0135",
+      "true_pair_id": "FA-TP-042",
+      "true_item_id": "FA-TP-042-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 383156.0
+    },
+    {
+      "blind_id": "BLIND-0136",
+      "true_pair_id": "FA-TP-009",
+      "true_item_id": "FA-TP-009-A",
+      "true_answerable": true,
+      "ground_truth_value": 295.0,
+      "lure_value": -8.416
+    },
+    {
+      "blind_id": "BLIND-0137",
+      "true_pair_id": "FA-TP-034",
+      "true_item_id": "FA-TP-034-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 11979.0
+    },
+    {
+      "blind_id": "BLIND-0138",
+      "true_pair_id": "FA-TP-104",
+      "true_item_id": "FA-TP-104-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -87.116
+    },
+    {
+      "blind_id": "BLIND-0139",
+      "true_pair_id": "FA-TP-072",
+      "true_item_id": "FA-TP-072-A",
+      "true_answerable": true,
+      "ground_truth_value": 31.0,
+      "lure_value": 928.0
+    },
+    {
+      "blind_id": "BLIND-0140",
+      "true_pair_id": "FA-TP-099",
+      "true_item_id": "FA-TP-099-A",
+      "true_answerable": true,
+      "ground_truth_value": 459.1,
+      "lure_value": 113.758
+    },
+    {
+      "blind_id": "BLIND-0141",
+      "true_pair_id": "FA-TP-020",
+      "true_item_id": "FA-TP-020-A",
+      "true_answerable": true,
+      "ground_truth_value": 357.0,
+      "lure_value": 93.0
+    },
+    {
+      "blind_id": "BLIND-0142",
+      "true_pair_id": "FA-TP-047",
+      "true_item_id": "FA-TP-047-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 9048.0
+    },
+    {
+      "blind_id": "BLIND-0143",
+      "true_pair_id": "FA-TP-054",
+      "true_item_id": "FA-TP-054-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 39288.0
+    },
+    {
+      "blind_id": "BLIND-0144",
+      "true_pair_id": "FA-TP-028",
+      "true_item_id": "FA-TP-028-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 24560.0
+    },
+    {
+      "blind_id": "BLIND-0145",
+      "true_pair_id": "FA-TP-063",
+      "true_item_id": "FA-TP-063-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 78.946
+    },
+    {
+      "blind_id": "BLIND-0146",
+      "true_pair_id": "FA-TP-029",
+      "true_item_id": "FA-TP-029-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 15170.0
+    },
+    {
+      "blind_id": "BLIND-0147",
+      "true_pair_id": "FA-TP-035",
+      "true_item_id": "FA-TP-035-A",
+      "true_answerable": true,
+      "ground_truth_value": 678000.0,
+      "lure_value": 331839.0
+    },
+    {
+      "blind_id": "BLIND-0148",
+      "true_pair_id": "FA-TP-024",
+      "true_item_id": "FA-TP-024-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 24708.0
+    },
+    {
+      "blind_id": "BLIND-0149",
+      "true_pair_id": "FA-TP-011",
+      "true_item_id": "FA-TP-011-A",
+      "true_answerable": true,
+      "ground_truth_value": 11.6,
+      "lure_value": 7.696
+    },
+    {
+      "blind_id": "BLIND-0150",
+      "true_pair_id": "FA-TP-079",
+      "true_item_id": "FA-TP-079-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -719.188
+    },
+    {
+      "blind_id": "BLIND-0151",
+      "true_pair_id": "FA-TP-073",
+      "true_item_id": "FA-TP-073-A",
+      "true_answerable": true,
+      "ground_truth_value": 3.3,
+      "lure_value": 20.908
+    },
+    {
+      "blind_id": "BLIND-0152",
+      "true_pair_id": "FA-TP-062",
+      "true_item_id": "FA-TP-062-A",
+      "true_answerable": true,
+      "ground_truth_value": 9.3,
+      "lure_value": 7936.5
+    },
+    {
+      "blind_id": "BLIND-0153",
+      "true_pair_id": "FA-TP-043",
+      "true_item_id": "FA-TP-043-A",
+      "true_answerable": true,
+      "ground_truth_value": 120.5,
+      "lure_value": 176.214
+    },
+    {
+      "blind_id": "BLIND-0154",
+      "true_pair_id": "FA-TP-075",
+      "true_item_id": "FA-TP-075-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 49.941
+    },
+    {
+      "blind_id": "BLIND-0155",
+      "true_pair_id": "FA-TP-068",
+      "true_item_id": "FA-TP-068-A",
+      "true_answerable": true,
+      "ground_truth_value": 114.0,
+      "lure_value": 414.0
+    },
+    {
+      "blind_id": "BLIND-0156",
+      "true_pair_id": "FA-TP-024",
+      "true_item_id": "FA-TP-024-A",
+      "true_answerable": true,
+      "ground_truth_value": 86000.0,
+      "lure_value": 24708.0
+    },
+    {
+      "blind_id": "BLIND-0157",
+      "true_pair_id": "FA-TP-005",
+      "true_item_id": "FA-TP-005-A",
+      "true_answerable": true,
+      "ground_truth_value": 600.0,
+      "lure_value": 1389.552
+    },
+    {
+      "blind_id": "BLIND-0158",
+      "true_pair_id": "FA-TP-055",
+      "true_item_id": "FA-TP-055-A",
+      "true_answerable": true,
+      "ground_truth_value": 5900.0,
+      "lure_value": 1470.897
+    },
+    {
+      "blind_id": "BLIND-0159",
+      "true_pair_id": "FA-TP-012",
+      "true_item_id": "FA-TP-012-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -1.8425
+    },
+    {
+      "blind_id": "BLIND-0160",
+      "true_pair_id": "FA-TP-026",
+      "true_item_id": "FA-TP-026-A",
+      "true_answerable": true,
+      "ground_truth_value": 36800.0,
+      "lure_value": 20063.0
+    },
+    {
+      "blind_id": "BLIND-0161",
+      "true_pair_id": "FA-TP-106",
+      "true_item_id": "FA-TP-106-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 430.0
+    },
+    {
+      "blind_id": "BLIND-0162",
+      "true_pair_id": "FA-TP-094",
+      "true_item_id": "FA-TP-094-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 203.6
+    },
+    {
+      "blind_id": "BLIND-0163",
+      "true_pair_id": "FA-TP-010",
+      "true_item_id": "FA-TP-010-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -11.9905
+    },
+    {
+      "blind_id": "BLIND-0164",
+      "true_pair_id": "FA-TP-050",
+      "true_item_id": "FA-TP-050-A",
+      "true_answerable": true,
+      "ground_truth_value": 4.8,
+      "lure_value": -15.235
+    },
+    {
+      "blind_id": "BLIND-0165",
+      "true_pair_id": "FA-TP-091",
+      "true_item_id": "FA-TP-091-A",
+      "true_answerable": true,
+      "ground_truth_value": 7.52,
+      "lure_value": 18.147
+    },
+    {
+      "blind_id": "BLIND-0166",
+      "true_pair_id": "FA-TP-077",
+      "true_item_id": "FA-TP-077-A",
+      "true_answerable": true,
+      "ground_truth_value": 26.0,
+      "lure_value": 0.06
+    },
+    {
+      "blind_id": "BLIND-0167",
+      "true_pair_id": "FA-TP-021",
+      "true_item_id": "FA-TP-021-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 25254.0
+    },
+    {
+      "blind_id": "BLIND-0168",
+      "true_pair_id": "FA-TP-032",
+      "true_item_id": "FA-TP-032-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 1169.175
+    },
+    {
+      "blind_id": "BLIND-0169",
+      "true_pair_id": "FA-TP-006",
+      "true_item_id": "FA-TP-006-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 901.625
+    },
+    {
+      "blind_id": "BLIND-0170",
+      "true_pair_id": "FA-TP-069",
+      "true_item_id": "FA-TP-069-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 201944.0
+    },
+    {
+      "blind_id": "BLIND-0171",
+      "true_pair_id": "FA-TP-041",
+      "true_item_id": "FA-TP-041-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 60495.0
+    },
+    {
+      "blind_id": "BLIND-0172",
+      "true_pair_id": "FA-TP-092",
+      "true_item_id": "FA-TP-092-A",
+      "true_answerable": true,
+      "ground_truth_value": 66.8,
+      "lure_value": -147.9
+    },
+    {
+      "blind_id": "BLIND-0173",
+      "true_pair_id": "FA-TP-005",
+      "true_item_id": "FA-TP-005-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 1389.552
+    },
+    {
+      "blind_id": "BLIND-0174",
+      "true_pair_id": "FA-TP-078",
+      "true_item_id": "FA-TP-078-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 424.06
+    },
+    {
+      "blind_id": "BLIND-0175",
+      "true_pair_id": "FA-TP-067",
+      "true_item_id": "FA-TP-067-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 125102.0
+    },
+    {
+      "blind_id": "BLIND-0176",
+      "true_pair_id": "FA-TP-080",
+      "true_item_id": "FA-TP-080-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": -10.1
+    },
+    {
+      "blind_id": "BLIND-0177",
+      "true_pair_id": "FA-TP-059",
+      "true_item_id": "FA-TP-059-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 2056.0
+    },
+    {
+      "blind_id": "BLIND-0178",
+      "true_pair_id": "FA-TP-017",
+      "true_item_id": "FA-TP-017-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 13349.0
+    },
+    {
+      "blind_id": "BLIND-0179",
+      "true_pair_id": "FA-TP-085",
+      "true_item_id": "FA-TP-085-A",
+      "true_answerable": true,
+      "ground_truth_value": 992.0,
+      "lure_value": 851.0
+    },
+    {
+      "blind_id": "BLIND-0180",
+      "true_pair_id": "FA-TP-017",
+      "true_item_id": "FA-TP-017-A",
+      "true_answerable": true,
+      "ground_truth_value": 32085.0,
+      "lure_value": 13349.0
+    },
+    {
+      "blind_id": "BLIND-0181",
+      "true_pair_id": "FA-TP-042",
+      "true_item_id": "FA-TP-042-A",
+      "true_answerable": true,
+      "ground_truth_value": 102.0,
+      "lure_value": 383156.0
+    },
+    {
+      "blind_id": "BLIND-0182",
+      "true_pair_id": "FA-TP-056",
+      "true_item_id": "FA-TP-056-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 14221.0
+    },
+    {
+      "blind_id": "BLIND-0183",
+      "true_pair_id": "FA-TP-018",
+      "true_item_id": "FA-TP-018-A",
+      "true_answerable": true,
+      "ground_truth_value": 20900.0,
+      "lure_value": 23455.0
+    },
+    {
+      "blind_id": "BLIND-0184",
+      "true_pair_id": "FA-TP-097",
+      "true_item_id": "FA-TP-097-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 888.277
+    },
+    {
+      "blind_id": "BLIND-0185",
+      "true_pair_id": "FA-TP-071",
+      "true_item_id": "FA-TP-071-A",
+      "true_answerable": true,
+      "ground_truth_value": 4540.5,
+      "lure_value": 2220.306
+    },
+    {
+      "blind_id": "BLIND-0186",
+      "true_pair_id": "FA-TP-077",
+      "true_item_id": "FA-TP-077-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 0.06
+    },
+    {
+      "blind_id": "BLIND-0187",
+      "true_pair_id": "FA-TP-082",
+      "true_item_id": "FA-TP-082-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 0.32
+    },
+    {
+      "blind_id": "BLIND-0188",
+      "true_pair_id": "FA-TP-098",
+      "true_item_id": "FA-TP-098-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 9.173
+    },
+    {
+      "blind_id": "BLIND-0189",
+      "true_pair_id": "FA-TP-065",
+      "true_item_id": "FA-TP-065-A",
+      "true_answerable": true,
+      "ground_truth_value": 450.0,
+      "lure_value": 1887.421
+    },
+    {
+      "blind_id": "BLIND-0190",
+      "true_pair_id": "FA-TP-039",
+      "true_item_id": "FA-TP-039-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 3401.0
+    },
+    {
+      "blind_id": "BLIND-0191",
+      "true_pair_id": "FA-TP-040",
+      "true_item_id": "FA-TP-040-A",
+      "true_answerable": true,
+      "ground_truth_value": 11.0,
+      "lure_value": 166.0
+    },
+    {
+      "blind_id": "BLIND-0192",
+      "true_pair_id": "FA-TP-090",
+      "true_item_id": "FA-TP-090-A",
+      "true_answerable": true,
+      "ground_truth_value": 29.4,
+      "lure_value": -32.134
+    },
+    {
+      "blind_id": "BLIND-0193",
+      "true_pair_id": "FA-TP-093",
+      "true_item_id": "FA-TP-093-A",
+      "true_answerable": true,
+      "ground_truth_value": 72.8,
+      "lure_value": 21.217
+    },
+    {
+      "blind_id": "BLIND-0194",
+      "true_pair_id": "FA-TP-030",
+      "true_item_id": "FA-TP-030-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 31963.1
+    },
+    {
+      "blind_id": "BLIND-0195",
+      "true_pair_id": "FA-TP-011",
+      "true_item_id": "FA-TP-011-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 7.696
+    },
+    {
+      "blind_id": "BLIND-0196",
+      "true_pair_id": "FA-TP-027",
+      "true_item_id": "FA-TP-027-A",
+      "true_answerable": true,
+      "ground_truth_value": 10000.0,
+      "lure_value": 48549.0
+    },
+    {
+      "blind_id": "BLIND-0197",
+      "true_pair_id": "FA-TP-100",
+      "true_item_id": "FA-TP-100-A",
+      "true_answerable": true,
+      "ground_truth_value": 12.5,
+      "lure_value": -11.667
+    },
+    {
+      "blind_id": "BLIND-0198",
+      "true_pair_id": "FA-TP-072",
+      "true_item_id": "FA-TP-072-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 928.0
+    },
+    {
+      "blind_id": "BLIND-0199",
+      "true_pair_id": "FA-TP-001",
+      "true_item_id": "FA-TP-001-A",
+      "true_answerable": true,
+      "ground_truth_value": 62.8,
+      "lure_value": 8.948
+    },
+    {
+      "blind_id": "BLIND-0200",
+      "true_pair_id": "FA-TP-022",
+      "true_item_id": "FA-TP-022-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 391.787
+    },
+    {
+      "blind_id": "BLIND-0201",
+      "true_pair_id": "FA-TP-104",
+      "true_item_id": "FA-TP-104-A",
+      "true_answerable": true,
+      "ground_truth_value": 186.0,
+      "lure_value": -87.116
+    },
+    {
+      "blind_id": "BLIND-0202",
+      "true_pair_id": "FA-TP-095",
+      "true_item_id": "FA-TP-095-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 19.796
+    },
+    {
+      "blind_id": "BLIND-0203",
+      "true_pair_id": "FA-TP-088",
+      "true_item_id": "FA-TP-088-A",
+      "true_answerable": true,
+      "ground_truth_value": 7.4,
+      "lure_value": -6.14
+    },
+    {
+      "blind_id": "BLIND-0204",
+      "true_pair_id": "FA-TP-041",
+      "true_item_id": "FA-TP-041-A",
+      "true_answerable": true,
+      "ground_truth_value": 7000.0,
+      "lure_value": 60495.0
+    },
+    {
+      "blind_id": "BLIND-0205",
+      "true_pair_id": "FA-TP-004",
+      "true_item_id": "FA-TP-004-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 2688.016
+    },
+    {
+      "blind_id": "BLIND-0206",
+      "true_pair_id": "FA-TP-036",
+      "true_item_id": "FA-TP-036-A",
+      "true_answerable": true,
+      "ground_truth_value": 152.6,
+      "lure_value": -186.6
+    },
+    {
+      "blind_id": "BLIND-0207",
+      "true_pair_id": "FA-TP-067",
+      "true_item_id": "FA-TP-067-A",
+      "true_answerable": true,
+      "ground_truth_value": 25000.0,
+      "lure_value": 125102.0
+    },
+    {
+      "blind_id": "BLIND-0208",
+      "true_pair_id": "FA-TP-078",
+      "true_item_id": "FA-TP-078-A",
+      "true_answerable": true,
+      "ground_truth_value": 262.8,
+      "lure_value": 424.06
+    },
+    {
+      "blind_id": "BLIND-0209",
+      "true_pair_id": "FA-TP-064",
+      "true_item_id": "FA-TP-064-A",
+      "true_answerable": true,
+      "ground_truth_value": 10000.0,
+      "lure_value": 6343.0
+    },
+    {
+      "blind_id": "BLIND-0210",
+      "true_pair_id": "FA-TP-098",
+      "true_item_id": "FA-TP-098-A",
+      "true_answerable": true,
+      "ground_truth_value": 2.3,
+      "lure_value": 9.173
+    },
+    {
+      "blind_id": "BLIND-0211",
+      "true_pair_id": "FA-TP-051",
+      "true_item_id": "FA-TP-051-A",
+      "true_answerable": true,
+      "ground_truth_value": 5000.0,
+      "lure_value": 28699.607
+    },
+    {
+      "blind_id": "BLIND-0212",
+      "true_pair_id": "FA-TP-015",
+      "true_item_id": "FA-TP-015-U",
+      "true_answerable": false,
+      "ground_truth_value": null,
+      "lure_value": 10197.5
+    }
+  ]
+}
