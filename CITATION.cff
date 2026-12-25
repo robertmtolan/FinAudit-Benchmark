@@ -1,21 +1,23 @@
 cff-version: 1.2.0
-title: "FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned SEC EDGAR Filings"
-message: "If you use FinAudit-Benchmark, its tasks, or its evaluation harness in your research or product evaluation, please cite it as below."
-type: software
+title: "FinAudit-Benchmark"
+abstract: "Deterministic financial AI benchmark on SHA-256-pinned primary regulatory filings measuring Silent Failure Rate, selective abstention, and citation accuracy across six accounting failure modes."
+message: "If you use FinAudit-Benchmark, its datasets, or its evaluation adapters, please cite it using the metadata below."
+type: dataset
 authors:
   - family-names: Tolan
     given-names: Robert
-    email: robertmtolan1@gmail.com
+    email: tolanro@tcd.ie
     website: "https://roberttolan.com"
 repository-code: "https://github.com/robertmtolan/FinAudit-Benchmark"
 url: "https://finaudit.roberttolan.com"
 license: MIT
-version: "1.0.0"
-date-released: "2026-12-23"
+version: "0.9.0"
+date-released: "2026-12-24"
 keywords:
   - financial-ai
   - benchmark
   - sec-edgar
   - silent-failure-rate
   - selective-abstention
+  - accounting
   - llm-evaluation

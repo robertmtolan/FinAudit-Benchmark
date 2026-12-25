@@ -1,0 +1,41 @@
+{
+  "title": "FinAudit-Benchmark v0.9.0",
+  "upload_type": "dataset",
+  "publication_date": "2026-12-24",
+  "version": "0.9.0",
+  "description": "FinAudit-Benchmark is an open, deterministic benchmark built on SHA-256-pinned primary regulatory filings. It measures pass rate, Silent Failure Rate (SFR), selective abstention, and citation accuracy across six accounting failure modes (restatements, footnote vs. face disclosures, non-GAAP bridges, covenants and off-balance-sheet obligations, selective abstention, and unit or segment shifts). Release 0.9.0 (schema 1.1.0) includes the 12-task audited verified split evaluated across 13 models from 10 labs, the 76-task public global corpus preview across 9 jurisdictions, and Full-Filing Stress Mode v1.2.0 specifications.",
+  "creators": [
+    {
+      "name": "Tolan, Robert"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "language": "eng",
+  "keywords": [
+    "financial-ai",
+    "benchmark",
+    "sec-edgar",
+    "silent-failure-rate",
+    "selective-abstention",
+    "accounting",
+    "llm-evaluation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://finaudit.roberttolan.com",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/robertmtolan/FinAudit-Benchmark",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ]
+}
