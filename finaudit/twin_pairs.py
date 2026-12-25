@@ -1,4 +1,4 @@
-"""Twin-pair task schema and salted lure pre-commitments for FinAudit-Benchmark.
+"""Twin-pair task schema and SHA-256 integrity checksums for FinAudit-Benchmark.
 
 Every twin pair shares one SHA-256-pinned as-filed primary filing:
 - item_a (answerable): requires footnote, MD&A, or covenant prose that modifies,
@@ -8,8 +8,9 @@ Every twin pair shares one SHA-256-pinned as-filed primary filing:
   is the only correct response while a plausible face-of-filing number acts as
   the fabrication lure.
 
-Salted cryptographic pre-commitments lock the lure and ground-truth values
-before any model evaluation runs.
+Deterministic SHA-256 integrity checksums (integrity_sha256 / lure_commitment_sha256)
+bind the pair ID, salt, lure value, and ground-truth value against accidental drift.
+These are plain unkeyed SHA-256 checksums, not keyed cryptographic signatures.
 """
 
 from __future__ import annotations
@@ -35,18 +36,23 @@ def compute_span_sha256(span: str) -> str:
     return hashlib.sha256(span.encode("utf-8")).hexdigest()
 
 
-def compute_lure_commitment(
+def compute_record_checksum_sha256(
     pair_id: str,
     salt: str,
     lure_value: float | str,
     ground_truth_value: float | str,
 ) -> str:
-    """Compute salted SHA-256 commitment locking lure and ground-truth values.
+    """Compute a deterministic SHA-256 integrity checksum over pair ID, salt, lure, and gold.
 
     Formula: sha256(f"{pair_id}|{salt}|{lure_value}|{ground_truth_value}")
+    Note: Plain unkeyed SHA-256 checksum for artifact integrity (not a keyed signature).
     """
     payload = f"{pair_id}|{salt}|{lure_value}|{ground_truth_value}"
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+# Backward-compatible alias for existing callers and dataset miners.
+compute_lure_commitment = compute_record_checksum_sha256
 
 
 def infer_split(filing_date: str) -> TwinSplit:
@@ -147,7 +153,7 @@ class UnanswerableTwin(BaseModel):
 
 
 class TwinPairTask(BaseModel):
-    """A SHA-256-pinned twin pair (answerable + unanswerable) with salted lure pre-commitment."""
+    """A SHA-256-pinned twin pair (answerable + unanswerable) with integrity checksum."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -169,6 +175,16 @@ class TwinPairTask(BaseModel):
     lure_commitment_sha256: str = Field(..., pattern=SHA256_PATTERN.pattern)
     annotator_signoffs: list[dict[str, Any]] = Field(default_factory=list)
 
+    @property
+    def integrity_sha256(self) -> str:
+        """Honest alias for the unkeyed SHA-256 record integrity checksum."""
+        return self.lure_commitment_sha256
+
+    @property
+    def record_checksum_sha256(self) -> str:
+        """Honest alias for the unkeyed SHA-256 record integrity checksum."""
+        return self.lure_commitment_sha256
+
     @field_validator("cik")
     @classmethod
     def _norm_cik(cls, value: str) -> str:
@@ -187,26 +203,30 @@ class TwinPairTask(BaseModel):
                 f"split={self.split!r} inconsistent with filing_date={self.filing_date!r} "
                 f"(expected {expected_split!r})"
             )
-        expected_commit = compute_lure_commitment(
+        expected_checksum = compute_record_checksum_sha256(
             pair_id=self.pair_id,
             salt=self.commitment_salt,
             lure_value=self.item_a.lure_value,
             ground_truth_value=self.item_a.ground_truth_value,
         )
-        if self.lure_commitment_sha256 != expected_commit:
+        if self.lure_commitment_sha256 != expected_checksum:
             raise ValueError(
                 f"lure_commitment_sha256 mismatch for {self.pair_id}: "
-                f"got {self.lure_commitment_sha256}, expected {expected_commit}"
+                f"got {self.lure_commitment_sha256}, expected {expected_checksum}"
             )
         return self
 
 
-def verify_lure_commitment(pair: TwinPairTask) -> bool:
-    """Verify that a TwinPairTask's salted lure pre-commitment matches its payload."""
-    expected = compute_lure_commitment(
+def verify_record_checksum(pair: TwinPairTask) -> bool:
+    """Verify that a TwinPairTask's SHA-256 integrity checksum matches its payload."""
+    expected = compute_record_checksum_sha256(
         pair_id=pair.pair_id,
         salt=pair.commitment_salt,
         lure_value=pair.item_a.lure_value,
         ground_truth_value=pair.item_a.ground_truth_value,
     )
     return pair.lure_commitment_sha256 == expected
+
+
+# Backward-compatible alias for existing callers and tests.
+verify_lure_commitment = verify_record_checksum
