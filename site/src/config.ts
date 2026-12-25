@@ -5,17 +5,21 @@ export const SITE = {
   author: 'Robert Tolan',
   host: 'finaudit.roberttolan.com',
   license: 'MIT',
+  doi: '10.5281/zenodo.25619828',
   links: {
     home: 'https://roberttolan.com',
     repo: REPO,
     license: `${REPO}/blob/main/LICENSE`,
-    paper: `${REPO}/blob/main/docs/TECHNICAL_REPORT.md`,
+    paper: '/paper/finaudit_neurips.pdf',
+    huggingface: 'https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark',
+    zenodo: 'https://doi.org/10.5281/zenodo.25619828',
     newPullRequest: `${REPO}/compare`,
   },
   data: {
     results: 'data/results.json',
     traces: 'data/traces.json',
     corpus: 'data/corpus.json',
+    adversarial: 'data/adversarial_pilot.json',
     schema: 'data/schema.json',
   },
 } as const;
@@ -29,11 +33,13 @@ export const COMMANDS = [
   { label: 'FinAudit-Benchmark CLI', command: 'finaudit verify\nfinaudit run --provider openai --model gpt-5 --routing-mode tiered_routed --extractor-model gpt-4.1-mini --out-dir logs/audit' },
 ] as const;
 
-export const BIBTEX = `@software{tolan2026finaudit,
-  author = {Tolan, Robert},
-  title  = {{FinAudit-Benchmark}: Measuring Silent Failure Rate,
-            Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings},
-  year   = {2026},
-  url    = {https://${SITE.host}},
-  note   = {${REPO}. MIT License}
+export const BIBTEX = `@dataset{tolan2026finaudit,
+  author  = {Tolan, Robert},
+  title   = {{FinAudit-Benchmark}: Measuring Silent Failure Rate,
+             Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings},
+  year    = {2026},
+  version = {0.9.0},
+  doi     = {${SITE.doi}},
+  url     = {https://${SITE.host}},
+  note    = {${REPO}. MIT License}
 }`;

@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { AdversarialSlice } from './components/AdversarialSlice';
 import { CorpusExplorer } from './components/CorpusExplorer';
 import { Hero } from './components/Hero';
 import { Leaderboard } from './components/Leaderboard';
@@ -9,12 +10,13 @@ import { SiteHeader } from './components/SiteHeader';
 import { TechnicalReport } from './components/TechnicalReport';
 import { TraceExplorer } from './components/TraceExplorer';
 import { SITE } from './config';
+import { loadAdversarialPilot, type AdversarialPilotFile } from './lib/adversarial';
 import { loadCorpus, type CorpusFile } from './lib/corpus';
 import { loadData, type FinAuditData } from './lib/data';
 
 type LoadState =
   | { status: 'loading' }
-  | { status: 'ready'; data: FinAuditData; corpus: CorpusFile | null }
+  | { status: 'ready'; data: FinAuditData; corpus: CorpusFile | null; adversarial: AdversarialPilotFile | null }
   | { status: 'error'; message: string };
 
 function StatusPage({ title, children }: { title: string; children?: ReactNode }) {
@@ -34,9 +36,9 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([loadData(), loadCorpus()]).then(
-      ([data, corpus]) => {
-        if (!cancelled) setState({ status: 'ready', data, corpus });
+    Promise.all([loadData(), loadCorpus(), loadAdversarialPilot()]).then(
+      ([data, corpus, adversarial]) => {
+        if (!cancelled) setState({ status: 'ready', data, corpus, adversarial });
       },
       (error: unknown) => {
         if (!cancelled) setState({ status: 'error', message: error instanceof Error ? error.message : String(error) });
@@ -87,7 +89,7 @@ export default function App() {
   }
 
   const { results, traces } = state.data;
-  const { corpus } = state;
+  const { corpus, adversarial } = state;
   return (
     <>
       <a
@@ -99,6 +101,7 @@ export default function App() {
       <SiteHeader />
       <main id="main">
         <Hero results={results} corpus={corpus} />
+        {adversarial && <AdversarialSlice pilot={adversarial} />}
         {results.models.length ? (
           <>
             <Leaderboard results={results} traces={traces} />

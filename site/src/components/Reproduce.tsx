@@ -44,7 +44,12 @@ export function Reproduce() {
         <div id="cite" className="min-w-0 md:border-l md:border-rule md:pl-7">
           <h2 className="section-title">Cite this work</h2>
           <p className="my-4 font-serif text-lg leading-snug">
-            {SITE.author} (2026). <em>{SITE.name}: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings.</em>
+            {SITE.author} (2026). <em>{SITE.name}. Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings.</em>
+          </p>
+          <p className="mb-4 font-mono text-xs text-ink-muted">
+            Version 0.9.0 · <a href={SITE.links.zenodo} className="text-pass hover:underline">DOI {SITE.doi}</a> ·{' '}
+            <a href={SITE.links.paper} className="text-pass hover:underline">Paper PDF</a> ·{' '}
+            <a href={SITE.links.huggingface} className="text-pass hover:underline">Hugging Face</a>
           </p>
           <CopyButton text={BIBTEX} label="Copy BibTeX" onCopied={() => trackReproduceCommandCopy('bibtex_cite')} />
           <details className="method" onToggle={(e) => { if (e.currentTarget.open) trackMethodologyFaqExpand('view_bibtex'); }}>

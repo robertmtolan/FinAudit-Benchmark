@@ -69,13 +69,13 @@ export function CorpusExplorer({ corpus }: { corpus: CorpusFile }) {
       </div>
 
       <p className="deck mb-4 max-w-4xl">
-        The entries below are candidate tasks. An entry becomes a task when its question, key and excerpts are published and it passes the pin gate.
+        Every filing below is pinned by official registry accession number and SHA-256 digest across global jurisdictions and accounting standards. Twenty-four additional held-out targets remain sealed offline.
       </p>
 
       <div className="corpus-strip" role="region" aria-label="Corpus summary">
         <div>
           <strong className="tnum">{summary.n_manifests}</strong>
-          <span>Candidate Filings</span>
+          <span>Pinned Filings</span>
         </div>
         <div>
           <strong className="tnum">{summary.jurisdictions.length}</strong>

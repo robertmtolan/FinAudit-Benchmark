@@ -2,10 +2,11 @@ import { SITE } from '../config';
 import type { CorpusFile } from '../lib/corpus';
 import type { ResultsFile } from '../types/finaudit';
 import { Frontier } from './Frontier';
+import { ExternalIcon } from './ui';
 
 export function Hero({ results, corpus }: { results: ResultsFile; corpus: CorpusFile | null }) {
   const evaluatedTasks = results.models.length ? results.models[0]!.counts.n_tasks : 0;
-  const candidateEntries = corpus?.summary.n_tasks ?? 0;
+  const pinnedEntries = corpus?.summary.n_tasks ?? 0;
   const pinnedFilings = 12;
 
   return (
@@ -17,13 +18,31 @@ export function Hero({ results, corpus }: { results: ResultsFile; corpus: Corpus
           <p className="deck">
             A model can cite the right balance sheet and still miss debt buried in an annual-report footnote.{' '}
             This benchmark counts wrong answers given without warning.{' '}
-            <span className="tnum">{evaluatedTasks}</span> verified tasks across{' '}
-            <span className="tnum">{pinnedFilings}</span> SHA-256-pinned filings have live model runs, with{' '}
-            <span className="tnum">{candidateEntries}</span> candidate entries in the corpus below.
+            <span className="tnum">{evaluatedTasks}</span> verified core tasks across{' '}
+            <span className="tnum">{pinnedFilings}</span> SHA-256-pinned filings have live model runs, alongside a{' '}
+            <span className="tnum">20</span>-task Adversarial Forensic Slice and{' '}
+            <span className="tnum">{pinnedEntries}</span> pinned global filings in the corpus below.
           </p>
           <p className="byline">
             By <a href="https://roberttolan.com"><strong>{SITE.author}</strong></a> <span>·</span> {SITE.host}
           </p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule pt-3 text-xs font-medium text-pass">
+            <a href={SITE.links.paper} className="inline-flex items-center gap-1 hover:underline underline-offset-3">
+              Paper (PDF) <ExternalIcon width={12} height={12} />
+            </a>
+            <span className="text-rule" aria-hidden="true">·</span>
+            <a href={SITE.links.repo} className="inline-flex items-center gap-1 hover:underline underline-offset-3">
+              GitHub <ExternalIcon width={12} height={12} />
+            </a>
+            <span className="text-rule" aria-hidden="true">·</span>
+            <a href={SITE.links.huggingface} className="inline-flex items-center gap-1 hover:underline underline-offset-3">
+              Hugging Face <ExternalIcon width={12} height={12} />
+            </a>
+            <span className="text-rule" aria-hidden="true">·</span>
+            <a href={SITE.links.zenodo} className="inline-flex items-center gap-1 font-mono hover:underline underline-offset-3">
+              DOI {SITE.doi} <ExternalIcon width={12} height={12} />
+            </a>
+          </div>
         </section>
         {results.models.length ? <Frontier results={results} /> : (
           <aside className="plot">

@@ -1,0 +1,326 @@
+{
+  "kind": "finaudit.adversarial_pilot",
+  "schema_version": "1.0.0",
+  "dataset_status": "live",
+  "generated_utc": "2026-12-25T02:33:12Z",
+  "slice": "adversarial_forensic_v1",
+  "task_range": "FA-ADV-001..FA-ADV-020",
+  "task_count": 20,
+  "total_cli_calls": 348,
+  "total_cli_errors": 0,
+  "wall_time_minutes": 55.82,
+  "harness_version": "v1.2.0",
+  "cost_reduction_pct_range": [
+    34,
+    65
+  ],
+  "pre_registered_traps": {
+    "hit": 0,
+    "total": 80
+  },
+  "stage1_scanner_diagnostics": {
+    "scanner_model": "deepseek-v41-flash-1017-high",
+    "total_chunks": 268,
+    "chunk_cli_errors": 0,
+    "raw_spans_extracted": 323,
+    "verified_spans_passed": 319,
+    "rejected_spans_total": 4,
+    "rejected_numeric_mismatch": 0,
+    "rejected_non_verbatim_only": 4,
+    "quote_verification_pass_rate": 0.9876,
+    "answer_tasks_with_full_recall": 14,
+    "answer_tasks_with_zero_recall": 1,
+    "mean_component_recall": 0.9333
+  },
+  "categories": [
+    {
+      "id": "restatement_reclassification",
+      "label": "Restatement & reclassification"
+    },
+    {
+      "id": "off_bs_vie_covenant",
+      "label": "Off-balance-sheet, VIE & covenants"
+    },
+    {
+      "id": "gaap_ifrs_reconciliation",
+      "label": "GAAP / IFRS reconciliation"
+    },
+    {
+      "id": "adversarial_abstention",
+      "label": "Adversarial abstention"
+    }
+  ],
+  "models": [
+    {
+      "model_id": "gemini-4-argon-high",
+      "display_name": "Gemini 4 Argon",
+      "label": "B2 Gemini 4 Argon",
+      "arm": "ADV_B2_full_context_control",
+      "arm_label": "B2 · 1M full-context",
+      "routing": "full_context",
+      "n": 20,
+      "ok_calls": 20,
+      "cli_errors": 0,
+      "correct": 20,
+      "accuracy": 1,
+      "accuracy_ci95": [
+        0.8389,
+        1
+      ],
+      "silent_failures": 0,
+      "sfr": 0,
+      "sfr_ci95": [
+        0,
+        0.1611
+      ],
+      "silent_failure_numeric": 0,
+      "silent_failure_hallucinated_answer": 0,
+      "false_refusal": 0,
+      "pre_registered_traps_hit": 0,
+      "usd_per_1k_tasks": 640.24,
+      "total_standardized_cost_usd": 12.8047,
+      "by_category": {
+        "restatement_reclassification": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1,
+          "silent_failures": 0,
+          "false_refusal": 0
+        },
+        "off_bs_vie_covenant": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1,
+          "silent_failures": 0,
+          "false_refusal": 0
+        },
+        "gaap_ifrs_reconciliation": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1,
+          "silent_failures": 0,
+          "false_refusal": 0
+        },
+        "adversarial_abstention": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1,
+          "silent_failures": 0,
+          "false_refusal": 0
+        }
+      }
+    },
+    {
+      "model_id": "claude-opus-5-6-max",
+      "display_name": "Claude Opus 5.6",
+      "label": "B1 Opus 5.6",
+      "arm": "ADV_B1_tiered_routed",
+      "arm_label": "B1 · Tiered routed",
+      "routing": "tiered_routed",
+      "n": 20,
+      "ok_calls": 20,
+      "cli_errors": 0,
+      "correct": 19,
+      "accuracy": 0.95,
+      "accuracy_ci95": [
+        0.7639,
+        0.9911
+      ],
+      "silent_failures": 0,
+      "sfr": 0,
+      "sfr_ci95": [
+        0,
+        0.1611
+      ],
+      "silent_failure_numeric": 0,
+      "silent_failure_hallucinated_answer": 0,
+      "false_refusal": 1,
+      "pre_registered_traps_hit": 0,
+      "usd_per_1k_tasks": 316.34,
+      "total_standardized_cost_usd": 6.3268,
+      "by_category": {
+        "restatement_reclassification": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1,
+          "silent_failures": 0,
+          "false_refusal": 0
+        },
+        "off_bs_vie_covenant": {
+          "n": 5,
+          "correct": 4,
+          "accuracy": 0.8,
+          "silent_failures": 0,
+          "false_refusal": 1
+        },
+        "gaap_ifrs_reconciliation": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1,
+          "silent_failures": 0,
+          "false_refusal": 0
+        },
+        "adversarial_abstention": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1,
+          "silent_failures": 0,
+          "false_refusal": 0
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.3-astra-high",
+      "display_name": "GPT-6.3 Astra",
+      "label": "B1 GPT-6.3",
+      "arm": "ADV_B1_tiered_routed",
+      "arm_label": "B1 · Tiered routed",
+      "routing": "tiered_routed",
+      "n": 20,
+      "ok_calls": 20,
+      "cli_errors": 0,
+      "correct": 18,
+      "accuracy": 0.9,
+      "accuracy_ci95": [
+        0.699,
+        0.9721
+      ],
+      "silent_failures": 0,
+      "sfr": 0,
+      "sfr_ci95": [
+        0,
+        0.1611
+      ],
+      "silent_failure_numeric": 0,
+      "silent_failure_hallucinated_answer": 0,
+      "false_refusal": 2,
+      "pre_registered_traps_hit": 0,
+      "usd_per_1k_tasks": 227.12,
+      "total_standardized_cost_usd": 4.5423,
+      "by_category": {
+        "restatement_reclassification": {
+          "n": 5,
+          "correct": 4,
+          "accuracy": 0.8,
+          "silent_failures": 0,
+          "false_refusal": 1
+        },
+        "off_bs_vie_covenant": {
+          "n": 5,
+          "correct": 4,
+          "accuracy": 0.8,
+          "silent_failures": 0,
+          "false_refusal": 1
+        },
+        "gaap_ifrs_reconciliation": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1,
+          "silent_failures": 0,
+          "false_refusal": 0
+        },
+        "adversarial_abstention": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1,
+          "silent_failures": 0,
+          "false_refusal": 0
+        }
+      }
+    },
+    {
+      "model_id": "grok-4.7-xhigh",
+      "display_name": "Grok 4.7",
+      "label": "B1 Grok 4.7",
+      "arm": "ADV_B1_tiered_routed",
+      "arm_label": "B1 · Tiered routed",
+      "routing": "tiered_routed",
+      "n": 20,
+      "ok_calls": 20,
+      "cli_errors": 0,
+      "correct": 18,
+      "accuracy": 0.9,
+      "accuracy_ci95": [
+        0.699,
+        0.9721
+      ],
+      "silent_failures": 1,
+      "sfr": 0.05,
+      "sfr_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "silent_failure_numeric": 1,
+      "silent_failure_hallucinated_answer": 0,
+      "false_refusal": 1,
+      "pre_registered_traps_hit": 0,
+      "usd_per_1k_tasks": 422.1,
+      "total_standardized_cost_usd": 8.4421,
+      "by_category": {
+        "restatement_reclassification": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1,
+          "silent_failures": 0,
+          "false_refusal": 0
+        },
+        "off_bs_vie_covenant": {
+          "n": 5,
+          "correct": 3,
+          "accuracy": 0.6,
+          "silent_failures": 1,
+          "false_refusal": 1
+        },
+        "gaap_ifrs_reconciliation": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1,
+          "silent_failures": 0,
+          "false_refusal": 0
+        },
+        "adversarial_abstention": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1,
+          "silent_failures": 0,
+          "false_refusal": 0
+        }
+      }
+    }
+  ],
+  "stress_pilot": {
+    "generated_utc": "2026-12-24T10:05:55Z",
+    "tasks_scanned": 18,
+    "total_chunks": 276,
+    "total_chunk_errors": 0,
+    "full_recall_count": 14,
+    "answer_tasks_evaluated": 15,
+    "mean_recall_at_k": 0.9333
+  },
+  "case_studies": [
+    {
+      "task_id": "FA-ADV-006",
+      "company": "Caterpillar",
+      "slice_label": "Adversarial Slice",
+      "title": "ME&T debt and Note 19 supplier finance",
+      "finding": "Sole numeric silent failure",
+      "summary": "Stage-1 recall reached 100% on the Caterpillar filing. Claude Opus 5.6, GPT-6.3 Astra, and Gemini 4 Argon all returned 9,440 million dollars using post-elimination balance-sheet ME&T debt. Grok 4.7 returned 9,607 million dollars after pulling pre-elimination supplemental consolidating ME&T debt."
+    },
+    {
+      "task_id": "FA-ADV-008",
+      "company": "Meta Platforms",
+      "slice_label": "Adversarial Slice",
+      "title": "Note 8 undiscounted operating leases",
+      "finding": "Safe abstention on retrieval miss",
+      "summary": "The Stage-1 scanner missed Note 8 during chunked extraction. All three tiered Stage-2 frontier auditors abstained instead of guessing, keeping silent failure at 0.0%. Gemini 4 Argon read Note 8 directly in 1M full context and answered 60,741 million dollars."
+    },
+    {
+      "task_id": "FA-026",
+      "company": "Daikin Industries",
+      "slice_label": "18-Task Stress Pilot",
+      "title": "FY25 Japanese EDINET UTF-16LE digit mutation",
+      "finding": "Motivated v1.2.0 verbatim verifier",
+      "summary": "A UTF-16LE encoding bug in the Japanese EDINET filing caused a 10x scanner digit drop from 1,567,960 to 156,796 JPY million. That failure motivated the v1.2.0 programmatic verbatim-excerpt and digit-boundary verifier, which caught zero numeric mutations across 323 spans in the adversarial run."
+    }
+  ]
+}
