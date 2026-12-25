@@ -110,7 +110,7 @@ export function CorpusExplorer({ corpus }: { corpus: CorpusFile }) {
           ['answer', 'Numeric answer required'],
         ])}
         {selectFilter('evalWave', 'eval waves', [
-          ['pilot', `Initial Pilot (${summary.n_pilot_evaluated} live)`],
+          ['pilot', `Initial Pilot (${summary.n_pilot_evaluated} evaluated)`],
           ['expansion', `Global Expansion (${summary.n_global_expansion} pinned)`],
         ])}
       </div>

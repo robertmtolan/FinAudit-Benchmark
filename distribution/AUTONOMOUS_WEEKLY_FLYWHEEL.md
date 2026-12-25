@@ -1,7 +1,7 @@
 # FinAudit-Benchmark weekly release desk
 
 Post-launch operating specification, not an enabled scheduler. Robert Tolan is
-the sole approver. Output is a private evidence ledger and at most one draft
+the sole approver. Output is a release metrics ledger and at most one draft
 packet per week. No automated posting, outreach, PR creation or paid inference.
 
 ## Schedule, budget and recovery
@@ -49,7 +49,7 @@ packet per week. No automated posting, outreach, PR creation or paid inference.
    internal fields only; the public draft says “Pending first verified live model
    runs”. A failed gate blocks result release. Never backfill a score.
 
-## EB-1A evidence ledger: collection is not certification
+## Release metrics ledger: collection is not certification
 
 Use a private, backed-up SQLite database with append-only observations and
 content-addressed evidence files. Store only public, necessary material permitted

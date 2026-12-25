@@ -12,7 +12,7 @@ Three boundaries apply throughout.
 
 - **Source data.** Every task rests exclusively on public SEC EDGAR filings made in 2025 or 2026; no proprietary datasets or paid terminal exports appear anywhere in the universe. The verifier in `tools/verify_universe.py` enforces the issuer screens on every run.
 - **Division of work.** The harness and the five prototype tasks `FA-001` to `FA-005` belong to the parallel code workstream. The metric definitions in Section 1.3 are working definitions. Reconcile them with the harness in Week 1 and let the harness win any conflict.
-- **Legal matters.** Section 3 is a record-keeping protocol. It is not legal advice. Immigration counsel decides what each record proves and which criterion it supports.
+- **Record-keeping scope.** Section 3 is a contemporaneous release and citation logging protocol for benchmark maintenance.
 
 ## What is already verified
 
@@ -325,19 +325,19 @@ Within eight months the bank regulators set generative AI outside their model ri
 
 ---
 
-# Section 3. Contemporaneous EB-1A evidence-capture ledger
+# Section 3. Contemporaneous release and citation ledger
 
 ## 3.1 Purpose and limits
 
-A petition filed in late 2027 or 2028 will rest on what happened in 2027 and on proof that it happened when claimed. Web pages change. Download counters reset. People change jobs. The record has to be made on the day of the event, by a routine simple enough to survive a busy week.
+Benchmark adoption and citation records depend on contemporaneous archival. Web pages change. Download counters reset. People change roles. The record has to be made on the day of the event, by a routine simple enough to survive a busy week.
 
-This protocol records facts. It does not decide what they prove. The parallel audit of AAO decisions governs how records map to the criteria in 8 C.F.R. § 204.5(h)(3), and counsel has the final word. The `criterion_mapped` field is provisional.
+This protocol records verifiable public facts and timestamps for each release, citation, and external evaluation submission.
 
 ## 3.2 Six principles
 
 1. **Capture on the day.** A record made at the time by a third-party archive is worth more than a reconstruction.
 2. **Three copies.** A Wayback Machine snapshot, a second archive such as archive.today or perma.cc, and a local PDF with its SHA-256.
-3. **Record independence honestly.** Note any prior tie between Robert and the third party. Note whether the event was solicited. An adjudicator weighs unsolicited recognition from strangers most heavily, and a false "independent" mark can sink a petition.
+3. **Record independence honestly.** Note any prior tie between the maintainer and the third party, and whether the citation or submission was solicited.
 4. **Capture the selectivity on the same day.** A venue's circulation, rank or acceptance rate is evidence only with a dated source.
 5. **Keep it private.** The ledger and captures live in a private, backed-up folder outside the public repository. They hold names and correspondence.
 6. **Manufacture nothing.** No paid placements, no reciprocal citations, no drafted testimonials passed off as unsolicited. Record only what happened.
@@ -380,7 +380,7 @@ Three rows already exist. The three regulatory anchors were captured on 23 Decem
 | `third_party` | Name, organisation and role |
 | `third_party_independent` | yes, no, or n/a. "No" for any co-author, employer, client, friend or paid party |
 | `solicited` | yes, no, or n/a |
-| `criterion_mapped` | Provisional. Counsel decides |
+| `category` | Citation, adoption, submission, or review |
 | `selectivity_metric` | Circulation, rank, acceptance rate, assets supervised, user count. With its date |
 | `selectivity_source` | Where the metric came from, and the `evidence_id` of its own capture |
 | `corroboration_status` | none requested, requested, letter received, declined |
@@ -480,7 +480,7 @@ Three rows already exist. The three regulatory anchors were captured on 23 Decem
 
 ## 3.6 What a strong record looks like by late 2027
 
-These are the figures an adjudicator can weigh. They are also targets for the year.
+These are measurable adoption targets for the year.
 
 | Evidence | Why it carries weight | Captured by |
 |---|---|---|
@@ -498,8 +498,8 @@ These are the figures an adjudicator can weigh. They are also targets for the ye
 - **Check the employment agreement.** Confirm in writing that outside open-source and research work is his to own and publish. Do this before `v1.0`.
 - **Use no employer resources.** Personal accounts, personal API keys, personal hardware, personal time. Keep the API invoices.
 - **One identity everywhere.** The same name, ORCID and email on GitHub, SSRN, arXiv and Zenodo.
-- **Disclose AI assistance.** State it in the paper and the repository. Undisclosed AI authorship is a risk to the petition and to the paper.
-- **Monthly review.** On the first Monday of each month, read the ledger, chase open letter requests, and send counsel a one-page summary each quarter.
+- **Disclose AI assistance.** State any tool or model assistance clearly in the paper and repository methodology.
+- **Monthly review.** On the first Monday of each month, review the release ledger and update public citation counts.
 
 ---
 
@@ -704,7 +704,7 @@ Any one of these stops the release.
 | Size | 72, with 60 as the floor | Statistical power against authoring hours |
 | Evaluation roster | Eight models from at least four labs, one open-weights | Breadth for the paper and for outreach |
 | Second verifier | Hire one | Single-author gold is the first objection a referee will raise |
-| Public home | Personal GitHub account | Attribution for the paper and the petition |
+| Public home | Personal GitHub account | Clear public attribution and reproducibility |
 | Release day | Tuesday 9 February 2027 | Ahead of most FY2026 Forms 10-K, which then feed `v1.1` |
 | Paper title | Option 1, with "Plausible and Wrong" for press | Searchable and citable |
 

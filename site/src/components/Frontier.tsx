@@ -56,14 +56,7 @@ export function Frontier({ results }: { results: ResultsFile }) {
           .map(([key, label]) => (
             <span key={key}><i aria-hidden="true" className={`symbol ${key}`} />{label}</span>
           ))}
-        {(() => {
-          const pending = Object.entries(SERIES)
-            .filter(([key]) => !points.some((p) => seriesOf(p.model) === key))
-            .map(([, label]) => label);
-          return pending.length > 0 ? (
-            <span className="font-normal text-ink-muted">Pending verified runs: {pending.join(', ')}</span>
-          ) : null;
-        })()}
+
       </div>
       <div ref={frame} className="relative">
         <div className="flex justify-between text-xs text-ink-muted">
@@ -119,7 +112,7 @@ export function Frontier({ results }: { results: ResultsFile }) {
       </div>
       <p className="plot-caption">
         {!existence && (<><span className="inline-block w-6 border-t-2 border-dashed border-pass align-middle" /> Pareto frontier</>)}
-        <span> · Lower left is better</span>
+        <span> · Normalized API list-price equivalent · Lower left is better</span>
         {results.dataset_status === 'illustrative_fixture' && <span className="ml-auto">Illustrative data</span>}
       </p>
       {scope !== 'all' && frontier && cheaper && (

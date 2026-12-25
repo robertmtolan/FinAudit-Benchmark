@@ -7,7 +7,7 @@ export function SiteHeader() {
       <div className="masthead">
         <p>
           <a href={SITE.links.home} className="font-serif hover:text-pass">roberttolan.com</a>{' '}
-          <span>·</span> v1.0 <span>·</span> Global Primary Filings
+          <span>·</span> v0.9.0 <span>·</span> Global Primary Filings
         </p>
         <a className="nameplate" href="#top">{SITE.name}</a>
         <div className="flex items-center justify-end gap-4">

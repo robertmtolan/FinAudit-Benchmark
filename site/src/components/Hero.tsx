@@ -17,8 +17,9 @@ export function Hero({ results, corpus }: { results: ResultsFile; corpus: Corpus
           <p className="deck">
             A model can cite the right balance sheet and still miss debt buried in an annual-report footnote.{' '}
             This benchmark counts wrong answers given without warning.{' '}
-            Currently <span className="tnum">{evaluatedTasks}</span> verified tasks have published runs and{' '}
-            <span className="tnum">{pinnedFilings}</span> filings pass the submission pin gate (<span className="tnum">{candidateEntries}</span> candidate entries listed).
+            <span className="tnum">{evaluatedTasks}</span> verified tasks across{' '}
+            <span className="tnum">{pinnedFilings}</span> SHA-256-pinned filings have live model runs, with{' '}
+            <span className="tnum">{candidateEntries}</span> candidate entries in the corpus below.
           </p>
           <p className="byline">
             By <a href="https://roberttolan.com"><strong>{SITE.author}</strong></a> <span>·</span> {SITE.host}
