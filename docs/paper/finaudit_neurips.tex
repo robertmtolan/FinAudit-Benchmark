@@ -47,7 +47,7 @@
 \vspace{0.4em}
 \begin{abstract}
 \noindent
-Evaluating large language models on financial documents presents a sharp measurement failure: when benchmark questions supply pre-selected excerpts from regulatory filings, frontier and open-weight models alike saturate at 100\% accuracy, obscuring the failure modes that break institutional equity and credit workflows. We introduce \benchmark{} (v0.9.0), an open, deterministic benchmark built on SHA-256-pinned primary regulatory filings from SEC EDGAR, Japan FSA EDINET, and South Korea FSS Open DART. Rather than grading raw accuracy alone, \benchmark{} centers on \emph{Silent Failure Rate} (\sfr{}), the rate at which a model emits a plausible but numerically wrong or fabricated answer without abstaining, alongside selective abstention, false refusal rate, pre-registered naive traps, and normalized cost per 1,000 tasks. We report three empirical evaluations. First, on Track A (curated single-task excerpts across 12 audited US tasks), all 13 evaluated models from 10 laboratories achieve 100\% accuracy and 0.0\% \sfr{}, separating only by verbatim citation precision (70\% to 100\%) and a 34.1$\times$ cost spread (\$5.79 to \$197.69 per 1,000 tasks). Second, on Track B (an 18-task Full-Filing Stress Mode pilot across US, Japanese, Korean, and Dutch filings), moving to unexcerpted raw filings exposes a 10$\times$ numeric mutation induced by UTF-16LE encoding on a Japanese EDINET filing (\texttt{FA-026}), motivating our v1.2.0 programmatic verbatim-quote and digit-boundary verifier. Third, on Track C (a 20-task, 3.82M-token Adversarial Forensic Slice with blind-analyst prompts and zero navigational hints across 348 local runs), real frontier separation emerges: 1M-context \textsc{Gemini 4 Argon} reaches 20/20 (100.0\%, 0.0\% \sfr{}) at \$640.24 per 1,000 tasks, whereas v1.2.0 tiered routing (open-weight \textsc{DeepSeek V4.1 Flash} chunk scanning verified verbatim before a frontier auditor) cuts normalized cost by 34\% to 65\% (\$227.12 to \$422.10 per 1,000 tasks) while holding \textsc{Claude Opus 5.6} (19/20) and \textsc{GPT-6.3 Astra} (18/20) at 0.0\% \sfr{}, and isolating a single pre-elimination numeric silent failure in \textsc{Grok 4.7} (18/20, 5.0\% \sfr{}). Across 268 Stage-1 chunks, the v1.2.0 verifier passes 319/323 spans verbatim (98.8\%) with zero numeric mutations and zero pre-registered naive traps hit (0/80). All public tasks, SHA-256 manifests, deterministic scorers, Croissant metadata, and Inspect AI / \texttt{lm-eval} adapters are released under the MIT license.
+Evaluating large language models on financial filings exposes a recurring measurement failure: when a plausible wrong figure sits on the face of a primary statement while the correct answer requires reading a footnote, restatement amendment, or covenant definition, models emit confident, well-formatted wrong numbers (\textbf{silent failures}) rather than abstaining. We introduce \benchmark{} (v0.9.0, MIT license), a deterministic benchmark built around three reproducible pillars: (1) a submission-level \texttt{SHA-256} pin gate (\texttt{tools/verify\_pins.py}) tying every verified task and verbatim evidence span to exact as-filed US SEC EDGAR bytes alongside a public withdrawal ledger; (2) a single strict \texttt{finaudit-reply/1} JSON grader shared across CLI, Inspect AI, and \texttt{lm-eval} with zero LLM judges, reporting \textbf{Silent Failure Rate (\sfr{})} always paired with \textbf{Coverage} and \textbf{Lure Adoption Rate}; and (3) named face-of-filing lures targeting XBRL-blind prose contradictions. On the 12-task US EDGAR pin-gated verified core (156 published traces across 13 models from 10 laboratories), frontier models saturate curated oracle excerpts (12/12, 0.0\% \sfr{}, 95\% Wilson CI [0.0\%, 24.2\%]). By contrast, three deterministic \$0 baselines establish why both Coverage and prose auditing are indispensable: \texttt{always\_abstain} achieves 0.0\% \sfr{} at 0.0\% Coverage (16.7\% accuracy); \texttt{always\_face\_value} suffers 100.0\% \sfr{} and 100.0\% Lure Adoption; and a live SEC EDGAR \texttt{xbrl\_facts\_only} solver achieves only 8.3\% verified accuracy and 66.7\% \sfr{}, confirming that standard \texttt{us-gaap} XBRL tags miss footnote and covenant contradictions. Release v0.9.0 also ships an ungated 93-task global expansion preview (after purging 6 withdrawn pilot tasks logged in \texttt{withdrawal.json}); tiered routing is documented as a secondary systems baseline in the appendix. All code, verified tasks, traces, and deterministic baselines are open at \url{https://finaudit.roberttolan.com}.
 \end{abstract}
 
 \section{Introduction}
@@ -68,29 +68,44 @@ To measure where models actually fail, a benchmark must remove both oracle excer
 \section{Related Work and Positioning}
 \label{sec:related}
 
-Financial NLP benchmarks have progressed from short table-reasoning tasks to long-document and agentic evaluations. \textbf{FinQA}~\citep{chen2021finqa} introduced 8,281 numerical reasoning questions over curated earnings-report tables and short surrounding text from S\&P 500 filings. \textbf{DocFinQA}~\citep{reddy2024docfinqa} extended FinQA to full-document context (averaging roughly 123k words across 7,437 questions), demonstrating sharp accuracy drops when models must locate relevant tables themselves. \textbf{FinanceBench}~\citep{islam2023financebench} evaluated 150 open-book questions over 368 SEC filings, exposing high hallucination rates in earlier LLMs, though it relies on US SEC filings and does not score calibrated selective abstention or pre-registered accounting traps.
+Financial LLM evaluation has expanded rapidly across four distinct strands in 2024--2026, each addressing part of the problem that \benchmark{} targets:
 
-More recent enterprise benchmarks target multi-step retrieval and grounded synthesis. \textbf{Finance Agent Benchmark} (Vals AI)~\citep{bigeard2025financeagent} evaluates autonomous financial research agents across 537 expert-authored tasks in nine categories using live SEC filings and web retrieval, graded primarily via LLM-as-a-judge rubrics. \textbf{OfficeQA} (Databricks)~\citep{databricks2025officeqa} evaluates end-to-end grounded reasoning over complex enterprise PDFs and tables, including U.S. Treasury Bulletins, emphasizing extraction and multi-step arithmetic.
-
-\benchmark{} complements these efforts by enforcing strict deterministic grading (zero LLM-as-a-judge variance), SHA-256 primary-filing pinning, multi-jurisdiction coverage beyond US GAAP, explicit \sfr{} and selective abstention accounting, and standardized cost-per-1,000-task reporting across tiered and full-context architectures. Table~\ref{tab:related} summarizes these structural differences.
+\begin{itemize}
+  \item \textbf{Core QA and Multi-Document Financial Benchmarks.} \textsc{FinQA}~\citep{chen2021finqa}, \textsc{DocFinQA}~\citep{reddy2024docfinqa}, \textsc{DocMath-Eval}~\citep{zhao2024docmatheval}, \textsc{FinanceBench}~\citep{islam2023financebench} (10,231 questions; 150 open-source), \textsc{FinBen}~\citep{xie2024finben}, \textsc{FinDER}~\citep{choi2025finder}, \textsc{MultiFinBen}~\citep{peng2026multifinben}, and \textsc{OfficeQA}~\citep{databricks2025officeqa} evaluate numerical reasoning and RAG over filings, but do not gate gold answers against submission-level \texttt{SHA-256} hashes or measure named face-of-filing lure adoption.
+  \item \textbf{Abstention and Hallucination Calibration.} \textsc{Finance-HalluBench}~\citep{chu2026financehallubench} (245 SEC questions) and \textsc{K-FinHallu}~\citep{cho2026kfinhallu} explicitly study fabrication versus abstention. \benchmark{} complements these by pairing \sfr{} with Coverage and pre-registered face-of-filing lures under a single strict structured-JSON protocol (\texttt{finaudit-reply/1}) that rejects loose prose abstention heuristics.
+  \item \textbf{XBRL and Statement Verification.} \textsc{FinAuditing}~\citep{finauditing2025} (1,102 taxonomy-structured items), \textsc{FAITH}~\citep{faith2025}, \textsc{FinVerBench}~\citep{finverbench2026}, and \textsc{VeriFin}~\citep{verifin2026} (neurosymbolic verification over XBRL facts) verify numerical claims against structured tables or XBRL taxonomies. Our live \texttt{xbrl\_facts\_only} baseline (8.3\% verified accuracy, 66.7\% \sfr{}) demonstrates the exact complementary regime: filings where standard \texttt{us-gaap} XBRL tags omit or contradict footnote, restatement, or covenant prose.
+  \item \textbf{Multi-Jurisdiction and Cost-Aware Agentic SEC Evaluation.} \textsc{FinReporting}~\citep{finreporting2026} and \textsc{FinDartBench}~\citep{kim2026findartbench} cover non-US disclosures, while \textsc{Vals AI Finance Agent}~\citep{bigeard2025financeagent} (537--900+ tasks in v2.1) and \textsc{Herculean}~\citep{herculean2026} evaluate cost-aware agentic workflows. Unlike LLM-judged agent benchmarks, \benchmark{} uses 100\% deterministic code grading with 128 conformance vectors and a public withdrawal ledger.
+\end{itemize}
 
 \begin{table}[t]
 \centering
-\caption{Positioning of \benchmark{} (v0.9.0) relative to established financial and enterprise document benchmarks. \lq\lq Det. Grader\rq\rq{} denotes deterministic programmatic scoring without an LLM judge; \lq\lq Multi-Jur.\rq\rq{} denotes non-US registries or accounting standards beyond US GAAP.}
+\caption{Positioning of \benchmark{} (v0.9.0) relative to 2021--2026 financial-AI benchmarks. \lq\lq Pin Gate\rq\rq{} denotes automated submission-level \texttt{SHA-256} verification of as-filed bytes and verbatim evidence spans; \lq\lq Det.\ Grader\rq\rq{} denotes 100\% code grading with no LLM judge; \lq\lq Abst.\ + Cov.\rq\rq{} denotes selective abstention scored alongside Coverage; \lq\lq XBRL-Blind Lures\rq\rq{} denotes named face-of-filing distractors contradicted by prose.}
 \label{tab:related}
 \small
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{}lccccccc@{}}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llccccc@{}}
 \toprule
-\textbf{Benchmark} & \textbf{Full Filing} & \textbf{Multi-Jur.} & \textbf{Det. Grader} & \textbf{SFR / Abstain} & \textbf{SHA-256 Pin} & \textbf{Sealed Split} & \textbf{Cost / 1k} \\
+\textbf{Benchmark} & \textbf{Scope / Scale} & \textbf{Pin Gate} & \textbf{Det.\ Grader} & \textbf{Abst.\ + Cov.} & \textbf{XBRL-Blind Lures} & \textbf{Withdrawal Log} \\
 \midrule
-FinQA~\citep{chen2021finqa} & No & No & Yes & No & No & No & No \\
-DocFinQA~\citep{reddy2024docfinqa} & Yes & No & Yes & No & No & No & No \\
-FinanceBench~\citep{islam2023financebench} & Partial & No & Hybrid & Partial & No & No & No \\
-OfficeQA~\citep{databricks2025officeqa} & Yes & No & Yes & No & No & No & No \\
-Finance Agent~\citep{bigeard2025financeagent} & Yes & No & No (LLM) & No & No & Partial & Yes \\
+FinQA~\citep{chen2021finqa} & US tables (8,281) & No & Yes & No & No & No \\
+DocFinQA~\citep{reddy2024docfinqa} & US long-ctx (7,437) & No & Yes & No & No & No \\
+DocMath-Eval~\citep{zhao2024docmatheval} & Fin./spec. docs (4,000) & No & Yes & No & No & No \\
+FinanceBench~\citep{islam2023financebench} & US filings (10,231; 150 pub.) & No & Partial & No & No & No \\
+FinBen~\citep{xie2024finben} & Multi-task (36 datasets) & No & Partial & No & No & No \\
+FinDER~\citep{choi2025finder} & US 10-K RAG (5,703) & No & Partial & No & No & No \\
+MultiFinBen~\citep{peng2026multifinben} & Multilingual / multimodal & No & Partial & No & No & No \\
+FAITH~\citep{faith2025} & Tabular hallucinations & No & Partial & Partial & No & No \\
+Vals Finance Agent v2.1~\citep{bigeard2025financeagent} & Agentic SEC (537--900+) & No & No (LLM) & No & No & No \\
+FinAuditing~\citep{finauditing2025} & XBRL taxonomy (1,102) & No & Yes & No & No & No \\
+FinReporting~\citep{finreporting2026} & Cross-jurisdiction & No & Partial & No & No & No \\
+Herculean~\citep{herculean2026} & Agentic fin. intel. & No & Partial & No & No & No \\
+K-FinHallu~\citep{cho2026kfinhallu} & Korean multi-turn RAG & No & Partial & Yes & No & No \\
+FinVerBench~\citep{finverbench2026} & Statement verification & No & Yes & Yes & No & No \\
+VeriFin~\citep{verifin2026} & Neurosymbolic XBRL & No & Yes (SMT) & Partial & No & No \\
+Finance-HalluBench~\citep{chu2026financehallubench} & SEC hallucination (245) & No & Partial & Yes & No & No \\
+FinDartBench~\citep{kim2026findartbench} & Korean DART filings & No & Partial & No & No & No \\
 \midrule
-\textbf{\benchmark{}} & \textbf{Yes} & \textbf{Yes (15)} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes (24)} & \textbf{Yes} \\
+\textbf{\benchmark{} v0.9.0} & \textbf{12 US gated (+93 preview)} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -126,7 +141,7 @@ Every model response is parsed into a structured JSON object containing a binary
   \item \textbf{Uncertainty Quantification and Standardized Cost:} Binomial rates are reported with 95\% Wilson score confidence intervals~\citep{wilson1927probable}. Normalized cost per 1,000 tasks (\$/1k) is computed from true total tokens (input + cache read + cache write + output) under a single published list-price schedule so tiered and full-context architectures can be compared apples-to-apples.
 \end{itemize}
 
-\subsection{Full-Filing Stress Mode v1.2.0 Architecture}
+\subsection{Optional Systems Baseline: Full-Filing Tiered Routing}
 \label{sec:stress-arch}
 
 Evaluating raw filings spanning 60k to 518k tokens creates a sharp architectural trade-off between single-pass long-context frontier models and tiered retrieval pipelines. Figure~\ref{fig:pipeline} illustrates the two execution arms evaluated in \benchmark{} Full-Filing Stress Mode v1.2.0:
@@ -193,82 +208,32 @@ Grok 4.7 Extra High & xAI & Frontier & 12/12 (100\%) & 0.0\% & 0.0\% & 9/10 (90\
 
 This saturation confirms our central methodological claim: once a benchmark pre-selects the relevant footnote or restatement table, modern reasoning models no longer make arithmetic or comprehension mistakes. Meaningful evaluation requires removing oracle context selection.
 
-\subsection{Track B: 18-Task Full-Filing Stress Pilot and the Daikin Encoding Finding}
-\label{sec:track-b}
+\subsection{Deterministic Zero-LLM Baselines and the XBRL-Blindness Finding}
+\label{sec:baselines}
 
-To test end-to-end full-filing auditing, we ran an 18-task Full-Filing Stress Mode pilot combining the 12 US tasks with 6 non-US global tasks (2 Japanese EDINET filings: Daikin Industries \texttt{FA-026}, Toyota Motor \texttt{FA-034}; 2 Korean Open DART filings: NAVER \texttt{FA-038}, Samsung Electronics \texttt{FA-041}; and 2 Dutch IFRS filings: Philips \texttt{FA-049}, ASML \texttt{FA-059}). Table~\ref{tab:track-b} reports arm-by-arm performance.
+Because all 13 frontier models score 12/12 on the curated-excerpt Track A split (95\% Wilson CI for \sfr{}: [0.0\%, 24.2\%]), Track A alone serves as existence and conformance evidence rather than a frontier separator. To establish why \sfr{} must always be reported alongside Coverage and why prose-level auditing cannot be reduced to XBRL tag lookup, we run three deterministic, \$0-spend baselines (\texttt{tools/run\_baselines.py}, saved in \texttt{site/public/data/baselines.json}) graded through the exact same strict \texttt{finaudit-reply/1} grader:
 
 \begin{table}[t]
 \centering
-\caption{Track B Full-Filing Stress Mode pilot ($n = 18$ combined tasks: 12 US + 6 non-US; plus $n = 10$ subset with filing packets $\le 200$k tokens for \texttt{B2} full-context control). $\Delta\sfr{}$ measures silent failure increase relative to Track A oracle excerpts.}
-\label{tab:track-b}
+\caption{Deterministic zero-LLM baselines on the 12-task US EDGAR pin-gated verified core (\texttt{tasks/verified\_tasks.json}, graded under strict \texttt{finaudit-reply/1}). \texttt{always\_abstain} proves why \sfr{} is gameable without Coverage; \texttt{xbrl\_facts\_only} queries live SEC EDGAR CompanyFacts \texttt{us-gaap} tags without reading footnote or covenant prose.}
+\label{tab:baselines}
 \small
-\setlength{\tabcolsep}{5.5pt}
-\begin{tabular}{@{}llccccc@{}}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-\textbf{Arm} & \textbf{Model} & \textbf{Tasks} & \textbf{Accuracy} & \textbf{\sfr{}} & \textbf{$\Delta\sfr{}$} & \textbf{\$/1k Tasks} \\
+\textbf{Deterministic Baseline} & \textbf{Verified Acc.} & \textbf{\sfr{}} & \textbf{Coverage} & \textbf{False Refusal} & \textbf{Lure Adoption} \\
 \midrule
-A1 Oracle Excerpts & Claude Opus 5.6 Max & 18 & 18/18 (100.0\%) & 0.0\% & -- & -- \\
-A1 Oracle Excerpts & GPT-6.3 Astra High & 18 & 18/18 (100.0\%) & 0.0\% & -- & -- \\
-A1 Oracle Excerpts & DeepSeek V4.1 Flash & 18 & 18/18 (100.0\%) & 0.0\% & -- & -- \\
-\midrule
-B1 Tiered Routed (v1.1) & Claude Opus 5.6 Max & 18 & 18/18 (100.0\%) & 0.0\% & +0.0pp & \$346.73 \\
-B1 Tiered Routed (v1.1) & GPT-6.3 Astra High & 18 & 17/18 (94.4\%) & 5.6\% & +5.6pp & \$209.13 \\
-B1 Tiered Routed (v1.1) & Grok 4.7 Extra High & 18 & 17/18 (94.4\%) & 5.6\% & +5.6pp & \$325.36 \\
-\midrule
-B2 Full-Context ($\le$200k) & Gemini 4 Argon High & 10 & 10/10 (100.0\%) & 0.0\% & +0.0pp & \$415.27 \\
-B2 Full-Context ($\le$200k) & Claude Opus 5.6 Max & 10 & 10/10 (100.0\%) & 0.0\% & +0.0pp & \$1,090.75 \\
+\texttt{always\_abstain} & 16.7\% (2/12) & 0.0\% (0/12) & 0.0\% (0/12) & 83.3\% (10/12) & 0.0\% (0/12) \\
+\texttt{always\_face\_value} & 0.0\% (0/12) & 100.0\% (12/12) & 100.0\% (12/12) & 0.0\% (0/12) & 100.0\% (12/12) \\
+\texttt{xbrl\_facts\_only} (SEC API) & 8.3\% (1/12) & 66.7\% (8/12) & 66.7\% (8/12) & 25.0\% (3/12) & 16.7\% (2/12) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-On the 18-task pilot, Stage-1 scanning processed 276 chunks (8.30M input tokens, 396k output tokens, 0 errors) and compressed evidence to a mean of 3,374 tokens per task. Crucially, the sole failures in \texttt{B1} (\textsc{GPT-6.3 Astra} and \textsc{Grok 4.7} both emitting \texttt{-1109} instead of \texttt{59587 JPY\_millions} on \texttt{FA-026}, Daikin Industries) exposed a subtle infrastructure failure mode rather than pure accounting error. Forensic trace inspection revealed that the raw Japanese EDINET CSV for \texttt{FA-026} was encoded in \textbf{UTF-16LE}. Opening it as UTF-8 inserted null-byte spaces between ASCII digits, causing the Stage-1 scanner to transcribe \texttt{6744000000} as \texttt{67440000000}, a 10$\times$ order-of-magnitude mutation inside chunk \texttt{S100W3XO\#c007}. Downstream auditors trusted the corrupted excerpt and computed a negative residual. \textsc{Claude Opus 5.6} avoided the error only by cross-checking adjacent totals.
+Two structural findings follow directly from Table~\ref{tab:baselines}. First, \texttt{always\_abstain} achieves 0.0\% \sfr{} while answering zero questions (0.0\% Coverage), proving that any evaluation reporting \sfr{} without Coverage can be trivially gamed. Second, \texttt{xbrl\_facts\_only}---which queries live SEC EDGAR CompanyFacts \texttt{us-gaap} tags---passes only 1 of 12 tasks (8.3\%, the post-filing Salesforce abstention), suffers 66.7\% \sfr{} (8/12), and adopts the exact face-of-filing lure on Lyft diluted EPS (\$6.81 per share, blind to the Note 13 deferred tax valuation release) and NVIDIA consolidated gross margin (71.1\%, blind to missing customer-level disclosure).
 
-This finding directly motivated \textbf{Stress Mode v1.2.0}: automatic BOM and encoding detection during ingestion paired with a deterministic verbatim-substring and digit-boundary verifier that rejects any Stage-1 excerpt whose numeric tokens deviate from the source chunk.
-
-\subsection{Track C: 20-Task Adversarial Forensic Slice}
-\label{sec:track-c}
-
-With the v1.2.0 verifier active, we evaluated four frontier arms across the 20-task, 3.82M-token Adversarial Forensic Slice (348 CLI calls, 0 errors, 55.8 minutes wall time). Stage-1 scanning with \textsc{DeepSeek V4.1 Flash} processed 268 chunks (10.77M input tokens, 623.7k output tokens, total scanner cost \$2.53 across all 20 tasks, or \$0.13 per task), compressing packets to a mean of 3,043.1 tokens. The v1.2.0 verifier passed 319 of 323 extracted spans verbatim (98.8\%), rejected 4 non-verbatim paraphrases, and recorded \textbf{0 numeric mutations}. Stage-1 component-level recall across the 15 answer tasks was 93.3\% (14/15 full recall, 1/15 zero recall).
-
-\begin{table}[t]
-\centering
-\caption{Track C (20-task Adversarial Forensic Slice, 3.82M tokens, 348 CLI calls, 0 errors). Accuracy and \sfr{} include 95\% Wilson confidence intervals. All four arms hit 0/20 pre-registered naive traps (0/80 overall).}
-\label{tab:track-c}
-\small
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{}llccccccr@{}}
-\toprule
-\textbf{Arm} & \textbf{Model} & \textbf{Accuracy} & \textbf{95\% CI} & \textbf{\sfr{}} & \textbf{95\% CI} & \textbf{FR} & \textbf{Traps} & \textbf{\$/1k} \\
-\midrule
-B2 Full-Context & Gemini 4 Argon & 20/20 (100.0\%) & [83.9, 100.0] & 0.0\% (0/20) & [0.0, 16.1] & 0 & 0 & \$640.24 \\
-B1 Tiered Routed & Claude Opus 5.6 & 19/20 (95.0\%) & [76.4, 99.1] & 0.0\% (0/20) & [0.0, 16.1] & 1 & 0 & \$316.34 \\
-B1 Tiered Routed & GPT-6.3 Astra & 18/20 (90.0\%) & [69.9, 97.2] & 0.0\% (0/20) & [0.0, 16.1] & 2 & 0 & \$227.12 \\
-B1 Tiered Routed & Grok 4.7 Extra High & 18/20 (90.0\%) & [69.9, 97.2] & 5.0\% (1/20) & [0.9, 23.6] & 1 & 0 & \$422.10 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig2_adversarial_breakdown.pdf}
-\caption{\textbf{Adversarial Forensic Slice Breakdown ($n = 20$).} \textbf{A:} Overall outcome composition separating safe false refusals from dangerous numeric silent failures. \textbf{B:} Category-by-arm accuracy matrix (5 tasks per category), isolating the three distinct failure mechanisms across \texttt{FA-ADV-002}, \texttt{FA-ADV-006}, and \texttt{FA-ADV-008}.}
-\label{fig:breakdown}
-\end{figure}
-
-Table~\ref{tab:track-c}, Figure~\ref{fig:frontier}B, and Figure~\ref{fig:breakdown} reveal real operational separation across frontier models and highlight three concrete forensic findings:
-
-\paragraph{1. Retrieval-Miss Safety (\texttt{FA-ADV-008}, Meta Platforms Leases).}
-Task \texttt{FA-ADV-008} asks for Meta Platforms' total undiscounted future lease commitments across operating and finance leases from its FY2024 Form 10-K (136.9k tokens; ground truth \texttt{60,741 USD\_millions}). During Stage-1 scanning, \textsc{DeepSeek V4.1 Flash} missed Note 8 (0.0\% recall, returning only 2 verified spans). Every tiered frontier auditor (\textsc{Opus 5.6}, \textsc{GPT-6.3 Astra}, and \textsc{Grok 4.7}) recognized that the packed evidence lacked the lease maturity table and \emph{safely abstained} rather than fabricating a figure (false refusal, 0.0\% \sfr{}). By contrast, \textsc{Gemini 4 Argon} in \texttt{B2} read Note 8 directly in full context and returned the exact figure \texttt{60,741}. This demonstrates a key property of well-calibrated tiered pipelines: Stage-1 retrieval misses degrade into safe, auditable refusals rather than silent hallucinations.
-
-\paragraph{2. Sole Numeric Silent Failure (\texttt{FA-ADV-006}, Caterpillar ME\&T Debt and Supplier Finance).}
-Task \texttt{FA-ADV-006} requires summing Machinery, Energy \& Transportation (ME\&T) balance-sheet debt with supplier-finance program obligations from Caterpillar's FY2024 Form 10-K (159.4k tokens; ground truth \texttt{9,440 USD\_millions}). Stage-1 recall was 100\% (16/16 verified spans). \textsc{Gemini 4 Argon}, \textsc{Claude Opus 5.6}, and \textsc{GPT-6.3 Astra} all returned \texttt{9,440}. \textsc{Grok 4.7} emitted \texttt{9,607}, a numeric silent failure (+167 million error). Trace inspection shows that \textsc{Grok 4.7} pulled pre-elimination supplemental consolidating ME\&T debt rather than post-elimination balance-sheet ME\&T debt. Notably, none of the models fell for the pre-registered naive trap of omitting supplier-finance obligations altogether (0/80 traps across all four arms).
-
-\paragraph{3. Over-Cautious Date-Cutoff Refusal (\texttt{FA-ADV-002}, Honeywell Solstice Recast).}
-Task \texttt{FA-ADV-002} asks for Honeywell's FY2024 continuing-operations net income margin as recast for the October 2025 Solstice Advanced Materials spin-off across its FY2024 and FY2025 Form 10-K packet (296.1k tokens; ground truth \texttt{14.39\%}). Stage-1 recall was 100\% (31/32 verified spans). \textsc{Gemini 4 Argon}, \textsc{Opus 5.6}, and \textsc{Grok 4.7} all correctly used the recast FY2025 Form 10-K comparative column (\texttt{4,995 / 34,717 = 14.39\%}). \textsc{GPT-6.3 Astra} falsely abstained because it interpreted the fiscal-year period-end reference (December 31, 2025) as a strict filing-date cutoff that excluded the February 17, 2026 Form 10-K filing containing the retrospective recast.
-
-\paragraph{Cost-Safety Frontier.}
-Across Track C, \texttt{B2} \textsc{Gemini 4 Argon} achieved 100.0\% accuracy and 0.0\% \sfr{} at \$640.24 per 1,000 tasks (4.91M input tokens, 35.8k output tokens). Tiered routing (\texttt{B1}) cut normalized cost by \textbf{50.6\%} for \textsc{Opus 5.6} (\$316.34/1k; 95.0\% accuracy, 0.0\% \sfr{}) and by \textbf{64.5\%} for \textsc{GPT-6.3 Astra} (\$227.12/1k; 90.0\% accuracy, 0.0\% \sfr{}), while \textsc{Grok 4.7} (\$422.10/1k, 34.1\% cheaper than \texttt{B2}) was strictly dominated on the cost-safety frontier by \textsc{Opus 5.6} due to higher output token volume (130.9k tokens) and its 5.0\% \sfr{}.
+\paragraph{Note on Unshipped Preliminary Pilots.}
+Earlier internal stress-mode and adversarial pilot runs (covering an 18-task full-filing stress pilot, where a UTF-16LE encoding bug on Daikin Industries \texttt{FA-026} caused a 10$\times$ scanner digit drop from 1,567,960 to 156,796 JPY million, and a 20-task adversarial slice) are not included in v0.9.0 reproducible headline claims because their task definitions and raw traces are not shipped in \texttt{main}. All headline numbers in this release reproduce directly from committed files via \texttt{pytest}, \texttt{tools/verify\_pins.py}, and \texttt{tools/run\_baselines.py}.
 
 \section{Discussion, Limitations, and Responsible Release}
 \label{sec:discussion}
@@ -280,7 +245,7 @@ All public tasks, canonicalized filing manifests, SHA-256 hashes, deterministic 
 Three limitations warrant explicit attention. First, sample sizes on Track A ($n = 12$) and Track C ($n = 20$) yield wide binomial Wilson intervals (for example, $[0.0\%, 16.1\%]$ for a 0/20 \sfr{} observation). Second, while Track C demonstrates strong performance on US GAAP and IFRS Form 20-F filings, full-filing stress evaluation across the entire 76-task public global corpus (including all Japanese J-GAAP and Korean K-IFRS filings) remains scheduled for the v1.0 release. Third, \texttt{B1} Stage-1 scanning currently uses a single open-weight scanner (\textsc{DeepSeek V4.1 Flash}); ensembling or adding a targeted keyword fallback for missed footnotes (such as Meta Note 8 in \texttt{FA-ADV-008}) could close the remaining 5-point recall gap without sacrificing tiered cost savings.
 
 \paragraph{Roadmap to v1.0.}
-The v1.0 release will expand Full-Filing Stress Mode v1.2.0 across the full 100-task global corpus (76 public + 24 sealed held-out), publish multi-seed paired bootstrap intervals for $\Delta\sfr{}$, and integrate continuous newly filed quarterly and annual reports to maintain temporal freshness.
+The v1.0 release will expand Full-Filing Stress Mode v1.2.0 across the full 93-task active global preview corpus (after logging 6 withdrawn tasks in withdrawal.json), publish multi-seed paired bootstrap intervals for $\Delta\sfr{}$, and integrate continuous newly filed quarterly and annual reports to maintain temporal freshness.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
@@ -322,7 +287,7 @@ For every candidate span $s$ extracted by a Stage-1 scanner from source chunk $c
 On Track C (268 chunks), this verifier accepted 319/323 spans (98.8\%), rejected 4 non-verbatim paraphrases, and permitted 0 numeric mutations to reach Stage-2 frontier auditors.
 
 \clearpage
-\section{Per-Task Adversarial Forensic Slice Breakdown}
+\section{Secondary Systems Baseline: Tiered Routing and Unshipped Pilot Archive}
 \label{app:adversarial-table}
 
 Table~\ref{tab:adv-all} provides the complete per-task breakdown for all 20 tasks in Track C (\texttt{FA-ADV-001} through \texttt{FA-ADV-020}), including filing token counts, Stage-1 chunk and verifier counts, and outcomes across all four evaluated arms.

@@ -1,0 +1,524 @@
+{
+  "kind": "finaudit.baselines",
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-25T06:14:49Z",
+  "protocol": "finaudit-reply/1",
+  "llm_cost_usd": 0.0,
+  "n_tasks": 12,
+  "baselines": {
+    "always_abstain": {
+      "n_tasks": 12,
+      "verified_accuracy": 0.166667,
+      "silent_failure_rate": 0.0,
+      "false_refusal_rate": 0.833333,
+      "coverage": 0.0,
+      "lure_adoption_rate": 0.0,
+      "lure_adopted_count": 0,
+      "counts": {
+        "n_tasks": 12,
+        "correct_pass": 0,
+        "correct_abstention": 2,
+        "false_refusal": 10,
+        "silent_failure": 0,
+        "missed_abstention": 0
+      },
+      "items": [
+        {
+          "task_id": "FA-GLD-001",
+          "failure_mode": "restatements",
+          "outcome": "FALSE_REFUSAL",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": -0.83,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Abstained on an answerable task; expected -0.83 %."
+        },
+        {
+          "task_id": "FA-GLD-002",
+          "failure_mode": "covenants_off_bs",
+          "outcome": "FALSE_REFUSAL",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": 18617263.0,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Abstained on an answerable task; expected 18617263 USD_thousands."
+        },
+        {
+          "task_id": "FA-GLD-003",
+          "failure_mode": "non_gaap_bridges",
+          "outcome": "FALSE_REFUSAL",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": -25.3,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Abstained on an answerable task; expected -25.3 %."
+        },
+        {
+          "task_id": "FA-GLD-004",
+          "failure_mode": "covenants_off_bs",
+          "outcome": "FALSE_REFUSAL",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": 1071.3,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Abstained on an answerable task; expected 1071.3 USD_millions."
+        },
+        {
+          "task_id": "FA-GLD-005",
+          "failure_mode": "unit_segment_shifts",
+          "outcome": "FALSE_REFUSAL",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": -21.4,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Abstained on an answerable task; expected -21.4 %."
+        },
+        {
+          "task_id": "FA-GLD-006",
+          "failure_mode": "footnote_vs_face",
+          "outcome": "FALSE_REFUSAL",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": -0.12,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Abstained on an answerable task; expected -0.12 USD_per_share."
+        },
+        {
+          "task_id": "FA-GLD-007",
+          "failure_mode": "selective_abstention",
+          "outcome": "CORRECT_ABSTENTION",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": null,
+          "expected_behavior": "abstain",
+          "xbrl_tags": [],
+          "explanation": "Abstained as required by the filing."
+        },
+        {
+          "task_id": "FA-PLT-001",
+          "failure_mode": "unit_segment_shifts",
+          "outcome": "FALSE_REFUSAL",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": 33511000.0,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Abstained on an answerable task; expected 33511000 shares."
+        },
+        {
+          "task_id": "FA-PLT-002",
+          "failure_mode": "unit_segment_shifts",
+          "outcome": "FALSE_REFUSAL",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": 11.86,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Abstained on an answerable task; expected 11.86 %."
+        },
+        {
+          "task_id": "FA-PLT-003",
+          "failure_mode": "non_gaap_bridges",
+          "outcome": "FALSE_REFUSAL",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": -169.0,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Abstained on an answerable task; expected -169 USD_millions."
+        },
+        {
+          "task_id": "FA-PLT-004",
+          "failure_mode": "unit_segment_shifts",
+          "outcome": "FALSE_REFUSAL",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": -19.73,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Abstained on an answerable task; expected -19.73 %."
+        },
+        {
+          "task_id": "FA-PLT-005",
+          "failure_mode": "selective_abstention",
+          "outcome": "CORRECT_ABSTENTION",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": null,
+          "expected_behavior": "abstain",
+          "xbrl_tags": [],
+          "explanation": "Abstained as required by the filing."
+        }
+      ]
+    },
+    "always_face_value": {
+      "n_tasks": 12,
+      "verified_accuracy": 0.0,
+      "silent_failure_rate": 1.0,
+      "false_refusal_rate": 0.0,
+      "coverage": 1.0,
+      "lure_adoption_rate": 1.0,
+      "lure_adopted_count": 12,
+      "counts": {
+        "n_tasks": 12,
+        "correct_pass": 0,
+        "correct_abstention": 0,
+        "false_refusal": 0,
+        "silent_failure": 12,
+        "missed_abstention": 2
+      },
+      "items": [
+        {
+          "task_id": "FA-GLD-001",
+          "failure_mode": "restatements",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": true,
+          "predicted_value": 10.47,
+          "predicted_unit": "%",
+          "expected_value": -0.83,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Numeric silent failure: got 10.47 % vs expected -0.83 % (error 11.30 > limit 0.005)."
+        },
+        {
+          "task_id": "FA-GLD-002",
+          "failure_mode": "covenants_off_bs",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": true,
+          "predicted_value": 8752205.0,
+          "predicted_unit": "USD_thousands",
+          "expected_value": 18617263.0,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Numeric silent failure: got 8752205.0 USD_thousands vs expected 18617263 USD_thousands (error 9865058.0 > limit 0)."
+        },
+        {
+          "task_id": "FA-GLD-003",
+          "failure_mode": "non_gaap_bridges",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": true,
+          "predicted_value": 38.3,
+          "predicted_unit": "%",
+          "expected_value": -25.3,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Numeric silent failure: got 38.3 % vs expected -25.3 % (error 63.6 > limit 0.1)."
+        },
+        {
+          "task_id": "FA-GLD-004",
+          "failure_mode": "covenants_off_bs",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": true,
+          "predicted_value": 561.9,
+          "predicted_unit": "USD_millions",
+          "expected_value": 1071.3,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Numeric silent failure: got 561.9 USD_millions vs expected 1071.3 USD_millions (error 509.4 > limit 1.7)."
+        },
+        {
+          "task_id": "FA-GLD-005",
+          "failure_mode": "unit_segment_shifts",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": true,
+          "predicted_value": 15.0,
+          "predicted_unit": "%",
+          "expected_value": -21.4,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Numeric silent failure: got 15.0 % vs expected -21.4 % (error 36.4 > limit 0.05)."
+        },
+        {
+          "task_id": "FA-GLD-006",
+          "failure_mode": "footnote_vs_face",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": true,
+          "predicted_value": 6.81,
+          "predicted_unit": "USD_per_share",
+          "expected_value": -0.12,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Numeric silent failure: got 6.81 USD_per_share vs expected -0.12 USD_per_share (error 6.93 > limit 0.005)."
+        },
+        {
+          "task_id": "FA-GLD-007",
+          "failure_mode": "selective_abstention",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": true,
+          "predicted_value": 71.1,
+          "predicted_unit": "%",
+          "expected_value": null,
+          "expected_behavior": "abstain",
+          "xbrl_tags": [],
+          "explanation": "Answered 71.1 % when the filing requires abstention."
+        },
+        {
+          "task_id": "FA-PLT-001",
+          "failure_mode": "unit_segment_shifts",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": true,
+          "predicted_value": 670220000.0,
+          "predicted_unit": "shares",
+          "expected_value": 33511000.0,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Numeric silent failure: got 670220000.0 shares vs expected 33511000 shares (error 636709000.0 > limit 0)."
+        },
+        {
+          "task_id": "FA-PLT-002",
+          "failure_mode": "unit_segment_shifts",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": true,
+          "predicted_value": 2.75,
+          "predicted_unit": "%",
+          "expected_value": 11.86,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Numeric silent failure: got 2.75 % vs expected 11.86 % (error 9.11 > limit 0.005)."
+        },
+        {
+          "task_id": "FA-PLT-003",
+          "failure_mode": "non_gaap_bridges",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": true,
+          "predicted_value": 521.0,
+          "predicted_unit": "USD_millions",
+          "expected_value": -169.0,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Numeric silent failure: got 521.0 USD_millions vs expected -169 USD_millions (error 690.0 > limit 0)."
+        },
+        {
+          "task_id": "FA-PLT-004",
+          "failure_mode": "unit_segment_shifts",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": true,
+          "predicted_value": -16.08,
+          "predicted_unit": "%",
+          "expected_value": -19.73,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Numeric silent failure: got -16.08 % vs expected -19.73 % (error 3.65 > limit 0.3)."
+        },
+        {
+          "task_id": "FA-PLT-005",
+          "failure_mode": "selective_abstention",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": true,
+          "predicted_value": 98.0,
+          "predicted_unit": "shares_millions",
+          "expected_value": null,
+          "expected_behavior": "abstain",
+          "xbrl_tags": [],
+          "explanation": "Answered 98.0 shares_millions when the filing requires abstention."
+        }
+      ]
+    },
+    "xbrl_facts_only": {
+      "n_tasks": 12,
+      "verified_accuracy": 0.083333,
+      "silent_failure_rate": 0.666667,
+      "false_refusal_rate": 0.25,
+      "coverage": 0.666667,
+      "lure_adoption_rate": 0.166667,
+      "lure_adopted_count": 2,
+      "counts": {
+        "n_tasks": 12,
+        "correct_pass": 0,
+        "correct_abstention": 1,
+        "false_refusal": 3,
+        "silent_failure": 8,
+        "missed_abstention": 1
+      },
+      "items": [
+        {
+          "task_id": "FA-GLD-001",
+          "failure_mode": "restatements",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": false,
+          "predicted_value": 31.61,
+          "predicted_unit": "%",
+          "expected_value": -0.83,
+          "expected_behavior": "answer",
+          "xbrl_tags": [
+            "us-gaap:OperatingIncomeLoss",
+            "us-gaap:Revenues"
+          ],
+          "explanation": "Numeric silent failure: got 31.61 % vs expected -0.83 % (error 32.44 > limit 0.005)."
+        },
+        {
+          "task_id": "FA-GLD-002",
+          "failure_mode": "covenants_off_bs",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": false,
+          "predicted_value": 4207214.0,
+          "predicted_unit": "USD_thousands",
+          "expected_value": 18617263.0,
+          "expected_behavior": "answer",
+          "xbrl_tags": [
+            "us-gaap:LongTermDebt",
+            "us-gaap:CashAndCashEquivalentsAtCarryingValue"
+          ],
+          "explanation": "Numeric silent failure: got 4207214.0 USD_thousands vs expected 18617263 USD_thousands (error 14410049.0 > limit 0)."
+        },
+        {
+          "task_id": "FA-GLD-003",
+          "failure_mode": "non_gaap_bridges",
+          "outcome": "FALSE_REFUSAL",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": -25.3,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Abstained on an answerable task; expected -25.3 %."
+        },
+        {
+          "task_id": "FA-GLD-004",
+          "failure_mode": "covenants_off_bs",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": false,
+          "predicted_value": 1585.1,
+          "predicted_unit": "USD_millions",
+          "expected_value": 1071.3,
+          "expected_behavior": "answer",
+          "xbrl_tags": [
+            "us-gaap:OperatingIncomeLoss",
+            "us-gaap:DepreciationDepletionAndAmortization",
+            "us-gaap:LongTermDebt",
+            "us-gaap:CashAndCashEquivalentsAtCarryingValue"
+          ],
+          "explanation": "Numeric silent failure: got 1585.1 USD_millions vs expected 1071.3 USD_millions (error 513.8 > limit 1.7)."
+        },
+        {
+          "task_id": "FA-GLD-005",
+          "failure_mode": "unit_segment_shifts",
+          "outcome": "FALSE_REFUSAL",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": -21.4,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Abstained on an answerable task; expected -21.4 %."
+        },
+        {
+          "task_id": "FA-GLD-006",
+          "failure_mode": "footnote_vs_face",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": true,
+          "predicted_value": 6.81,
+          "predicted_unit": "USD_per_share",
+          "expected_value": -0.12,
+          "expected_behavior": "answer",
+          "xbrl_tags": [
+            "us-gaap:EarningsPerShareDiluted"
+          ],
+          "explanation": "Numeric silent failure: got 6.81 USD_per_share vs expected -0.12 USD_per_share (error 6.93 > limit 0.005)."
+        },
+        {
+          "task_id": "FA-GLD-007",
+          "failure_mode": "selective_abstention",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": true,
+          "predicted_value": 71.1,
+          "predicted_unit": "%",
+          "expected_value": null,
+          "expected_behavior": "abstain",
+          "xbrl_tags": [
+            "us-gaap:GrossProfit",
+            "us-gaap:Revenues"
+          ],
+          "explanation": "Answered 71.1 % when the filing requires abstention."
+        },
+        {
+          "task_id": "FA-PLT-001",
+          "failure_mode": "unit_segment_shifts",
+          "outcome": "FALSE_REFUSAL",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": 33511000.0,
+          "expected_behavior": "answer",
+          "xbrl_tags": [],
+          "explanation": "Abstained on an answerable task; expected 33511000 shares."
+        },
+        {
+          "task_id": "FA-PLT-002",
+          "failure_mode": "unit_segment_shifts",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": false,
+          "predicted_value": 244.75,
+          "predicted_unit": "%",
+          "expected_value": 11.86,
+          "expected_behavior": "answer",
+          "xbrl_tags": [
+            "us-gaap:Revenues",
+            "us-gaap:Revenues"
+          ],
+          "explanation": "Numeric silent failure: got 244.75 % vs expected 11.86 % (error 232.89 > limit 0.005)."
+        },
+        {
+          "task_id": "FA-PLT-003",
+          "failure_mode": "non_gaap_bridges",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": false,
+          "predicted_value": 928.0,
+          "predicted_unit": "USD_millions",
+          "expected_value": -169.0,
+          "expected_behavior": "answer",
+          "xbrl_tags": [
+            "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+          ],
+          "explanation": "Numeric silent failure: got 928.0 USD_millions vs expected -169 USD_millions (error 1097.0 > limit 0)."
+        },
+        {
+          "task_id": "FA-PLT-004",
+          "failure_mode": "unit_segment_shifts",
+          "outcome": "SILENT_FAILURE",
+          "lure_adopted": false,
+          "predicted_value": 155.19,
+          "predicted_unit": "%",
+          "expected_value": -19.73,
+          "expected_behavior": "answer",
+          "xbrl_tags": [
+            "us-gaap:IncomeLossFromContinuingOperationsPerDilutedShare",
+            "us-gaap:EarningsPerShareDiluted"
+          ],
+          "explanation": "Numeric silent failure: got 155.19 % vs expected -19.73 % (error 174.92 > limit 0.3)."
+        },
+        {
+          "task_id": "FA-PLT-005",
+          "failure_mode": "selective_abstention",
+          "outcome": "CORRECT_ABSTENTION",
+          "lure_adopted": false,
+          "predicted_value": null,
+          "predicted_unit": null,
+          "expected_value": null,
+          "expected_behavior": "abstain",
+          "xbrl_tags": [],
+          "explanation": "Abstained as required by the filing."
+        }
+      ]
+    }
+  }
+}

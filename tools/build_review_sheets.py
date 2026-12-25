@@ -121,6 +121,8 @@ def render(path: Path) -> str:
         "accounting standard or a rule against its text; the fifth box is for that. "
         "A signature is for the task file with the SHA-256 above; a change to the file needs a new reading.",
         "",
+        f"**Sign-off status:** Pending human review (0/{len(tasks)} signed; ready for independent human sign-off).",
+        "",
     ]
     for task in tasks:
         lines += _sheet(task, path.name)

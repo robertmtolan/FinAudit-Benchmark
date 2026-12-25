@@ -6,6 +6,8 @@ Task file: `verified_tasks.json`, SHA-256 `65176e86767fe4fef083b4330d19987b68d52
 
 For each task, open the filing at the section named, find each input, redo the computation, and tick the five boxes or drop the task. The gates check figures and quotations against the filings. They do not check a citation of an accounting standard or a rule against its text; the fifth box is for that. A signature is for the task file with the SHA-256 above; a change to the file needs a new reading.
 
+**Sign-off status:** Pending human review (0/12 signed; ready for independent human sign-off).
+
 ## FA-GLD-001: Operating margin after an Item 4.02 non-reliance notice and a restatement
 
 Failure mode: `restatements`

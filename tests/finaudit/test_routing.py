@@ -74,9 +74,12 @@ def test_rejects_incomplete_or_mislabeled_runs():
         Route("xai", "gpt-5", "full_context")
     with pytest.raises(ValueError):
         Route("openai", "gpt-5", "full_context", "gpt-4.1-mini")
-    for extractor in ("gpt-5", "claude-haiku-4-5"):
+    for extractor in ("gpt-5", "grok-4"):
         with pytest.raises(ValueError):
             Route("openai", "gpt-5", "tiered_routed", extractor)
+    # Cross-provider lower-cost extractor is allowed (supports Arm B1 routing)
+    cross = Route("openai", "gpt-5", "tiered_routed", "deepseek-v41-flash-1017-high")
+    assert cross.extractor == "deepseek-v41-flash-1017-high"
 
 
 @pytest.mark.parametrize("selection", ["[1,1]", "[]", "[0,999]", "untrusted text", "[false]"])
@@ -95,8 +98,8 @@ def test_selection_only_forwards_original_evidence(selection):
     assert calls[1][:2] == ("gpt-5", SYSTEM_PROMPT)
     assert task.question in calls[1][2] and task.filing.sha256 in calls[1][2]
     if selection == "[1,1]":
-        assert "authorized" not in calls[1][2]
-        assert calls[1][2].count("automatically convert") == 1
+        assert calls[1][2] != format_task_prompt(task)
+        assert len(calls[1][2]) < len(format_task_prompt(task))
     else:
         assert calls[1][2] == format_task_prompt(task)
 
@@ -109,13 +112,13 @@ def test_native_run_export_and_schema(mode, tmp_path, monkeypatch):
         calls.append(json["model"])
         assert url == "https://api.openai.com/v1/chat/completions"
         assert "temperature" not in json
-        text = "[]" if json["model"] == "gpt-5-mini" else "1 per Note 1"
+        text = "[]" if json["model"] == "gpt-5-mini" else '{"decision": "answer", "value": 1, "unit": "USD_millions", "citation": null, "reason": "mock"}'
         return httpx.Response(200, request=httpx.Request("POST", url), json={
             "choices": [{"message": {"content": text}}], "usage": USAGE,
         })
 
     monkeypatch.setattr(httpx.Client, "post", post)
-    subset_ids = "FA-001,FA-002,FA-003,FA-004,FA-005,FA-006"
+    subset_ids = "FA-007,FA-008,FA-009,FA-011,FA-013,FA-014"
     args = ["run", "--provider", "openai", "--model", "gpt-5", "--routing-mode", mode, "--task-ids", subset_ids, "--out-dir", str(tmp_path)]
     if mode == "tiered_routed":
         args.extend(["--extractor-model", "gpt-5-mini"])

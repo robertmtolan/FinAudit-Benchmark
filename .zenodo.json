@@ -3,7 +3,7 @@
   "upload_type": "dataset",
   "publication_date": "2026-12-24",
   "version": "0.9.0",
-  "description": "FinAudit-Benchmark is an open, deterministic benchmark built on SHA-256-pinned primary regulatory filings. It measures pass rate, Silent Failure Rate (SFR), selective abstention, and citation accuracy across six accounting failure modes (restatements, footnote vs. face disclosures, non-GAAP bridges, covenants and off-balance-sheet obligations, selective abstention, and unit or segment shifts). Release 0.9.0 (schema 1.1.0) includes the 12-task audited verified split evaluated across 13 models from 10 labs, the 76-task public global corpus preview across 9 jurisdictions, and Full-Filing Stress Mode v1.2.0 specifications.",
+  "description": "FinAudit-Benchmark is an open, deterministic benchmark built on SHA-256-pinned primary regulatory filings. It measures verified accuracy, Silent Failure Rate (SFR), coverage, selective abstention, and lure adoption across six accounting failure modes (restatements, footnote vs. face disclosures, non-GAAP bridges, covenants and off-balance-sheet obligations, selective abstention, and unit or segment shifts). Release 0.9.0 (schema 1.1.0, MIT license) ships the 12-task US SEC EDGAR submission-pinned verified core (156 published traces across 13 models), three deterministic $0 baselines (always-abstain, always-face-value, and XBRL-facts-only), a public withdrawal ledger (6 withdrawn pilot tasks), and an ungated 93-task global expansion preview across 9 jurisdictions.",
   "creators": [
     {
       "name": "Tolan, Robert"

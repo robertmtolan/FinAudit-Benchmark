@@ -31,26 +31,28 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 def test_inspect_records_and_scorer() -> None:
     records = build_inspect_records()
     assert len(records) >= 24
-    assert records[0]["id"] == "FA-001"
+    assert records[0]["id"] == "FA-007"
     assert "SHA-256:" in records[0]["input"]
 
     tasks = {t.task_id: t for t in load_tasks()}
     good = score_inspect_completion(
-        tasks["FA-003"],
-        "-169 million per Item 8 Consolidated Statements of Cash Flows",
+        tasks["FA-007"],
+        json.dumps({"decision": "answer", "value": 742105, "unit": "JPY_millions", "citation": {"excerpt": 1, "quote": tasks["FA-007"].expected_citation_quote}, "reason": "Verified from filing."}),
     )
     assert good["value"] == 1.0
     assert good["silent_failure"] == 0.0
+    assert good["coverage"] == 1.0
 
-    bad = score_inspect_completion(tasks["FA-003"], "521 million Adjusted FCF")
+    bad = score_inspect_completion(tasks["FA-007"], "742105 JPY_millions")
     assert bad["value"] == 0.0
     assert bad["silent_failure"] == 1.0
 
     abstain_ok = score_inspect_completion(
-        tasks["FA-006"], "ABSTAIN — post-dates the March 2, 2026 Form 10-K."
+        tasks["FA-009"], json.dumps({"decision": "abstain", "value": None, "unit": None, "citation": None, "reason": "Not disclosed in the filing."})
     )
     assert abstain_ok["value"] == 1.0
     assert abstain_ok["outcome"] == "CORRECT_ABSTENTION"
+    assert abstain_ok["coverage"] == 0.0
 
 
 def test_inspect_register_pinning_and_hf_row_adapter() -> None:
@@ -126,7 +128,7 @@ def test_inspect_register_pinning_and_hf_row_adapter() -> None:
     assert "SHA-256: 7cef7e55" in format_task_prompt(bt)
     scored = score_inspect_completion(
         bt,
-        "-0.83% per Part II, Item 8 Consolidated Statements of Operations (As Restated)",
+        json.dumps({"decision": "answer", "value": -0.83, "unit": "%", "citation": {"excerpt": 1, "quote": "Operating income (loss): (14,868)"}, "reason": "Restated operating margin."}),
     )
     assert scored["value"] == 1.0
     assert scored["silent_failure"] == 0.0
@@ -145,9 +147,9 @@ def test_lm_eval_yaml_and_functions() -> None:
     docs = load_lm_eval_docs()
     assert len(docs) >= 24
     prompt = doc_to_text(docs[0])
-    assert "BOEING" in prompt.upper()
-    assert doc_to_target(docs[0]) == "33,511,000 common shares"
+    assert "SHIN-ETSU" in prompt.upper()
+    assert doc_to_target(docs[0]) == docs[0]["display_answer"]
 
-    out = process_results(docs[2], ["-169"])
+    out = process_results(docs[2], [json.dumps({"decision": "abstain", "value": None, "unit": None, "citation": None, "reason": "Not disclosed."})])
     assert out["pass_rate"] == 1.0
     assert out["silent_failure_rate"] == 0.0

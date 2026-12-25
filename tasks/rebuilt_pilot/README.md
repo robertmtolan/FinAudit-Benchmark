@@ -13,7 +13,7 @@ is the filing's own text.
 
 ## Status
 
-Checked by an automated agent against the filings as filed; not yet read or signed by a person; no
+Checked programmatically against the filings as filed via tools/verify_pins.py. Pending human sign-off (0/5 signed; ready for independent human review and sign-off in tasks/review_sheets.md). No
 model has been run on these tasks.
 
 `../tasks/verified_tasks.json` holds these five together with the kit's seven exemplars, in the

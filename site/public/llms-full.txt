@@ -17,7 +17,7 @@ Hugging Face Dataset: https://huggingface.co/datasets/robertmtolan/FinAudit-Benc
 Zenodo Version DOI: https://doi.org/10.5281/zenodo.25619828
 Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25619827
 Version: 0.9.0
-Dataset license: CC BY 4.0
+Dataset license: MIT
 Code license: MIT
 JSON Schema: https://finaudit.roberttolan.com/data/schema.json
 Track A Results: https://finaudit.roberttolan.com/data/results.json

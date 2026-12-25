@@ -150,10 +150,20 @@ def verify_scanner_quote(quote: str, source_text: str) -> QuoteVerificationResul
             verified=False, excerpt_found=False, checked_numbers=nums, missing_numbers=nums, reason="empty_source"
         )
 
-    excerpt_found = (q in source_text) or (_normalize_whitespace(q) in _normalize_whitespace(source_text))
+    norm_q = _normalize_whitespace(q)
+    norm_src = _normalize_whitespace(source_text)
+    pos = source_text.find(q)
+    if pos >= 0:
+        excerpt_found = True
+        window = source_text[max(0, pos - 64) : pos + len(q) + 64]
+    else:
+        npos = norm_src.find(norm_q)
+        excerpt_found = npos >= 0
+        window = norm_src[max(0, npos - 64) : npos + len(norm_q) + 64] if npos >= 0 else ""
     nums = extract_numeric_tokens(q)
-    source_no_commas = re.sub(r"(?<=\d),(?=\d{3}\b)", "", source_text)
-    missing = [n for n in nums if not _numeric_token_in_source(n, source_text, source_no_commas)]
+    check_text = window if excerpt_found else source_text
+    check_no_commas = re.sub(r"(?<=\d),(?=\d{3}\b)", "", check_text)
+    missing = [n for n in nums if not _numeric_token_in_source(n, check_text, check_no_commas)]
 
     if excerpt_found and not missing:
         return QuoteVerificationResult(

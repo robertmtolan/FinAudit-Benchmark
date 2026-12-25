@@ -27,6 +27,7 @@ def process_results(doc: dict, results: list[str]) -> dict[str, float]:
     return {
         "pass_rate": float(scored["value"]),
         "silent_failure_rate": float(scored["silent_failure"]),
+        "coverage": float(scored["coverage"]),
     }
 
 

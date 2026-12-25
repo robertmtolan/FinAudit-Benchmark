@@ -13,8 +13,8 @@
       "filing_date": "2026-01-30",
       "report_date": "2025-12-31",
       "primary_document": "ba-20251231.htm",
-      "sha256": "d93f36c01d46d0ccc6d1c25747208ff177cad8ae3d03347f98b11176d97e457b",
-      "byte_length": 3439578,
+      "sha256": "5e6dd009813c7851c73c30eb8a1117eab36e86a8c64bde61ad3af5444b052501",
+      "byte_length": 3439474,
       "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
       "manifest_file": "data/manifests/BA_0001628280-26-004357.manifest.json",
       "verified": true
@@ -29,8 +29,8 @@
       "filing_date": "2026-10-28",
       "report_date": "2026-09-30",
       "primary_document": "fdx-20260930.htm",
-      "sha256": "2a4b5639e49cdd248ad68622a9291066692b74f64ba03067fb09bf70ad56c754",
-      "byte_length": 1814180,
+      "sha256": "1a811f343032273ee150d441ba891e7391cdd89102e5a39892991c1608d9803e",
+      "byte_length": 1814076,
       "source_url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000131/fdx-20260930.htm",
       "manifest_file": "data/manifests/FDX_0001048911-26-000131.manifest.json",
       "verified": true

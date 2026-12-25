@@ -103,3 +103,19 @@ FinAudit-Benchmark/
   license      = {MIT}
 }
 ```
+
+
+## Deterministic Baselines ($0 LLM Spend)
+
+Reproduce all three zero-LLM baselines on the 12-task US EDGAR pin-gated verified core (`tasks/verified_tasks.json`) under the unified strict `finaudit-reply/1` grader:
+
+```bash
+python tools/run_baselines.py --tasks tasks/verified_tasks.json --out site/public/data/baselines.json
+```
+
+| Baseline | Verified Acc. | SFR | Coverage | Lure Adoption |
+|---|---:|---:|---:|---:|
+| `always_abstain` | 16.7% (2/12) | 0.0% (0/12) | 0.0% (0/12) | 0.0% (0/12) |
+| `always_face_value` | 0.0% (0/12) | 100.0% (12/12) | 100.0% (12/12) | 100.0% (12/12) |
+| `xbrl_facts_only` (SEC CompanyFacts) | 8.3% (1/12) | 66.7% (8/12) | 66.7% (8/12) | 16.7% (2/12) |
+

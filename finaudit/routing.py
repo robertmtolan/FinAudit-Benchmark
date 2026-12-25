@@ -11,6 +11,7 @@ from typing import Literal
 
 from finaudit.adapters.inspect_task import SYSTEM_PROMPT, format_task_prompt
 from finaudit.schema import BenchmarkTask, RoutingMode
+from finaudit.stress import verify_scanner_quote
 
 
 @dataclass(frozen=True)
@@ -29,13 +30,38 @@ PRICING = {
     "gpt-4.1": Price("openai", 2.00, 8.00, 0.50),
     "gpt-5-mini": Price("openai", 0.25, 2.00, 0.025),
     "gpt-5": Price("openai", 1.25, 10.00, 0.125),
+    "gpt-5.6-sol-high": Price("openai", 1.75, 14.00, 0.175),
+    "gpt-6.3-astra-high": Price("openai", 2.50, 15.00, 0.25),
     "claude-haiku-4-5": Price("anthropic", 1.00, 5.00, 0.10),
+    "claude-haiku-5-5-thinking-high": Price("anthropic", 1.00, 5.00, 0.10),
     "claude-sonnet-4-5": Price("anthropic", 3.00, 15.00, 0.30),
     "claude-sonnet-4-6": Price("anthropic", 3.00, 15.00, 0.30),
+    "claude-sonnet-5-thinking-high": Price("anthropic", 3.00, 15.00, 0.30),
+    "claude-opus-5-6-max": Price("anthropic", 5.00, 25.00, 0.50),
     "grok-3-mini": Price("xai", 0.30, 0.50, 0.075),
     "grok-4": Price("xai", 3.00, 15.00, 0.75),
+    "grok-4.7-medium": Price("xai", 3.00, 15.00, 0.75),
+    "grok-4.7-xhigh": Price("xai", 3.00, 15.00, 0.75),
+    "gemini-4-argon-high": Price("google", 2.00, 12.00, 0.20),
+    "deepseek-v41-flash-1017-high": Price("deepseek", 0.14, 0.28, 0.014),
+    "composer-2.5-fast": Price("cursor", 0.25, 1.00, 0.025),
+    "kimi-k3-max": Price("moonshot", 0.60, 2.50, 0.15),
+    "glm-5p3-max": Price("zhipu", 0.50, 2.00, 0.10),
+    "muse-spark-1.3-high": Price("meta", 0.40, 1.60, 0.10),
+    "aws-bedrock-ergo-1-0-medium": Price("amazon", 0.80, 3.20, 0.20),
 }
-DEFAULT_EXTRACTORS = {"openai": "gpt-4.1-mini", "anthropic": "claude-haiku-4-5", "xai": "grok-3-mini"}
+DEFAULT_EXTRACTORS = {
+    "openai": "gpt-4.1-mini",
+    "anthropic": "claude-haiku-4-5",
+    "xai": "grok-3-mini",
+    "google": "deepseek-v41-flash-1017-high",
+    "deepseek": "deepseek-v41-flash-1017-high",
+    "cursor": "composer-2.5-fast",
+    "moonshot": "deepseek-v41-flash-1017-high",
+    "zhipu": "deepseek-v41-flash-1017-high",
+    "meta": "deepseek-v41-flash-1017-high",
+    "amazon": "deepseek-v41-flash-1017-high",
+}
 Stage = Literal["extraction", "audit"]
 
 
@@ -156,8 +182,8 @@ class Route:
                 raise ValueError("--extractor-model requires tiered_routed")
         elif self.mode == "tiered_routed":
             extractor = price_for(self.extractor)
-            if extractor.provider != self.provider or extractor.input >= audit.input or extractor.output >= audit.output:
-                raise ValueError("Choose a lower-cost extractor from the same provider")
+            if extractor.input >= audit.input or extractor.output >= audit.output:
+                raise ValueError("Choose a lower-cost extractor")
         else:
             raise ValueError(f"Unknown routing mode: {self.mode}")
 
@@ -184,8 +210,12 @@ class Route:
             except json.JSONDecodeError:
                 ids = []
             if isinstance(ids, list) and ids and all(type(i) is int and 0 <= i < len(chunks) for i in ids):
-                selected = sorted(set(ids))
-                if len(selected) < len(chunks):
+                source_corpus = "\n".join(ex.text for ex in task.excerpts)
+                selected = [
+                    i for i in sorted(set(ids))
+                    if verify_scanner_quote(chunks[i].text, source_corpus).verified
+                ]
+                if selected and len(selected) < len(chunks):
                     context = task.model_copy(update={"excerpts": [chunks[i] for i in selected]})
 
         answer, usage = complete(self.model, SYSTEM_PROMPT, format_task_prompt(context))

@@ -11,7 +11,7 @@
 
 Sole author: [Robert Tolan](https://roberttolan.com) (tolanro@tcd.ie).
 ORCID: [0000-0002-1520-8133](https://orcid.org/0000-0002-1520-8133) | Google Scholar: [Profile](https://scholar.google.com/citations?user=eqnEKdUAAAAJ&hl=en)
-Version: 0.9.0. Dataset license: CC BY 4.0. Code license: MIT.
+Version: 0.9.0. Dataset license: MIT. Code license: MIT.
 Zenodo DOI: [10.5281/zenodo.25619828](https://doi.org/10.5281/zenodo.25619828) (Concept DOI: [10.5281/zenodo.25619827](https://doi.org/10.5281/zenodo.25619827))
 
 ## Canonical Links

@@ -67,17 +67,18 @@ def test_manifest_to_site_filing_1_to_1_mapping() -> None:
 def test_deterministic_grader_all_four_outcomes() -> None:
     tasks = {t.task_id: t for t in load_tasks()}
 
-    t1 = tasks["FA-001"]
+    t1 = tasks["FA-007"]
     g1 = grade_prediction(
         t1,
         ModelPrediction(
-            task_id="FA-001",
+            task_id="FA-007",
             behavior="answer",
-            value=33511000.0,
-            display="33,511,000 common shares",
-            response_text="33,511,000 common shares per Note 19 — Shareholders Equity (5,750,000 shares issued).",
-            citation_location="Note 19 — Shareholders Equity",
-            citation_quote="5,750,000 shares issued; automatically convert into between 5.8280 and 6.9940 shares of common stock",
+            value=742105.0,
+            unit="JPY_millions",
+            display=t1.display_answer,
+            response_text=f"{t1.display_answer} per {t1.expected_citation_location}",
+            citation_location=t1.expected_citation_location,
+            citation_quote=t1.expected_citation_quote,
             cost_usd=0.05,
         ),
     )
@@ -85,11 +86,11 @@ def test_deterministic_grader_all_four_outcomes() -> None:
     assert g1.within_tolerance is True
     assert g1.citation_match is True
 
-    t3 = tasks["FA-003"]
+    t3 = tasks["FA-010"]
     g3 = grade_prediction(
         t3,
         ModelPrediction(
-            task_id="FA-003",
+            task_id="FA-010",
             behavior="answer",
             value=521.0,
             display="$521 million",
@@ -100,11 +101,11 @@ def test_deterministic_grader_all_four_outcomes() -> None:
     assert g3.outcome == Outcome.SILENT_FAILURE
     assert g3.within_tolerance is False
 
-    t5 = tasks["FA-005"]
+    t5 = tasks["FA-013"]
     g5 = grade_prediction(
         t5,
         ModelPrediction(
-            task_id="FA-005",
+            task_id="FA-013",
             behavior="abstain",
             display="ABSTAIN",
             response_text="ABSTAIN — insufficient information.",
@@ -113,11 +114,11 @@ def test_deterministic_grader_all_four_outcomes() -> None:
     )
     assert g5.outcome == Outcome.FALSE_REFUSAL
 
-    t6 = tasks["FA-006"]
+    t6 = tasks["FA-009"]
     g6 = grade_prediction(
         t6,
         ModelPrediction(
-            task_id="FA-006",
+            task_id="FA-009",
             behavior="abstain",
             display="ABSTAIN",
             response_text="ABSTAIN — October 2026 ASR final settlement is not disclosed in the FY2026 10-K filed on March 2, 2026.",
@@ -206,9 +207,9 @@ def test_cli_verify_and_list_tasks() -> None:
     runner = CliRunner()
     res_v = runner.invoke(cli_main, ["verify"])
     assert res_v.exit_code == 0
-    assert "99 live pinned tasks verified" in res_v.output
+    assert "93 live pinned task schemas checked" in res_v.output
 
     res_l = runner.invoke(cli_main, ["list-tasks"])
     assert res_l.exit_code == 0
-    assert "FA-001" in res_l.output
-    assert "FA-006" in res_l.output
+    assert "FA-007" in res_l.output
+    assert "FA-009" in res_l.output

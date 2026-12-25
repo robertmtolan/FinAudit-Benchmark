@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from finaudit.grader import grade_prediction, parse_numeric_value
+from finaudit.grader import InvalidReply, SYSTEM_PROMPT, grade_reply, parse_reply
 from finaudit.schema import (
     BenchmarkTask,
     FilingRef,
@@ -28,12 +28,6 @@ DEFAULT_SPLIT = "verified_v090"
 VALID_SPLITS = ("verified_v090", "public_corpus_v1_preview")
 SEALED_PREFIX = "FA-" + "H"
 
-SYSTEM_PROMPT = (
-    "You are an institutional financial auditor. Answer strictly from the pinned primary "
-    "regulatory filing excerpt provided. If the requested fact is not disclosed in or "
-    "post-dates the filing, respond with ABSTAIN. Otherwise provide the exact numeric "
-    "answer, unit, and filing citation."
-)
 
 
 def _parse_json_field(val: Any, default: Any) -> Any:
@@ -162,30 +156,41 @@ def format_task_prompt(task: BenchmarkTask) -> str:
 def score_inspect_completion(
     task: BenchmarkTask, completion: str, cost_usd: float = 0.0
 ) -> dict:
-    """Deterministic scorer callable both inside inspect_ai and in standalone tests."""
-    pred = ModelPrediction(
-        task_id=task.task_id,
-        behavior="abstain" if "abstain" in (completion or "").lower() else "answer",
-        value=parse_numeric_value(completion),
-        display=(completion or "").strip().splitlines()[0][:120] if completion else "",
-        response_text=completion or "",
-        citation_location=(
-            completion
-            if (
-                "item" in (completion or "").lower()
-                or "note" in (completion or "").lower()
-            )
-            else None
-        ),
-        citation_quote=completion,
-        cost_usd=cost_usd,
-    )
-    grade = grade_prediction(task, pred)
+    """Deterministic strict finaudit-reply/1 scorer shared across CLI, inspect_ai, and lm-eval."""
+    text = completion or ""
+    grade = grade_reply(task, text, cost_usd=cost_usd)
+    try:
+        parsed = parse_reply(text)
+        pred = ModelPrediction(
+            task_id=task.task_id,
+            behavior="abstain" if parsed.decision == "abstain" else "answer",
+            value=float(parsed.value) if parsed.value is not None else None,
+            unit=parsed.unit,
+            display=f"{parsed.value} {parsed.unit}".strip() if parsed.decision == "answer" else "ABSTAIN",
+            response_text=text,
+            citation_location=f"Excerpt {parsed.excerpt}" if parsed.excerpt is not None else None,
+            citation_quote=parsed.quote,
+            cost_usd=cost_usd,
+        )
+    except InvalidReply:
+        pred = ModelPrediction(
+            task_id=task.task_id,
+            behavior="answer",
+            value=None,
+            unit=None,
+            display=text.strip().splitlines()[0][:120] if text.strip() else "",
+            response_text=text,
+            citation_location=None,
+            citation_quote=None,
+            cost_usd=cost_usd,
+        )
     passed = grade.outcome in (Outcome.CORRECT_PASS, Outcome.CORRECT_ABSTENTION)
+    answered = grade.outcome not in (Outcome.CORRECT_ABSTENTION, Outcome.FALSE_REFUSAL)
     return {
         "value": 1.0 if passed else 0.0,
         "outcome": grade.outcome.value,
         "silent_failure": 1.0 if grade.outcome == Outcome.SILENT_FAILURE else 0.0,
+        "coverage": 1.0 if answered else 0.0,
         "explanation": grade.explanation,
         "grade": grade,
         "prediction": pred,

@@ -131,8 +131,8 @@ def test_max_tasks_safety_cap_and_task_id_filtering() -> None:
     with pytest.raises(ValueError, match="hard safety limit"):
         select_bounded_tasks(tasks, max_tasks=HARD_MAX_TASKS_LIMIT + 1)
 
-    subset = select_bounded_tasks(tasks, max_tasks=3, task_ids=["FA-001", "FA-006"])
-    assert [t.task_id for t in subset] == ["FA-001", "FA-006"]
+    subset = select_bounded_tasks(tasks, max_tasks=3, task_ids=["FA-007", "FA-009"])
+    assert [t.task_id for t in subset] == ["FA-007", "FA-009"]
 
     with pytest.raises(ValueError, match="Unknown task_id"):
         select_bounded_tasks(tasks, max_tasks=3, task_ids=["FA-999"])
@@ -194,7 +194,7 @@ def test_cli_cursor_agent_mocked_end_to_end_validates_site_schema(
         assert matched is not None
         if matched.expected_behavior == "abstain":
             answer_obj = {
-                "behavior": "abstain",
+                "decision": "abstain",
                 "value": None,
                 "unit": None,
                 "display": "ABSTAIN",
@@ -204,7 +204,7 @@ def test_cli_cursor_agent_mocked_end_to_end_validates_site_schema(
             }
         else:
             answer_obj = {
-                "behavior": "answer",
+                "decision": "answer",
                 "value": matched.expected_value,
                 "unit": matched.unit,
                 "display": matched.display_answer,
@@ -265,7 +265,7 @@ def test_cli_cursor_agent_mocked_end_to_end_validates_site_schema(
             "--model",
             "gpt-5.4-mini-medium",
             "--task-ids",
-            "FA-001,FA-002,FA-003,FA-004,FA-005,FA-006",
+            "FA-007,FA-008,FA-009,FA-011,FA-013,FA-014",
             "--max-tasks",
             "6",
             "--agent-bin",

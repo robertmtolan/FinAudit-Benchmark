@@ -44,8 +44,9 @@ VALID_SHA = hashlib.sha256(b"immutable-primary-filing-bytes").hexdigest()
 def test_existing_live_tasks_remain_backward_compatible_and_auto_populate_global_fields():
     tasks = load_tasks()
     assert len(tasks) >= 24
-    us_pilot = [t for t in tasks if t.task_id in {"FA-001", "FA-002", "FA-003", "FA-004", "FA-005", "FA-006"}]
-    assert len(us_pilot) == 6
+    us_tasks = [t for t in tasks if t.filing.jurisdiction == "US"]
+    assert len(us_tasks) >= 10
+    us_pilot = us_tasks[:6]
     for t in us_pilot:
         assert t.filing.jurisdiction == "US"
         assert t.filing.registry == RegistryId.SEC_EDGAR

@@ -21,7 +21,7 @@ from finaudit.cursor_agent import (
     summarize_cursor_agent_usage,
 )
 from finaudit.exporter import build_model_result, build_trace, export_site_bundle
-from finaudit.grader import aggregate_grades, grade_prediction
+from finaudit.grader import aggregate_grades, grade_prediction, grade_reply
 from finaudit.registries import list_registries
 from finaudit.routing import Route, StageUsage, price_for
 from finaudit.schema import ModelPrediction, RoutingMode
@@ -68,13 +68,25 @@ def verify_cmd(tasks_path: Path | None) -> None:
     if fixtures:
         click.echo(f"ERROR: Fixture tasks found in live set: {fixtures}", err=True)
         sys.exit(1)
+    bad_sha = [t.task_id for t in tasks if not t.filing.sha256 or len(t.filing.sha256) != 64]
+    if bad_sha:
+        click.echo(f"ERROR: Invalid SHA-256 format on tasks: {bad_sha}", err=True)
+        sys.exit(1)
+    withdrawal_file = Path(__file__).resolve().parents[1] / "site" / "public" / "data" / "withdrawal.json"
+    if withdrawal_file.exists():
+        withdrawn = set(json.loads(withdrawal_file.read_text(encoding="utf-8")).get("tasks", []))
+        leaked = [t.task_id for t in tasks if t.task_id in withdrawn]
+        if leaked:
+            click.echo(f"ERROR: Withdrawn tasks still present in live set: {leaked}", err=True)
+            sys.exit(1)
     jurisdictions = sorted({t.filing.jurisdiction for t in tasks})
     standards = sorted({t.filing.accounting_standard.value for t in tasks})
     years = sorted({t.filing.fiscal_year for t in tasks if t.filing.fiscal_year is not None})
     year_span = f"FY{years[0]}" if len(years) == 1 else (f"FY{years[0]}-FY{years[-1]}" if years else "unbounded")
     click.echo(
-        f"OK: {len(tasks)} live pinned tasks verified ({year_span}; jurisdictions: {', '.join(jurisdictions)}; "
-        f"standards: {', '.join(standards)}; {len(fms)} failure modes: {', '.join(fms)})"
+        f"OK: {len(tasks)} live pinned task schemas checked ({year_span}; zero fixtures, zero withdrawn IDs; "
+        f"jurisdictions: {', '.join(jurisdictions)}; standards: {', '.join(standards)}; "
+        f"{len(fms)} failure modes: {', '.join(fms)}; run tools/verify_pins.py for byte-level SHA-256 verification)"
     )
 
 
@@ -91,10 +103,14 @@ def score_cmd(predictions_file: Path, tasks_path: Path | None) -> None:
         items = [json.loads(line) for line in raw.splitlines() if line.strip()]
     grades = []
     for item in items:
-        pred = ModelPrediction.model_validate(item)
-        if pred.task_id not in task_map:
-            raise click.ClickException(f"Unknown task_id: {pred.task_id}")
-        grades.append(grade_prediction(task_map[pred.task_id], pred))
+        tid = item.get("task_id")
+        if tid not in task_map:
+            raise click.ClickException(f"Unknown task_id: {tid}")
+        if "response_text" in item and "behavior" not in item and "value" not in item:
+            grades.append(grade_reply(task_map[tid], str(item["response_text"]), cost_usd=float(item.get("cost_usd", 0.0))))
+        else:
+            pred = ModelPrediction.model_validate(item)
+            grades.append(grade_prediction(task_map[pred.task_id], pred))
     summary = aggregate_grades(grades)
     click.echo(json.dumps(summary, indent=2))
 

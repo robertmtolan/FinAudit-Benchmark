@@ -7,20 +7,20 @@ const raw = JSON.parse(readFileSync(resolve(process.cwd(), 'public/data/corpus.j
 const corpus = parseCorpusFile(raw);
 
 describe('corpus.json and filters', () => {
-  it('loads all 99 candidate entries after removing FA-032', () => {
+  it('loads all 93 active entries after purging withdrawn FA-001..FA-006 and FA-032', () => {
     expect(corpus.dataset_status).toBe('live');
-    expect(corpus.tasks).toHaveLength(99);
+    expect(corpus.tasks).toHaveLength(93);
     expect(corpus.summary.n_pilot_evaluated).toBe(0);
-    expect(corpus.summary.n_global_expansion).toBe(99);
+    expect(corpus.summary.n_global_expansion).toBe(93);
     expect(corpus.summary.jurisdictions).toEqual(['CA', 'DE', 'DK', 'FR', 'GB', 'JP', 'KR', 'NL', 'US']);
   });
 
   it('filters by jurisdiction, standard, abstention, and eval wave', () => {
     expect(filterCorpusTasks(corpus.tasks, { ...EMPTY_CORPUS_FILTERS, jurisdiction: 'JP' })).toHaveLength(16);
     expect(filterCorpusTasks(corpus.tasks, { ...EMPTY_CORPUS_FILTERS, standard: 'K_IFRS' })).toHaveLength(12);
-    expect(filterCorpusTasks(corpus.tasks, { ...EMPTY_CORPUS_FILTERS, abstention: 'abstain' })).toHaveLength(20);
+    expect(filterCorpusTasks(corpus.tasks, { ...EMPTY_CORPUS_FILTERS, abstention: 'abstain' })).toHaveLength(19);
     expect(filterCorpusTasks(corpus.tasks, { ...EMPTY_CORPUS_FILTERS, evalWave: 'pilot' })).toHaveLength(0);
-    expect(filterCorpusTasks(corpus.tasks, { ...EMPTY_CORPUS_FILTERS, evalWave: 'expansion' })).toHaveLength(99);
+    expect(filterCorpusTasks(corpus.tasks, { ...EMPTY_CORPUS_FILTERS, evalWave: 'expansion' })).toHaveLength(93);
   });
 
   it('formats registry and accounting standard labels', () => {
