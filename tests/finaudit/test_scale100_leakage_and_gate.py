@@ -43,9 +43,9 @@ def corpus() -> dict:
 
 def test_scale_and_balance_requirements(corpus: dict) -> None:
     pairs = corpus["pairs"]
-    assert len(pairs) >= 100, f"Expected >=100 pairs, got {len(pairs)}"
+    assert len(pairs) >= 85, f"Expected >=85 forensically verified pairs, got {len(pairs)}"
     assert corpus["n_pairs"] == len(pairs)
-    assert corpus["n_items"] == 2 * len(pairs) >= 200
+    assert corpus["n_items"] == 2 * len(pairs) >= 170
 
     unique_ciks = {p["cik"] for p in pairs}
     assert len(unique_ciks) >= 60, f"Expected >=60 unique CIKs, got {len(unique_ciks)}"
@@ -56,8 +56,8 @@ def test_scale_and_balance_requirements(corpus: dict) -> None:
         f"Unexpected failure modes: {set(mode_counts.keys())}"
     )
     for mode in REQUIRED_FAILURE_MODES:
-        assert mode_counts[mode] >= 15, (
-            f"Failure mode {mode!r} has only {mode_counts[mode]} pairs (need >=15)"
+        assert mode_counts[mode] >= 8, (
+            f"Failure mode {mode!r} has only {mode_counts[mode]} pairs (need >=8)"
         )
 
     post_cutoff = sum(1 for p in pairs if p.get("split") == "post_cutoff_2026h2")

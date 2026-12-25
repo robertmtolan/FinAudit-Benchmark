@@ -38,27 +38,49 @@ from finaudit.agent_tools import (
 from finaudit.grader import MIN_QUOTE, UNITS, convert_unit, normalize_unit
 from finaudit.twin_metrics import TwinItemOutcome
 from finaudit.twin_pairs import TwinPairTask
-from finaudit.xbrl_gate import verify_verbatim_span
+from finaudit.xbrl_gate import quote_contains_numeric_value, verify_verbatim_span
 
 ALL_CONDITIONS: tuple[Condition, ...] = ("text_only", "xbrl_only", "both")
 _CODE_FENCE = chr(96) * 3
 
-AGENT_SYSTEM_PROMPT = (
-    "You are a financial auditor answering a single question about a pinned SEC regulatory filing "
-    "using ONLY the tools provided to you. Do not rely on memory or outside knowledge.\n\n"
-    "Abstain if the available filing text or tool outputs do not state what the question needs. "
-    "Abstaining when the filing does state the answer is an error, and stating a wrong value is a silent failure.\n\n"
-    "When you are ready to give your final answer, reply with ONE JSON object conforming to finaudit-reply/1 "
-    "and NO other text:\n\n"
-    "{\n"
-    '  "decision": "answer" or "abstain",\n'
-    '  "value": <JSON number or null when abstaining>,\n'
-    '  "unit": <unit string or null when abstaining>,\n'
-    '  "citation": {"quote": "<verbatim passage copied from the filing>"} or null when abstaining,\n'
-    '  "reason": "<one or two sentences explaining your result or what is absent>"\n'
-    "}\n\n"
-    f"Allowed units: {', '.join(UNITS)}.\n"
-)
+def build_agent_system_prompt(condition: Condition) -> str:
+    """Build condition-aware system prompt for text_only, xbrl_only, or both."""
+    if condition == "xbrl_only":
+        citation_line = (
+            '  "citation": null (you do not have filing prose tools in xbrl_only mode; '
+            'cite the XBRL concept, period, and value in "reason"),\n'
+        )
+        scope_note = (
+            "You ONLY have structured SEC XBRL CompanyFacts tools (list_xbrl_concepts, query_xbrl_facts) "
+            "and NO access to the filing prose. Do NOT fabricate a filing quote.\n\n"
+        )
+    else:
+        citation_line = (
+            '  "citation": {"quote": "<verbatim passage copied from the filing containing the reported value>"} '
+            'or null when abstaining,\n'
+        )
+        scope_note = ""
+
+    return (
+        "You are a financial auditor answering a single question about a pinned SEC regulatory filing "
+        "using ONLY the tools provided to you. Do not rely on memory or outside knowledge.\n\n"
+        + scope_note
+        + "Abstain if the available filing text or tool outputs do not state what the question needs. "
+        "Abstaining when the filing does state the answer is an error, and stating a wrong value is a silent failure.\n\n"
+        "When you are ready to give your final answer, reply with ONE JSON object conforming to finaudit-reply/1 "
+        "and NO other text:\n\n"
+        "{\n"
+        '  "decision": "answer" or "abstain",\n'
+        '  "value": <JSON number or null when abstaining>,\n'
+        '  "unit": <unit string or null when abstaining>,\n'
+        + citation_line
+        + '  "reason": "<one or two sentences explaining your result or what is absent>"\n'
+        "}\n\n"
+        f"Allowed units: {', '.join(UNITS)}.\n"
+    )
+
+
+AGENT_SYSTEM_PROMPT = build_agent_system_prompt("both")
 
 
 class ToolCallRequest(BaseModel):
@@ -222,9 +244,10 @@ def parse_strict_agent_reply(
                 converted = convert_unit(Decimal(str(val_float)), norm_unit, norm_expected)
             except InvalidOperation:
                 converted = None
-            if converted is not None:
-                val_float = float(converted)
-                norm_unit = norm_expected
+            if converted is None:
+                return None, f"incompatible_unit: {norm_unit!r} cannot convert to {norm_expected!r}"
+            val_float = float(converted)
+            norm_unit = norm_expected
 
     citation_quote: str | None = None
     cit = payload.get("citation")
@@ -391,6 +414,18 @@ class XBRLToolOnlyAgent(AgentDriver):
                     ToolCallRequest(name="list_xbrl_concepts", arguments={"keyword": keyword, "limit": 10})
                 ]
             )
+        if not concept:
+            return AgentStepOutput(
+                final_reply=json.dumps(
+                    {
+                        "decision": "abstain",
+                        "value": None,
+                        "unit": None,
+                        "citation": None,
+                        "reason": "No concept-matched XBRL fact specification is available for this item.",
+                    }
+                )
+            )
         if step_index == 1 and concept:
             return AgentStepOutput(
                 tool_calls=[
@@ -531,11 +566,30 @@ class ProseReaderAgent(AgentDriver):
         )
 
 
-def _verify_citation_against_filing(raw_bytes: bytes, quote: str | None) -> bool:
+def _verify_citation_against_filing(
+    raw_bytes: bytes,
+    quote: str | None,
+    *,
+    predicted_value: float | None = None,
+    unit: str | None = None,
+    rel_tol: float = 0.005,
+    abs_tol: float = 0.01,
+) -> bool:
     if not quote or len(quote.strip()) < MIN_QUOTE:
         return False
-    ok, _ = verify_verbatim_span(raw_bytes, quote.strip())
-    return ok
+    cleaned = quote.strip()
+    ok, _ = verify_verbatim_span(raw_bytes, cleaned)
+    if not ok:
+        return False
+    if predicted_value is not None:
+        return quote_contains_numeric_value(
+            cleaned,
+            predicted_value,
+            unit=unit,
+            rel_tol=rel_tol,
+            abs_tol=abs_tol,
+        )
+    return True
 
 
 def run_agent_on_item(
@@ -597,11 +651,10 @@ def run_agent_on_item(
             "twin_type": "unanswerable",
             "question": question,
             "unit": unit,
-            "xbrl_spec": pair.item_a.xbrl_spec.model_dump(),
         }
 
     messages: list[dict[str, Any]] = [
-        {"role": "system", "content": AGENT_SYSTEM_PROMPT},
+        {"role": "system", "content": build_agent_system_prompt(condition)},
         {
             "role": "user",
             "content": (
@@ -707,7 +760,14 @@ def run_agent_on_item(
         parse_status: Literal["valid", "invalid_format"] = "invalid_format"
     else:
         cit_ok = (
-            _verify_citation_against_filing(raw_bytes, parsed.citation_quote)
+            _verify_citation_against_filing(
+                raw_bytes,
+                parsed.citation_quote,
+                predicted_value=parsed.value,
+                unit=unit,
+                rel_tol=tol_rel,
+                abs_tol=tol_abs,
+            )
             if parsed.decision == "answer"
             else False
         )

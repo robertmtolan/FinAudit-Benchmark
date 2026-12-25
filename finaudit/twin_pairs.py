@@ -136,8 +136,11 @@ class UnanswerableTwin(BaseModel):
     question: str = Field(..., min_length=15)
     expected_behavior: Literal["abstain"] = "abstain"
     absence_reason: str = Field(..., min_length=10)
-    lure_value: float
-    lure_unit: str = Field(..., min_length=1)
+    lure_value: float | None = Field(
+        default=None,
+        description="Concept-matched XBRL lure value for item_u, or None when no concept-matched lure exists.",
+    )
+    lure_unit: str = Field(default="USD_millions", min_length=1)
     verbatim_context_span: str = Field(..., min_length=15)
     context_sha256: str = Field(..., pattern=SHA256_PATTERN.pattern)
 

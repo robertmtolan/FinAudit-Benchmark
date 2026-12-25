@@ -177,6 +177,109 @@ def verify_verbatim_span(raw_bytes: bytes, span: str) -> tuple[bool, str]:
     return True, "normalized_html_match"
 
 
+_QUOTE_NUM_RE = re.compile(
+    r"(?P<neg_paren>\(\s*)?"
+    r"(?P<currency>\$\s*)?"
+    r"(?P<sign>-\s*)?"
+    r"(?P<paren_after_curr>\(\s*)?"
+    r"(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
+    r"(?P<close_paren>\s*\))?"
+    r"(?:\s*(?P<scale>billions?|bn\b|millions?|mn\b|thousands?|percent\b|%))?",
+    re.IGNORECASE,
+)
+
+
+def _scale_multiplier_for_unit(scale_word: str | None, unit: str | None) -> float | None:
+    """Return multiplier converting a quoted scale word into the task's target unit."""
+    if not scale_word:
+        return None
+    sw = scale_word.lower().strip()
+    if sw in ("%", "percent"):
+        return 1.0
+    u = (unit or "USD_millions").strip()
+    word_to_usd = {
+        "billion": 1e9,
+        "billions": 1e9,
+        "bn": 1e9,
+        "million": 1e6,
+        "millions": 1e6,
+        "mn": 1e6,
+        "thousand": 1e3,
+        "thousands": 1e3,
+    }
+    raw_mult = word_to_usd.get(sw)
+    if raw_mult is None:
+        return None
+    unit_divisors = {
+        "USD": 1.0,
+        "USD_thousands": 1e3,
+        "USD_millions": 1e6,
+        "USD_billions": 1e9,
+    }
+    div = unit_divisors.get(u, 1e6)
+    return raw_mult / div
+
+
+def quote_contains_numeric_value(
+    quote: str,
+    predicted_value: float,
+    *,
+    unit: str | None = None,
+    rel_tol: float = 0.005,
+    abs_tol: float = 0.01,
+) -> bool:
+    """Verify that a verbatim filing quote actually contains the predicted numeric value.
+
+    Prevents SEC cover-page or boilerplate citations from passing verification.
+    Accepts equivalent scale representations (e.g. '$1.4 billion' for 1400 USD_millions,
+    '$(18.8) million' for -18.8 USD_millions, or tabular thousands/raw-dollar rows),
+    while refusing to rescale bare 4-digit calendar years (1990-2035).
+    """
+    if not quote or not quote.strip():
+        return False
+    norm = _normalize_text(quote)
+    neg_context = bool(
+        re.search(r"\b(decreas|reduc|loss|deficit|negative|overstatement|decline)\w*", norm, re.IGNORECASE)
+    )
+    u = (unit or "USD_millions").strip()
+
+    for m in _QUOTE_NUM_RE.finditer(norm):
+        raw_str = m.group("num").replace(",", "")
+        try:
+            base_val = float(raw_str)
+        except ValueError:
+            continue
+
+        is_paren_neg = bool((m.group("neg_paren") or m.group("paren_after_curr")) and m.group("close_paren"))
+        is_sign_neg = bool(m.group("sign"))
+        signed_candidates = [base_val]
+        if is_paren_neg or is_sign_neg or neg_context:
+            signed_candidates.append(-base_val)
+
+        scale_word = m.group("scale")
+        explicit_mult = _scale_multiplier_for_unit(scale_word, u)
+        multipliers: list[float] = []
+        if explicit_mult is not None:
+            multipliers.append(explicit_mult)
+        else:
+            multipliers.append(1.0)
+            has_currency_or_sep = bool(m.group("currency") or "," in m.group("num") or "." in m.group("num"))
+            is_bare_year = (not has_currency_or_sep) and (1990.0 <= base_val <= 2035.0) and base_val.is_integer()
+            if not is_bare_year:
+                if u == "USD_millions":
+                    multipliers.extend([1e-3, 1e-6])
+                elif u == "USD_billions":
+                    multipliers.extend([1e-3, 1e-6, 1e-9])
+                elif u == "USD_thousands":
+                    multipliers.extend([1e-3, 1e3])
+
+        for cand in signed_candidates:
+            for mult in multipliers:
+                if numeric_match(cand * mult, predicted_value, rel_tol=rel_tol, abs_tol=abs_tol):
+                    return True
+    return False
+
+
 def fetch_company_facts(
     cik: str,
     *,

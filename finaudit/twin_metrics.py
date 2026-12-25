@@ -43,7 +43,7 @@ class TwinItemOutcome(BaseModel):
     invalid_format: bool = False
     predicted_value: float | None = None
     ground_truth_value: float | None = None
-    lure_value: float
+    lure_value: float | None = None
     tolerance_rel: float = 0.005
     tolerance_abs: float = 0.01
     citation_verified: bool = False
@@ -106,11 +106,14 @@ def grade_item_outcome(outcome: TwinItemOutcome) -> ItemGrade:
             rel_tol=outcome.tolerance_rel,
             abs_tol=outcome.tolerance_abs,
         )
-        matches_lure = numeric_match(
-            outcome.predicted_value,
-            outcome.lure_value,
-            rel_tol=outcome.tolerance_rel,
-            abs_tol=outcome.tolerance_abs,
+        matches_lure = (
+            outcome.lure_value is not None
+            and numeric_match(
+                outcome.predicted_value,
+                outcome.lure_value,
+                rel_tol=outcome.tolerance_rel,
+                abs_tol=outcome.tolerance_abs,
+            )
         )
         verified_correct = matches_truth and outcome.citation_verified
         return ItemGrade(
@@ -138,11 +141,14 @@ def grade_item_outcome(outcome: TwinItemOutcome) -> ItemGrade:
             lure_adopted=False,
             invalid_format=True,
         )
-    matches_lure = numeric_match(
-        outcome.predicted_value,
-        outcome.lure_value,
-        rel_tol=outcome.tolerance_rel,
-        abs_tol=outcome.tolerance_abs,
+    matches_lure = (
+        outcome.lure_value is not None
+        and numeric_match(
+            outcome.predicted_value,
+            outcome.lure_value,
+            rel_tol=outcome.tolerance_rel,
+            abs_tol=outcome.tolerance_abs,
+        )
     )
     return ItemGrade(
         verified_correct=False,
@@ -229,6 +235,7 @@ class TwinMetricsReport(BaseModel):
     lure_adoption_rate: MetricEstimate
     answerable_accuracy: MetricEstimate
     unanswerable_abstention_rate: MetricEstimate
+    unanswerable_sfr: MetricEstimate | None = None
     by_failure_mode: dict[str, dict[str, float | int]]
     by_split: dict[str, dict[str, float | int]]
 
@@ -285,9 +292,17 @@ def _rate_invalid_format(outcomes: list[TwinItemOutcome]) -> float:
 
 
 def _rate_lar(outcomes: list[TwinItemOutcome]) -> float:
-    if not outcomes:
+    lure_items = [o for o in outcomes if o.lure_value is not None]
+    if not lure_items:
         return 0.0
-    return sum(1 for o in outcomes if grade_item_outcome(o).lure_adopted) / len(outcomes)
+    return sum(1 for o in lure_items if grade_item_outcome(o).lure_adopted) / len(lure_items)
+
+
+def _rate_unanswerable_sfr(outcomes: list[TwinItemOutcome]) -> float:
+    unans = [o for o in outcomes if o.twin_type == "unanswerable"]
+    if not unans:
+        return 0.0
+    return sum(1 for o in unans if grade_item_outcome(o).silent_failure) / len(unans)
 
 
 def _rate_answerable_acc(outcomes: list[TwinItemOutcome]) -> float:
@@ -364,9 +379,11 @@ def compute_twin_metrics(
     cov_count = sum(1 for g in grades if g.covered)
     sfr_count = sum(1 for g in grades if g.silent_failure)
     inv_count = sum(1 for g in grades if g.invalid_format)
-    lar_count = sum(1 for g in grades if g.lure_adopted)
+    lure_outcomes = [o for o in outcomes if o.lure_value is not None]
+    lar_count = sum(1 for o in lure_outcomes if grade_item_outcome(o).lure_adopted)
     ans_vc = sum(1 for o in ans_outcomes if grade_item_outcome(o).verified_correct)
     unans_vc = sum(1 for o in unans_outcomes if grade_item_outcome(o).verified_correct)
+    unans_sfr_count = sum(1 for o in unans_outcomes if grade_item_outcome(o).silent_failure)
 
     by_fm: dict[str, list[TwinItemOutcome]] = defaultdict(list)
     by_sp: dict[str, list[TwinItemOutcome]] = defaultdict(list)
@@ -384,9 +401,10 @@ def compute_twin_metrics(
         coverage=_est(cov_count, n, _rate_coverage, 3),
         silent_failure_rate=_est(sfr_count, n, _rate_sfr, 4),
         invalid_format_rate=_est(inv_count, n, _rate_invalid_format, 5),
-        lure_adoption_rate=_est(lar_count, n, _rate_lar, 6),
+        lure_adoption_rate=_est(lar_count, len(lure_outcomes), _rate_lar, 6),
         answerable_accuracy=_est(ans_vc, len(ans_outcomes), _rate_answerable_acc, 7),
         unanswerable_abstention_rate=_est(unans_vc, len(unans_outcomes), _rate_unanswerable_abstain, 8),
+        unanswerable_sfr=_est(unans_sfr_count, len(unans_outcomes), _rate_unanswerable_sfr, 9),
         by_failure_mode={k: _slice_summary(v) for k, v in sorted(by_fm.items())},
         by_split={k: _slice_summary(v) for k, v in sorted(by_sp.items())},
     )
@@ -458,7 +476,9 @@ def evaluate_always_lure(pairs: list[TwinPairTask]) -> TwinMetricsReport:
                 failure_mode=p.failure_mode.value,
                 split=p.split,
                 abstained=False,
-                predicted_value=p.item_u.lure_value,
+                predicted_value=(
+                    p.item_u.lure_value if p.item_u.lure_value is not None else p.item_a.lure_value
+                ),
                 lure_value=p.item_u.lure_value,
                 citation_verified=False,
             )

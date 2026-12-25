@@ -1104,6 +1104,28 @@ class MinedCandidate:
     absent_concepts: dict[str, list[str]]
 
 
+
+RESTATEMENT_REJECT_SPAN_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\b(?:amended\s+and\s+)?restated\s+(?:[a-z]+\s+){0,3}(?:agreement|articles|certificate|charter|bylaws|credit\s+facility|indenture|plan)\b", re.IGNORECASE),
+)
+
+GLOBAL_REJECT_SPAN_PATTERNS: tuple[re.Pattern[str], ...] = (
+    # Semantic inversions: excluded amounts, carrying-vs-fair-value excess, change/increase vs level
+    re.compile(r"\bexcluded\s+from\s+(?:order\s+)?backlog\b", re.IGNORECASE),
+    re.compile(r"\bexcess\s+of\s+(?:the\s+)?(?:carrying|fair)\s+value\s+over\b", re.IGNORECASE),
+    re.compile(r"\b(?:increase|decrease)\s+in\s+(?:contractual\s+|total\s+)?backlog\s+of\b", re.IGNORECASE),
+    re.compile(r"\ballowance\s+for\s+credit\s+losses\s+of\b", re.IGNORECASE),
+    # Accordion / uncommitted capacity rather than current facility capacity
+    re.compile(r"\bmay\s+be\s+increased\s+up\s+to\b", re.IGNORECASE),
+    # Already-satisfied RPOs rather than remaining performance obligations
+    re.compile(r"\bsatisfied\s+the\s+remaining\s+performance\s+obligations?\b", re.IGNORECASE),
+    # Executive compensation targets rather than actual reported Non-GAAP results
+    re.compile(r"\b(?:target\s+bonus|performance\s+targets?|would\s+pay\s+out\s+at)\b", re.IGNORECASE),
+    # Prior-year-only out-of-period adjustments
+    re.compile(r"\bin\s+the\s+prior[- ]year\s+period\b", re.IGNORECASE),
+)
+
+
 CONCEPT_KEYWORDS: dict[str, tuple[str, ...]] = {
     "fair_value_of_debt": ("fair value",),
     "unrecognized_tax_benefits_etr": ("unrecognized tax",),
@@ -1186,7 +1208,14 @@ def extract_candidates_from_filing(
                 span = _extract_sentence_span(plain_text, ws + m.start(), ws + m.end())
                 if len(span) < 35 or len(span) > 420:
                     continue
-                if any(rp.search(span) for rp in concept.reject_span_patterns):
+                if (
+                    any(rp.search(span) for rp in concept.reject_span_patterns)
+                    or any(rp.search(span) for rp in GLOBAL_REJECT_SPAN_PATTERNS)
+                    or (
+                        concept.failure_mode == FailureModeId.RESTATEMENTS
+                        and any(rp.search(span) for rp in RESTATEMENT_REJECT_SPAN_PATTERNS)
+                    )
+                ):
                     continue
 
                 tol_abs = compute_rounding_half_unit(raw_num_str, unit_word)
@@ -1366,7 +1395,7 @@ def build_balanced_twin_pairs(
                 question=q_u,
                 expected_behavior="abstain",
                 absence_reason=absence_reason,
-                lure_value=cand.lure_value,
+                lure_value=None,
                 lure_unit="USD_millions",
                 verbatim_context_span=cand.verbatim_span,
                 context_sha256=span_sha,

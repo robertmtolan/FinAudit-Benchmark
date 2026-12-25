@@ -107,7 +107,7 @@ def _make_pair(
             question="What was the 100 bps credit-spread dollar sensitivity of the senior notes in USD millions?",
             expected_behavior="abstain",
             absence_reason="No 100 bps credit-spread dollar sensitivity is disclosed in the filing.",
-            lure_value=lure_val,
+            lure_value=None,
             lure_unit="USD_millions",
             verbatim_context_span=span,
             context_sha256=compute_span_sha256(span),
