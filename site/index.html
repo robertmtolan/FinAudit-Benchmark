@@ -30,6 +30,20 @@
     <meta name="twitter:description" content="Trace AI answers back to SEC filings and see how Robert Tolan’s benchmark grades numerical errors, unsupported answers and abstentions." />
     <meta name="twitter:image" content="https://finaudit.roberttolan.com/og-card.png" />
     <meta name="twitter:image:alt" content="FinAudit-Benchmark by Robert Tolan — How often does AI fail silently on SEC filings?" />
+    <!-- Google Scholar / Highwire Press and Dublin Core academic metadata -->
+    <meta name="citation_title" content="FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings" />
+    <meta name="citation_author" content="Tolan, Robert" />
+    <meta name="citation_author_email" content="tolanro@tcd.ie" />
+    <meta name="citation_publication_date" content="2026/12/24" />
+    <meta name="citation_online_date" content="2026/12/24" />
+    <meta name="citation_doi" content="10.5281/zenodo.25619828" />
+    <meta name="citation_pdf_url" content="https://finaudit.roberttolan.com/paper/finaudit_neurips.pdf" />
+    <meta name="citation_abstract_html_url" content="https://finaudit.roberttolan.com/" />
+    <meta name="citation_language" content="en" />
+    <meta name="DC.title" content="FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings" />
+    <meta name="DC.creator" content="Tolan, Robert" />
+    <meta name="DC.date" content="2026-12-24" />
+    <meta name="DC.identifier" content="doi:10.5281/zenodo.25619828" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -39,7 +53,12 @@
             "@id": "https://roberttolan.com/#person",
             "name": "Robert Tolan",
             "url": "https://roberttolan.com",
-            "sameAs": ["https://roberttolan.com", "https://github.com/robertmtolan/FinAudit-Benchmark"]
+            "email": "mailto:tolanro@tcd.ie",
+            "sameAs": [
+              "https://roberttolan.com",
+              "https://github.com/robertmtolan",
+              "https://huggingface.co/robertmtolan"
+            ]
           },
           {
             "@type": "WebSite",
@@ -54,25 +73,47 @@
             "@id": "https://finaudit.roberttolan.com/#dataset",
             "name": "FinAudit-Benchmark",
             "url": "https://finaudit.roberttolan.com/",
-            "description": "Financial audit questions and reference answers grounded in SHA-256-pinned SEC EDGAR filings. Tasks test numerical accuracy and selective abstention across six accounting failure modes.",
+            "identifier": "https://doi.org/10.5281/zenodo.25619828",
+            "sameAs": [
+              "https://doi.org/10.5281/zenodo.25619828",
+              "https://doi.org/10.5281/zenodo.25619827",
+              "https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark"
+            ],
+            "description": "Financial audit questions and reference answers grounded in SHA-256-pinned primary regulatory filings across global registries. Tasks measure Silent Failure Rate, selective abstention, citation precision, and tiered-routing cost across six accounting failure modes.",
             "creator": { "@id": "https://roberttolan.com/#person" },
             "version": "0.9.0",
-            "spatialCoverage": "United States",
-            "keywords": ["restatements", "footnote_vs_face", "non_gaap_bridges", "covenants_off_bs", "selective_abstention", "unit_segment_shifts"],
-            "measurementTechnique": "Deterministic numeric tolerance and abstention checks, with separate citation scoring",
-            "license": "https://opensource.org/licenses/MIT",
+            "datePublished": "2026-12-24",
+            "spatialCoverage": "Global (CA, DE, DK, FR, GB, JP, KR, NL, US)",
+            "keywords": [
+              "restatements",
+              "footnote_vs_face",
+              "non_gaap_bridges",
+              "covenants_off_bs",
+              "selective_abstention",
+              "unit_segment_shifts",
+              "silent_failure_rate",
+              "financial_ai_evaluation"
+            ],
+            "measurementTechnique": "Deterministic numeric tolerance and abstention checks with 95% Wilson intervals and separate citation scoring",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
             "isAccessibleForFree": true,
-            "variableMeasured": ["Silent failure rate", "Pass rate", "Abstention F1", "Citation precision", "Cost per thousand tasks"],
+            "variableMeasured": [
+              "Silent failure rate",
+              "Pass rate",
+              "Abstention F1",
+              "Citation precision",
+              "Cost per thousand tasks"
+            ],
             "distribution": [
               {
                 "@type": "DataDownload",
-                "name": "Pinned audit tasks and reference answers",
+                "name": "Hugging Face dataset",
                 "encodingFormat": "application/json",
-                "contentUrl": "https://raw.githubusercontent.com/robertmtolan/FinAudit-Benchmark/main/finaudit/tasks/live_tasks.json"
+                "contentUrl": "https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark"
               },
               {
                 "@type": "DataDownload",
-                "name": "Model results",
+                "name": "Track A model results",
                 "encodingFormat": "application/json",
                 "contentUrl": "https://finaudit.roberttolan.com/data/results.json"
               },
@@ -81,19 +122,50 @@
                 "name": "Audit traces",
                 "encodingFormat": "application/json",
                 "contentUrl": "https://finaudit.roberttolan.com/data/traces.json"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "Adversarial Forensic Slice results",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://finaudit.roberttolan.com/data/adversarial_pilot.json"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "Public global corpus",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://finaudit.roberttolan.com/data/corpus.json"
               }
             ]
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://finaudit.roberttolan.com/#paper",
+            "headline": "FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings",
+            "name": "FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings",
+            "author": { "@id": "https://roberttolan.com/#person" },
+            "datePublished": "2026-12-24",
+            "url": "https://finaudit.roberttolan.com/",
+            "identifier": "https://doi.org/10.5281/zenodo.25619828",
+            "sameAs": "https://doi.org/10.5281/zenodo.25619828",
+            "description": "Technical preprint introducing FinAudit-Benchmark v0.9.0, a SHA-256-pinned primary regulatory filing evaluation framework measuring Silent Failure Rate, selective abstention, and tiered-routing cost.",
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://finaudit.roberttolan.com/paper/finaudit_neurips.pdf",
+              "encodingFormat": "application/pdf"
+            },
+            "isBasedOn": { "@id": "https://finaudit.roberttolan.com/#dataset" }
           },
           {
             "@type": "SoftwareSourceCode",
             "@id": "https://finaudit.roberttolan.com/#software",
             "name": "FinAudit-Benchmark",
+            "version": "0.9.0",
             "author": { "@id": "https://roberttolan.com/#person" },
             "codeRepository": "https://github.com/robertmtolan/FinAudit-Benchmark",
             "license": "https://opensource.org/licenses/MIT",
             "programmingLanguage": ["Python", "TypeScript"],
             "runtimePlatform": "Python 3.11+",
-            "description": "SEC EDGAR ingestion, SHA-256 verification, model routing, deterministic grading and audit trace export.",
+            "description": "Primary filing ingestion, SHA-256 verification, tiered model routing, deterministic grading, and audit trace export.",
             "about": { "@id": "https://finaudit.roberttolan.com/#dataset" }
           }
         ]

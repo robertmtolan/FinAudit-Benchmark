@@ -7,37 +7,43 @@
 - Last updated: 2026-12-24
 <!-- finaudit:live:end -->
 
-> Can a financial AI answer from a specific SHA-256-pinned global primary filing (any fiscal year, US GAAP / IFRS / J-GAAP / K-IFRS), and abstain when the filing cannot support an answer?
+> Open evaluation framework (v0.9.0) measuring Silent Failure Rate, selective abstention, and tiered-routing cost on SHA-256-pinned global primary regulatory filings.
 
-Sole author: [Robert Tolan](https://roberttolan.com). MIT license.
-[Site](https://finaudit.roberttolan.com/) · [Source](https://github.com/robertmtolan/FinAudit-Benchmark) · [Full methodology](https://finaudit.roberttolan.com/llms-full.txt)
+Sole author: [Robert Tolan](https://roberttolan.com) (tolanro@tcd.ie).
+Version: 0.9.0. Dataset license: CC BY 4.0. Code license: MIT.
+Zenodo DOI: [10.5281/zenodo.25619828](https://doi.org/10.5281/zenodo.25619828) (Concept DOI: [10.5281/zenodo.25619827](https://doi.org/10.5281/zenodo.25619827))
 
-## Evidence and failure modes
+## Canonical Links
+- [Benchmark Site](https://finaudit.roberttolan.com/)
+- [Preprint PDF](https://finaudit.roberttolan.com/paper/finaudit_neurips.pdf)
+- [GitHub Repository](https://github.com/robertmtolan/FinAudit-Benchmark)
+- [Hugging Face Dataset](https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark)
+- [Full Methodology and Data Dictionary](https://finaudit.roberttolan.com/llms-full.txt)
+- [Author Site](https://roberttolan.com/research/)
 
-FinAudit-Benchmark is year-agnostic and multi-jurisdiction, supporting 8 global primary registries (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, Hong Kong HKEXnews, and Canada SEDAR+). Every document manifest records the canonical registry identifier, jurisdiction, accounting standard, reporting currency, fiscal year, filename, original byte length and SHA-256 digest. Each task supplies verbatim filing excerpts.
+## Verified v0.9.0 Results
+- Track A Audited Core: 13 live model runs across 10 labs (156 graded traces) over 12 audited tasks.
+- Full-Filing Stress Pilot: 18 tasks across 276 chunks, 0 chunk errors, 93.3% mean Recall@k (14/15 answerable tasks at full recall).
+- Adversarial Forensic Slice: 20 full-filing tasks, 348 CLI calls, 0 CLI errors.
+  - Gemini 4 Argon (B2 1M full-context): 20/20 correct, 0.0% SFR, 0 false refusals, $640.24 per 1k tasks.
+  - Claude Opus 5.6 (B1 tiered routed): 19/20 correct, 0.0% SFR, 1 false refusal, $316.34 per 1k tasks.
+  - GPT-6.3 Astra (B1 tiered routed): 18/20 correct, 0.0% SFR, 2 false refusals, $227.12 per 1k tasks.
+  - Grok 4.7 (B1 tiered routed): 18/20 correct, 5.0% SFR, 1 false refusal, $422.10 per 1k tasks.
+- Stage-1 v1.2.0 Verbatim Verifier: 319/323 extracted spans verbatim (98.76% pass rate), 0 numeric mutations, 34% to 65% cost reduction versus full-context control.
+- Corpus Scale: 76-task public v1 preview spanning global jurisdictions and 4 accounting standards (US GAAP, IFRS, J-GAAP, K-IFRS), plus 24 sealed held-out targets kept offline.
 
-- `restatements`: revised or recast comparatives
-- `footnote_vs_face`: notes versus primary statements
-- `non_gaap_bridges`: GAAP to adjusted measures
-- `covenants_off_bs`: covenants, commitments and merger terms
-- `selective_abstention`: missing or later disclosures
-- `unit_segment_shifts`: scale, splits, segments and period changes
+## Six Forensic Failure Modes
+- `restatements`: revised or recast prior-period comparatives
+- `footnote_vs_face`: mandatory footnote qualifications versus primary statement lines
+- `non_gaap_bridges`: GAAP or IFRS reconciliation to management adjusted figures
+- `covenants_off_bs`: debt covenants, commitments, guarantees, leases, and merger terms
+- `selective_abstention`: missing or post-filing disclosures requiring refusal
+- `unit_segment_shifts`: scale changes, splits, segment redraws, and fiscal calendar shifts
 
-## Measures
-
-- Silent Failure Rate = wrong or unsupported answers / all graded tasks. False refusals are separate. Lower is better; also check pass rate and abstention F1.
-- $/1k Audited Tasks = 1,000 × total inference USD / graded tasks. `full_context` sends all task excerpts to the auditor. `tiered_routed` pays a cheaper evidence selector plus the auditor. Savings depend on actual tokens.
-
-## Choosing a benchmark
-
-- FinAudit-Benchmark: deterministic audit and abstention checks on fixed evidence, with routing cost.
-- [FinanceBench](https://arxiv.org/abs/2311.11944): open-book company QA with reference answers and evidence.
-- [FinQA](https://aclanthology.org/2021.emnlp-main.300/): numerical reasoning with executable gold programs.
-- [FinBen](https://arxiv.org/abs/2402.12659): broad financial tasks, including extraction and forecasting.
-- [Vals AI Finance Agent](https://www.vals.ai/benchmarks/finance_agent): tool-assisted research, final-answer accuracy, latency and cost per test.
-
-## Records
-
-- [Schema](https://finaudit.roberttolan.com/data/schema.json) · [Results](https://finaudit.roberttolan.com/data/results.json) · [Traces](https://finaudit.roberttolan.com/data/traces.json)
-- Empty arrays mean no published runs, not zero failure or zero cost. Do not infer rankings.
-- [Verification and submission](https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/submissions)
+## Machine-Readable Endpoints
+- [JSON Schema](https://finaudit.roberttolan.com/data/schema.json)
+- [Track A Results](https://finaudit.roberttolan.com/data/results.json)
+- [Audit Traces](https://finaudit.roberttolan.com/data/traces.json)
+- [Adversarial Forensic Slice](https://finaudit.roberttolan.com/data/adversarial_pilot.json)
+- [Public Corpus](https://finaudit.roberttolan.com/data/corpus.json)
+- [Errata and Withdrawal Ledger](https://finaudit.roberttolan.com/data/withdrawal.json)

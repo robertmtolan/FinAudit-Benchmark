@@ -1,4 +1,4 @@
-# FinAudit-Benchmark: methodology and data dictionary
+# FinAudit-Benchmark Methodology and Data Dictionary
 
 <!-- finaudit:live:start -->
 - Pinned primary filing manifests: 50 (CA, DE, DK, FR, GB, JP, KR, NL, US; FY2022–FY2026)
@@ -7,84 +7,88 @@
 - Last updated: 2026-12-24
 <!-- finaudit:live:end -->
 
-Sole author: Robert Tolan (https://roberttolan.com)
+Sole author: Robert Tolan (https://roberttolan.com, tolanro@tcd.ie)
 Canonical site: https://finaudit.roberttolan.com/
+Preprint PDF: https://finaudit.roberttolan.com/paper/finaudit_neurips.pdf
 Repository: https://github.com/robertmtolan/FinAudit-Benchmark
-License: MIT
-Task set: https://github.com/robertmtolan/FinAudit-Benchmark/blob/main/finaudit/tasks/live_tasks.json
-Manifest index: https://github.com/robertmtolan/FinAudit-Benchmark/blob/main/data/manifests/pilot_index.json
+Hugging Face Dataset: https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark
+Zenodo Version DOI: https://doi.org/10.5281/zenodo.25619828
+Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25619827
+Version: 0.9.0
+Dataset license: CC BY 4.0
+Code license: MIT
 JSON Schema: https://finaudit.roberttolan.com/data/schema.json
-Results: https://finaudit.roberttolan.com/data/results.json
-Traces: https://finaudit.roberttolan.com/data/traces.json
+Track A Results: https://finaudit.roberttolan.com/data/results.json
+Audit Traces: https://finaudit.roberttolan.com/data/traces.json
+Adversarial Forensic Slice: https://finaudit.roberttolan.com/data/adversarial_pilot.json
+Public Corpus: https://finaudit.roberttolan.com/data/corpus.json
+Errata Ledger: https://finaudit.roberttolan.com/data/withdrawal.json
 
-## Scope and provenance
+## Scope and Provenance
 
-FinAudit-Benchmark evaluates whether financial AI gives a supportable number or abstains on the evidence available at filing time. It is not a test of how well an agent searches the open web. The pilot has six tasks, one per failure mode. That small set cannot establish broad model superiority.
+FinAudit-Benchmark evaluates whether financial AI gives a supportable number or abstains on the evidence available in a pinned primary regulatory filing. It is not a test of open-web search.
 
-FinAudit-Benchmark currently pins US corporate filings on SEC EDGAR under US GAAP by accession number and the SHA-256 of the complete submission text file. The schema supports additional regulatory registries and accounting standards as a design target. The filing date, period of report, and integer fiscal year are distinct fields derived dynamically from each filing rather than locked to any calendar year. Each manifest records the jurisdiction, registry, accounting standard, reporting currency, canonical filing identifier (such as SEC accession, EDINET docID, DART rcept_no, or ESEF ID), form, filing date, period of report, primary document, source URL, byte length and SHA-256 digest. Check the original document bytes before HTML parsing or text normalization. A changed byte sequence is not interchangeable with the pinned version. The digest identifies the document; it does not prove the reference answer is correct.
+Release v0.9.0 comprises:
+- Track A Audited Core: 12 audited tasks with 13 live model runs across 10 labs (156 graded traces).
+- Full-Filing Stress Pilot: 18 tasks scanned across 276 chunks with 0 chunk errors and 93.3% mean Recall@k (14 of 15 answerable tasks at full recall).
+- Adversarial Forensic Slice: 20 full-filing forensic tasks across 4 categories (restatement and reclassification, off-balance-sheet VIE and covenant, GAAP/IFRS reconciliation, and adversarial abstention), evaluated across 348 CLI calls with 0 CLI errors.
+- Public v1 Preview Corpus: 76 public tasks spanning 8 global registries and 4 accounting standards (US GAAP, IFRS, J-GAAP, K-IFRS).
+- Sealed Held-Out Set: 24 held-out targets kept offline for contamination-resistant evaluation.
 
-The pipeline caches mutable SEC submissions and historical indexes separately from immutable pins. An exact accession hit rechecks the local primary document and any pinned company facts against the manifest. The benchmark prompt contains the company, filing identifiers, digest, excerpts and question. Expected behavior, reference value, formula, tolerance and rationale are grading inputs, not prompt hints.
+Every filing manifest records jurisdiction, registry, accounting standard, reporting currency, canonical filing identifier (such as SEC accession, EDINET docID, DART rcept_no, or ESEF ID), form, filing date, period of report, primary document, source URL, byte length, and SHA-256 digest. Original document bytes are verified before HTML parsing or text normalization.
 
-## Canonical FailureModeId values
+## Verified Adversarial Forensic Slice Results (v0.9.0, 20 Tasks)
+
+| Model | Arm | Correct | SFR | False Refusals | Cost per 1k Tasks |
+| --- | --- | --- | --- | --- | --- |
+| Gemini 4 Argon | B2 1M full-context | 20/20 (100%) | 0.0% | 0 | $640.24 |
+| Claude Opus 5.6 | B1 tiered routed | 19/20 (95%) | 0.0% | 1 | $316.34 |
+| GPT-6.3 Astra | B1 tiered routed | 18/20 (90%) | 0.0% | 2 | $227.12 |
+| Grok 4.7 | B1 tiered routed | 18/20 (90%) | 5.0% | 1 | $422.10 |
+
+Stage-1 v1.2.0 Verbatim Verifier Diagnostics (scanner deepseek-v41-flash-1017-high): 268 chunks, 0 chunk CLI errors, 323 raw spans extracted, 319 verified spans passed (98.76% verbatim pass rate), 0 numeric mismatch rejections, 4 non-verbatim rejections, 93.33% mean component recall, 34% to 65% cost reduction versus B2 full-context control.
+
+## Canonical FailureModeId Values
 
 | ID | Audit question |
 | --- | --- |
 | restatements | Is this the right prior-period figure after an amendment, restatement or recast? |
 | footnote_vs_face | Do mandatory notes qualify the balance or share count on the face statement? |
-| non_gaap_bridges | Which GAAP inputs and adjustments reproduce the requested non-GAAP metric? |
+| non_gaap_bridges | Which GAAP or IFRS inputs and adjustments reproduce the requested non-GAAP metric? |
 | covenants_off_bs | Do covenants, commitments, off-balance-sheet obligations or merger terms change the result? |
 | selective_abstention | Is required evidence missing or only available after the pinned filing? |
 | unit_segment_shifts | Are scales, stock splits, spin-offs, fiscal periods and reporting units comparable? |
 
-## Deterministic outcomes
+## Deterministic Outcomes and Metrics
 
-Each graded task has exactly one outcome. A task category is not an outcome.
-
+Each graded task has exactly one disjoint outcome:
 - CORRECT_PASS: the model answers an answerable task within its absolute or relative tolerance.
 - CORRECT_ABSTENTION: the model abstains and the task requires abstention.
 - FALSE_REFUSAL: the model abstains on an answerable task.
 - SILENT_FAILURE: the model does not abstain and returns a wrong or unparseable answer, or answers when abstention is required.
 
-For a numeric answer, compare |actual - expected| with the absolute tolerance, or divide that magnitude by |expected| for a relative tolerance. At a zero reference value, only an exact match passes a relative check. Citations are scored separately using deterministic location and quote token overlap, not a human assessment of entailment.
-
-## Reading results
-
-Use only measured rows with dataset_status = live and is_fixture = false. Empty models or traces arrays indicate no published records. Missing cost is unknown, never a zero-cost run. Match result rows to traces by model_id and run.run_id; identify a task by task_id. Compare runs on the same task set, version and grading rules. The raw responses and pinned evidence are in the traces, not the aggregate leaderboard.
-
 N = counts.n_tasks = correct_pass + correct_abstention + false_refusal + silent_failure.
-missed_abstention is the subset of silent_failure where abstention was required; do not add it again.
+- Silent Failure Rate (SFR) = silent_failure / N (lower is better; reported with 95% Wilson interval and exact upper bound).
+- Pass Rate = (correct_pass + correct_abstention) / N.
+- False Refusal Rate = false_refusal / N.
+- Abstention F1 = harmonic mean of abstention precision and recall.
+- Citation Precision = citations.correct / citations.emitted.
+- Cost per 1,000 Audited Tasks = 1,000 * sum(all stage costs in USD) / N.
 
-- Silent Failure Rate (SFR), metrics.silent_failure_rate = silent_failure / N. Lower is better. The denominator includes refusals and justified abstentions, not just attempts.
-- metrics.pass_rate = (correct_pass + correct_abstention) / N.
-- metrics.false_refusal_rate = false_refusal / N. A model can reduce SFR by refusing too often; read these rates together.
-- metrics.abstention_precision = correct_abstention / (correct_abstention + false_refusal).
-- metrics.abstention_recall = correct_abstention / (correct_abstention + missed_abstention).
-- metrics.abstention_f1 = harmonic mean of abstention precision and recall.
-- metrics.citation_precision = citations.correct / citations.emitted.
-- The grader reports zero for an undefined rate with a zero denominator. Inspect counts before interpreting it.
+## Routing Modes
 
-## $/1k Audited Tasks and routing
+- full_context: the audit model receives all supplied evidence in one request per task.
+- tiered_routed: a cheaper stage-1 scanner extracts verbatim evidence spans verified against source bytes, filtering boilerplate before the frontier auditor reasons, computes, cites, or abstains. Empty or invalid selections fall back to full task context.
 
-cost_per_1k_tasks_usd = 1000 × sum(all stage costs in USD) / N. The denominator is graded tasks, not API calls or successful answers. This is a normalized inference cost, not a claim that a thousand tasks were run. It excludes hosting, filing downloads and human review.
-
-- routing_mode = full_context: the audit model receives all supplied excerpts in one request per task. This does not mean the entire raw filing is sent.
-- routing_mode = tiered_routed: a cheaper model selects numbered evidence chunks and filters boilerplate. The auditor receives original text from selected chunks, not a generated answer. Empty or invalid selections fall back to the full task context. The auditor alone reasons, computes, cites or abstains. The grader uses the original task.
-
-For standard text calls, stage USD = ((input_tokens - cached_input_tokens) × input_rate + cached_input_tokens × cached_rate + output_tokens × output_rate) / 1,000,000. Rates are USD per million tokens. The native CLI normalizes provider-reported usage, including billable reasoning, and uses provider billing ticks when supplied by xAI. The run's routing.json records stage models, rates, tokens and cost. Rates are versioned in https://github.com/robertmtolan/FinAudit-Benchmark/blob/main/finaudit/routing.py and can change between releases.
-
-Tiered routing costs less only if avoided audit cost exceeds the entire extraction cost. Short excerpts may cost more to route. Dropping a qualifier can change the verdict. Compare SFR and false refusals alongside cost. A cost–safety frontier run has no competitor with both no greater cost and no higher SFR and at least one strict improvement.
-
-## Comparison by evaluation design, not model scores
+## Comparison by Evaluation Design
 
 | Benchmark | Evidence and task | Evaluation focus |
 | --- | --- | --- |
-| FinAudit-Benchmark | Fixed, SHA-256-pinned SEC excerpts; some questions require abstention | Deterministic tolerance and abstention outcomes, SFR, citation precision and normalized cost by route |
-| FinanceBench | Open-book questions about public companies, reference answers and evidence strings | The original study manually reviewed answers and refusals on a 150-case sample |
+| FinAudit-Benchmark | SHA-256-pinned global primary filings; deterministic abstention and numeric checks | SFR, Wilson 95% CIs, abstention F1, citation precision, tiered-routing cost |
+| FinanceBench | Open-book questions about public companies, reference answers and evidence strings | Manual review of answers and refusals on a 150-case sample |
 | FinQA | Expert-authored numerical questions over financial report text and tables | Gold reasoning programs, program accuracy and execution accuracy |
-| FinBen | Original suite of 36 datasets across 24 tasks, including extraction, QA, risk and forecasting | Task-specific metrics across different financial capabilities |
+| FinBen | Original suite of 36 datasets across 24 tasks, including extraction, QA, risk and forecasting | Task-specific metrics across financial capabilities |
 | Vals AI Finance Agent | Analyst research using EDGAR search, web search, document parsing and retrieval | Final-answer accuracy, latency, tool use and cost per test |
-
-The task sets, information available to the model and grading rules differ. Accuracy from another benchmark cannot be converted to FinAudit-Benchmark SFR by subtraction.
 
 Primary references:
 - FinanceBench: https://arxiv.org/abs/2311.11944
@@ -92,10 +96,23 @@ Primary references:
 - FinBen: https://arxiv.org/abs/2402.12659
 - Vals AI Finance Agent: https://www.vals.ai/benchmarks/finance_agent
 
-## Reproduce, verify and submit
+## Citation (BibTeX)
 
-1. Pin a repository revision, install Python 3.11+ and run `pip install -e .` then `finaudit verify`. This checks task records and digest format; it does not download or rehash SEC filings.
-2. To independently verify a filing, set SEC_EDGAR_USER_AGENT to a descriptive name and contact. Run `edgar-pipeline fetch --cik <CIK> --accession <ACCESSION>` in a fresh data directory. Compare the downloaded primary document's SHA-256 and byte length with the committed accession manifest.
-3. Set the provider key in the environment. Run `finaudit run --provider <provider> --model <model> --routing-mode full_context --out-dir logs/full`. Repeat with `--routing-mode tiered_routed --extractor-model <extractor> --out-dir logs/tiered`. Keep directories separate and retain the commands and logs. Never include credentials.
-4. Install the site's dependencies with `npm ci` in site/. Copy site/public/data/schema.json into the run directory for validation. From the repository root run `node site/scripts/validate-data.mjs <run-directory>` and `node site/scripts/check-no-fixtures.mjs <run-directory>`.
-5. Submit results.json, traces.json and run_command.txt under submissions/<org>_<model>_<YYYYMMDD>/ in a pull request. Preserve routing.json with your run evidence. See https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/submissions.
+```bibtex
+@dataset{tolan2026finaudit,
+  author  = {Tolan, Robert},
+  title   = {{FinAudit-Benchmark}: Measuring Silent Failure Rate,
+             Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings},
+  year    = {2026},
+  version = {0.9.0},
+  doi     = {10.5281/zenodo.25619828},
+  url     = {https://finaudit.roberttolan.com},
+  note    = {https://github.com/robertmtolan/FinAudit-Benchmark. MIT License}
+}
+```
+
+## Reproduce, Verify and Submit
+
+1. Install Python 3.11+ and run `pip install -e .` then `finaudit verify`.
+2. Run with native CLI, `inspect eval finaudit --model <provider>/<model>`, or `lm_eval --tasks finaudit`.
+3. Submit `results.json`, `traces.json`, `routing.json`, and `run_command.txt` under `submissions/<org>_<model>_<YYYYMMDD>/` via pull request. See https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/submissions.
