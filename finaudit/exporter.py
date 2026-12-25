@@ -1,4 +1,4 @@
-"""Export scored FinAudit runs into site/public/data/schema.json-valid results.json and traces.json."""
+"""Export scored FinAudit-Benchmark runs into site/public/data/schema.json-valid results.json and traces.json."""
 
 from __future__ import annotations
 

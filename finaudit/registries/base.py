@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from finaudit.schema import AccountingStandard, FilingRef, RegistryId
 
-DEFAULT_USER_AGENT = "FinAuditBenchmark/1.0 (+https://finaudit.roberttolan.com)"
+DEFAULT_USER_AGENT = "FinAudit-Benchmark/1.0 (+https://finaudit.roberttolan.com)"
 _SAFE_FILENAME_RE = re.compile(r"[^A-Za-z0-9._-]+")
 
 

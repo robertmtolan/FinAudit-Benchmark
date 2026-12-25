@@ -25,7 +25,7 @@ pip install -e ".[dev]"
 ## CLI Quickstart
 
 ```bash
-export SEC_EDGAR_USER_AGENT="FinAuditBenchmark your@email.com"
+export SEC_EDGAR_USER_AGENT="FinAudit-Benchmark your@email.com"
 
 # 1. Fetch & immutably pin any SEC filing (year-agnostic) with SHA-256 manifest.json
 edgar-pipeline fetch --cik 0000320193 --form 10-K --year-min 2022 --year-max 2026

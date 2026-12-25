@@ -19,7 +19,7 @@ class XBRLAmbiguityError(ValueError):
 
 
 def infer_unit_scale(unit: str) -> str:
-    """Normalize SEC XBRL unit keys into canonical FinAudit unit labels."""
+    """Normalize SEC XBRL unit keys into canonical FinAudit-Benchmark unit labels."""
     raw = unit.strip()
     lower = raw.lower()
     if lower == "usd":

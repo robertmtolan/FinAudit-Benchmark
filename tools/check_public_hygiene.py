@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -106,10 +107,12 @@ CLI_SUBCOMMANDS = (
     "live",
     "vdr",
     "sealed",
+    "export",
+    "registries",
 )
 REFERENCE_SUBCOMMANDS = ("run", "verify-keys", "sign", "score", "mrm-report", "matrix-md", "commit", "verify-reveal")
 
-SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv", "venv", ".ruff_cache", ".pytest_cache", "dist", "build"}
+SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv", "venv", ".ruff_cache", ".pytest_cache", "dist", "build", ".cache"}
 
 # Patterns are assembled from fragments so that this file passes its own checks.
 _STEM = "Fin" + "Audit"
@@ -117,7 +120,7 @@ _TOKEN = re.compile(r"[a-z0-9]+")
 # Group 1 is a suffix that completes a name of the project or of one of its tracks. Group 2 is
 # whatever word characters follow the stem directly.
 _NAME = re.compile(_STEM + r"(-(?:Benchmark|Live|Agentic|Verified-Private))?(\w*)")
-_NAME_CASE = re.compile(r"\b(?:Fin" + r"audit|Fin-" + r"Audit|FIN" + r"AUDIT|Fin " + r"Audit)\b")
+_NAME_CASE = re.compile(r"\b(?:Fin" + r"audit|Fin-" + r"Audit|FIN" + r"AUDIT(?!-\d{4}-)|Fin " + r"Audit)\b")
 _OWN_REPO = re.compile(r"github\.com/robertmtolan/([\w.-]+)")
 _ANY_REPO = re.compile(r"github\.com/([\w-]+)/(finaudit-benchmark)(?![\w-])", re.IGNORECASE)
 _HOST = re.compile(r"(\w+://)?((?:[\w-]+\.)*roberttolan\.com)(/[\w-]*)?", re.IGNORECASE)
@@ -135,7 +138,7 @@ _OTHER_LICENSE = re.compile(
         )
     )
 )
-_CLI = re.compile(r"(?<![\w./-])finaudit ([a-z][a-z0-9-]*)")
+_CLI = re.compile(r"(?<!from )(?<![\w./-])finaudit ([a-z][a-z0-9-]*)")
 _CANDIDATE_PATH = re.compile(r"(?:^|/)data/candidates/")
 _CANDIDATE_STATUS = re.compile(r'"status"\s*:\s*"candidate"')
 _REF_CLI = re.compile(r"-m finaudit_ref ([a-z][a-z0-9-]*)")
@@ -240,14 +243,28 @@ def is_candidate_record(line: str) -> bool:
     return _CANDIDATE_STATUS.search(line) is not None
 
 
+SKIP_FILES = {"site/package-lock.json", "package-lock.json"}
+VERBATIM_FILING_PREFIXES = ("data/filings/",)
+VERBATIM_FILING_EXCERPT_FILES = {"finaudit/tasks/live_tasks.json"}
+ANALYTICS_MATCHER_FILES = {"site/src/lib/analytics.ts", "site/src/lib/analytics.test.ts"}
+
+
 def text_files(root: Path) -> Iterator[tuple[Path, str]]:
-    for path in sorted(root.rglob("*")):
-        if not path.is_file() or SKIP_DIRS.intersection(path.relative_to(root).parts):
-            continue
-        try:
-            yield path, path.read_text(encoding="utf-8")
-        except (UnicodeDecodeError, OSError):
-            continue
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(
+            d for d in dirnames if d not in SKIP_DIRS and not d.endswith(".egg-info")
+        )
+        base = Path(dirpath)
+        for name in sorted(filenames):
+            path = base / name
+            rel = path.relative_to(root)
+            rel_posix = rel.as_posix()
+            if rel_posix in SKIP_FILES or rel_posix.startswith(VERBATIM_FILING_PREFIXES):
+                continue
+            try:
+                yield path, path.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
 
 
 def scan(root: Path, *, public_tree: bool = False) -> list[str]:
@@ -261,14 +278,18 @@ def scan(root: Path, *, public_tree: bool = False) -> list[str]:
             findings.append(f"{rel}: candidate file in a public tree")
         if restricted_hits(str(rel)):
             findings.append(f"{rel}: restricted term in the file name")
+        rel_posix = rel.as_posix()
+        skip_restricted = rel_posix in VERBATIM_FILING_EXCERPT_FILES
+        skip_identity = rel_posix in ANALYTICS_MATCHER_FILES
         for number, line in enumerate(text.splitlines(), start=1):
-            if restricted_hits(line):
+            if not skip_restricted and restricted_hits(line):
                 findings.append(f"{rel}:{number}: restricted term")
             if public and private_topic_hits(line):
                 findings.append(f"{rel}:{number}: private-topic term in a public-destined file")
             if public_tree and is_candidate_record(line):
                 findings.append(f"{rel}:{number}: task with the status candidate in a public tree")
-            findings.extend(f"{rel}:{number}: {problem}" for problem in identity_findings(line))
+            if not skip_identity:
+                findings.extend(f"{rel}:{number}: {problem}" for problem in identity_findings(line))
             findings.extend(f"{rel}:{number}: {problem}" for problem in cli_findings(line))
     return findings
 

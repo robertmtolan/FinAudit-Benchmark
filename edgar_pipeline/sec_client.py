@@ -68,7 +68,7 @@ def validate_user_agent(user_agent: str | None) -> str:
     if not user_agent or not user_agent.strip():
         raise SecComplianceError(
             "SEC EDGAR requires a descriptive User-Agent header with contact info. "
-            "Set SEC_EDGAR_USER_AGENT='FinAuditBenchmark your@email.com' "
+            "Set SEC_EDGAR_USER_AGENT='FinAudit-Benchmark your@email.com' "
             "or pass user_agent explicitly."
         )
     cleaned = user_agent.strip()

@@ -149,6 +149,6 @@ it('classifies reading quality tiers accurately', () => {
 });
 
 it('classifies copied passage types (bibtex vs prose)', () => {
-  expect(classifyCopyType(null, '@misc{tolan2026finaudit, title={FinAudit}}')).toBe('bibtex');
+  expect(classifyCopyType(null, '@misc{tolan2026finaudit, title={FinAudit-Benchmark}}')).toBe('bibtex');
   expect(classifyCopyType(null, 'Silent Failure Rate measures uncaught errors in primary filings.')).toBe('prose');
 });

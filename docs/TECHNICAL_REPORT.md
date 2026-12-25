@@ -116,7 +116,7 @@ Every run logs token usage and dollar cost per 1,000 tasks alongside Silent Fail
 
 Public benchmarks lose diagnostic power once their questions and ground-truth answers enter pretraining corpora. FinAudit-Benchmark addresses contamination through a two-split structure:
 
-1. **Public Verified Split.** All 100 pinned global tasks (`FA-001` through `FA-100`, anchored to 51 SHA-256 manifests) are open under the MIT license so any researcher can inspect the audit traces, verify the exact primary documents, and reproduce runs locally via Inspect AI, EleutherAI LM Evaluation Harness, or the FinAudit CLI.
+1. **Public Verified Split.** All 100 pinned global tasks (`FA-001` through `FA-100`, anchored to 51 SHA-256 manifests) are open under the MIT license so any researcher can inspect the audit traces, verify the exact primary documents, and reproduce runs locally via Inspect AI, EleutherAI LM Evaluation Harness, or the FinAudit-Benchmark CLI.
 2. **Sealed Held-Out Lab Submission Split.** A parallel 24-task private held-out split across 24 completely disjoint primary filings (zero overlap with the public split, expanding total coverage to 15 jurisdictions and 9 currencies) is maintained offline with rotated issuers, fiscal periods, and long-context distractors. External lab submissions can be evaluated against the sealed split without exposing ground-truth answers or distractor locations publicly.
 
 All public tasks also include verbatim source provenance so future benchmark versions can track exact filing publication dates against model knowledge cutoffs.

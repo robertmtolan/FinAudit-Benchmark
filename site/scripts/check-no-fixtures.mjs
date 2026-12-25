@@ -89,7 +89,7 @@ for (const [label, filePath] of [
 if (errors.length > 0) {
   console.error("PRODUCTION DEPLOY BLOCKED — Dummy/fixture data detected in " + dataDir + ":");
   for (const e of errors) console.error("  - " + e);
-  console.error("\nReplace fixtures with genuine measured runs via finaudit run / inspect eval finaudit before deploying.");
+  console.error("\nReplace fixtures with genuine measured runs via finaudit run / inspect eval finaudit, before deploying.");
   process.exit(1);
 }
 

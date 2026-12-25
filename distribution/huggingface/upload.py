@@ -71,7 +71,7 @@ def main() -> None:
             result = HfApi().upload_folder(
                 repo_id=REPO, repo_type="dataset", folder_path=out,
                 allow_patterns=files, create_pr=True,
-                commit_message="Review verified FinAudit public numeric tasks",
+                commit_message="Review verified FinAudit-Benchmark public numeric tasks",
             )
             print(result.pr_url)
 

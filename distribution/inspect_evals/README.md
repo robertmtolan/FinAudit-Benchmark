@@ -43,7 +43,7 @@ source:
 
 ## Verify before submission
 
-From the FinAudit root, use Python 3.11+ and a clean environment:
+From the FinAudit-Benchmark root, use Python 3.11+ and a clean environment:
 
 ```sh
 python -m pip install -e ".[dev,inspect,hf]"

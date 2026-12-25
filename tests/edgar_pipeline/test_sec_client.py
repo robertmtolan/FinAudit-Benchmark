@@ -35,7 +35,7 @@ def test_user_agent_validation(monkeypatch: pytest.MonkeyPatch) -> None:
     with pytest.raises(SecComplianceError):
         validate_user_agent("python-requests")
     with pytest.raises(SecComplianceError):
-        validate_user_agent("FinAuditBenchmarkNoContact")
+        validate_user_agent("FinAudit-BenchmarkNoContact")
 
     ua = validate_user_agent("FinAudit-Benchmark/1.0 (robert@finaudit.org)")
     assert ua == "FinAudit-Benchmark/1.0 (robert@finaudit.org)"
@@ -188,7 +188,7 @@ def test_disk_cache_shared_across_clients_and_history(tmp_path: Path) -> None:
 
     for index in range(2):
         with SecEdgarClient(
-            "FinAudit test@example.org", data_dir=tmp_path / str(index), cache_dir=tmp_path / "shared",
+            "FinAudit-Benchmark test@example.org", data_dir=tmp_path / str(index), cache_dir=tmp_path / "shared",
             transport=httpx.MockTransport(handler), cache_ttl_seconds=None,
         ) as client:
             assert client.find_filing_metadata(int(SAMPLE_CIK))["accessionNumber"] == SAMPLE_ACCESSION
@@ -203,7 +203,7 @@ def test_cache_expiry_corruption_and_failed_refresh(tmp_path: Path) -> None:
     responses = iter([b'{"revision":1}', b'{"revision":2}', b'{"revision":3}', b'bad'])
     transport = httpx.MockTransport(lambda _: httpx.Response(200, content=next(responses)))
     with SecEdgarClient(
-        "FinAudit test@example.org", cache_dir=tmp_path, cache_ttl_seconds=60, transport=transport,
+        "FinAudit-Benchmark test@example.org", cache_dir=tmp_path, cache_ttl_seconds=60, transport=transport,
     ) as client:
         path = tmp_path / SAMPLE_CIK / "submissions.json"
         assert client.fetch_submissions(SAMPLE_CIK)["revision"] == 1
@@ -222,7 +222,7 @@ def test_exact_pin_survives_index_eviction_but_rechecks_bytes(tmp_path: Path) ->
     raw = json.dumps(build_sample_submissions()).encode()
     bodies = iter([raw, SAMPLE_10K_HTML.encode(), json.dumps(build_sample_companyfacts()).encode()])
     with SecEdgarClient(
-        "FinAudit test@example.org", data_dir=tmp_path / "pins", cache_dir=tmp_path / "cache",
+        "FinAudit-Benchmark test@example.org", data_dir=tmp_path / "pins", cache_dir=tmp_path / "cache",
         cache_ttl_seconds=0, transport=httpx.MockTransport(lambda _: httpx.Response(200, content=next(bodies))),
     ) as client:
         manifest = client.pin_filing(SAMPLE_CIK)

@@ -23,7 +23,7 @@ from finaudit.schema import (
 from finaudit.tasks import load_tasks
 
 HF_REPO_ID = "robertmtolan/FinAudit-Benchmark"
-DATASET_REVISION = "796ce89433a3f265c8a561cdef6f0b51359a7009"
+DATASET_REVISION = "c2ba8046cca43242503cc9b0d5ede89f9e4ee345"
 DEFAULT_SPLIT = "verified_v090"
 VALID_SPLITS = ("verified_v090", "public_corpus_v1_preview")
 SEALED_PREFIX = "FA-" + "H"

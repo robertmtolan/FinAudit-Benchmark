@@ -9,7 +9,7 @@ Public comparison run: `[PENDING_VERIFIED_RUN]`. Do not claim equivalence before
 
 ## Local contract and loader check
 
-Run at the FinAudit root. The local `dataset_kwargs.data_files.test` is relative
+Run at the FinAudit-Benchmark root. The local `dataset_kwargs.data_files.test` is relative
 to the working directory. Use a current harness with `validate` and `TaskManager.load`;
 record the installed version. No inference is needed for these checks.
 
@@ -58,7 +58,7 @@ The task prompt is `format_task_prompt`, without Inspect's extra system message.
   link the task from `lm_eval/tasks/README.md`. Use sibling `!function utils.doc_to_text`,
   `utils.doc_to_target` and `utils.process_results` for portable resolution. Arrange a
   reviewed dependency or self-contained grader with identical tests; no imports from a
-  developer checkout. Test in a clean environment without the editable FinAudit install.
+  developer checkout. Test in a clean environment without the editable FinAudit-Benchmark install.
 - [ ] Replace the root-relative file with a revision-pinned, redistributable copy of
   the **same nested records**, including required abstentions. The numeric Hub export
   is a different schema and cannot replace this test set. Verify IDs, excerpts, SHA-256,

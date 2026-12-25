@@ -6,7 +6,7 @@ Model results: `[PENDING_VERIFIED_RUN]`.
 
 ## Before transfer
 
-- [ ] From the FinAudit root, install `python -m pip install -e ".[hf]" huggingface_hub`.
+- [ ] From the FinAudit-Benchmark root, install `python -m pip install -e ".[hf]" huggingface_hub`.
   Create or confirm the dataset repository and its default branch. Check visibility
   and permission to open a PR. Authenticate locally with `hf auth login` (older CLI:
   `huggingface-cli login`); never include credentials in files or command arguments.
