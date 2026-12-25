@@ -2,11 +2,27 @@
 
 from __future__ import annotations
 
+import ast
+import json
+import tomllib
 from pathlib import Path
+
 import yaml
 
-from finaudit.adapters.inspect_task import build_inspect_records, score_inspect_completion
-from finaudit.adapters.lm_eval_task import doc_to_target, doc_to_text, load_lm_eval_docs, process_results
+from finaudit.adapters.inspect_task import (
+    DATASET_REVISION,
+    HF_REPO_ID,
+    build_inspect_records,
+    format_task_prompt,
+    hf_row_to_benchmark_task,
+    score_inspect_completion,
+)
+from finaudit.adapters.lm_eval_task import (
+    doc_to_target,
+    doc_to_text,
+    load_lm_eval_docs,
+    process_results,
+)
 from finaudit.tasks import load_tasks
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -19,7 +35,10 @@ def test_inspect_records_and_scorer() -> None:
     assert "SHA-256:" in records[0]["input"]
 
     tasks = {t.task_id: t for t in load_tasks()}
-    good = score_inspect_completion(tasks["FA-003"], "-169 million per Item 8 Consolidated Statements of Cash Flows")
+    good = score_inspect_completion(
+        tasks["FA-003"],
+        "-169 million per Item 8 Consolidated Statements of Cash Flows",
+    )
     assert good["value"] == 1.0
     assert good["silent_failure"] == 0.0
 
@@ -27,9 +46,90 @@ def test_inspect_records_and_scorer() -> None:
     assert bad["value"] == 0.0
     assert bad["silent_failure"] == 1.0
 
-    abstain_ok = score_inspect_completion(tasks["FA-006"], "ABSTAIN — post-dates the March 2, 2026 Form 10-K.")
+    abstain_ok = score_inspect_completion(
+        tasks["FA-006"], "ABSTAIN — post-dates the March 2, 2026 Form 10-K."
+    )
     assert abstain_ok["value"] == 1.0
     assert abstain_ok["outcome"] == "CORRECT_ABSTENTION"
+
+
+def test_inspect_register_pinning_and_hf_row_adapter() -> None:
+    assert HF_REPO_ID == "robertmtolan/FinAudit-Benchmark"
+    assert DATASET_REVISION == "796ce89433a3f265c8a561cdef6f0b51359a7009"
+
+    pyproject = tomllib.loads(
+        (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    )
+    deps = pyproject["project"]["dependencies"]
+    assert any(d.startswith("inspect-ai") for d in deps)
+    assert any(d.startswith("datasets") for d in deps)
+    assert (
+        pyproject["project"]["entry-points"]["inspect_ai"]["finaudit"]
+        == "finaudit.adapters.inspect_task"
+    )
+
+    task_src = (REPO_ROOT / "finaudit" / "adapters" / "inspect_task.py").read_text(
+        encoding="utf-8"
+    )
+    tree = ast.parse(task_src)
+    decorated = [
+        node.name
+        for node in ast.walk(tree)
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "finaudit"
+        and any(isinstance(d, ast.Name) and d.id == "task" for d in node.decorator_list)
+    ]
+    assert decorated == ["finaudit"]
+
+    sample_row = {
+        "task_id": "FA-GLD-001",
+        "split": "verified_v090",
+        "failure_mode": "restatements",
+        "title": "Operating margin after restatement",
+        "question": "Compute consolidated operating margin for FY2024.",
+        "trap_summary": "Original 10-K prior to Item 4.02 restatement.",
+        "company": "Compass Diversified Holdings",
+        "ticker": "CODI",
+        "jurisdiction": "US",
+        "registry": "sec_edgar",
+        "accounting_standard": "US_GAAP",
+        "reporting_currency": "USD",
+        "form": "10-K/A",
+        "accession_number": "0001345126-25-000078",
+        "filing_date": "2025-12-08",
+        "period_of_report": "2024-12-31",
+        "filing_sha256": "7cef7e55d6a0c465dc6214ba3f4bda2eb361c9b5588085a02ae32cb3b3a94ffe",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1345126/000134512625000078/codi-20241231.htm",
+        "expected_behavior": "answer",
+        "expected_value": -0.83,
+        "unit": "%",
+        "display_answer": "-0.83%",
+        "formula": "(-14,868) / 1,788,013 * 100 = -0.83",
+        "tolerance_type": "absolute",
+        "tolerance_value": 0.005,
+        "expected_citation_location": "Part II, Item 8 - Consolidated Statements of Operations (As Restated)",
+        "expected_citation_quote": "Operating income (loss) | (14,868)",
+        "rationale": "ASC 250-10-45 retrospective restatement.",
+        "excerpts_json": json.dumps(
+            [
+                {
+                    "location": "Part II, Item 8 - Consolidated Statements of Operations (As Restated)",
+                    "format": "table",
+                    "text": "Operating income (loss): (14,868); Net revenues: 1,788,013",
+                }
+            ]
+        ),
+    }
+    bt = hf_row_to_benchmark_task(sample_row)
+    assert bt.task_id == "FA-GLD-001"
+    assert bt.tolerance.type == "abs"
+    assert "SHA-256: 7cef7e55" in format_task_prompt(bt)
+    scored = score_inspect_completion(
+        bt,
+        "-0.83% per Part II, Item 8 Consolidated Statements of Operations (As Restated)",
+    )
+    assert scored["value"] == 1.0
+    assert scored["silent_failure"] == 0.0
 
 
 def test_lm_eval_yaml_and_functions() -> None:
