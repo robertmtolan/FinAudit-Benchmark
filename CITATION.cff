@@ -8,6 +8,17 @@ authors:
     given-names: Robert
     email: tolanro@tcd.ie
     website: "https://roberttolan.com"
+doi: "10.5281/zenodo.25619828"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25619828"
+    description: "Zenodo archival DOI for FinAudit-Benchmark v0.9.0"
+  - type: doi
+    value: "10.5281/zenodo.25619827"
+    description: "Zenodo concept DOI resolving to the latest version of FinAudit-Benchmark"
+  - type: url
+    value: "https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark"
+    description: "Hugging Face Datasets repository with Croissant 1.0 JSON-LD metadata"
 repository-code: "https://github.com/robertmtolan/FinAudit-Benchmark"
 url: "https://finaudit.roberttolan.com"
 license: MIT
