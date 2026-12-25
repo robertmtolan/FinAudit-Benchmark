@@ -469,12 +469,14 @@ def evaluate_always_lure(pairs: list[TwinPairTask]) -> TwinMetricsReport:
 def evaluate_xbrl_only(
     pairs: list[TwinPairTask],
     company_facts_by_cik: dict[str, dict[str, Any]],
+    *,
+    require_duration_disambiguation: bool = True,
 ) -> TwinMetricsReport:
     """Evaluate the deterministic XBRL-facts-only solver across a list of twin pairs."""
     outcomes: list[TwinItemOutcome] = []
     for p in pairs:
         cf = company_facts_by_cik.get(p.cik, {})
-        res = resolve_xbrl_fact(cf, p.item_a.xbrl_spec)
+        res = resolve_xbrl_fact(cf, p.item_a.xbrl_spec, require_duration_disambiguation=require_duration_disambiguation)
         pred = res.scaled_value if res.found else None
         outcomes.append(
             TwinItemOutcome(

@@ -49,8 +49,8 @@ _LURE_RE = re.compile(
 
 # Generic domain-level concept hints (zero task-ID hardcoding).
 _CONCEPT_KEYWORD_RULES: list[tuple[re.Pattern[str], str]] = [
-    (re.compile(r"long[- ]term debt|carrying value|notes payable|total debt", re.I), "LongTermDebt"),
-    (re.compile(r"diluted\s+eps|earnings per.*share", re.I), "EarningsPerShareDiluted"),
+    (re.compile(r"diluted\s+eps|earnings per.*share|income.*per.*share|per\s+diluted\s+share", re.I), "EarningsPerShareDiluted"),
+    (re.compile(r"net\s+debt|long[- ]term debt|carrying value|notes payable|total debt", re.I), "LongTermDebt"),
     (re.compile(r"operating\s+income|operating\s+profit", re.I), "OperatingIncomeLoss"),
     (re.compile(r"net\s+income|net\s+earnings", re.I), "NetIncomeLoss"),
     (re.compile(r"revenue|net\s+sales", re.I), "Revenues"),
@@ -242,30 +242,35 @@ def reply_xbrl_facts_only(
     tags_used: list[str] = []
     note = ""
 
+    def _query_first(concept_name: str) -> dict[str, Any]:
+        for kwargs in (
+            {"period_end": period_end, "form": form, "unit": xbrl_unit, "accession_number": accn, "limit": 5},
+            {"period_end": period_end, "form": None, "unit": xbrl_unit, "accession_number": accn, "limit": 5},
+            {"period_end": period_end, "form": form, "unit": xbrl_unit, "limit": 5},
+            {"period_end": period_end, "form": None, "unit": xbrl_unit, "limit": 5},
+        ):
+            res_q = tool.query_xbrl_facts(concept=concept_name, **kwargs)
+            if res_q.get("found") and res_q.get("facts"):
+                return res_q
+        return {"found": False, "facts": []}
+
+    question_l = str(task.get("question") or "").lower()
     for cand in candidates[:5]:
         concept = cand["concept"]
-        q = tool.query_xbrl_facts(
-            concept=concept,
-            period_end=period_end,
-            form=form,
-            unit=xbrl_unit,
-            accession_number=accn,
-            limit=5,
-        )
-        if not q.get("found"):
-            q = tool.query_xbrl_facts(
-                concept=concept,
-                period_end=period_end,
-                form=form,
-                unit=xbrl_unit,
-                limit=5,
-            )
+        q = _query_first(concept)
         if q.get("found") and q.get("facts"):
             raw_v = float(q["facts"][0]["val"])
             scaled = round(raw_v * scale, 4)
-            val = scaled
             tags_used = [concept]
             note = f"Resolved via XBRLFactsTool ({concept}, unit={xbrl_unit}, scale={scale})."
+            if "net debt" in question_l and "debt" in concept.lower():
+                cash_q = _query_first("CashAndCashEquivalentsAtCarryingValue")
+                if cash_q.get("found") and cash_q.get("facts"):
+                    cash_raw = float(cash_q["facts"][0]["val"])
+                    scaled = round((raw_v - cash_raw) * scale, 4)
+                    tags_used.append("CashAndCashEquivalentsAtCarryingValue")
+                    note = f"Resolved net debt via XBRLFactsTool ({concept} - CashAndCashEquivalentsAtCarryingValue, scale={scale})."
+            val = scaled
             break
 
     if val is None:

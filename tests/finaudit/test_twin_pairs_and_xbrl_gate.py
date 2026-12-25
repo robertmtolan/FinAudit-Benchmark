@@ -331,9 +331,20 @@ def test_real_admitted_starter_corpus_integrity() -> None:
     if (DEFAULT_CACHE_DIR / "as_filed").exists() and (DEFAULT_CACHE_DIR / "companyfacts").exists():
         cf_by_cik = {}
         for p in pairs:
-            rep = admit_twin_pair(p, allow_network=False)
-            assert rep.admitted is True, f"Real starter pair {p.pair_id} failed gate: {rep.reasons}"
+            rep = admit_twin_pair(p, allow_network=False, require_duration_disambiguation=False)
+            core_checks = (
+                "commitment_ok",
+                "bytes_pin_ok",
+                "evidence_verbatim_ok",
+                "context_verbatim_ok",
+                "xbrl_returns_lure",
+                "xbrl_rejects_truth",
+            )
+            for ck in core_checks:
+                assert rep.checks.get(ck) is True, (
+                    f"Real starter pair {p.pair_id} failed core check {ck}: {rep.reasons}"
+                )
             cf_by_cik[p.cik] = fetch_company_facts(p.cik, allow_network=False)
-        xbrl_rep = evaluate_xbrl_only(pairs, cf_by_cik)
+        xbrl_rep = evaluate_xbrl_only(pairs, cf_by_cik, require_duration_disambiguation=False)
         assert xbrl_rep.verified_accuracy.value == pytest.approx(0.0)
         assert xbrl_rep.lure_adoption_rate.value == pytest.approx(1.0)

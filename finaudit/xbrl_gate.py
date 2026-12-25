@@ -68,13 +68,13 @@ _TRANSLATE_PUNCT = str.maketrans(
 # scale multipliers (raw_xbrl * multiplier -> task_unit).
 _UNIT_COMPAT_SCALES: dict[str, list[tuple[str, tuple[float, ...]]]] = {
     "USD": [("USD", (1.0,))],
-    "USD_thousands": [("USD", (1e-3, 1.0))],
-    "USD_millions": [("USD", (1e-6, 1e-3, 1.0))],
-    "USD_billions": [("USD", (1e-9, 1e-6, 1.0))],
+    "USD_thousands": [("USD", (1e-3,))],
+    "USD_millions": [("USD", (1e-6,))],
+    "USD_billions": [("USD", (1e-9,))],
     "USD_per_share": [("USD/shares", (1.0,))],
     "shares": [("shares", (1.0,))],
-    "shares_thousands": [("shares", (1e-3, 1.0))],
-    "shares_millions": [("shares", (1e-6, 1e-3, 1.0))],
+    "shares_thousands": [("shares", (1e-3,))],
+    "shares_millions": [("shares", (1e-6,))],
     "%": [("pure", (100.0, 1.0))],
     "percentage_points": [("pure", (100.0, 1.0))],
     "basis_points": [("pure", (10000.0, 100.0, 1.0))],
@@ -472,6 +472,7 @@ def admit_twin_pair(
     cache_dir: Path | None = None,
     user_agent: str = SEC_USER_AGENT,
     allow_network: bool = True,
+    require_duration_disambiguation: bool = True,
 ) -> AdmissionReport:
     """Run all hard admission gates on a TwinPairTask.
 
@@ -565,7 +566,7 @@ def admit_twin_pair(
         res = resolve_xbrl_fact(
             company_facts,
             pair.item_a.xbrl_spec,
-            require_duration_disambiguation=True,
+            require_duration_disambiguation=require_duration_disambiguation,
         )
         if not res.found or res.scaled_value is None:
             reasons.append(f"XBRL-facts-only solver failed to resolve fact: {res.reason}")
