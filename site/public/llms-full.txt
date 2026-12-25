@@ -8,6 +8,8 @@
 <!-- finaudit:live:end -->
 
 Sole author: Robert Tolan (https://roberttolan.com, tolanro@tcd.ie)
+Author ORCID: https://orcid.org/0000-0002-1520-8133
+Author Google Scholar: https://scholar.google.com/citations?user=eqnEKdUAAAAJ&hl=en
 Canonical site: https://finaudit.roberttolan.com/
 Preprint PDF: https://finaudit.roberttolan.com/paper/finaudit_neurips.pdf
 Repository: https://github.com/robertmtolan/FinAudit-Benchmark
