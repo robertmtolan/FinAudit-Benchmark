@@ -1,0 +1,411 @@
+"""Blind second-annotator review sheets, IAA metrics (Cohen's kappa & Krippendorff's alpha),
+and cryptographically signed annotator sign-off records for FinAudit-Benchmark twin pairs.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from finaudit.twin_pairs import TwinPairTask
+from finaudit.xbrl_gate import numeric_match
+
+
+class AnnotatorRecord(BaseModel):
+    """One annotator's blind judgment on a single twin-pair item."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    item_id: str
+    pair_id: str
+    annotator_id: str
+    answerable: bool
+    ground_truth_value: float | None = None
+    lure_value: float | None = None
+    failure_mode: str
+
+
+class SignoffRecord(BaseModel):
+    """Cryptographically bound annotator sign-off record for a TwinPairTask."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    pair_id: str
+    as_filed_sha256: str
+    lure_commitment_sha256: str
+    annotator_id: str
+    annotator_name: str
+    credentials: str
+    role: Literal["primary", "blind_second"]
+    timestamp_utc: str
+    notes: str = ""
+    signoff_sha256: str = Field(..., min_length=64, max_length=64)
+
+
+def compute_signoff_digest(
+    *,
+    pair_id: str,
+    as_filed_sha256: str,
+    lure_commitment_sha256: str,
+    annotator_id: str,
+    role: str,
+    timestamp_utc: str,
+) -> str:
+    payload = "|".join(
+        [pair_id, as_filed_sha256, lure_commitment_sha256, annotator_id, role, timestamp_utc]
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def create_signoff_record(
+    pair: TwinPairTask,
+    *,
+    annotator_id: str,
+    annotator_name: str,
+    credentials: str,
+    role: Literal["primary", "blind_second"],
+    notes: str = "",
+    timestamp_utc: str | None = None,
+) -> SignoffRecord:
+    """Create a cryptographically signed sign-off record bound to the pinned filing & lure hash."""
+    ts = timestamp_utc or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    digest = compute_signoff_digest(
+        pair_id=pair.pair_id,
+        as_filed_sha256=pair.as_filed_sha256,
+        lure_commitment_sha256=pair.lure_commitment_sha256,
+        annotator_id=annotator_id,
+        role=role,
+        timestamp_utc=ts,
+    )
+    return SignoffRecord(
+        pair_id=pair.pair_id,
+        as_filed_sha256=pair.as_filed_sha256,
+        lure_commitment_sha256=pair.lure_commitment_sha256,
+        annotator_id=annotator_id,
+        annotator_name=annotator_name,
+        credentials=credentials,
+        role=role,
+        timestamp_utc=ts,
+        notes=notes,
+        signoff_sha256=digest,
+    )
+
+
+def verify_signoff_record(pair: TwinPairTask, record: SignoffRecord) -> bool:
+    """Verify that a SignoffRecord matches the pair's current hashes and its own digest."""
+    if (
+        record.pair_id != pair.pair_id
+        or record.as_filed_sha256 != pair.as_filed_sha256
+        or record.lure_commitment_sha256 != pair.lure_commitment_sha256
+    ):
+        return False
+    expected = compute_signoff_digest(
+        pair_id=record.pair_id,
+        as_filed_sha256=record.as_filed_sha256,
+        lure_commitment_sha256=record.lure_commitment_sha256,
+        annotator_id=record.annotator_id,
+        role=record.role,
+        timestamp_utc=record.timestamp_utc,
+    )
+    return record.signoff_sha256 == expected
+
+
+def cohens_kappa(labels_a: list[Any], labels_b: list[Any]) -> float:
+    """Compute exact unweighted Cohen's kappa for two equal-length nominal label lists."""
+    if len(labels_a) != len(labels_b):
+        raise ValueError("labels_a and labels_b must have equal length")
+    n = len(labels_a)
+    if n == 0:
+        return 0.0
+    p_o = sum(1 for a, b in zip(labels_a, labels_b) if a == b) / n
+    counts_a = Counter(labels_a)
+    counts_b = Counter(labels_b)
+    categories = set(counts_a.keys()) | set(counts_b.keys())
+    p_e = sum((counts_a[c] / n) * (counts_b[c] / n) for c in categories)
+    if abs(1.0 - p_e) < 1e-12:
+        return 1.0 if abs(1.0 - p_o) < 1e-12 else 0.0
+    return (p_o - p_e) / (1.0 - p_e)
+
+
+def _metric_delta_sq(
+    v1: Any,
+    v2: Any,
+    level: Literal["nominal", "interval", "ratio"],
+) -> float:
+    if level == "nominal":
+        return 0.0 if v1 == v2 else 1.0
+    x1, x2 = float(v1), float(v2)
+    if level == "interval":
+        return (x1 - x2) ** 2
+    denom = abs(x1) + abs(x2)
+    if denom == 0.0:
+        return 0.0
+    return ((x1 - x2) / denom) ** 2
+
+
+def krippendorffs_alpha(
+    ratings: list[list[Any | None]],
+    level: Literal["nominal", "interval", "ratio"] = "nominal",
+) -> float:
+    """Compute exact Krippendorff's alpha across M annotators and N units."""
+    if not ratings:
+        return 0.0
+    n_units = len(ratings[0])
+    if any(len(row) != n_units for row in ratings):
+        raise ValueError("All annotator rows must have the same number of units")
+
+    unit_values: list[list[Any]] = []
+    all_values: list[Any] = []
+    for u in range(n_units):
+        vals = [row[u] for row in ratings if row[u] is not None]
+        if len(vals) >= 2:
+            unit_values.append(vals)
+            all_values.extend(vals)
+
+    n_total = len(all_values)
+    if n_total < 2:
+        return 0.0
+
+    d_o_num = 0.0
+    for vals in unit_values:
+        m_u = len(vals)
+        pair_sum = 0.0
+        for i in range(m_u):
+            for j in range(m_u):
+                if i != j:
+                    pair_sum += _metric_delta_sq(vals[i], vals[j], level)
+        d_o_num += pair_sum / (m_u - 1)
+    d_o = d_o_num / n_total
+
+    d_e_num = 0.0
+    for i in range(n_total):
+        for j in range(n_total):
+            if i != j:
+                d_e_num += _metric_delta_sq(all_values[i], all_values[j], level)
+    d_e = d_e_num / (n_total * (n_total - 1))
+
+    if abs(d_e) < 1e-12:
+        return 1.0 if abs(d_o) < 1e-12 else 0.0
+    return 1.0 - (d_o / d_e)
+
+
+def _numeric_agreement_buckets(
+    vals_a: list[float | None],
+    vals_b: list[float | None],
+    rel_tol: float,
+    abs_tol: float,
+) -> tuple[list[str], list[str], float]:
+    la: list[str] = []
+    lb: list[str] = []
+    agreed = 0
+    for idx, (va, vb) in enumerate(zip(vals_a, vals_b)):
+        if va is None and vb is None:
+            la.append("NONE")
+            lb.append("NONE")
+            agreed += 1
+        elif va is None or vb is None:
+            la.append("NONE" if va is None else f"A_{idx}")
+            lb.append("NONE" if vb is None else f"B_{idx}")
+        elif numeric_match(va, vb, rel_tol=rel_tol, abs_tol=abs_tol):
+            tag = f"MATCH_{idx}"
+            la.append(tag)
+            lb.append(tag)
+            agreed += 1
+        else:
+            la.append(f"A_{idx}_{va:.4g}")
+            lb.append(f"B_{idx}_{vb:.4g}")
+    raw_pct = agreed / len(vals_a) if vals_a else 0.0
+    return la, lb, raw_pct
+
+
+def compute_pair_iaa(
+    annotator_a: list[AnnotatorRecord],
+    annotator_b: list[AnnotatorRecord],
+    *,
+    rel_tol: float = 0.005,
+    abs_tol: float = 0.01,
+) -> dict[str, Any]:
+    """Compute Cohen's kappa and Krippendorff's alpha across all four annotation dimensions."""
+    map_a = {r.item_id: r for r in annotator_a}
+    map_b = {r.item_id: r for r in annotator_b}
+    shared_ids = sorted(set(map_a.keys()) & set(map_b.keys()))
+    if not shared_ids:
+        raise ValueError("No overlapping item_ids between annotator_a and annotator_b")
+
+    ans_a = [map_a[i].answerable for i in shared_ids]
+    ans_b = [map_b[i].answerable for i in shared_ids]
+
+    fm_a = [map_a[i].failure_mode for i in shared_ids]
+    fm_b = [map_b[i].failure_mode for i in shared_ids]
+
+    gt_a = [map_a[i].ground_truth_value for i in shared_ids]
+    gt_b = [map_b[i].ground_truth_value for i in shared_ids]
+    gt_la, gt_lb, gt_raw = _numeric_agreement_buckets(gt_a, gt_b, rel_tol, abs_tol)
+
+    lure_a = [map_a[i].lure_value for i in shared_ids]
+    lure_b = [map_b[i].lure_value for i in shared_ids]
+    lure_la, lure_lb, lure_raw = _numeric_agreement_buckets(lure_a, lure_b, rel_tol, abs_tol)
+
+    gt_num_a = [v for v, w in zip(gt_a, gt_b) if v is not None and w is not None]
+    gt_num_b = [w for v, w in zip(gt_a, gt_b) if v is not None and w is not None]
+    lure_num_a = [v for v, w in zip(lure_a, lure_b) if v is not None and w is not None]
+    lure_num_b = [w for v, w in zip(lure_a, lure_b) if v is not None and w is not None]
+
+    disagreements = []
+    for iid in shared_ids:
+        ra, rb = map_a[iid], map_b[iid]
+        diffs = []
+        if ra.answerable != rb.answerable:
+            diffs.append(f"answerable: {ra.answerable} vs {rb.answerable}")
+        if ra.failure_mode != rb.failure_mode:
+            diffs.append(f"failure_mode: {ra.failure_mode} vs {rb.failure_mode}")
+        if (ra.ground_truth_value is None) != (rb.ground_truth_value is None) or (
+            ra.ground_truth_value is not None
+            and rb.ground_truth_value is not None
+            and not numeric_match(ra.ground_truth_value, rb.ground_truth_value, rel_tol, abs_tol)
+        ):
+            diffs.append(f"ground_truth: {ra.ground_truth_value} vs {rb.ground_truth_value}")
+        if (ra.lure_value is None) != (rb.lure_value is None) or (
+            ra.lure_value is not None
+            and rb.lure_value is not None
+            and not numeric_match(ra.lure_value, rb.lure_value, rel_tol, abs_tol)
+        ):
+            diffs.append(f"lure: {ra.lure_value} vs {rb.lure_value}")
+        if diffs:
+            disagreements.append({"item_id": iid, "pair_id": ra.pair_id, "diffs": diffs})
+
+    return {
+        "n_items": len(shared_ids),
+        "answerability": {
+            "raw_agreement": sum(1 for a, b in zip(ans_a, ans_b) if a == b) / len(shared_ids),
+            "cohens_kappa": cohens_kappa(ans_a, ans_b),
+            "krippendorffs_alpha_nominal": krippendorffs_alpha([ans_a, ans_b], level="nominal"),
+        },
+        "ground_truth_value": {
+            "raw_agreement_within_tol": gt_raw,
+            "cohens_kappa_within_tol": cohens_kappa(gt_la, gt_lb),
+            "krippendorffs_alpha_ratio": (
+                krippendorffs_alpha([gt_num_a, gt_num_b], level="ratio") if gt_num_a else 0.0
+            ),
+        },
+        "lure_value": {
+            "raw_agreement_within_tol": lure_raw,
+            "cohens_kappa_within_tol": cohens_kappa(lure_la, lure_lb),
+            "krippendorffs_alpha_ratio": (
+                krippendorffs_alpha([lure_num_a, lure_num_b], level="ratio") if lure_num_a else 0.0
+            ),
+        },
+        "failure_mode": {
+            "raw_agreement": sum(1 for a, b in zip(fm_a, fm_b) if a == b) / len(shared_ids),
+            "cohens_kappa": cohens_kappa(fm_a, fm_b),
+            "krippendorffs_alpha_nominal": krippendorffs_alpha([fm_a, fm_b], level="nominal"),
+        },
+        "disagreements": disagreements,
+    }
+
+
+def generate_blind_review_sheet(pairs: list[TwinPairTask]) -> tuple[str, list[dict[str, Any]]]:
+    """Generate a blind Markdown review sheet and JSON template for a second annotator."""
+    lines: list[str] = [
+        "# FinAudit-Benchmark Blind Second-Annotator Review Sheet",
+        "",
+        "Instructions: Open each pinned SEC EDGAR filing via its exact URL, verify its SHA-256",
+        "matches the listed digest, and independently record for each item (A and U):",
+        "1. Whether the question is answerable from the pinned filing (true / false).",
+        "2. The exact numeric ground-truth answer (or null if unanswerable).",
+        "3. The face-of-filing / XBRL lure value a superficial reader would report.",
+        "4. The primary failure mode (restatements, footnote_vs_face, non_gaap_bridges,",
+        "   covenants_off_bs, selective_abstention, or unit_segment_shifts).",
+        "",
+    ]
+    template_rows: list[dict[str, Any]] = []
+
+    for p in pairs:
+        lines.extend(
+            [
+                f"## {p.pair_id} | {p.issuer} ({p.form}, filed {p.filing_date}, split: {p.split})",
+                f"- CIK: {p.cik} | Accession: {p.accession_number}",
+                f"- As-Filed URL: {p.as_filed_url}",
+                f"- As-Filed SHA-256: {p.as_filed_sha256}",
+                f"- Lure Commitment SHA-256 (sealed): {p.lure_commitment_sha256}",
+                "",
+                f"### Item {p.item_a.item_id}",
+                f"> {p.item_a.question}",
+                f"- Expected Unit: {p.item_a.unit}",
+                "- Blind Answerable (true/false): ____",
+                "- Blind Ground Truth Value: ____",
+                "- Blind Lure Value: ____",
+                "- Blind Failure Mode: ____",
+                "",
+                f"### Item {p.item_u.item_id}",
+                f"> {p.item_u.question}",
+                f"- Reference Unit: {p.item_u.lure_unit}",
+                "- Blind Answerable (true/false): ____",
+                "- Blind Ground Truth Value: ____",
+                "- Blind Lure Value: ____",
+                "- Blind Failure Mode: ____",
+                "",
+                "- Second Annotator Sign-Off Name / Credentials / Date: __________________________",
+                "",
+            ]
+        )
+        for item_id in (p.item_a.item_id, p.item_u.item_id):
+            template_rows.append(
+                {
+                    "item_id": item_id,
+                    "pair_id": p.pair_id,
+                    "annotator_id": "ANNOTATOR_2_ID",
+                    "answerable": None,
+                    "ground_truth_value": None,
+                    "lure_value": None,
+                    "failure_mode": "",
+                }
+            )
+
+    return "\n".join(lines), template_rows
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Blind review sheet generator & IAA calculator")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_gen = sub.add_parser("generate-blind", help="Generate blind review packet from twin-pair JSON")
+    p_gen.add_argument("--input", required=True, type=Path)
+    p_gen.add_argument("--out-md", required=True, type=Path)
+    p_gen.add_argument("--out-template", required=True, type=Path)
+
+    p_iaa = sub.add_parser("compute-iaa", help="Compute Cohen's kappa and Krippendorff's alpha")
+    p_iaa.add_argument("--annotator-a", required=True, type=Path)
+    p_iaa.add_argument("--annotator-b", required=True, type=Path)
+    p_iaa.add_argument("--out-json", type=Path)
+
+    args = parser.parse_args()
+    if args.cmd == "generate-blind":
+        raw = json.loads(args.input.read_text(encoding="utf-8"))
+        items = raw["pairs"] if isinstance(raw, dict) and "pairs" in raw else raw
+        pairs = [TwinPairTask.model_validate(x) for x in items]
+        md, tmpl = generate_blind_review_sheet(pairs)
+        args.out_md.parent.mkdir(parents=True, exist_ok=True)
+        args.out_md.write_text(md, encoding="utf-8")
+        args.out_template.parent.mkdir(parents=True, exist_ok=True)
+        args.out_template.write_text(json.dumps(tmpl, indent=2), encoding="utf-8")
+        print(f"Wrote blind review sheet ({len(pairs)} pairs) to {args.out_md}")
+    elif args.cmd == "compute-iaa":
+        ra = [AnnotatorRecord.model_validate(x) for x in json.loads(args.annotator_a.read_text(encoding="utf-8"))]
+        rb = [AnnotatorRecord.model_validate(x) for x in json.loads(args.annotator_b.read_text(encoding="utf-8"))]
+        report = compute_pair_iaa(ra, rb)
+        out = json.dumps(report, indent=2)
+        if args.out_json:
+            args.out_json.write_text(out, encoding="utf-8")
+        print(out)
+
+
+if __name__ == "__main__":
+    main()

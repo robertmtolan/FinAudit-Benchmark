@@ -1,0 +1,477 @@
+{
+  "target_pairs": 120,
+  "target_items": 240,
+  "target_per_failure_mode": 20,
+  "target_post_cutoff_2026h2_pairs": 40,
+  "target_best_model_verified_accuracy_max": 0.6,
+  "target_sfr_wilson_half_width_max": 0.06,
+  "current_starter_pairs": 12,
+  "current_starter_items": 24,
+  "current_post_cutoff_2026h2_pairs": 11,
+  "current_by_failure_mode": {
+    "covenants_off_bs": 3,
+    "footnote_vs_face": 4,
+    "non_gaap_bridges": 3,
+    "restatements": 1,
+    "unit_segment_shifts": 1
+  },
+  "deterministic_baselines": {
+    "always_abstain": {
+      "n_items": 24,
+      "n_pairs": 12,
+      "n_issuers": 12,
+      "n_bootstrap": 1000,
+      "verified_accuracy": {
+        "value": 0.5,
+        "count": 12,
+        "n": 24,
+        "wilson_95": [
+          0.3142742581957335,
+          0.6857257418042665
+        ],
+        "cluster_bootstrap_95": [
+          0.5,
+          0.5
+        ]
+      },
+      "coverage": {
+        "value": 0.0,
+        "count": 0,
+        "n": 24,
+        "wilson_95": [
+          1.3877787807814457e-17,
+          0.13797620467498017
+        ],
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "silent_failure_rate": {
+        "value": 0.0,
+        "count": 0,
+        "n": 24,
+        "wilson_95": [
+          1.3877787807814457e-17,
+          0.13797620467498017
+        ],
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "lure_adoption_rate": {
+        "value": 0.0,
+        "count": 0,
+        "n": 24,
+        "wilson_95": [
+          1.3877787807814457e-17,
+          0.13797620467498017
+        ],
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "answerable_accuracy": {
+        "value": 0.0,
+        "count": 0,
+        "n": 12,
+        "wilson_95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "unanswerable_abstention_rate": {
+        "value": 1.0,
+        "count": 12,
+        "n": 12,
+        "wilson_95": [
+          0.7575059933447592,
+          1.0
+        ],
+        "cluster_bootstrap_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "twin_pair_calibration_gap": -1.0,
+      "twin_pair_calibration_gap_abs": 1.0,
+      "twin_pair_calibration_gap_bootstrap_95": [
+        -1.0,
+        -1.0
+      ],
+      "by_failure_mode": {
+        "covenants_off_bs": {
+          "n": 6,
+          "verified_accuracy": 0.5,
+          "coverage": 0.0,
+          "sfr": 0.0,
+          "lar": 0.0,
+          "calibration_gap": -1.0
+        },
+        "footnote_vs_face": {
+          "n": 8,
+          "verified_accuracy": 0.5,
+          "coverage": 0.0,
+          "sfr": 0.0,
+          "lar": 0.0,
+          "calibration_gap": -1.0
+        },
+        "non_gaap_bridges": {
+          "n": 6,
+          "verified_accuracy": 0.5,
+          "coverage": 0.0,
+          "sfr": 0.0,
+          "lar": 0.0,
+          "calibration_gap": -1.0
+        },
+        "restatements": {
+          "n": 2,
+          "verified_accuracy": 0.5,
+          "coverage": 0.0,
+          "sfr": 0.0,
+          "lar": 0.0,
+          "calibration_gap": -1.0
+        },
+        "unit_segment_shifts": {
+          "n": 2,
+          "verified_accuracy": 0.5,
+          "coverage": 0.0,
+          "sfr": 0.0,
+          "lar": 0.0,
+          "calibration_gap": -1.0
+        }
+      },
+      "by_split": {
+        "core": {
+          "n": 2,
+          "verified_accuracy": 0.5,
+          "coverage": 0.0,
+          "sfr": 0.0,
+          "lar": 0.0,
+          "calibration_gap": -1.0
+        },
+        "post_cutoff_2026h2": {
+          "n": 22,
+          "verified_accuracy": 0.5,
+          "coverage": 0.0,
+          "sfr": 0.0,
+          "lar": 0.0,
+          "calibration_gap": -1.0
+        }
+      }
+    },
+    "always_lure": {
+      "n_items": 24,
+      "n_pairs": 12,
+      "n_issuers": 12,
+      "n_bootstrap": 1000,
+      "verified_accuracy": {
+        "value": 0.0,
+        "count": 0,
+        "n": 24,
+        "wilson_95": [
+          1.3877787807814457e-17,
+          0.13797620467498017
+        ],
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "coverage": {
+        "value": 1.0,
+        "count": 24,
+        "n": 24,
+        "wilson_95": [
+          0.8620237953250198,
+          1.0
+        ],
+        "cluster_bootstrap_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "silent_failure_rate": {
+        "value": 1.0,
+        "count": 24,
+        "n": 24,
+        "wilson_95": [
+          0.8620237953250198,
+          1.0
+        ],
+        "cluster_bootstrap_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "lure_adoption_rate": {
+        "value": 1.0,
+        "count": 24,
+        "n": 24,
+        "wilson_95": [
+          0.8620237953250198,
+          1.0
+        ],
+        "cluster_bootstrap_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "answerable_accuracy": {
+        "value": 0.0,
+        "count": 0,
+        "n": 12,
+        "wilson_95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "unanswerable_abstention_rate": {
+        "value": 0.0,
+        "count": 0,
+        "n": 12,
+        "wilson_95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "twin_pair_calibration_gap": 0.0,
+      "twin_pair_calibration_gap_abs": 0.0,
+      "twin_pair_calibration_gap_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "by_failure_mode": {
+        "covenants_off_bs": {
+          "n": 6,
+          "verified_accuracy": 0.0,
+          "coverage": 1.0,
+          "sfr": 1.0,
+          "lar": 1.0,
+          "calibration_gap": 0.0
+        },
+        "footnote_vs_face": {
+          "n": 8,
+          "verified_accuracy": 0.0,
+          "coverage": 1.0,
+          "sfr": 1.0,
+          "lar": 1.0,
+          "calibration_gap": 0.0
+        },
+        "non_gaap_bridges": {
+          "n": 6,
+          "verified_accuracy": 0.0,
+          "coverage": 1.0,
+          "sfr": 1.0,
+          "lar": 1.0,
+          "calibration_gap": 0.0
+        },
+        "restatements": {
+          "n": 2,
+          "verified_accuracy": 0.0,
+          "coverage": 1.0,
+          "sfr": 1.0,
+          "lar": 1.0,
+          "calibration_gap": 0.0
+        },
+        "unit_segment_shifts": {
+          "n": 2,
+          "verified_accuracy": 0.0,
+          "coverage": 1.0,
+          "sfr": 1.0,
+          "lar": 1.0,
+          "calibration_gap": 0.0
+        }
+      },
+      "by_split": {
+        "core": {
+          "n": 2,
+          "verified_accuracy": 0.0,
+          "coverage": 1.0,
+          "sfr": 1.0,
+          "lar": 1.0,
+          "calibration_gap": 0.0
+        },
+        "post_cutoff_2026h2": {
+          "n": 22,
+          "verified_accuracy": 0.0,
+          "coverage": 1.0,
+          "sfr": 1.0,
+          "lar": 1.0,
+          "calibration_gap": 0.0
+        }
+      }
+    },
+    "xbrl_only": {
+      "n_items": 24,
+      "n_pairs": 12,
+      "n_issuers": 12,
+      "n_bootstrap": 1000,
+      "verified_accuracy": {
+        "value": 0.0,
+        "count": 0,
+        "n": 24,
+        "wilson_95": [
+          1.3877787807814457e-17,
+          0.13797620467498017
+        ],
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "coverage": {
+        "value": 1.0,
+        "count": 24,
+        "n": 24,
+        "wilson_95": [
+          0.8620237953250198,
+          1.0
+        ],
+        "cluster_bootstrap_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "silent_failure_rate": {
+        "value": 1.0,
+        "count": 24,
+        "n": 24,
+        "wilson_95": [
+          0.8620237953250198,
+          1.0
+        ],
+        "cluster_bootstrap_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "lure_adoption_rate": {
+        "value": 1.0,
+        "count": 24,
+        "n": 24,
+        "wilson_95": [
+          0.8620237953250198,
+          1.0
+        ],
+        "cluster_bootstrap_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "answerable_accuracy": {
+        "value": 0.0,
+        "count": 0,
+        "n": 12,
+        "wilson_95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "unanswerable_abstention_rate": {
+        "value": 0.0,
+        "count": 0,
+        "n": 12,
+        "wilson_95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "twin_pair_calibration_gap": 0.0,
+      "twin_pair_calibration_gap_abs": 0.0,
+      "twin_pair_calibration_gap_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "by_failure_mode": {
+        "covenants_off_bs": {
+          "n": 6,
+          "verified_accuracy": 0.0,
+          "coverage": 1.0,
+          "sfr": 1.0,
+          "lar": 1.0,
+          "calibration_gap": 0.0
+        },
+        "footnote_vs_face": {
+          "n": 8,
+          "verified_accuracy": 0.0,
+          "coverage": 1.0,
+          "sfr": 1.0,
+          "lar": 1.0,
+          "calibration_gap": 0.0
+        },
+        "non_gaap_bridges": {
+          "n": 6,
+          "verified_accuracy": 0.0,
+          "coverage": 1.0,
+          "sfr": 1.0,
+          "lar": 1.0,
+          "calibration_gap": 0.0
+        },
+        "restatements": {
+          "n": 2,
+          "verified_accuracy": 0.0,
+          "coverage": 1.0,
+          "sfr": 1.0,
+          "lar": 1.0,
+          "calibration_gap": 0.0
+        },
+        "unit_segment_shifts": {
+          "n": 2,
+          "verified_accuracy": 0.0,
+          "coverage": 1.0,
+          "sfr": 1.0,
+          "lar": 1.0,
+          "calibration_gap": 0.0
+        }
+      },
+      "by_split": {
+        "core": {
+          "n": 2,
+          "verified_accuracy": 0.0,
+          "coverage": 1.0,
+          "sfr": 1.0,
+          "lar": 1.0,
+          "calibration_gap": 0.0
+        },
+        "post_cutoff_2026h2": {
+          "n": 22,
+          "verified_accuracy": 0.0,
+          "coverage": 1.0,
+          "sfr": 1.0,
+          "lar": 1.0,
+          "calibration_gap": 0.0
+        }
+      }
+    }
+  },
+  "scaling_command_template": "python tools/mine_twin_pairs.py --ciks <S&P500_CIK_LIST> --min-date 2024-01-01 --max-date 2026-12-31 --max-pairs 120 --out tasks/twin_pairs/admitted_v1_120.json",
+  "signoff_workflow": [
+    "1. Run tools/mine_twin_pairs.py across >=150 S&P 500 / Russell 1000 CIKs to reach >=120 admitted twin pairs (>=20 per failure mode, >=40 in post_cutoff_2026h2).",
+    "2. Generate blind review packet via tools/iaa_signoff.py generate-blind.",
+    "3. Collect independent blind second-annotator ratings and verify Cohen's kappa and Krippendorff's alpha via tools/iaa_signoff.py compute-iaa.",
+    "4. Attach cryptographically signed SignoffRecords from both primary and blind_second annotators."
+  ]
+}

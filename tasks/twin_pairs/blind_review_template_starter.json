@@ -1,0 +1,218 @@
+[
+  {
+    "item_id": "FA-TP-001-A",
+    "pair_id": "FA-TP-001",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-001-U",
+    "pair_id": "FA-TP-001",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-002-A",
+    "pair_id": "FA-TP-002",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-002-U",
+    "pair_id": "FA-TP-002",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-003-A",
+    "pair_id": "FA-TP-003",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-003-U",
+    "pair_id": "FA-TP-003",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-004-A",
+    "pair_id": "FA-TP-004",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-004-U",
+    "pair_id": "FA-TP-004",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-005-A",
+    "pair_id": "FA-TP-005",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-005-U",
+    "pair_id": "FA-TP-005",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-006-A",
+    "pair_id": "FA-TP-006",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-006-U",
+    "pair_id": "FA-TP-006",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-007-A",
+    "pair_id": "FA-TP-007",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-007-U",
+    "pair_id": "FA-TP-007",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-008-A",
+    "pair_id": "FA-TP-008",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-008-U",
+    "pair_id": "FA-TP-008",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-009-A",
+    "pair_id": "FA-TP-009",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-009-U",
+    "pair_id": "FA-TP-009",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-010-A",
+    "pair_id": "FA-TP-010",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-010-U",
+    "pair_id": "FA-TP-010",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-011-A",
+    "pair_id": "FA-TP-011",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-011-U",
+    "pair_id": "FA-TP-011",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-012-A",
+    "pair_id": "FA-TP-012",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  },
+  {
+    "item_id": "FA-TP-012-U",
+    "pair_id": "FA-TP-012",
+    "annotator_id": "ANNOTATOR_2_ID",
+    "answerable": null,
+    "ground_truth_value": null,
+    "lure_value": null,
+    "failure_mode": ""
+  }
+]
