@@ -11,7 +11,7 @@ Sole author: Robert Tolan (https://roberttolan.com, tolanro@tcd.ie)
 Author ORCID: https://orcid.org/0000-0002-1520-8133
 Author Google Scholar: https://scholar.google.com/citations?user=eqnEKdUAAAAJ&hl=en
 Canonical site: https://finaudit.roberttolan.com/
-Preprint PDF: https://finaudit.roberttolan.com/paper/finaudit_neurips.pdf
+Preprint PDF: https://finaudit.roberttolan.com/paper/finaudit.pdf
 Repository: https://github.com/robertmtolan/FinAudit-Benchmark
 Hugging Face Dataset: https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark
 Zenodo Version DOI: https://doi.org/10.5281/zenodo.25619828

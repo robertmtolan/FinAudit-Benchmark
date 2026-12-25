@@ -10,7 +10,7 @@ export const SITE = {
     home: 'https://roberttolan.com',
     repo: REPO,
     license: `${REPO}/blob/main/LICENSE`,
-    paper: '/paper/finaudit_neurips.pdf',
+    paper: '/paper/finaudit.pdf',
     huggingface: 'https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark',
     zenodo: 'https://doi.org/10.5281/zenodo.25619828',
     newPullRequest: `${REPO}/compare`,

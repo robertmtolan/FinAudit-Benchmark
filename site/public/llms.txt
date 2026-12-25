@@ -16,7 +16,7 @@ Zenodo DOI: [10.5281/zenodo.25619828](https://doi.org/10.5281/zenodo.25619828) (
 
 ## Canonical Links
 - [Benchmark Site](https://finaudit.roberttolan.com/)
-- [Preprint PDF](https://finaudit.roberttolan.com/paper/finaudit_neurips.pdf)
+- [Preprint PDF](https://finaudit.roberttolan.com/paper/finaudit.pdf)
 - [GitHub Repository](https://github.com/robertmtolan/FinAudit-Benchmark)
 - [Hugging Face Dataset](https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark)
 - [Full Methodology and Data Dictionary](https://finaudit.roberttolan.com/llms-full.txt)

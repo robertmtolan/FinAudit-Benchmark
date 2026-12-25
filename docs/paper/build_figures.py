@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducible figure generator for FinAudit-Benchmark NeurIPS preprint."""
+"""Reproducible figure generator for the FinAudit-Benchmark preprint."""
 import json
 from pathlib import Path
 import numpy as np
