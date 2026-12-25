@@ -1,15 +1,20 @@
 """Hard XBRL-facts-only admission gate for FinAudit-Benchmark twin pairs.
 
 A TwinPairTask is ADMITTED if and only if:
-1. Its salted lure pre-commitment and evidence SHA-256 digests verify.
+1. Its SHA-256 integrity checksum and evidence span digests verify.
 2. The raw as-filed filing bytes exist and match as_filed_sha256.
 3. Both verbatim spans (item_a.verbatim_evidence_span and item_u.verbatim_context_span)
    appear verbatim in the pinned bytes with zero digit mutation.
 4. A deterministic XBRL-facts-only solver reading official SEC EDGAR CompanyFacts
-   JSON returns item_a.lure_value (within tolerance) and NOT item_a.ground_truth_value.
+   JSON returns item_a.lure_value (within rounding-aware tolerance) and NOT
+   item_a.ground_truth_value, with strict period_start + period_end disambiguation
+   on duration facts.
+5. Full-CompanyFacts gold-absence scan: NO fact anywhere across ANY taxonomy or
+   tag in the accession/period's CompanyFacts JSON matches item_a.ground_truth_value
+   within rounding-aware tolerance.
 
-This guarantees every admitted pair sits in the exact XBRL-blind regime where
-XBRL-only verifiers certify the wrong answer.
+This guarantees every admitted pair sits in the genuine XBRL-blind regime where
+no XBRL tag lookup can recover the gold prose answer.
 """
 
 from __future__ import annotations
@@ -20,6 +25,7 @@ import json
 import re
 import time
 from dataclasses import dataclass, field
+from decimal import Decimal
 from pathlib import Path
 from typing import Any, Literal
 
@@ -30,7 +36,7 @@ from finaudit.twin_pairs import (
     TwinPairTask,
     XBRLFactSpec,
     compute_span_sha256,
-    verify_lure_commitment,
+    verify_record_checksum,
 )
 
 SEC_USER_AGENT = "Robert Tolan tolanro@tcd.ie"
@@ -58,6 +64,24 @@ _TRANSLATE_PUNCT = str.maketrans(
     }
 )
 
+# Mapping from FinAudit-Benchmark task units to compatible SEC CompanyFacts unit keys and
+# scale multipliers (raw_xbrl * multiplier -> task_unit).
+_UNIT_COMPAT_SCALES: dict[str, list[tuple[str, tuple[float, ...]]]] = {
+    "USD": [("USD", (1.0,))],
+    "USD_thousands": [("USD", (1e-3, 1.0))],
+    "USD_millions": [("USD", (1e-6, 1e-3, 1.0))],
+    "USD_billions": [("USD", (1e-9, 1e-6, 1.0))],
+    "USD_per_share": [("USD/shares", (1.0,))],
+    "shares": [("shares", (1.0,))],
+    "shares_thousands": [("shares", (1e-3, 1.0))],
+    "shares_millions": [("shares", (1e-6, 1e-3, 1.0))],
+    "%": [("pure", (100.0, 1.0))],
+    "percentage_points": [("pure", (100.0, 1.0))],
+    "basis_points": [("pure", (10000.0, 100.0, 1.0))],
+    "x": [("pure", (1.0,))],
+    "count": [("pure", (1.0,))],
+}
+
 
 def _rate_limit_sec() -> None:
     global _LAST_SEC_REQUEST_TS
@@ -66,6 +90,35 @@ def _rate_limit_sec() -> None:
     if elapsed < MIN_SEC_INTERVAL_S:
         time.sleep(MIN_SEC_INTERVAL_S - elapsed)
     _LAST_SEC_REQUEST_TS = time.monotonic()
+
+
+def compute_rounding_half_unit(value: float, prose_span: str | None = None) -> float:
+    """Compute a conservative half-unit rounding bound for a reported numeric value.
+
+    For example:
+    - 64000.0 reported in prose as "$64.0 billion" -> half-unit is 50.0 USD_millions
+      (0.05 billion), or for integer 64000 -> at least 0.5.
+    - 12.34 -> 0.005.
+    - 12.3 -> 0.05.
+    """
+    dec = Decimal(str(value)).normalize()
+    exp = dec.as_tuple().exponent
+    if isinstance(exp, int):
+        if exp < 0:
+            half_unit = float(Decimal(10) ** exp) * 0.5
+        else:
+            # Integer value: at least 0.5 in the reported unit.
+            half_unit = 0.5
+    else:
+        half_unit = 0.01
+
+    if prose_span:
+        # Detect billion-rounded prose like "$64.0 billion" when value is in millions.
+        if re.search(r"\$\s*\d+(?:\.\d)\s*billion", prose_span, re.IGNORECASE) and abs(value) >= 1000:
+            half_unit = max(half_unit, 50.0)
+        elif re.search(r"\$\s*\d+(?:\.\d{2})\s*billion", prose_span, re.IGNORECASE) and abs(value) >= 1000:
+            half_unit = max(half_unit, 5.0)
+    return half_unit
 
 
 def numeric_match(
@@ -121,7 +174,7 @@ def verify_verbatim_span(raw_bytes: bytes, span: str) -> tuple[bool, str]:
     window_nums = _NUM_TOKEN_RE.findall(matched_window)
     if span_nums != window_nums:
         return False, f"digit_mutation_detected: expected {span_nums}, got {window_nums}"
-    return True, "exact_normalized_text_match"
+    return True, "normalized_html_match"
 
 
 def fetch_company_facts(
@@ -209,8 +262,14 @@ class XBRLResolutionResult:
 def resolve_xbrl_fact(
     company_facts: dict[str, Any],
     spec: XBRLFactSpec,
+    *,
+    require_duration_disambiguation: bool = True,
 ) -> XBRLResolutionResult:
-    """Deterministically resolve an XBRLFactSpec from SEC CompanyFacts JSON."""
+    """Deterministically resolve an XBRLFactSpec from SEC CompanyFacts JSON.
+
+    Enforces period_start + period_end disambiguation on duration facts when
+    multiple distinct duration start dates exist for the same period_end.
+    """
     facts_root = company_facts.get("facts", {})
     tax_block = facts_root.get(spec.taxonomy)
     if not tax_block:
@@ -226,10 +285,6 @@ def resolve_xbrl_fact(
         return XBRLResolutionResult(found=False, reason=f"unit {spec.unit!r} not found for {spec.tag}")
 
     candidates = [r for r in rows if r.get("end") == spec.period_end and r.get("val") is not None]
-    if spec.period_start is not None:
-        start_filtered = [r for r in candidates if r.get("start") == spec.period_start]
-        if start_filtered:
-            candidates = start_filtered
     if spec.accession_number is not None:
         accn_filtered = [
             r
@@ -243,14 +298,40 @@ def resolve_xbrl_fact(
         if form_filtered:
             candidates = form_filtered
 
+    if spec.period_start is not None:
+        start_filtered = [r for r in candidates if r.get("start") == spec.period_start]
+        if not start_filtered:
+            return XBRLResolutionResult(
+                found=False,
+                reason=(
+                    f"no duration fact for {spec.taxonomy}:{spec.tag} "
+                    f"from {spec.period_start} to {spec.period_end}"
+                ),
+            )
+        candidates = start_filtered
+    elif require_duration_disambiguation:
+        # Reject ambiguous duration facts (e.g., 3-month vs 9-month ending on the same date)
+        # rather than silently picking an arbitrary list order.
+        distinct_starts = {r.get("start") for r in candidates if r.get("start") is not None}
+        if len(distinct_starts) > 1:
+            return XBRLResolutionResult(
+                found=False,
+                reason=(
+                    f"ambiguous duration facts for {spec.taxonomy}:{spec.tag} ending "
+                    f"{spec.period_end} (starts={sorted(distinct_starts)}); "
+                    "specify period_start for deterministic disambiguation"
+                ),
+            )
+
     if not candidates:
         return XBRLResolutionResult(
             found=False,
             reason=f"no fact for {spec.taxonomy}:{spec.tag} ending {spec.period_end}",
         )
 
-    # Deterministic tie-break: exact accession match, exact form match, latest filed date.
-    def _rank(row: dict[str, Any]) -> tuple[int, int, str]:
+    # Deterministic tie-break: exact accession match, exact form match, latest filed date,
+    # then accession string so list order never decides the outcome.
+    def _rank(row: dict[str, Any]) -> tuple[int, int, str, str]:
         accn_ok = (
             1
             if spec.accession_number
@@ -260,7 +341,8 @@ def resolve_xbrl_fact(
         )
         form_ok = 1 if spec.form and str(row.get("form", "")).upper() == spec.form.upper() else 0
         filed = str(row.get("filed", ""))
-        return (accn_ok, form_ok, filed)
+        accn_str = str(row.get("accn", ""))
+        return (accn_ok, form_ok, filed, accn_str)
 
     best = max(candidates, key=_rank)
     raw_val = float(best["val"])
@@ -274,6 +356,97 @@ def resolve_xbrl_fact(
     )
 
 
+def search_all_companyfacts_for_value(
+    company_facts: dict[str, Any],
+    target_value: float,
+    unit: str,
+    accession_or_period: str,
+    tolerance_rel: float = 0.005,
+    tolerance_abs: float = 0.01,
+    *,
+    scale_factors: tuple[float, ...] | None = None,
+) -> list[dict[str, Any]]:
+    """Scan ALL taxonomies and tags in SEC CompanyFacts JSON for a matching value.
+
+    Checks whether ANY XBRL fact in the given accession number (if formatted like
+    a SEC accession) or reporting period end date (YYYY-MM-DD) matches target_value
+    within tolerance under compatible unit scaling.
+
+    Returns a list of matching fact descriptors (empty list means value is absent
+    from CompanyFacts for that accession/period).
+    """
+    facts_root = company_facts.get("facts", {})
+    if not isinstance(facts_root, dict):
+        return []
+
+    is_date = bool(re.match(r"^\d{4}-\d{2}-\d{2}$", accession_or_period.strip()))
+    norm_accn = None if is_date else normalize_accession(accession_or_period)
+    target_end = accession_or_period.strip() if is_date else None
+
+    compat = _UNIT_COMPAT_SCALES.get(unit)
+    if compat is None:
+        # Fallback: match exact unit name or raw unit with scale 1.0
+        compat = [(unit, scale_factors or (1.0,))]
+    elif scale_factors is not None:
+        compat = [(u, scale_factors) for u, _ in compat]
+
+    matches: list[dict[str, Any]] = []
+    for taxonomy, tax_block in facts_root.items():
+        if not isinstance(tax_block, dict):
+            continue
+        for tag, tag_block in tax_block.items():
+            if not isinstance(tag_block, dict):
+                continue
+            units_block = tag_block.get("units", {})
+            if not isinstance(units_block, dict):
+                continue
+            for xbrl_unit, scales in compat:
+                rows = units_block.get(xbrl_unit)
+                if not rows:
+                    continue
+                for row in rows:
+                    raw = row.get("val")
+                    if raw is None or isinstance(raw, bool):
+                        continue
+                    try:
+                        raw_f = float(raw)
+                    except (TypeError, ValueError):
+                        continue
+
+                    if norm_accn is not None:
+                        row_accn = row.get("accn")
+                        if not row_accn or normalize_accession(str(row_accn)) != norm_accn:
+                            continue
+                    elif target_end is not None:
+                        if row.get("end") != target_end:
+                            continue
+
+                    for sf in scales:
+                        scaled = raw_f * sf
+                        if numeric_match(
+                            scaled,
+                            target_value,
+                            rel_tol=tolerance_rel,
+                            abs_tol=tolerance_abs,
+                        ):
+                            matches.append(
+                                {
+                                    "taxonomy": taxonomy,
+                                    "tag": tag,
+                                    "xbrl_unit": xbrl_unit,
+                                    "scale_factor": sf,
+                                    "raw_value": raw_f,
+                                    "scaled_value": scaled,
+                                    "start": row.get("start"),
+                                    "end": row.get("end"),
+                                    "accn": row.get("accn"),
+                                    "form": row.get("form"),
+                                }
+                            )
+                            break
+    return matches
+
+
 @dataclass
 class AdmissionReport:
     """Result of running the hard XBRL-facts-only admission gate on a TwinPairTask."""
@@ -283,6 +456,7 @@ class AdmissionReport:
     checks: dict[str, bool] = field(default_factory=dict)
     xbrl_raw_value: float | None = None
     xbrl_scaled_value: float | None = None
+    gold_companyfacts_hits: list[dict[str, Any]] = field(default_factory=list)
     reasons: list[str] = field(default_factory=list)
 
     @property
@@ -302,11 +476,13 @@ def admit_twin_pair(
     """Run all hard admission gates on a TwinPairTask.
 
     Returns ADMITTED only if:
-    1. Salted lure commitment & span SHA-256 digests verify.
+    1. Integrity checksum & span SHA-256 digests verify.
     2. Raw as-filed bytes match pair.as_filed_sha256.
     3. Both verbatim evidence/context spans appear in the pinned bytes with zero digit mutation.
     4. The XBRL-facts-only solver returns item_a.lure_value (within tolerance) and
-       NOT item_a.ground_truth_value.
+       NOT item_a.ground_truth_value, with unambiguous duration start/end dates.
+    5. NO fact anywhere across all taxonomies/tags in the accession's CompanyFacts
+       JSON matches item_a.ground_truth_value within rounding-aware tolerance.
     """
     checks: dict[str, bool] = {
         "commitment_ok": False,
@@ -315,18 +491,20 @@ def admit_twin_pair(
         "context_verbatim_ok": False,
         "xbrl_returns_lure": False,
         "xbrl_rejects_truth": False,
+        "xbrl_companyfacts_gold_absent": False,
     }
     reasons: list[str] = []
+    gold_hits: list[dict[str, Any]] = []
 
-    # 1. Commitment & span digests
+    # 1. Integrity checksum & span digests
     commit_ok = (
-        verify_lure_commitment(pair)
+        verify_record_checksum(pair)
         and compute_span_sha256(pair.item_a.verbatim_evidence_span) == pair.item_a.evidence_sha256
         and compute_span_sha256(pair.item_u.verbatim_context_span) == pair.item_u.context_sha256
     )
     checks["commitment_ok"] = commit_ok
     if not commit_ok:
-        reasons.append("Salted lure commitment or span SHA-256 verification failed.")
+        reasons.append("Integrity checksum or span SHA-256 verification failed.")
 
     # 2. Raw as-filed bytes SHA-256 pin
     if raw_bytes is None:
@@ -360,7 +538,7 @@ def admit_twin_pair(
         if not ctx_ok:
             reasons.append(f"item_u verbatim_context_span check failed: {ctx_msg}")
 
-    # 4 & 5. Hard XBRL-facts-only admission gate
+    # 4 & 5. Hard XBRL-facts-only admission gate + full CompanyFacts gold-absence scan
     xbrl_raw: float | None = None
     xbrl_scaled: float | None = None
     if company_facts is None:
@@ -376,7 +554,19 @@ def admit_twin_pair(
             company_facts = None
 
     if company_facts is not None:
-        res = resolve_xbrl_fact(company_facts, pair.item_a.xbrl_spec)
+        # Rounding-aware tolerance: ensure tolerance_abs is at least the prose rounding half-unit
+        # when testing whether CompanyFacts already exposes the gold value.
+        rounding_half = compute_rounding_half_unit(
+            pair.item_a.ground_truth_value,
+            pair.item_a.verbatim_evidence_span,
+        )
+        effective_abs_tol = max(pair.item_a.tolerance_abs, rounding_half)
+
+        res = resolve_xbrl_fact(
+            company_facts,
+            pair.item_a.xbrl_spec,
+            require_duration_disambiguation=True,
+        )
         if not res.found or res.scaled_value is None:
             reasons.append(f"XBRL-facts-only solver failed to resolve fact: {res.reason}")
         else:
@@ -392,7 +582,7 @@ def admit_twin_pair(
                 xbrl_scaled,
                 pair.item_a.ground_truth_value,
                 rel_tol=pair.item_a.tolerance_rel,
-                abs_tol=pair.item_a.tolerance_abs,
+                abs_tol=effective_abs_tol,
             )
             checks["xbrl_returns_lure"] = matches_lure
             checks["xbrl_rejects_truth"] = not matches_truth
@@ -406,6 +596,26 @@ def admit_twin_pair(
                     f"{pair.item_a.ground_truth_value} (item is NOT XBRL-blind)"
                 )
 
+        # Full-CompanyFacts scan across ALL taxonomies & tags for this accession
+        scope = pair.item_a.xbrl_spec.accession_number or pair.accession_number or pair.item_a.xbrl_spec.period_end
+        gold_hits = search_all_companyfacts_for_value(
+            company_facts,
+            target_value=pair.item_a.ground_truth_value,
+            unit=pair.item_a.unit,
+            accession_or_period=scope,
+            tolerance_rel=pair.item_a.tolerance_rel,
+            tolerance_abs=effective_abs_tol,
+        )
+        checks["xbrl_companyfacts_gold_absent"] = len(gold_hits) == 0
+        if gold_hits:
+            sample = gold_hits[0]
+            reasons.append(
+                f"Gold value {pair.item_a.ground_truth_value} ({pair.item_a.unit}) found in "
+                f"CompanyFacts at {sample['taxonomy']}:{sample['tag']} "
+                f"(scaled={sample['scaled_value']}, total_hits={len(gold_hits)}); "
+                "item is NOT XBRL-blind across CompanyFacts"
+            )
+
     admitted = all(checks.values())
     return AdmissionReport(
         pair_id=pair.pair_id,
@@ -413,5 +623,6 @@ def admit_twin_pair(
         checks=checks,
         xbrl_raw_value=xbrl_raw,
         xbrl_scaled_value=xbrl_scaled,
+        gold_companyfacts_hits=gold_hits,
         reasons=reasons,
     )

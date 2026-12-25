@@ -8,7 +8,7 @@
 
 ## Motivation
 
-This evaluation framework tracks how quickly agents are catching up to seasoned sector specialists. Sooner or later they will surpass them. Where humans sit in the investing stack after that is an open question, though 95% of the traditional analyst role is clearly on its way out.
+This evaluation framework measures whether financial AI systems read primary regulatory filings carefully or get anchored by face-of-statement figures when footnotes, covenants, or amendments tell a different story.
 
 Reading filings properly is not a textbook exercise. It is where real credit and equity work breaks, when a model trusts a superseded table, misses a debt basket in the footnotes, or states a wrong number with complete confidence. Learning to read those nuances is part of how machines become market wizards. Though agents can be trained on GAAP and IFRS methodology, they usually don't have the context on statement interpretation one picks up in a sell-side or buy-side seat.
 
@@ -54,6 +54,18 @@ The native CLI sends all task excerpts to the auditor in `full_context`. In `tie
 For `finaudit export`, provide measured `cost_usd` on every prediction, or a `usage` object per prediction with `audit` and, for tiered runs, `extraction` entries. Each entry needs `input_tokens` (including cache hits), `output_tokens` (including reasoning) and optionally `cached_input_tokens`. Without complete costs the export omits the cost metric. Run each configuration in a separate output directory.
 
 `SecEdgarClient(cache_dir=..., cache_ttl_seconds=86400)` stores mutable indexes under the normalized CIK. The default cache root is `data_dir`. Use `None` for unlimited TTL, `0` for immediate expiry or `use_cache=False` for one refresh. Pinned filings remain under `data_dir` and are checked against their manifests on reuse.
+
+---
+
+## Shipped Evaluation Tracks
+
+1. **Single-Turn Filing QA (Shipped v0.9.0):**
+   - **12-task US EDGAR Pin-Gated Verified Core** (`tasks/verified_tasks.json`, 156 published traces across 13 models; independent second-annotator sign-off currently 0/12, pending blind review).
+   - **93-task Global Expansion Preview** (`finaudit/tasks/live_tasks.json`, 9 jurisdictions, ungated preview after purging 6 withdrawn pilot tasks logged in `withdrawal.json`).
+2. **Three-Condition Tool-Using Agent Protocol (New in `finaudit/agent_harness.py`):**
+   - Evaluates tool-using agents over SHA-256-pinned SEC filings and SEC EDGAR CompanyFacts JSON across three isolated conditions (`text_only`, `xbrl_only`, `both`) using `FilingSearchTool` and `XBRLFactsTool`.
+   - Primary metric: **Lure-Adoption Delta ($\Delta\text{LAR} = \text{LAR}_{\text{both}} - \text{LAR}_{\text{text\_only}}$)** with paired issuer-clustered 1,000-resample bootstrap 95% CI, alongside **Pair-Joint Accuracy** and strict separation of `INVALID_FORMAT` from `SILENT_FAILURE`.
+   - Every twin pair passes a full-CompanyFacts gold-absence admission gate (`finaudit/xbrl_gate.py`) verifying that no tag in the accession's CompanyFacts JSON exposes the gold prose answer.
 
 ---
 

@@ -200,7 +200,8 @@ def test_twin_metrics_wilson_cluster_bootstrap_and_baselines() -> None:
     assert abstain_rep.coverage.value == pytest.approx(0.0)
     assert abstain_rep.silent_failure_rate.value == pytest.approx(0.0)
     assert abstain_rep.lure_adoption_rate.value == pytest.approx(0.0)
-    assert abstain_rep.twin_pair_calibration_gap == pytest.approx(-1.0)
+    assert abstain_rep.pair_joint_accuracy.value == pytest.approx(0.0)
+    assert not hasattr(abstain_rep, "twin_pair_calibration_gap")
 
     lure_rep = evaluate_always_lure(pairs)
     assert lure_rep.verified_accuracy.value == pytest.approx(0.0)
@@ -225,6 +226,7 @@ def test_twin_metrics_wilson_cluster_bootstrap_and_baselines() -> None:
             predicted_value=64000.0,
             ground_truth_value=64000.0,
             lure_value=78114.0,
+            citation_verified=True,
         ),
         TwinItemOutcome(
             pair_id="FA-TP-901",
