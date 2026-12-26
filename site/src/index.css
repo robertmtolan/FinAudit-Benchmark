@@ -259,6 +259,9 @@
   .symbol.frontier { border-radius: 50%; }
   .symbol.open_weights { border: 2px solid; background: var(--color-paper); }
   .point.open_weights rect { fill: var(--color-paper); stroke: currentColor; stroke-width: 2px; }
+  .low_coverage { color: var(--color-ink-muted); }
+  .symbol.low_coverage { border-radius: 50%; border: 1.5px dashed currentColor; background: var(--color-paper); }
+  .point.low_coverage circle.marker { fill: var(--color-paper); stroke: currentColor; stroke-width: 1.75px; stroke-dasharray: 2 1.5; }
   .symbol.tiered_routed { transform: rotate(45deg); }
   .plot text { fill: var(--color-ink-muted); font: 11px var(--font-mono); font-variant-numeric: tabular-nums; }
   .point { fill: currentColor; }

@@ -55,13 +55,16 @@ function TwinPairFrontier({ step2 }: { step2: Step2TwinPairsFile }) {
     ? `${x(efficientPoints[0]!.tokensPerTask)},${bottom} ${frontierPath} ${x(efficientPoints.at(-1)!.tokensPerTask)},${bottom}`
     : '';
 
+  const hasLowCoverage = points.some((p) => p.lowCoverage);
   const selected = points.find((p) => p.model.model_id === active);
   const labels = points.length > 12 ? [] : placeLabels(
     points.map((p) => ({
       x: x(p.tokensPerTask),
       y: y(p.rate),
-      name: shortModelLabel(p.model.display_name),
-      priority: p.efficient,
+      name: p.lowCoverage && p.coverage !== undefined
+        ? `${shortModelLabel(p.model.display_name)} (${Math.round(p.coverage * 100)}% cov)`
+        : shortModelLabel(p.model.display_name),
+      priority: p.efficient || p.lowCoverage,
     })),
     width,
     bottom,
@@ -95,6 +98,9 @@ function TwinPairFrontier({ step2 }: { step2: Step2TwinPairsFile }) {
       <div className="chart-key flex-wrap">
         <span><i aria-hidden="true" className="symbol frontier" />Pareto-efficient</span>
         <span><i aria-hidden="true" className="symbol open_weights" />Dominated</span>
+        {hasLowCoverage && (
+          <span><i aria-hidden="true" className="symbol low_coverage" />Low-coverage abstainer</span>
+        )}
         <span>
           <i aria-hidden="true" className="inline-block w-5 border-t-2 border-dashed border-pass" />
           Pareto frontier
@@ -141,11 +147,13 @@ function TwinPairFrontier({ step2 }: { step2: Step2TwinPairsFile }) {
               />
             )}
             {points.map((point, index) => {
-              const { model, tokensPerTask, rate, efficient } = point;
+              const { model, tokensPerTask, rate, efficient, lowCoverage, coverage } = point;
               const label = labels[index];
-              const shortName = shortModelLabel(model.display_name);
+              const shortName = lowCoverage && coverage !== undefined
+                ? `${shortModelLabel(model.display_name)} (${Math.round(coverage * 100)}% cov)`
+                : shortModelLabel(model.display_name);
               const select = () => setActive(model.model_id);
-              const cls = efficient ? 'frontier' : 'open_weights';
+              const cls = lowCoverage ? 'low_coverage' : efficient ? 'frontier' : 'open_weights';
               return (
                 <g
                   key={model.model_id}
@@ -153,7 +161,7 @@ function TwinPairFrontier({ step2 }: { step2: Step2TwinPairsFile }) {
                   role="button"
                   tabIndex={0}
                   className={`point ${cls}`}
-                  aria-label={`${model.display_name}, ${formatTokensDetail(tokensPerTask)} tokens per task, ${formatPercent(rate)} silent failure, ${formatPercent(point.va)} verified accuracy${efficient ? ', Pareto efficient' : ''}`}
+                  aria-label={`${model.display_name}, ${formatTokensDetail(tokensPerTask)} tokens per task, ${formatPercent(rate)} silent failure, ${formatPercent(point.va)} verified accuracy${lowCoverage ? ', low-coverage abstainer excluded from Pareto frontier' : efficient ? ', Pareto efficient' : ''}`}
                   onPointerEnter={(e) => { if (e.pointerType === 'mouse') select(); }}
                   onPointerLeave={(e) => { if (e.pointerType === 'mouse') setActive(undefined); }}
                   onFocus={select}
@@ -167,7 +175,9 @@ function TwinPairFrontier({ step2 }: { step2: Step2TwinPairsFile }) {
                   }}
                 >
                   <circle r="11" fill="transparent" stroke={active === model.model_id ? 'currentColor' : 'none'} />
-                  {efficient ? (
+                  {lowCoverage ? (
+                    <circle className="marker" r="5.5" />
+                  ) : efficient ? (
                     <circle r="5.5" stroke="var(--color-paper)" strokeWidth="1.5" />
                   ) : (
                     <rect x="-5" y="-5" width="10" height="10" />
@@ -200,7 +210,11 @@ function TwinPairFrontier({ step2 }: { step2: Step2TwinPairsFile }) {
               LAR {formatPercent(selected.lar)} · {formatTokensDetail(selected.tokensPerTask)} tok/task
             </div>
             <div className="mt-0.5 opacity-80">
-              {selected.efficient ? 'On the Pareto frontier' : 'Dominated at lower token budget'}
+              {selected.lowCoverage
+                ? `Low-coverage abstainer (${selected.coverage !== undefined ? formatPercent(selected.coverage) : 'low'} cov, excluded from Pareto curve)`
+                : selected.efficient
+                  ? 'On the Pareto frontier'
+                  : 'Dominated at lower token budget'}
             </div>
           </div>
         )}

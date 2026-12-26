@@ -38,6 +38,8 @@ export interface Step2ModelRow {
   pair_joint_accuracy: number;
   pair_joint_accuracy_count: number;
   pair_joint_accuracy_wilson_95: [number, number];
+  coverage?: number;
+  coverage_count?: number;
   answerable_accuracy: number;
   answerable_accuracy_count: number;
   unanswerable_abstention_rate: number;

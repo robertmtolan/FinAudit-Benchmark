@@ -49,7 +49,7 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
       </div>
 
       <p className="deck mb-4 max-w-4xl">
-        Five models evaluated under the <code className="font-mono text-[13px]">both</code> condition (filing prose and
+        Eight models evaluated under the <code className="font-mono text-[13px]">both</code> condition (filing prose and
         XBRL CompanyFacts tools enabled together) on <span className="tnum">{step2.n_pairs}</span> stratified twin
         pairs (<span className="tnum">{step2.n_items}</span> items per model,{' '}
         <span className="tnum">{postCutoffCount}</span> post-cutoff 2026 H2 pairs and{' '}
@@ -83,7 +83,7 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
           <span>Top VA / Pair-Joint Acc</span>
         </div>
         <div>
-          <strong className="tnum">6.7%–15.0%</strong>
+          <strong className="tnum">3.3%–18.3%</strong>
           <span>Silent Failure Range</span>
         </div>
       </div>
@@ -91,7 +91,7 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
       <div className="overflow-x-auto">
         <table className="reference-table min-w-[60rem]">
           <caption className="sr-only">
-            Five-model live agent evaluation leaderboard under the both tool condition on 30 stratified twin pairs
+            Eight-model live agent evaluation leaderboard under the both tool condition on 30 stratified twin pairs
           </caption>
           <thead>
             <tr>
@@ -144,7 +144,7 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
       <div className="mt-6 overflow-x-auto">
         <table className="reference-table min-w-[42rem]">
           <caption className="sr-only">
-            Five-model mean performance by failure mode under the twin-pair both condition
+            Eight-model mean performance by failure mode under the twin-pair both condition
           </caption>
           <thead>
             <tr>

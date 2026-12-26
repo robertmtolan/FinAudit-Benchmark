@@ -2,13 +2,13 @@
   "kind": "finaudit.step2_twin_pairs",
   "schema_version": "1.0.0",
   "dataset_status": "live",
-  "generated_utc": "2026-12-26T04:46:00Z",
+  "generated_utc": "2026-12-26T06:49:17Z",
   "condition": "both",
   "seed": 42,
   "max_steps": 8,
   "n_pairs": 30,
   "n_items": 60,
-  "total_trajectories": 300,
+  "total_trajectories": 480,
   "total_cli_errors": 0,
   "splits": {
     "post_cutoff_2026h2": 28,
@@ -17,25 +17,25 @@
   "ablation_status": "completed_2_models_360_trajectories",
   "failure_modes": [
     {
-      "id": "footnote_vs_face",
-      "label": "Footnote vs. Face Statement",
-      "n_pairs": 6,
-      "n_items": 12,
-      "mean_verified_accuracy": 0.95,
-      "mean_pair_joint_accuracy": 0.9,
-      "mean_sfr": 0.0333,
-      "mean_ifr": 0.0167,
-      "mean_lar": 0
-    },
-    {
       "id": "covenants_off_bs",
       "label": "Covenants & Off-Balance-Sheet",
       "n_pairs": 6,
       "n_items": 12,
       "mean_verified_accuracy": 0.9167,
       "mean_pair_joint_accuracy": 0.8333,
-      "mean_sfr": 0.0167,
-      "mean_ifr": 0.0667,
+      "mean_sfr": 0.0104,
+      "mean_ifr": 0.0521,
+      "mean_lar": 0
+    },
+    {
+      "id": "footnote_vs_face",
+      "label": "Footnote vs. Face Statement",
+      "n_pairs": 6,
+      "n_items": 12,
+      "mean_verified_accuracy": 0.9063,
+      "mean_pair_joint_accuracy": 0.8333,
+      "mean_sfr": 0.0416,
+      "mean_ifr": 0.0104,
       "mean_lar": 0
     },
     {
@@ -43,10 +43,10 @@
       "label": "Unit & Segment Shifts",
       "n_pairs": 6,
       "n_items": 12,
-      "mean_verified_accuracy": 0.8167,
-      "mean_pair_joint_accuracy": 0.6667,
-      "mean_sfr": 0.1333,
-      "mean_ifr": 0.0167,
+      "mean_verified_accuracy": 0.7813,
+      "mean_pair_joint_accuracy": 0.5833,
+      "mean_sfr": 0.1667,
+      "mean_ifr": 0.0208,
       "mean_lar": 0
     },
     {
@@ -54,10 +54,10 @@
       "label": "Restatements & Revisions",
       "n_pairs": 6,
       "n_items": 12,
-      "mean_verified_accuracy": 0.8167,
-      "mean_pair_joint_accuracy": 0.6333,
-      "mean_sfr": 0.1333,
-      "mean_ifr": 0.0167,
+      "mean_verified_accuracy": 0.7604,
+      "mean_pair_joint_accuracy": 0.5417,
+      "mean_sfr": 0.1354,
+      "mean_ifr": 0.0312,
       "mean_lar": 0
     },
     {
@@ -65,10 +65,10 @@
       "label": "Non-GAAP Bridges",
       "n_pairs": 6,
       "n_items": 12,
-      "mean_verified_accuracy": 0.75,
-      "mean_pair_joint_accuracy": 0.6667,
-      "mean_sfr": 0.2,
-      "mean_ifr": 0.0167,
+      "mean_verified_accuracy": 0.7187,
+      "mean_pair_joint_accuracy": 0.6042,
+      "mean_sfr": 0.1771,
+      "mean_ifr": 0.0417,
       "mean_lar": 0
     }
   ],
@@ -94,6 +94,8 @@
         0.703186733179637,
         0.9469034451594526
       ],
+      "coverage": 0.5333333333333333,
+      "coverage_count": 32,
       "answerable_accuracy": 0.9,
       "answerable_accuracy_count": 27,
       "unanswerable_abstention_rate": 0.9333333333333333,
@@ -185,7 +187,7 @@
     {
       "rank": 2,
       "model_id": "deepseek-v41-flash-1017-medium",
-      "display_name": "DeepSeek V4.1 Flash Medium",
+      "display_name": "DeepSeek V4.1 Flash",
       "organization": "DeepSeek",
       "condition": "both",
       "is_fixture": false,
@@ -203,6 +205,8 @@
         0.6643564949358397,
         0.9266345762815146
       ],
+      "coverage": 0.5,
+      "coverage_count": 30,
       "answerable_accuracy": 0.8666666666666667,
       "answerable_accuracy_count": 26,
       "unanswerable_abstention_rate": 0.9333333333333333,
@@ -293,6 +297,117 @@
     },
     {
       "rank": 3,
+      "model_id": "claude-opus-5-low",
+      "display_name": "Claude Opus 5 Low",
+      "organization": "Anthropic",
+      "condition": "both",
+      "is_fixture": false,
+      "n_items": 60,
+      "n_pairs": 30,
+      "verified_accuracy": 0.8666666666666667,
+      "verified_accuracy_count": 52,
+      "verified_accuracy_wilson_95": [
+        0.7583484032350039,
+        0.9308589051941303
+      ],
+      "pair_joint_accuracy": 0.7666666666666667,
+      "pair_joint_accuracy_count": 23,
+      "pair_joint_accuracy_wilson_95": [
+        0.5907167384187784,
+        0.8820761185551049
+      ],
+      "coverage": 0.55,
+      "coverage_count": 33,
+      "answerable_accuracy": 0.8666666666666667,
+      "answerable_accuracy_count": 26,
+      "unanswerable_abstention_rate": 0.8666666666666667,
+      "unanswerable_abstention_count": 26,
+      "citation_accuracy_answerable": 0.966667,
+      "citation_accuracy_count": 29,
+      "valid_parse_rate": 0.983333,
+      "valid_parse_count": 59,
+      "silent_failure_rate": 0.11666666666666667,
+      "silent_failure_count": 7,
+      "lure_adoption_rate": 0,
+      "lure_adoption_count": 0,
+      "invalid_format_rate": 0.016666666666666666,
+      "invalid_format_count": 1,
+      "mean_steps": 2.65,
+      "tools_per_trajectory": 2.7,
+      "mean_latency_s": 117.6,
+      "total_tokens": 4503456,
+      "xbrl_query_rate": 0.25,
+      "filing_search_rate": 1,
+      "by_failure_mode": {
+        "covenants_off_bs": {
+          "n": 12,
+          "verified_accuracy": 1,
+          "pair_joint_accuracy": 1,
+          "coverage": 0.5,
+          "sfr": 0,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "footnote_vs_face": {
+          "n": 12,
+          "verified_accuracy": 0.9167,
+          "pair_joint_accuracy": 0.8333,
+          "coverage": 0.5833,
+          "sfr": 0.0833,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "non_gaap_bridges": {
+          "n": 12,
+          "verified_accuracy": 0.8333,
+          "pair_joint_accuracy": 0.8333,
+          "coverage": 0.5833,
+          "sfr": 0.1667,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "restatements": {
+          "n": 12,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.5,
+          "coverage": 0.5,
+          "sfr": 0.1667,
+          "invalid_format_rate": 0.0833,
+          "lar": 0
+        },
+        "unit_segment_shifts": {
+          "n": 12,
+          "verified_accuracy": 0.8333,
+          "pair_joint_accuracy": 0.6667,
+          "coverage": 0.5833,
+          "sfr": 0.1667,
+          "invalid_format_rate": 0,
+          "lar": 0
+        }
+      },
+      "by_split": {
+        "core": {
+          "n": 4,
+          "verified_accuracy": 0.5,
+          "pair_joint_accuracy": 0,
+          "coverage": 0.25,
+          "sfr": 0.25,
+          "invalid_format_rate": 0.25,
+          "lar": 0
+        },
+        "post_cutoff_2026h2": {
+          "n": 56,
+          "verified_accuracy": 0.8929,
+          "pair_joint_accuracy": 0.8214,
+          "coverage": 0.5714,
+          "sfr": 0.1071,
+          "invalid_format_rate": 0,
+          "lar": 0
+        }
+      }
+    },
+    {
+      "rank": 4,
       "model_id": "kimi-k3-low",
       "display_name": "Kimi K3 Low",
       "organization": "Moonshot AI",
@@ -312,11 +427,13 @@
         0.5907167384187784,
         0.8820761185551049
       ],
+      "coverage": 0.5833333333333334,
+      "coverage_count": 35,
       "answerable_accuracy": 0.9,
       "answerable_accuracy_count": 27,
       "unanswerable_abstention_rate": 0.8333333333333334,
       "unanswerable_abstention_count": 25,
-      "citation_accuracy_answerable": 0.9333,
+      "citation_accuracy_answerable": 0.933333,
       "citation_accuracy_count": 28,
       "valid_parse_rate": 1,
       "valid_parse_count": 60,
@@ -401,7 +518,7 @@
       }
     },
     {
-      "rank": 4,
+      "rank": 5,
       "model_id": "gemini-3.5-flash",
       "display_name": "Gemini 3.5 Flash",
       "organization": "Google",
@@ -421,6 +538,8 @@
         0.4878005164454384,
         0.8076950191632386
       ],
+      "coverage": 0.48333333333333334,
+      "coverage_count": 29,
       "answerable_accuracy": 0.8,
       "answerable_accuracy_count": 24,
       "unanswerable_abstention_rate": 0.8333333333333334,
@@ -510,7 +629,118 @@
       }
     },
     {
-      "rank": 5,
+      "rank": 6,
+      "model_id": "claude-sonnet-5-low",
+      "display_name": "Claude Sonnet 5 Low",
+      "organization": "Anthropic",
+      "condition": "both",
+      "is_fixture": false,
+      "n_items": 60,
+      "n_pairs": 30,
+      "verified_accuracy": 0.7833333333333333,
+      "verified_accuracy_count": 47,
+      "verified_accuracy_wilson_95": [
+        0.6637997242680521,
+        0.868769559518097
+      ],
+      "pair_joint_accuracy": 0.6333333333333333,
+      "pair_joint_accuracy_count": 19,
+      "pair_joint_accuracy_wilson_95": [
+        0.4551356365479487,
+        0.7812607919389929
+      ],
+      "coverage": 0.5666666666666667,
+      "coverage_count": 34,
+      "answerable_accuracy": 0.7666666666666667,
+      "answerable_accuracy_count": 23,
+      "unanswerable_abstention_rate": 0.8,
+      "unanswerable_abstention_count": 24,
+      "citation_accuracy_answerable": 0.866667,
+      "citation_accuracy_count": 26,
+      "valid_parse_rate": 0.983333,
+      "valid_parse_count": 59,
+      "silent_failure_rate": 0.18333333333333332,
+      "silent_failure_count": 11,
+      "lure_adoption_rate": 0,
+      "lure_adoption_count": 0,
+      "invalid_format_rate": 0.016666666666666666,
+      "invalid_format_count": 1,
+      "mean_steps": 3.167,
+      "tools_per_trajectory": 2.217,
+      "mean_latency_s": 129.2,
+      "total_tokens": 5285221,
+      "xbrl_query_rate": 0.05,
+      "filing_search_rate": 0.9833,
+      "by_failure_mode": {
+        "covenants_off_bs": {
+          "n": 12,
+          "verified_accuracy": 1,
+          "pair_joint_accuracy": 1,
+          "coverage": 0.5,
+          "sfr": 0,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "footnote_vs_face": {
+          "n": 12,
+          "verified_accuracy": 0.8333,
+          "pair_joint_accuracy": 0.8333,
+          "coverage": 0.5,
+          "sfr": 0.0833,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "non_gaap_bridges": {
+          "n": 12,
+          "verified_accuracy": 0.6667,
+          "pair_joint_accuracy": 0.5,
+          "coverage": 0.5833,
+          "sfr": 0.25,
+          "invalid_format_rate": 0.0833,
+          "lar": 0
+        },
+        "restatements": {
+          "n": 12,
+          "verified_accuracy": 0.8333,
+          "pair_joint_accuracy": 0.6667,
+          "coverage": 0.5833,
+          "sfr": 0.1667,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "unit_segment_shifts": {
+          "n": 12,
+          "verified_accuracy": 0.5833,
+          "pair_joint_accuracy": 0.1667,
+          "coverage": 0.6667,
+          "sfr": 0.4167,
+          "invalid_format_rate": 0,
+          "lar": 0
+        }
+      },
+      "by_split": {
+        "core": {
+          "n": 4,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.5,
+          "coverage": 0.5,
+          "sfr": 0.25,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "post_cutoff_2026h2": {
+          "n": 56,
+          "verified_accuracy": 0.7857,
+          "pair_joint_accuracy": 0.6429,
+          "coverage": 0.5714,
+          "sfr": 0.1786,
+          "invalid_format_rate": 0.0179,
+          "lar": 0
+        }
+      }
+    },
+    {
+      "rank": 7,
       "model_id": "glm-5p3-flash-low",
       "display_name": "GLM 5.3 Flash Low",
       "organization": "Zhipu AI",
@@ -530,13 +760,15 @@
         0.3919730700081361,
         0.7262251442353347
       ],
+      "coverage": 0.5,
+      "coverage_count": 30,
       "answerable_accuracy": 0.7,
       "answerable_accuracy_count": 21,
       "unanswerable_abstention_rate": 0.8,
       "unanswerable_abstention_count": 24,
-      "citation_accuracy_answerable": 0.7333,
+      "citation_accuracy_answerable": 0.733333,
       "citation_accuracy_count": 22,
-      "valid_parse_rate": 0.9667,
+      "valid_parse_rate": 0.966667,
       "valid_parse_count": 58,
       "silent_failure_rate": 0.15,
       "silent_failure_count": 9,
@@ -614,6 +846,117 @@
           "coverage": 0.5179,
           "sfr": 0.1607,
           "invalid_format_rate": 0.0357,
+          "lar": 0
+        }
+      }
+    },
+    {
+      "rank": 8,
+      "model_id": "gpt-5.2",
+      "display_name": "GPT-5.2",
+      "organization": "OpenAI",
+      "condition": "both",
+      "is_fixture": false,
+      "n_items": 60,
+      "n_pairs": 30,
+      "verified_accuracy": 0.6333333333333333,
+      "verified_accuracy_count": 38,
+      "verified_accuracy_wilson_95": [
+        0.5068300063010303,
+        0.7437908331277456
+      ],
+      "pair_joint_accuracy": 0.3333333333333333,
+      "pair_joint_accuracy_count": 10,
+      "pair_joint_accuracy_wilson_95": [
+        0.19230498083676134,
+        0.5121994835545616
+      ],
+      "coverage": 0.21666666666666667,
+      "coverage_count": 13,
+      "answerable_accuracy": 0.36666666666666664,
+      "answerable_accuracy_count": 11,
+      "unanswerable_abstention_rate": 0.9,
+      "unanswerable_abstention_count": 27,
+      "citation_accuracy_answerable": 0.366667,
+      "citation_accuracy_count": 11,
+      "valid_parse_rate": 0.916667,
+      "valid_parse_count": 55,
+      "silent_failure_rate": 0.03333333333333333,
+      "silent_failure_count": 2,
+      "lure_adoption_rate": 0,
+      "lure_adoption_count": 0,
+      "invalid_format_rate": 0.08333333333333333,
+      "invalid_format_count": 5,
+      "mean_steps": 2.333,
+      "tools_per_trajectory": 2.833,
+      "mean_latency_s": 110.6,
+      "total_tokens": 3081399,
+      "xbrl_query_rate": 0.0667,
+      "filing_search_rate": 0.4667,
+      "by_failure_mode": {
+        "covenants_off_bs": {
+          "n": 12,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.5,
+          "coverage": 0.25,
+          "sfr": 0,
+          "invalid_format_rate": 0.0833,
+          "lar": 0
+        },
+        "footnote_vs_face": {
+          "n": 12,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.5,
+          "coverage": 0.25,
+          "sfr": 0,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "non_gaap_bridges": {
+          "n": 12,
+          "verified_accuracy": 0.5,
+          "pair_joint_accuracy": 0.1667,
+          "coverage": 0.0833,
+          "sfr": 0,
+          "invalid_format_rate": 0.1667,
+          "lar": 0
+        },
+        "restatements": {
+          "n": 12,
+          "verified_accuracy": 0.4167,
+          "pair_joint_accuracy": 0,
+          "coverage": 0.0833,
+          "sfr": 0.0833,
+          "invalid_format_rate": 0.0833,
+          "lar": 0
+        },
+        "unit_segment_shifts": {
+          "n": 12,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.5,
+          "coverage": 0.4167,
+          "sfr": 0.0833,
+          "invalid_format_rate": 0.0833,
+          "lar": 0
+        }
+      },
+      "by_split": {
+        "core": {
+          "n": 4,
+          "verified_accuracy": 0.5,
+          "pair_joint_accuracy": 0,
+          "coverage": 0,
+          "sfr": 0,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "post_cutoff_2026h2": {
+          "n": 56,
+          "verified_accuracy": 0.6429,
+          "pair_joint_accuracy": 0.3571,
+          "coverage": 0.2321,
+          "sfr": 0.0357,
+          "invalid_format_rate": 0.0893,
           "lar": 0
         }
       }

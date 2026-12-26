@@ -14,6 +14,15 @@ export function seriesOf(model: ModelResult) {
 export type Scope = 'all' | FailureModeId;
 export type TwinPairScope = 'all' | string;
 
+export const LOW_COVERAGE_THRESHOLD = 0.4;
+export const LOW_ANSWERABLE_VA_THRESHOLD = 0.5;
+
+export function isLowCoverageAbstainer(model: Step2ModelRow): boolean {
+  const lowCov = model.coverage !== undefined && model.coverage < LOW_COVERAGE_THRESHOLD;
+  const lowAnsVa = model.answerable_accuracy < LOW_ANSWERABLE_VA_THRESHOLD;
+  return lowCov || lowAnsVa;
+}
+
 export interface TwinPairPoint {
   model: Step2ModelRow;
   tokensPerTask: number;
@@ -21,6 +30,8 @@ export interface TwinPairPoint {
   va: number;
   pja: number;
   lar: number;
+  coverage?: number;
+  lowCoverage: boolean;
   efficient: boolean;
 }
 
@@ -49,6 +60,7 @@ export function twinPairPlotPoints(models: Step2ModelRow[], scope: TwinPairScope
   const points = models.flatMap((model) => {
     if (!model.n_items || model.total_tokens <= 0) return [];
     const tokensPerTask = model.total_tokens / model.n_items;
+    const lowCoverage = isLowCoverageAbstainer(model);
     if (scope === 'all') {
       return [{
         model,
@@ -57,6 +69,8 @@ export function twinPairPlotPoints(models: Step2ModelRow[], scope: TwinPairScope
         va: model.verified_accuracy,
         pja: model.pair_joint_accuracy,
         lar: model.lure_adoption_rate,
+        coverage: model.coverage,
+        lowCoverage,
       }];
     }
     const mode = model.by_failure_mode[scope];
@@ -68,13 +82,20 @@ export function twinPairPlotPoints(models: Step2ModelRow[], scope: TwinPairScope
       va: mode.verified_accuracy,
       pja: mode.pair_joint_accuracy,
       lar: mode.lar,
+      coverage: mode.coverage,
+      lowCoverage,
     }];
   });
   points.sort((a, b) => a.tokensPerTask - b.tokensPerTask || a.rate - b.rate);
 
+  // Exclude low-coverage over-abstainers from dominating the Pareto frontier,
+  // while keeping them plotted as distinct outliers.
   let bestRate = Infinity;
   let bestTokens = Infinity;
   return points.map((point) => {
+    if (point.lowCoverage) {
+      return { ...point, efficient: false };
+    }
     if (point.rate < bestRate) {
       bestRate = point.rate;
       bestTokens = point.tokensPerTask;
