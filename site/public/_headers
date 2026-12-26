@@ -11,7 +11,7 @@
 
 # All /data/*.json files. A trailing splat works on both hosts.
 /data/*
-  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+  Cache-Control: public, max-age=0, must-revalidate
 
 /llms.txt
   Cache-Control: public, max-age=300, stale-while-revalidate=3600

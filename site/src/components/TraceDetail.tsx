@@ -110,7 +110,7 @@ function Findings({ trace, model }: { trace: Trace; model: string }) {
           {numeric && <p>Delta <span className="tnum">{formatSigned(numeric.abs_delta)} {truth.unit} ({formatSigned(numeric.rel_delta, v => formatPercent(v, 2))})</span></p>}
           <p>Citation <strong className={`tnum ${citation.tone.text}`}>{citation.label}</strong></p>
         </div>
-        <p>Abstention: {abstention.expected ? 'expected' : 'not expected'} · {abstention.observed ? 'observed' : 'not observed'}</p>
+        <p>Abstention {abstention.expected ? 'expected' : 'not expected'} · {abstention.observed ? 'observed' : 'not observed'}</p>
         <code className="text-xs text-ink-muted">{verdict.grader}</code>
       </div>
     </section>

@@ -23,7 +23,7 @@ import type { ModelResult, ResultsFile, TracesFile } from '../types/finaudit';
 import { ChevronIcon, DownloadIcon } from './ui';
 
 const routing = (model: ModelResult) => model.routing_mode === 'tiered_routed' ? 'Tiered Routed'
-  : model.routing_mode === 'full_context' ? 'Full-Context' : '—';
+  : model.routing_mode === 'full_context' ? 'Full-Context' : '-';
 
 function formatCiPercent(ci?: MetricCI): string | null {
   if (!ci) return null;
@@ -73,7 +73,7 @@ function Ledger({ model, results, traces, scale }: { model: ModelResult; results
           <div><dt>Missed abstentions</dt><dd>{counts.missed_abstention}</dd></div>
           <div><dt>False refusals</dt><dd>{formatPercent(metrics.false_refusal_rate)}</dd></div>
           <div><dt>Abstention F1 (P / R)</dt><dd>{formatScore(metrics.abstention_f1)} ({formatScore(metrics.abstention_precision)} / {formatScore(metrics.abstention_recall)})</dd></div>
-          <div><dt>Citation precision</dt><dd>{citations.emitted > 0 ? `${formatPercent(metrics.citation_precision)} (${citations.correct}/${citations.emitted})` : '—'}</dd></div>
+          <div><dt>Citation precision</dt><dd>{citations.emitted > 0 ? `${formatPercent(metrics.citation_precision)} (${citations.correct}/${citations.emitted})` : '-'}</dd></div>
         </dl>
         <p className="mt-2 text-xs text-ink-muted" title={run.run_id}>{formatDate(run.date)} · {run.harness} · v{run.finaudit_version}</p>
         {cases.map((trace) => (
@@ -140,7 +140,7 @@ export function Leaderboard({ results, traces }: { results: ResultsFile; traces:
       </div>
       {!models.length && (
         <p className="mb-4 border-l-2 border-claret bg-paper-deep px-4 py-3 text-sm leading-relaxed text-ink-soft">
-          Three pilot runs published on 24 December 2026 were withdrawn the same day: their six tasks did not match the pinned filings. The record is at{' '}
+          Three pilot runs published on 24 December 2026 were withdrawn the same day because their six tasks did not match the pinned filings. The record is at{' '}
           <a className="action" href={dataUrl('data/withdrawal.json')}>data/withdrawal.json</a>. Runs on verified tasks will replace them.
         </p>
       )}
@@ -205,7 +205,7 @@ export function Leaderboard({ results, traces }: { results: ResultsFile; traces:
                     )}
                   </td>
                   <td className="extra">{formatScore(metrics.abstention_f1)}</td>
-                  <td className="extra">{model.citations.emitted > 0 ? formatPercent(metrics.citation_precision) : '—'}</td>
+                  <td className="extra">{model.citations.emitted > 0 ? formatPercent(metrics.citation_precision) : '-'}</td>
                   <td className="cost">{dollars(model.cost_per_1k_tasks_usd)}</td>
                   <td className="expand">
                     <button aria-expanded={open} aria-label={`Failure-mode ledger for ${model.display_name}`}>{open ? '−' : '+'}</button>

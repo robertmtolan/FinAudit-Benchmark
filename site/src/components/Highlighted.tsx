@@ -66,7 +66,7 @@ export function SpanNotes<R extends string>({
           <li key={`${span.start}-${span.end}`} className={`border-l-2 pl-2.5 text-ink-soft ${tone.border}`}>
             <span className={`mr-1.5 text-[11px] font-semibold tracking-wide uppercase ${tone.text}`}>{label}</span>
             <span className="font-mono text-xs text-ink">“{truncate(text.slice(span.start, span.end), 44)}”</span>
-            {' — '}
+            {' · '}
             <Figures text={span.note!} />
           </li>
         );

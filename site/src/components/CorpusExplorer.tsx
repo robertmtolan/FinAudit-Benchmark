@@ -69,7 +69,7 @@ export function CorpusExplorer({ corpus }: { corpus: CorpusFile }) {
       </div>
 
       <p className="deck mb-4 max-w-4xl">
-        Every filing below is pinned by official registry accession number and SHA-256 digest across global jurisdictions and accounting standards. Twenty-four additional held-out targets remain sealed offline.
+        Every filing below is pinned by official registry accession number and SHA-256 hash across global registries and accounting standards. Twenty-four held-out filings remain sealed offline.
       </p>
 
       <div className="corpus-strip" role="region" aria-label="Corpus summary">

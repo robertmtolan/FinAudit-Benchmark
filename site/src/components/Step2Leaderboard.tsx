@@ -49,16 +49,13 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
       </div>
 
       <p className="deck mb-4 max-w-4xl">
-        Eight models evaluated under the <code className="font-mono text-[13px]">both</code> condition (filing prose and
-        XBRL CompanyFacts tools enabled together) on <span className="tnum">{step2.n_pairs}</span> stratified twin
-        pairs (<span className="tnum">{step2.n_items}</span> items per model,{' '}
-        <span className="tnum">{postCutoffCount}</span> post-cutoff 2026 H2 pairs and{' '}
-        <span className="tnum">{coreCount}</span> core restatement pairs, seed{' '}
-        <span className="tnum">{step2.seed}</span>, max steps <span className="tnum">{step2.max_steps}</span>). All{' '}
-        <span className="tnum">{step2.total_trajectories}</span> trajectories completed with{' '}
-        <span className="tnum">{step2.total_cli_errors}</span> errors. Paired three-condition (<code className="font-mono text-[13px]">text_only</code>,{' '}
-        <code className="font-mono text-[13px]">xbrl_only</code>, and{' '}
-        <code className="font-mono text-[13px]">both</code>) causal ablations appear below.
+        Eight models ran under the <code className="font-mono text-[13px]">both</code> condition with filing search and
+        XBRL tools enabled on <span className="tnum">{step2.n_pairs}</span> twin pairs (<span className="tnum">{step2.n_items}</span> items
+        per model, <span className="tnum">{postCutoffCount}</span> post-cutoff 2026 H2 pairs,{' '}
+        <span className="tnum">{coreCount}</span> core restatement pairs, seed <span className="tnum">{step2.seed}</span>,
+        max <span className="tnum">{step2.max_steps}</span> steps). All <span className="tnum">{step2.total_trajectories}</span> runs
+        finished with <span className="tnum">{step2.total_cli_errors}</span> errors. The three-condition tool ablation
+        sits below.
       </p>
 
       <div className="corpus-strip" role="region" aria-label="Twin-pair evaluation summary">
@@ -184,13 +181,13 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
             </span>
           </div>
           <p className="deck mb-4 max-w-4xl">
-            Evaluated over the exact same <span className="tnum">{step2.ablation_3cond.n_pairs}</span> stratified twin
-            pairs using standard OpenAI-compatible API inference with per-step budget tracking and final-step JSON
-            enforcement. Under <code className="font-mono text-[13px]">xbrl_only</code>, both models score{' '}
-            <span className="tnum">0.0%</span> answerable Verified Accuracy and <span className="tnum">0.0%</span>{' '}
-            Pair-Joint Accuracy, confirming that ground truth lives strictly in filing prose. Adding XBRL tools lowers
-            Verified Accuracy and Pair-Joint Accuracy on both models while raising Silent Failure Rate and holding{' '}
-            <code className="font-mono text-[13px]">Delta-LAR</code> at <span className="tnum">+0.0pp</span>.
+            Both models ran on the same <span className="tnum">{step2.ablation_3cond.n_pairs}</span> twin pairs over
+            standard OpenAI-compatible API calls with a step counter and final-step JSON output. Under{' '}
+            <code className="font-mono text-[13px]">xbrl_only</code>, both score <span className="tnum">0.0%</span>{' '}
+            answerable Verified Accuracy and <span className="tnum">0.0%</span> Pair-Joint Accuracy because the answers
+            live only in filing prose. Adding XBRL tools lowers Verified Accuracy and Pair-Joint Accuracy on both models
+            and raises Silent Failure Rate while <code className="font-mono text-[13px]">Delta-LAR</code> stays at{' '}
+            <span className="tnum">+0.0pp</span>.
           </p>
 
           <div className="overflow-x-auto">

@@ -17,12 +17,14 @@ export function Hero({ results, corpus, step2 }: { results: ResultsFile; corpus:
           <p className="kicker">Financial AI Evaluation</p>
           <h1>How often does AI <em>fail silently</em> on corporate filings?</h1>
           <p className="deck">
-            A model can cite the right balance sheet and still miss debt buried in an annual-report footnote.{' '}
+            A model can cite the right balance sheet and still miss debt buried in a footnote.{' '}
             This benchmark counts wrong answers given without warning.{' '}
-            <span className="tnum">{evaluatedTasks}</span> verified core tasks across{' '}
-            <span className="tnum">{pinnedFilings}</span> SHA-256-pinned filings have live model runs, alongside a{' '}
-            <span className="tnum">20</span>-task Adversarial Forensic Slice and{' '}
-            <span className="tnum">{pinnedEntries}</span> pinned global filings in the corpus below.
+            <span className="tnum">{step2?.models.length ?? 8}</span> models are evaluated on a{' '}
+            <span className="tnum">{step2?.n_items ?? 60}</span>-item Twin-Pair Eval across SHA-256-pinned SEC filings, alongside a{' '}
+            <span className="tnum">20</span>-task Adversarial Forensic Slice,{' '}
+            <span className="tnum">{evaluatedTasks}</span> core tasks across{' '}
+            <span className="tnum">{pinnedFilings}</span> filings, and{' '}
+            <span className="tnum">{pinnedEntries}</span> pinned global filings below.
           </p>
           <p className="byline">
             By <a href="https://roberttolan.com"><strong>{SITE.author}</strong></a> <span>·</span> {SITE.host}

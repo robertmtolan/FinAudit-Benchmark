@@ -33,12 +33,12 @@ export function AdversarialSlice({ pilot }: { pilot: AdversarialPilotFile }) {
       </div>
 
       <p className="deck mb-4 max-w-4xl">
-        While the 12-task core is saturated across frontier models, the 20-task Adversarial Forensic Slice
-        (<span className="tnum">FA-ADV-001</span> to <span className="tnum">FA-ADV-020</span>) runs over full corporate
-        filings under the {pilot.harness_version} hardened harness across <span className="tnum">{pilot.total_cli_calls}</span> local
-        calls with <span className="tnum">{pilot.total_cli_errors}</span> errors. Tiered routing cuts normalized cost by{' '}
-        <span className="tnum">{savings[0]}%</span> to <span className="tnum">{savings[1]}%</span> versus 1M full context
-        while holding Claude Opus 5.6 and GPT-6.3 Astra at <span className="tnum">0.0%</span> silent failure.
+        Frontier models already saturate the 12-task core. The 20-task Adversarial Forensic Slice
+        (<span className="tnum">FA-ADV-001</span> to <span className="tnum">FA-ADV-020</span>) runs on full filings
+        under the {pilot.harness_version} harness across <span className="tnum">{pilot.total_cli_calls}</span> calls
+        with <span className="tnum">{pilot.total_cli_errors}</span> errors. Tiered routing cuts cost by{' '}
+        <span className="tnum">{savings[0]}%</span> to <span className="tnum">{savings[1]}%</span> while holding
+        Claude Opus 5.6 and GPT-6.3 Astra at <span className="tnum">0.0%</span> silent failure.
       </p>
 
       <div className="corpus-strip" role="region" aria-label="Adversarial slice summary">

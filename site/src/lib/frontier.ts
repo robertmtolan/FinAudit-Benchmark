@@ -14,24 +14,15 @@ export function seriesOf(model: ModelResult) {
 export type Scope = 'all' | FailureModeId;
 export type TwinPairScope = 'all' | string;
 
-export const LOW_COVERAGE_THRESHOLD = 0.4;
-export const LOW_ANSWERABLE_VA_THRESHOLD = 0.5;
-
-export function isLowCoverageAbstainer(model: Step2ModelRow): boolean {
-  const lowCov = model.coverage !== undefined && model.coverage < LOW_COVERAGE_THRESHOLD;
-  const lowAnsVa = model.answerable_accuracy < LOW_ANSWERABLE_VA_THRESHOLD;
-  return lowCov || lowAnsVa;
-}
-
 export interface TwinPairPoint {
   model: Step2ModelRow;
   tokensPerTask: number;
+  accuracy: number;
   rate: number;
   va: number;
   pja: number;
   lar: number;
   coverage?: number;
-  lowCoverage: boolean;
   efficient: boolean;
 }
 
@@ -56,21 +47,22 @@ export function plotPoints(models: ModelResult[], scope: Scope) {
   });
 }
 
+// Upward Pareto frontier for (lower tokensPerTask, higher Verdict Accuracy).
+// A point is efficient iff no other point has <= tokens and >= accuracy with at least one strict inequality.
 export function twinPairPlotPoints(models: Step2ModelRow[], scope: TwinPairScope): TwinPairPoint[] {
   const points = models.flatMap((model) => {
     if (!model.n_items || model.total_tokens <= 0) return [];
     const tokensPerTask = model.total_tokens / model.n_items;
-    const lowCoverage = isLowCoverageAbstainer(model);
     if (scope === 'all') {
       return [{
         model,
         tokensPerTask,
+        accuracy: model.verified_accuracy,
         rate: model.silent_failure_rate,
         va: model.verified_accuracy,
         pja: model.pair_joint_accuracy,
         lar: model.lure_adoption_rate,
         coverage: model.coverage,
-        lowCoverage,
       }];
     }
     const mode = model.by_failure_mode[scope];
@@ -78,31 +70,26 @@ export function twinPairPlotPoints(models: Step2ModelRow[], scope: TwinPairScope
     return [{
       model,
       tokensPerTask,
+      accuracy: mode.verified_accuracy,
       rate: mode.sfr,
       va: mode.verified_accuracy,
       pja: mode.pair_joint_accuracy,
       lar: mode.lar,
       coverage: mode.coverage,
-      lowCoverage,
     }];
   });
-  points.sort((a, b) => a.tokensPerTask - b.tokensPerTask || a.rate - b.rate);
+  points.sort((a, b) => a.tokensPerTask - b.tokensPerTask || b.accuracy - a.accuracy);
 
-  // Exclude low-coverage over-abstainers from dominating the Pareto frontier,
-  // while keeping them plotted as distinct outliers.
-  let bestRate = Infinity;
+  let bestAccuracy = -Infinity;
   let bestTokens = Infinity;
   return points.map((point) => {
-    if (point.lowCoverage) {
-      return { ...point, efficient: false };
-    }
-    if (point.rate < bestRate) {
-      bestRate = point.rate;
+    if (point.accuracy > bestAccuracy) {
+      bestAccuracy = point.accuracy;
       bestTokens = point.tokensPerTask;
     }
     return {
       ...point,
-      efficient: point.rate === bestRate && point.tokensPerTask === bestTokens,
+      efficient: point.accuracy === bestAccuracy && point.tokensPerTask === bestTokens,
     };
   });
 }
@@ -138,6 +125,13 @@ export function rateTicks(maxRate: number): number[] {
   return Array.from({ length: count + 1 }, (_, i) => Number((i * step).toFixed(2)));
 }
 
+export function accuracyTicks(minAccuracy: number): number[] {
+  if (minAccuracy >= 0.5) return [0.5, 0.6, 0.7, 0.8, 0.9, 1];
+  if (minAccuracy >= 0.4) return [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1];
+  if (minAccuracy >= 0.2) return [0.2, 0.4, 0.6, 0.8, 1];
+  return [0, 0.25, 0.5, 0.75, 1];
+}
+
 export function shortModelLabel(displayName: string): string {
   return displayName.replace(/\s+Medium$/i, '');
 }
@@ -146,22 +140,33 @@ type Marker = { x: number; y: number; name: string; priority?: boolean };
 
 // Prefer direct labels. Place priority (Pareto-efficient) labels first so frontier models stay legible.
 export function placeLabels(markers: Marker[], width: number, bottom: number) {
-  const boxes = markers.map(({ x, y }) => ({ left: x - 9, right: x + 9, top: y - 9, bottom: y + 9 }));
+  const boxes = markers.map(({ x, y }) => ({ left: x - 7, right: x + 7, top: y - 7, bottom: y + 7 }));
   const order = markers
     .map((m, index) => ({ m, index }))
     .sort((a, b) => Number(Boolean(b.m.priority)) - Number(Boolean(a.m.priority)) || a.index - b.index);
   const placed: ({ dx: number; dy: number } | null)[] = Array(markers.length).fill(null);
 
   for (const { m: { x, y, name }, index } of order) {
-    const size = name.length * 6.8;
+    const size = name.length * 6.4;
     const offsets = [
-      [12, -3], [12, -10], [-size - 12, -3], [-size - 12, 14],
-      [-size / 2, -14], [-size / 2, 22], [12, 14], [-size - 12, -12],
-      [12, -16], [10, 18],
+      [10, 4],
+      [-size - 10, 4],
+      [-size / 2, -11],
+      [-size / 2, 19],
+      [-size + 4, -11],
+      [-size + 4, 19],
+      [10, -9],
+      [-size - 10, -9],
+      [10, 15],
+      [-size - 10, 15],
+      [-4, -11],
+      [-4, 19],
+      [-size + 4, -22],
+      [-size + 4, 28],
     ] as const;
     for (const [dx, dy] of offsets) {
-      const left = x + dx, right = left + size, top = y + dy - 13, base = y + dy + 4;
-      if (left < 36 || right >= width - 4 || top < 2 || base > bottom - 2) continue;
+      const left = x + dx, right = left + size, top = y + dy - 11, base = y + dy + 3;
+      if (left < 38 || right >= width - 4 || top < 2 || base > bottom - 2) continue;
       if (boxes.some((b) => b.right > left && b.left < right && b.bottom > top && b.top < base)) continue;
       boxes.push({ left, right, top, bottom: base });
       placed[index] = { dx, dy };

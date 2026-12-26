@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { results } from './fixtures.test-util';
 import {
+  accuracyTicks,
   costTicks,
   formatTokensAxis,
   placeLabels,
@@ -9,7 +10,6 @@ import {
   seriesOf,
   shortModelLabel,
   tokenTicks,
-  isLowCoverageAbstainer,
   twinPairPlotPoints,
 } from './frontier';
 import { sortModels, toCsv } from './leaderboard';
@@ -69,13 +69,13 @@ describe('cost–safety frontier', () => {
     ]);
   });
 
-  it('computes the twin-pair Pareto frontier on measured tokens per task vs SFR', () => {
+  it('computes the twin-pair Pareto frontier on measured tokens per task vs Verdict Accuracy', () => {
     const runs = [
-      twinRun('grok', 8_438_921, 0.0833),
-      twinRun('deepseek', 10_637_462, 0.0667),
-      twinRun('kimi', 3_544_842, 0.1333),
-      twinRun('gemini', 10_399_639, 0.0833),
-      twinRun('glm', 7_588_358, 0.15),
+      twinRun('kimi', 3_544_000, 0.1333, 0.8667, 0.7667),
+      twinRun('glm', 7_588_000, 0.15, 0.75, 0.5667),
+      twinRun('grok', 8_439_000, 0.0833, 0.9167, 0.8667),
+      twinRun('gemini', 10_400_000, 0.0833, 0.8167, 0.6667),
+      twinRun('deepseek', 10_637_000, 0.0667, 0.9, 0.8333),
     ];
     const pts = twinPairPlotPoints(runs, 'all');
     expect(pts.map((p) => [p.model.model_id, p.efficient])).toEqual([
@@ -83,10 +83,8 @@ describe('cost–safety frontier', () => {
       ['glm', false],
       ['grok', true],
       ['gemini', false],
-      ['deepseek', true],
+      ['deepseek', false],
     ]);
-    const modePts = twinPairPlotPoints(runs, 'non_gaap_bridges');
-    expect(modePts.find((p) => p.model.model_id === 'deepseek')?.rate).toBeCloseTo(0.1334);
   });
 
   it('generates clean token and SFR axis ticks', () => {
@@ -132,18 +130,16 @@ describe('cost–safety frontier', () => {
   });
 });
 
-
-describe('twinPairPlotPoints low-coverage exclusion', () => {
-  function makeRow(overrides: Partial<Step2ModelRow> & { model_id: string; total_tokens: number; silent_failure_rate: number }): Step2ModelRow {
+describe('twinPairPlotPoints upward Verdict Accuracy frontier', () => {
+  function makeRow(overrides: Partial<Step2ModelRow> & { model_id: string; total_tokens: number; verified_accuracy: number }): Step2ModelRow {
     return {
       rank: 1,
-      display_name: overrides.model_id,
+      display_name: overrides.display_name ?? overrides.model_id,
       organization: 'Test',
       condition: 'both',
       is_fixture: false,
       n_items: 60,
       n_pairs: 30,
-      verified_accuracy: 0.85,
       verified_accuracy_count: 51,
       verified_accuracy_wilson_95: [0.74, 0.92],
       pair_joint_accuracy: 0.75,
@@ -159,7 +155,8 @@ describe('twinPairPlotPoints low-coverage exclusion', () => {
       citation_accuracy_count: 27,
       valid_parse_rate: 1,
       valid_parse_count: 60,
-      silent_failure_count: 5,
+      silent_failure_rate: 0.1,
+      silent_failure_count: 6,
       lure_adoption_rate: 0,
       lure_adoption_count: 0,
       invalid_format_rate: 0,
@@ -175,34 +172,37 @@ describe('twinPairPlotPoints low-coverage exclusion', () => {
     };
   }
 
-  it('excludes low-coverage abstainers from the Pareto frontier while still plotting them', () => {
+  it('computes the 3-model upward Pareto frontier on the 8 live models and places all 8 labels cleanly', () => {
     const models = [
-      makeRow({ model_id: 'gpt-5.2', total_tokens: 3_084_000, silent_failure_rate: 0.0333, coverage: 0.2167, answerable_accuracy: 0.3667, verified_accuracy: 0.6333 }),
-      makeRow({ model_id: 'kimi-k3-low', total_tokens: 3_546_000, silent_failure_rate: 0.1333, coverage: 0.5833, answerable_accuracy: 0.9 }),
-      makeRow({ model_id: 'claude-opus-5-low', total_tokens: 4_506_000, silent_failure_rate: 0.1167, coverage: 0.55, answerable_accuracy: 0.8667 }),
-      makeRow({ model_id: 'claude-sonnet-5-low', total_tokens: 5_286_000, silent_failure_rate: 0.1833, coverage: 0.5667, answerable_accuracy: 0.7667 }),
-      makeRow({ model_id: 'glm-5p3-flash-low', total_tokens: 7_590_000, silent_failure_rate: 0.15, coverage: 0.5, answerable_accuracy: 0.7 }),
-      makeRow({ model_id: 'grok-4.7-low', total_tokens: 8_436_000, silent_failure_rate: 0.0833, coverage: 0.5333, answerable_accuracy: 0.9 }),
-      makeRow({ model_id: 'gemini-3.5-flash', total_tokens: 10_398_000, silent_failure_rate: 0.0833, coverage: 0.4833, answerable_accuracy: 0.8 }),
-      makeRow({ model_id: 'deepseek-v41-flash-1017-medium', total_tokens: 10_638_000, silent_failure_rate: 0.0667, coverage: 0.5, answerable_accuracy: 0.8667 }),
+      makeRow({ model_id: 'gpt-5.2', display_name: 'GPT-5.2', total_tokens: 3_081_420, verified_accuracy: 0.6333, silent_failure_rate: 0.0333, coverage: 0.2167 }),
+      makeRow({ model_id: 'kimi-k3-low', display_name: 'Kimi K3 Low', total_tokens: 3_544_860, verified_accuracy: 0.8667, silent_failure_rate: 0.1333, coverage: 0.5833 }),
+      makeRow({ model_id: 'claude-opus-5-low', display_name: 'Claude Opus 5 Low', total_tokens: 4_503_480, verified_accuracy: 0.8667, silent_failure_rate: 0.1167, coverage: 0.55 }),
+      makeRow({ model_id: 'claude-sonnet-5-low', display_name: 'Claude Sonnet 5 Low', total_tokens: 5_285_220, verified_accuracy: 0.7833, silent_failure_rate: 0.1833, coverage: 0.5667 }),
+      makeRow({ model_id: 'glm-5p3-flash-low', display_name: 'GLM 5.3 Flash Low', total_tokens: 7_588_380, verified_accuracy: 0.75, silent_failure_rate: 0.15, coverage: 0.5 }),
+      makeRow({ model_id: 'grok-4.7-low', display_name: 'Grok 4.7 Low', total_tokens: 8_438_921, verified_accuracy: 0.9167, silent_failure_rate: 0.0833, coverage: 0.5333 }),
+      makeRow({ model_id: 'gemini-3.5-flash', display_name: 'Gemini 3.5 Flash', total_tokens: 10_399_620, verified_accuracy: 0.8167, silent_failure_rate: 0.0833, coverage: 0.4833 }),
+      makeRow({ model_id: 'deepseek-v41-flash-1017-medium', display_name: 'DeepSeek V4.1 Flash', total_tokens: 10_637_460, verified_accuracy: 0.9, silent_failure_rate: 0.0667, coverage: 0.5 }),
     ];
-
-    expect(isLowCoverageAbstainer(models[0]!)).toBe(true);
-    expect(isLowCoverageAbstainer(models[1]!)).toBe(false);
 
     const points = twinPairPlotPoints(models, 'all');
     expect(points).toHaveLength(8);
-
-    const gpt = points.find((p) => p.model.model_id === 'gpt-5.2');
-    expect(gpt?.lowCoverage).toBe(true);
-    expect(gpt?.efficient).toBe(false);
-
-    const efficientIds = points.filter((p) => p.efficient).map((p) => p.model.model_id);
-    expect(efficientIds).toEqual([
+    expect(points.filter((p) => p.efficient).map((p) => p.model.model_id)).toEqual([
+      'gpt-5.2',
       'kimi-k3-low',
-      'claude-opus-5-low',
       'grok-4.7-low',
-      'deepseek-v41-flash-1017-medium',
     ]);
+    expect(accuracyTicks(0.6333)).toEqual([0.5, 0.6, 0.7, 0.8, 0.9, 1]);
+    expect(accuracyTicks(0.4167)).toEqual([0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]);
+
+    // Verify all 8 labels place cleanly at 500px desktop width
+    const width = 500, height = 240, left = 40, right = width - 18, topPad = 16, bottom = height - 26;
+    const x = (tok: number) => left + (tok / 200_000) * (right - left);
+    const y = (acc: number) => bottom - ((acc - 0.5) / 0.5) * (bottom - topPad);
+    const placed = placeLabels(
+      points.map((p) => ({ x: x(p.tokensPerTask), y: y(p.accuracy), name: p.model.display_name, priority: p.efficient })),
+      width,
+      bottom,
+    );
+    expect(placed.every((p) => p !== null)).toBe(true);
   });
 });
