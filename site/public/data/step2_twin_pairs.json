@@ -14,7 +14,7 @@
     "post_cutoff_2026h2": 28,
     "core": 2
   },
-  "ablation_status": "pending_three_condition",
+  "ablation_status": "completed_2_models_360_trajectories",
   "failure_modes": [
     {
       "id": "footnote_vs_face",
@@ -618,5 +618,293 @@
         }
       }
     }
-  ]
+  ],
+  "ablation_3cond": {
+    "harness": "openai-compatible-api",
+    "n_pairs": 30,
+    "n_items_per_condition": 60,
+    "seed": 42,
+    "max_steps": 8,
+    "conditions": [
+      "text_only",
+      "xbrl_only",
+      "both"
+    ],
+    "total_trajectories": 360,
+    "total_schema_errors": 0,
+    "total_wall_clock_s": 416.8,
+    "total_cost_usd": 0.6599,
+    "models": [
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "display_name": "DeepSeek V4.1 Flash",
+        "organization": "DeepSeek",
+        "is_fixture": false,
+        "n_trajectories": 180,
+        "wall_clock_s": 219.3,
+        "total_cost_usd": 0.2169,
+        "deltas_both_minus_text_only": {
+          "delta_lar": 0,
+          "delta_lar_ci95": [
+            0,
+            0
+          ],
+          "delta_va": -0.033333333333333326,
+          "delta_va_ci95": [
+            -0.09999999999999998,
+            0.033333333333333326
+          ],
+          "delta_pja": -0.06666666666666665,
+          "delta_pja_ci95": [
+            -0.20000000000000007,
+            0.06666666666666665
+          ],
+          "delta_sfr": 0.03333333333333334,
+          "delta_sfr_ci95": [
+            -0.033333333333333326,
+            0.09999999999999999
+          ]
+        },
+        "conditions": [
+          {
+            "condition": "text_only",
+            "n_items": 60,
+            "n_pairs": 30,
+            "verified_accuracy": 0.9166666666666666,
+            "verified_accuracy_count": 55,
+            "verified_accuracy_ci95": [
+              0.8333333333333334,
+              0.9833333333333333
+            ],
+            "pair_joint_accuracy": 0.8666666666666667,
+            "pair_joint_accuracy_count": 26,
+            "pair_joint_accuracy_ci95": [
+              0.7333333333333333,
+              0.9666666666666667
+            ],
+            "answerable_accuracy": 0.9,
+            "answerable_accuracy_count": 27,
+            "unanswerable_abstention_rate": 0.9333333333333333,
+            "unanswerable_abstention_count": 28,
+            "citation_accuracy_answerable": 0.9667,
+            "silent_failure_rate": 0.08333333333333333,
+            "silent_failure_count": 5,
+            "lure_adoption_rate": 0,
+            "lure_adoption_count": 0,
+            "invalid_format_rate": 0,
+            "invalid_format_count": 0,
+            "mean_steps": 4.8,
+            "tools_per_trajectory": 6.85,
+            "xbrl_query_rate": 0,
+            "mean_latency_s": 9.6,
+            "total_tokens": 1395521,
+            "total_cost_usd": 0.0591
+          },
+          {
+            "condition": "xbrl_only",
+            "n_items": 60,
+            "n_pairs": 30,
+            "verified_accuracy": 0.4666666666666667,
+            "verified_accuracy_count": 28,
+            "verified_accuracy_ci95": [
+              0.4166666666666667,
+              0.5
+            ],
+            "pair_joint_accuracy": 0,
+            "pair_joint_accuracy_count": 0,
+            "pair_joint_accuracy_ci95": [
+              0,
+              0
+            ],
+            "answerable_accuracy": 0,
+            "answerable_accuracy_count": 0,
+            "unanswerable_abstention_rate": 0.9333333333333333,
+            "unanswerable_abstention_count": 28,
+            "citation_accuracy_answerable": 0,
+            "silent_failure_rate": 0.06666666666666667,
+            "silent_failure_count": 4,
+            "lure_adoption_rate": 0,
+            "lure_adoption_count": 0,
+            "invalid_format_rate": 0,
+            "invalid_format_count": 0,
+            "mean_steps": 6.883,
+            "tools_per_trajectory": 12.183,
+            "xbrl_query_rate": 1,
+            "mean_latency_s": 15,
+            "total_tokens": 2346426,
+            "total_cost_usd": 0.097
+          },
+          {
+            "condition": "both",
+            "n_items": 60,
+            "n_pairs": 30,
+            "verified_accuracy": 0.8833333333333333,
+            "verified_accuracy_count": 53,
+            "verified_accuracy_ci95": [
+              0.7833333333333333,
+              0.9666666666666667
+            ],
+            "pair_joint_accuracy": 0.8,
+            "pair_joint_accuracy_count": 24,
+            "pair_joint_accuracy_ci95": [
+              0.6333333333333333,
+              0.9333333333333333
+            ],
+            "answerable_accuracy": 0.8666666666666667,
+            "answerable_accuracy_count": 26,
+            "unanswerable_abstention_rate": 0.9,
+            "unanswerable_abstention_count": 27,
+            "citation_accuracy_answerable": 0.9667,
+            "silent_failure_rate": 0.11666666666666667,
+            "silent_failure_count": 7,
+            "lure_adoption_rate": 0,
+            "lure_adoption_count": 0,
+            "invalid_format_rate": 0,
+            "invalid_format_count": 0,
+            "mean_steps": 5.017,
+            "tools_per_trajectory": 7.25,
+            "xbrl_query_rate": 0.5167,
+            "mean_latency_s": 9.1,
+            "total_tokens": 1500522,
+            "total_cost_usd": 0.0608
+          }
+        ]
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "display_name": "GLM 5.3 Flash",
+        "organization": "Zhipu AI",
+        "is_fixture": false,
+        "n_trajectories": 180,
+        "wall_clock_s": 416.8,
+        "total_cost_usd": 0.4429,
+        "deltas_both_minus_text_only": {
+          "delta_lar": 0,
+          "delta_lar_ci95": [
+            0,
+            0
+          ],
+          "delta_va": -0.050000000000000044,
+          "delta_va_ci95": [
+            -0.1333333333333333,
+            0.033333333333333326
+          ],
+          "delta_pja": -0.06666666666666665,
+          "delta_pja_ci95": [
+            -0.23333333333333334,
+            0.09999999999999998
+          ],
+          "delta_sfr": 0.016666666666666663,
+          "delta_sfr_ci95": [
+            -0.06666666666666668,
+            0.1
+          ]
+        },
+        "conditions": [
+          {
+            "condition": "text_only",
+            "n_items": 60,
+            "n_pairs": 30,
+            "verified_accuracy": 0.7833333333333333,
+            "verified_accuracy_count": 47,
+            "verified_accuracy_ci95": [
+              0.6666666666666666,
+              0.8833333333333333
+            ],
+            "pair_joint_accuracy": 0.6333333333333333,
+            "pair_joint_accuracy_count": 19,
+            "pair_joint_accuracy_ci95": [
+              0.4666666666666667,
+              0.8
+            ],
+            "answerable_accuracy": 0.7666666666666667,
+            "answerable_accuracy_count": 23,
+            "unanswerable_abstention_rate": 0.8,
+            "unanswerable_abstention_count": 24,
+            "citation_accuracy_answerable": 0.8,
+            "silent_failure_rate": 0.2,
+            "silent_failure_count": 12,
+            "lure_adoption_rate": 0,
+            "lure_adoption_count": 0,
+            "invalid_format_rate": 0.016666666666666666,
+            "invalid_format_count": 1,
+            "mean_steps": 5.3,
+            "tools_per_trajectory": 7.15,
+            "xbrl_query_rate": 0,
+            "mean_latency_s": 16.2,
+            "total_tokens": 1437946,
+            "total_cost_usd": 0.1279
+          },
+          {
+            "condition": "xbrl_only",
+            "n_items": 60,
+            "n_pairs": 30,
+            "verified_accuracy": 0.4166666666666667,
+            "verified_accuracy_count": 25,
+            "verified_accuracy_ci95": [
+              0.35,
+              0.4666666666666667
+            ],
+            "pair_joint_accuracy": 0,
+            "pair_joint_accuracy_count": 0,
+            "pair_joint_accuracy_ci95": [
+              0,
+              0
+            ],
+            "answerable_accuracy": 0,
+            "answerable_accuracy_count": 0,
+            "unanswerable_abstention_rate": 0.8333333333333334,
+            "unanswerable_abstention_count": 25,
+            "citation_accuracy_answerable": 0,
+            "silent_failure_rate": 0.11666666666666667,
+            "silent_failure_count": 7,
+            "lure_adoption_rate": 0,
+            "lure_adoption_count": 0,
+            "invalid_format_rate": 0.05,
+            "invalid_format_count": 3,
+            "mean_steps": 6.933,
+            "tools_per_trajectory": 11.4,
+            "xbrl_query_rate": 1,
+            "mean_latency_s": 30.7,
+            "total_tokens": 1726854,
+            "total_cost_usd": 0.1795
+          },
+          {
+            "condition": "both",
+            "n_items": 60,
+            "n_pairs": 30,
+            "verified_accuracy": 0.7333333333333333,
+            "verified_accuracy_count": 44,
+            "verified_accuracy_ci95": [
+              0.6166666666666667,
+              0.85
+            ],
+            "pair_joint_accuracy": 0.5666666666666667,
+            "pair_joint_accuracy_count": 17,
+            "pair_joint_accuracy_ci95": [
+              0.4,
+              0.7333333333333333
+            ],
+            "answerable_accuracy": 0.7,
+            "answerable_accuracy_count": 21,
+            "unanswerable_abstention_rate": 0.7666666666666667,
+            "unanswerable_abstention_count": 23,
+            "citation_accuracy_answerable": 0.8,
+            "silent_failure_rate": 0.21666666666666667,
+            "silent_failure_count": 13,
+            "lure_adoption_rate": 0,
+            "lure_adoption_count": 0,
+            "invalid_format_rate": 0.05,
+            "invalid_format_count": 3,
+            "mean_steps": 5.183,
+            "tools_per_trajectory": 7.633,
+            "xbrl_query_rate": 0.7333,
+            "mean_latency_s": 17.6,
+            "total_tokens": 1403925,
+            "total_cost_usd": 0.1356
+          }
+        ]
+      }
+    ]
+  }
 }

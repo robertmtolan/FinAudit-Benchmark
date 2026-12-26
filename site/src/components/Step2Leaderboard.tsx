@@ -13,6 +13,16 @@ function formatTokens(tokens: number): string {
   return `${(tokens / 1_000_000).toFixed(2)}M`;
 }
 
+function formatDeltaPp(delta: number): string {
+  const pp = delta * 100;
+  const sign = pp > 0 ? '+' : pp < 0 ? '' : '+';
+  return `${sign}${pp.toFixed(1)}pp`;
+}
+
+function formatDeltaInterval([low, high]: [number, number]): string {
+  return `[${formatDeltaPp(low)}, ${formatDeltaPp(high)}]`;
+}
+
 export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
   const postCutoffCount = step2.splits.post_cutoff_2026h2 ?? 0;
   const coreCount = step2.splits.core ?? 0;
@@ -45,8 +55,9 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
         <span className="tnum">{coreCount}</span> core restatement pairs, seed{' '}
         <span className="tnum">{step2.seed}</span>, max steps <span className="tnum">{step2.max_steps}</span>). All{' '}
         <span className="tnum">{step2.total_trajectories}</span> trajectories completed with{' '}
-        <span className="tnum">{step2.total_cli_errors}</span> errors. Paired three-condition{' '}
-        <code className="font-mono text-[13px]">Delta-LAR</code> ablations are pending.
+        <span className="tnum">{step2.total_cli_errors}</span> errors. Paired three-condition (<code className="font-mono text-[13px]">text_only</code>,{' '}
+        <code className="font-mono text-[13px]">xbrl_only</code>, and{' '}
+        <code className="font-mono text-[13px]">both</code>) causal ablations appear below.
       </p>
 
       <div className="corpus-strip" role="region" aria-label="Step 2 summary">
@@ -161,6 +172,120 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
           </tbody>
         </table>
       </div>
+
+      {step2.ablation_3cond && (
+        <div className="mt-8" id="step2-ablation">
+          <div className="section-bar">
+            <h3>Paired Three-Condition Ablation (text_only vs. xbrl_only vs. both)</h3>
+            <span className="font-mono text-xs text-ink-muted">
+              {step2.ablation_3cond.total_trajectories} trajectories, {step2.ablation_3cond.total_schema_errors} errors,
+              1,000-resample issuer-clustered 95% CI
+            </span>
+          </div>
+          <p className="deck mb-4 max-w-4xl">
+            Evaluated over the exact same <span className="tnum">{step2.ablation_3cond.n_pairs}</span> stratified twin
+            pairs using standard OpenAI-compatible API inference with per-step budget tracking and final-step JSON
+            enforcement. Under <code className="font-mono text-[13px]">xbrl_only</code>, both models score{' '}
+            <span className="tnum">0.0%</span> answerable Verified Accuracy and <span className="tnum">0.0%</span>{' '}
+            Pair-Joint Accuracy, confirming that ground truth lives strictly in filing prose. Adding XBRL tools lowers
+            Verified Accuracy and Pair-Joint Accuracy on both models while raising Silent Failure Rate and holding{' '}
+            <code className="font-mono text-[13px]">Delta-LAR</code> at <span className="tnum">+0.0pp</span>.
+          </p>
+
+          <div className="overflow-x-auto">
+            <table className="reference-table min-w-[60rem]">
+              <caption className="sr-only">
+                Three-condition ablation metrics across text_only, xbrl_only, and both on 30 stratified twin pairs
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Condition</th>
+                  <th scope="col">VA [95% CI]</th>
+                  <th scope="col">PJA [95% CI]</th>
+                  <th scope="col">Ans. VA</th>
+                  <th scope="col">Unans. Abstain</th>
+                  <th scope="col">Cit. (Ans.)</th>
+                  <th scope="col">SFR</th>
+                  <th scope="col">LAR</th>
+                  <th scope="col">IFR</th>
+                  <th scope="col" className="text-right">Steps / XBRL Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                {step2.ablation_3cond.models.flatMap((m) =>
+                  m.conditions.map((c) => (
+                    <tr key={`${m.model_id}-${c.condition}`}>
+                      <th scope="row">
+                        <span className="font-semibold text-ink">{m.display_name}</span>
+                        <span className="block font-mono text-xs font-normal text-ink-muted">{m.model_id}</span>
+                      </th>
+                      <td className="font-mono text-xs">{c.condition}</td>
+                      <td className="tnum font-semibold text-ink">
+                        {formatPercent(c.verified_accuracy)} {formatInterval(c.verified_accuracy_ci95)}
+                      </td>
+                      <td className="tnum">
+                        {formatPercent(c.pair_joint_accuracy)} {formatInterval(c.pair_joint_accuracy_ci95)}
+                      </td>
+                      <td className="tnum">{formatPercent(c.answerable_accuracy)}</td>
+                      <td className="tnum">{formatPercent(c.unanswerable_abstention_rate)}</td>
+                      <td className="tnum">{formatPercent(c.citation_accuracy_answerable)}</td>
+                      <td className="tnum">{formatPercent(c.silent_failure_rate)}</td>
+                      <td className="tnum">{formatPercent(c.lure_adoption_rate)}</td>
+                      <td className="tnum">{formatPercent(c.invalid_format_rate)}</td>
+                      <td className="tnum text-right">
+                        {c.mean_steps.toFixed(2)} / {formatPercent(c.xbrl_query_rate)}
+                      </td>
+                    </tr>
+                  )),
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-4 overflow-x-auto">
+            <table className="reference-table min-w-[46rem]">
+              <caption className="sr-only">
+                Paired causal deltas (both minus text_only) with 1,000-resample issuer-clustered 95% bootstrap intervals
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model (both minus text_only)</th>
+                  <th scope="col">Delta-LAR [95% CI]</th>
+                  <th scope="col">Delta-VA [95% CI]</th>
+                  <th scope="col">Delta-PJA [95% CI]</th>
+                  <th scope="col">Delta-SFR [95% CI]</th>
+                </tr>
+              </thead>
+              <tbody>
+                {step2.ablation_3cond.models.map((m) => {
+                  const d = m.deltas_both_minus_text_only;
+                  return (
+                    <tr key={`delta-${m.model_id}`}>
+                      <th scope="row">
+                        <span className="font-semibold text-ink">{m.display_name}</span>
+                        <span className="ml-2 font-mono text-xs font-normal text-ink-muted">{m.model_id}</span>
+                      </th>
+                      <td className="tnum">
+                        {formatDeltaPp(d.delta_lar)} {formatDeltaInterval(d.delta_lar_ci95)}
+                      </td>
+                      <td className="tnum">
+                        {formatDeltaPp(d.delta_va)} {formatDeltaInterval(d.delta_va_ci95)}
+                      </td>
+                      <td className="tnum">
+                        {formatDeltaPp(d.delta_pja)} {formatDeltaInterval(d.delta_pja_ci95)}
+                      </td>
+                      <td className="tnum">
+                        {formatDeltaPp(d.delta_sfr)} {formatDeltaInterval(d.delta_sfr_ci95)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

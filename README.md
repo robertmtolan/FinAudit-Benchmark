@@ -86,7 +86,7 @@ For `finaudit export`, provide measured `cost_usd` on every prediction, or a `us
 
 ## Step 2 Live Agent Leaderboard (`both` Condition, 30 Stratified Twin Pairs)
 
-Five models evaluated under the `both` condition (filing prose and SEC XBRL CompanyFacts tools enabled together) on 30 stratified twin pairs (60 items per model, 28 `post_cutoff_2026h2` pairs and 2 `core` restatement pairs, `seed = 42`, `max_steps = 8`, 300 trajectories, 0 CLI errors). Full compiled outputs are stored in `results/step2_30pairs/summary.json` and `results/step2_30pairs/summary.md`. Paired three-condition `Delta-LAR` ablations are pending.
+Five models evaluated under the `both` condition (filing prose and SEC XBRL CompanyFacts tools enabled together) on 30 stratified twin pairs (60 items per model, 28 `post_cutoff_2026h2` pairs and 2 `core` restatement pairs, `seed = 42`, `max_steps = 8`, 300 trajectories, 0 CLI errors). Full compiled outputs are stored in `results/step2_30pairs/summary.json` and `results/step2_30pairs/summary.md`. Paired three-condition (`text_only`, `xbrl_only`, `both`) causal ablations appear below.
 
 | Rank | Model | Verified Acc (VA) [95% Wilson CI] | Pair-Joint Acc (PJA) [95% Wilson CI] | Ans. VA | Unans. Abstain | Citation (Ans.) | Valid Parse | SFR | LAR | Mean Steps | Tools / Traj | Mean Latency | Total Tokens |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -95,6 +95,25 @@ Five models evaluated under the `both` condition (filing prose and SEC XBRL Comp
 | 3 | `kimi-k3-low` | **86.7%** (52/60) [75.8–93.1%] | **76.7%** (23/30) [59.1–88.2%] | **90.0%** | 83.3% | 93.3% | **100.0%** | 13.3% | 0.0% | **3.75** | 4.40 | **210.6s** | **3.54M** |
 | 4 | `gemini-3.5-flash` | **81.7%** (49/60) [70.1–89.4%] | **66.7%** (20/30) [48.8–80.8%] | 80.0% | 83.3% | 90.0% | 90.0% | 8.3% | 0.0% | 6.50 | 14.52 | 312.9s | 10.40M |
 | 5 | `glm-5p3-flash-low` | **75.0%** (45/60) [62.8–84.2%] | **56.7%** (17/30) [39.2–72.6%] | 70.0% | 80.0% | 73.3% | 96.7% | 15.0% | 0.0% | 3.88 | **3.72** | 225.0s | 7.59M |
+
+---
+
+### Step 2 Paired Three-Condition Ablation (`text_only`, `xbrl_only`, `both`)
+
+Evaluated over the exact same 30 stratified twin pairs (`seed = 42`, `max_steps = 8`, 360 trajectories, 0 schema errors) using standard OpenAI-compatible API inference with per-step budget tracking and final-step JSON enforcement. Compiled outputs live in `results/step2_ablation_3cond/summary.json` and `results/step2_ablation_3cond/summary.md`. Under `xbrl_only`, both models score **0.0%** answerable VA and **0.0%** PJA, confirming prose-only ground truth.
+
+| Model | Condition | VA [95% CI] | PJA [95% CI] | Ans. VA | Unans. Abstain | Cit. (Ans.) | SFR | LAR | IFR | Mean Steps | XBRL Rate |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `deepseek-v4.1-flash` | `text_only` | **91.7%** [83.3–98.3%] | **86.7%** [73.3–96.7%] | 90.0% | 93.3% | 96.7% | 8.3% | 0.0% | 0.0% | 4.80 | 0.0% |
+| `deepseek-v4.1-flash` | `xbrl_only` | 46.7% [41.7–50.0%] | 0.0% [0.0–0.0%] | 0.0% | 93.3% | 0.0% | 6.7% | 0.0% | 0.0% | 6.88 | 100.0% |
+| `deepseek-v4.1-flash` | `both` | 88.3% [78.3–96.7%] | 80.0% [63.3–93.3%] | 86.7% | 90.0% | 96.7% | 11.7% | 0.0% | 0.0% | 5.02 | 51.7% |
+| `glm-5.3-flash` | `text_only` | **78.3%** [66.7–88.3%] | **63.3%** [46.7–80.0%] | 76.7% | 80.0% | 80.0% | 20.0% | 0.0% | 1.7% | 5.30 | 0.0% |
+| `glm-5.3-flash` | `xbrl_only` | 41.7% [35.0–46.7%] | 0.0% [0.0–0.0%] | 0.0% | 83.3% | 0.0% | 11.7% | 0.0% | 5.0% | 6.93 | 100.0% |
+| `glm-5.3-flash` | `both` | 73.3% [61.7–85.0%] | 56.7% [40.0–73.3%] | 70.0% | 76.7% | 80.0% | 21.7% | 0.0% | 5.0% | 5.18 | 73.3% |
+
+**Primary Paired Deltas (`both` minus `text_only`, 1,000-resample Issuer-Clustered 95% CI):**
+- `deepseek-v4.1-flash`: `Delta-LAR` **+0.0pp** [+0.0, +0.0], `Delta-VA` **-3.3pp** [-10.0, +3.3], `Delta-PJA` **-6.7pp** [-20.0, +6.7], `Delta-SFR` **+3.3pp** [-3.3, +10.0]
+- `glm-5.3-flash`: `Delta-LAR` **+0.0pp** [+0.0, +0.0], `Delta-VA` **-5.0pp** [-13.3, +3.3], `Delta-PJA` **-6.7pp** [-23.3, +10.0], `Delta-SFR` **+1.7pp** [-6.7, +10.0]
 
 ---
 
