@@ -195,16 +195,18 @@
   }
   .sections {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
+    row-gap: 6px;
     border-top: 6px double var(--color-line);
     border-bottom: 1px solid var(--color-line);
     padding: 12px 0;
     font-size: 13px;
-    line-height: 1.1;
+    line-height: 1.15;
     font-weight: 590;
   }
-  .sections a { padding-inline: 2vw; }
+  .sections a { padding-inline: clamp(8px, 1.15vw, 18px); white-space: nowrap; }
   .sections a + a { border-left: 1px solid var(--color-rule); }
   .sections a, .masthead div a { color: var(--color-pass); }
   .sections a:hover, .masthead div a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -270,12 +272,13 @@
   .plot-note {
     pointer-events: none;
     position: absolute;
-    width: 200px;
-    padding: 8px;
+    width: 216px;
+    padding: 8px 10px;
     background: var(--color-ink);
     color: var(--color-paper);
     font-size: 12px;
     line-height: 1.4;
+    z-index: 10;
   }
   .plot-caption { color: var(--color-ink-muted); font-size: 12px; gap: 5px; margin-top: 6px; }
   .section-bar {

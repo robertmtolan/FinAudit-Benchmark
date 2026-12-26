@@ -1,10 +1,11 @@
 import { SITE } from '../config';
 import type { CorpusFile } from '../lib/corpus';
+import type { Step2TwinPairsFile } from '../lib/step2';
 import type { ResultsFile } from '../types/finaudit';
 import { Frontier } from './Frontier';
 import { ExternalIcon } from './ui';
 
-export function Hero({ results, corpus }: { results: ResultsFile; corpus: CorpusFile | null }) {
+export function Hero({ results, corpus, step2 }: { results: ResultsFile; corpus: CorpusFile | null; step2?: Step2TwinPairsFile | null }) {
   const evaluatedTasks = results.models.length ? results.models[0]!.counts.n_tasks : 0;
   const pinnedEntries = corpus?.summary.n_tasks ?? 0;
   const pinnedFilings = 12;
@@ -44,7 +45,7 @@ export function Hero({ results, corpus }: { results: ResultsFile; corpus: Corpus
             </a>
           </div>
         </section>
-        {results.models.length ? <Frontier results={results} /> : (
+        {(step2?.models.length || results.models.length) ? <Frontier results={results} step2={step2} /> : (
           <aside className="plot">
             <h2 className="kicker mb-3">Six failure modes</h2>
             <dl className="divide-y divide-rule">

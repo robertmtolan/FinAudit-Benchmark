@@ -102,7 +102,7 @@ export default function App() {
       </a>
       <SiteHeader />
       <main id="main">
-        <Hero results={results} corpus={corpus} />
+        <Hero results={results} corpus={corpus} step2={step2} />
         {step2 && <Step2Leaderboard step2={step2} />}
         {adversarial && <AdversarialSlice pilot={adversarial} />}
         {results.models.length ? (

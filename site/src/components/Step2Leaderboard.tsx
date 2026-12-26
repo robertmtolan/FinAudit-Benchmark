@@ -28,18 +28,19 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
   const coreCount = step2.splits.core ?? 0;
 
   return (
-    <section className="shell mt-8" id="step2" aria-label="Step 2 Twin-Pair Tool-Using Leaderboard">
+    <section className="shell mt-8" id="twin-pairs" aria-label="Twin-Pair Tool-Using Leaderboard">
+      <span id="step2" className="sr-only" aria-hidden="true" />
       <div className="section-bar">
-        <h2>Step 2 Twin-Pair Leaderboard (Live Agent Eval)</h2>
+        <h2>Twin-Pair Evaluation (60-Item Agent Eval)</h2>
         <div className="tools">
           <a
             className="action"
             href={dataUrl(SITE.data.step2)}
-            download="finaudit-step2-twin-pairs.json"
+            download="finaudit-twin-pairs.json"
             onClick={() => trackDatasetOrSpecDownload('step2_twin_pairs.json')}
           >
             <DownloadIcon />
-            <span className="hidden sm:inline">Download</span> Step 2 JSON
+            <span className="hidden sm:inline">Download</span> Twin-Pair JSON
           </a>
           <a className="action" href={SITE.links.repo}>
             Summary &amp; Harness <ExternalIcon />
@@ -60,7 +61,7 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
         <code className="font-mono text-[13px]">both</code>) causal ablations appear below.
       </p>
 
-      <div className="corpus-strip" role="region" aria-label="Step 2 summary">
+      <div className="corpus-strip" role="region" aria-label="Twin-pair evaluation summary">
         <div>
           <strong className="tnum">{step2.models.length}</strong>
           <span>Live Models Ranked</span>
@@ -90,7 +91,7 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
       <div className="overflow-x-auto">
         <table className="reference-table min-w-[60rem]">
           <caption className="sr-only">
-            Step 2 five-model live agent evaluation leaderboard under the both tool condition on 30 stratified twin pairs
+            Five-model live agent evaluation leaderboard under the both tool condition on 30 stratified twin pairs
           </caption>
           <thead>
             <tr>
@@ -143,7 +144,7 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
       <div className="mt-6 overflow-x-auto">
         <table className="reference-table min-w-[42rem]">
           <caption className="sr-only">
-            Five-model mean performance by failure mode under the Step 2 both condition
+            Five-model mean performance by failure mode under the twin-pair both condition
           </caption>
           <thead>
             <tr>
@@ -174,9 +175,9 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
       </div>
 
       {step2.ablation_3cond && (
-        <div className="mt-8" id="step2-ablation">
+        <div className="mt-8" id="twin-pairs-ablation">
           <div className="section-bar">
-            <h3>Paired Three-Condition Ablation (text_only vs. xbrl_only vs. both)</h3>
+            <h3>3-Condition Tool Ablation (text_only vs. xbrl_only vs. both)</h3>
             <span className="font-mono text-xs text-ink-muted">
               {step2.ablation_3cond.total_trajectories} trajectories, {step2.ablation_3cond.total_schema_errors} errors,
               1,000-resample issuer-clustered 95% CI

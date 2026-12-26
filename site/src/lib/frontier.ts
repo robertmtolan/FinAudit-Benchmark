@@ -1,3 +1,4 @@
+import type { Step2ModelRow } from './step2';
 import type { FailureModeId, ModelResult } from '../types/finaudit';
 
 export const SERIES = {
@@ -11,6 +12,17 @@ export function seriesOf(model: ModelResult) {
 }
 
 export type Scope = 'all' | FailureModeId;
+export type TwinPairScope = 'all' | string;
+
+export interface TwinPairPoint {
+  model: Step2ModelRow;
+  tokensPerTask: number;
+  rate: number;
+  va: number;
+  pja: number;
+  lar: number;
+  efficient: boolean;
+}
 
 export function plotPoints(models: ModelResult[], scope: Scope) {
   const points = models.flatMap((model) => {
@@ -33,30 +45,107 @@ export function plotPoints(models: ModelResult[], scope: Scope) {
   });
 }
 
+export function twinPairPlotPoints(models: Step2ModelRow[], scope: TwinPairScope): TwinPairPoint[] {
+  const points = models.flatMap((model) => {
+    if (!model.n_items || model.total_tokens <= 0) return [];
+    const tokensPerTask = model.total_tokens / model.n_items;
+    if (scope === 'all') {
+      return [{
+        model,
+        tokensPerTask,
+        rate: model.silent_failure_rate,
+        va: model.verified_accuracy,
+        pja: model.pair_joint_accuracy,
+        lar: model.lure_adoption_rate,
+      }];
+    }
+    const mode = model.by_failure_mode[scope];
+    if (!mode) return [];
+    return [{
+      model,
+      tokensPerTask,
+      rate: mode.sfr,
+      va: mode.verified_accuracy,
+      pja: mode.pair_joint_accuracy,
+      lar: mode.lar,
+    }];
+  });
+  points.sort((a, b) => a.tokensPerTask - b.tokensPerTask || a.rate - b.rate);
+
+  let bestRate = Infinity;
+  let bestTokens = Infinity;
+  return points.map((point) => {
+    if (point.rate < bestRate) {
+      bestRate = point.rate;
+      bestTokens = point.tokensPerTask;
+    }
+    return {
+      ...point,
+      efficient: point.rate === bestRate && point.tokensPerTask === bestTokens,
+    };
+  });
+}
+
 export function costTicks(max: number) {
   const unit = 10 ** Math.floor(Math.log10((max || 1) / 5));
   const step = ([1, 2, 2.5, 5, 10].find((scale) => scale * unit * 5 >= max) ?? 10) * unit;
   return Array.from({ length: Math.max(2, Math.ceil(max / step) + 1) }, (_, i) => i * step);
 }
 
-type Marker = { x: number; y: number; name: string };
+export function tokenTicks(maxTokens: number): number[] {
+  const maxK = Math.max(10, Math.ceil(maxTokens / 1000));
+  return costTicks(maxK).map((k) => k * 1000);
+}
 
-// Prefer direct labels. For crowded plots leave the name in the focus/hover readout.
+export function formatTokensAxis(tokens: number): string {
+  if (tokens === 0) return '0';
+  if (tokens >= 1_000_000) return `${(tokens / 1_000_000).toFixed(1)}M`;
+  return `${Math.round(tokens / 1000)}k`;
+}
+
+export function formatTokensDetail(tokens: number): string {
+  if (tokens >= 1_000_000) return `${(tokens / 1_000_000).toFixed(2)}M`;
+  return `${(tokens / 1000).toFixed(1)}k`;
+}
+
+export function rateTicks(maxRate: number): number[] {
+  const ceiling = Math.max(0.2, maxRate);
+  if (ceiling <= 0.2001) return [0, 0.05, 0.1, 0.15, 0.2];
+  if (ceiling <= 0.4001) return [0, 0.1, 0.2, 0.3, 0.4];
+  const step = 0.2;
+  const count = Math.min(5, Math.ceil(ceiling / step));
+  return Array.from({ length: count + 1 }, (_, i) => Number((i * step).toFixed(2)));
+}
+
+export function shortModelLabel(displayName: string): string {
+  return displayName.replace(/\s+Medium$/i, '');
+}
+
+type Marker = { x: number; y: number; name: string; priority?: boolean };
+
+// Prefer direct labels. Place priority (Pareto-efficient) labels first so frontier models stay legible.
 export function placeLabels(markers: Marker[], width: number, bottom: number) {
   const boxes = markers.map(({ x, y }) => ({ left: x - 9, right: x + 9, top: y - 9, bottom: y + 9 }));
-  return markers.map(({ x, y, name }) => {
-    const size = name.length * 7;
+  const order = markers
+    .map((m, index) => ({ m, index }))
+    .sort((a, b) => Number(Boolean(b.m.priority)) - Number(Boolean(a.m.priority)) || a.index - b.index);
+  const placed: ({ dx: number; dy: number } | null)[] = Array(markers.length).fill(null);
+
+  for (const { m: { x, y, name }, index } of order) {
+    const size = name.length * 6.8;
     const offsets = [
-      [12, -3], [12, -7], [12, -12], [-size - 12, 16], [-size / 2, 22],
-      [-size / 2, -14], [-size - 12, -3], [12, 4], [10, 18], [-size - 10, -13],
+      [12, -3], [12, -10], [-size - 12, -3], [-size - 12, 14],
+      [-size / 2, -14], [-size / 2, 22], [12, 14], [-size - 12, -12],
+      [12, -16], [10, 18],
     ] as const;
     for (const [dx, dy] of offsets) {
       const left = x + dx, right = left + size, top = y + dy - 13, base = y + dy + 4;
-      if (left < 33 || right >= width || top < 0 || base > bottom) continue;
+      if (left < 36 || right >= width - 4 || top < 2 || base > bottom - 2) continue;
       if (boxes.some((b) => b.right > left && b.left < right && b.bottom > top && b.top < base)) continue;
       boxes.push({ left, right, top, bottom: base });
-      return { dx, dy };
+      placed[index] = { dx, dy };
+      break;
     }
-    return null;
-  });
+  }
+  return placed;
 }

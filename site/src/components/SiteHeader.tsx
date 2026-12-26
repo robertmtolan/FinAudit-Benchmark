@@ -20,15 +20,15 @@ export function SiteHeader() {
         </div>
       </div>
       <nav aria-label="Sections" className="sections">
-        <a href="#step2">Step 2<span className="hidden sm:inline"> Eval</span></a>
-        <a href="#adversarial">Adversarial<span className="hidden sm:inline"> Slice</span></a>
+        <a href="#twin-pairs">Twin-Pair Eval</a>
+        <a href="#adversarial">Adversarial<span className="hidden lg:inline"> Slice</span></a>
         <a href="#leaderboard">Leaderboard</a>
-        <a href="#frontier"><span className="hidden sm:inline">Cost–Safety </span>Frontier</a>
+        <a href="#frontier">Frontier</a>
         <a href="#corpus">Corpus</a>
-        <a href="#traces">Audit<span className="hidden sm:inline">-Trace Explorer</span><span className="sm:hidden"> traces</span></a>
-        <a href="#paper"><span className="hidden sm:inline">Technical </span>Report</a>
-        <a href="#methodology"><span className="hidden sm:inline">Methodology &amp; </span>FAQ</a>
-        <a href="#reproduce">Reproduce<span className="hidden sm:inline"> &amp; Cite</span></a>
+        <a href="#traces">Traces</a>
+        <a href="#paper">Paper</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#reproduce">Cite</a>
       </nav>
     </header>
   );
