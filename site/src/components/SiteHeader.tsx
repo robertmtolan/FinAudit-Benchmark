@@ -20,6 +20,7 @@ export function SiteHeader() {
         </div>
       </div>
       <nav aria-label="Sections" className="sections">
+        <a href="#step2">Step 2<span className="hidden sm:inline"> Eval</span></a>
         <a href="#adversarial">Adversarial<span className="hidden sm:inline"> Slice</span></a>
         <a href="#leaderboard">Leaderboard</a>
         <a href="#frontier"><span className="hidden sm:inline">Cost–Safety </span>Frontier</a>

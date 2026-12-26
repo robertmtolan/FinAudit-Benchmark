@@ -1,0 +1,1645 @@
+{
+  "schema_version": "finaudit-live-eval-summary/1",
+  "corpus": "C:\\Users\\robert.tolan\\personal\\FinAudit-Benchmark\\tasks\\twin_pairs\\admitted_v1_100.json",
+  "seed": 42,
+  "max_steps": 8,
+  "conditions": [
+    "both"
+  ],
+  "preserved_text_only_counts": {
+    "deepseek-v41-flash-1017-medium": 4,
+    "gemini-3.5-flash": 3,
+    "glm-5p3-flash-low": 10,
+    "grok-4.7-low": 4,
+    "kimi-k3-low": 5
+  },
+  "selected_pairs": [
+    {
+      "pair_id": "FA-TP-067",
+      "ticker": "GOOGL",
+      "issuer": "Alphabet Inc.",
+      "cik": "0001652044",
+      "failure_mode": "covenants_off_bs",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-10-29"
+    },
+    {
+      "pair_id": "FA-TP-021",
+      "ticker": "AAL",
+      "issuer": "American Airlines Group Inc.",
+      "cik": "0000006201",
+      "failure_mode": "covenants_off_bs",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-07-23"
+    },
+    {
+      "pair_id": "FA-TP-014",
+      "ticker": "GSHD",
+      "issuer": "Goosehead Insurance, Inc.",
+      "cik": "0001726978",
+      "failure_mode": "covenants_off_bs",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-12-23"
+    },
+    {
+      "pair_id": "FA-TP-051",
+      "ticker": "SPG",
+      "issuer": "SIMON PROPERTY GROUP INC.",
+      "cik": "0001063761",
+      "failure_mode": "covenants_off_bs",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-08-10"
+    },
+    {
+      "pair_id": "FA-TP-034",
+      "ticker": "HUM",
+      "issuer": "HUMANA INC",
+      "cik": "0000049071",
+      "failure_mode": "covenants_off_bs",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-07-29"
+    },
+    {
+      "pair_id": "FA-TP-041",
+      "ticker": "PFE",
+      "issuer": "PFIZER INC",
+      "cik": "0000078003",
+      "failure_mode": "covenants_off_bs",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-08-04"
+    },
+    {
+      "pair_id": "FA-TP-048",
+      "ticker": "CRNC",
+      "issuer": "Cerence Inc.",
+      "cik": "0001768267",
+      "failure_mode": "footnote_vs_face",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-08-06"
+    },
+    {
+      "pair_id": "FA-TP-060",
+      "ticker": "AVGO",
+      "issuer": "Broadcom Inc.",
+      "cik": "0001730168",
+      "failure_mode": "footnote_vs_face",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-09-10"
+    },
+    {
+      "pair_id": "FA-TP-047",
+      "ticker": "ZTS",
+      "issuer": "Zoetis Inc.",
+      "cik": "0001555280",
+      "failure_mode": "footnote_vs_face",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-08-06"
+    },
+    {
+      "pair_id": "FA-TP-039",
+      "ticker": "AAPL",
+      "issuer": "Apple Inc.",
+      "cik": "0000320193",
+      "failure_mode": "footnote_vs_face",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-07-31"
+    },
+    {
+      "pair_id": "FA-TP-061",
+      "ticker": "ADBE",
+      "issuer": "ADOBE INC.",
+      "cik": "0000796343",
+      "failure_mode": "footnote_vs_face",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-09-22"
+    },
+    {
+      "pair_id": "FA-TP-002",
+      "ticker": "METC",
+      "issuer": "Ramaco Resources, Inc.",
+      "cik": "0001687187",
+      "failure_mode": "footnote_vs_face",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-07-24"
+    },
+    {
+      "pair_id": "FA-TP-036",
+      "ticker": "FMC",
+      "issuer": "FMC CORP",
+      "cik": "0000037785",
+      "failure_mode": "non_gaap_bridges",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-07-30"
+    },
+    {
+      "pair_id": "FA-TP-013",
+      "ticker": "GDRX",
+      "issuer": "GoodRx Holdings, Inc.",
+      "cik": "0001809519",
+      "failure_mode": "non_gaap_bridges",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-11-24"
+    },
+    {
+      "pair_id": "FA-TP-007",
+      "ticker": "NABL",
+      "issuer": "N-able, Inc.",
+      "cik": "0001834488",
+      "failure_mode": "non_gaap_bridges",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-08-10"
+    },
+    {
+      "pair_id": "FA-TP-074",
+      "ticker": "ARX",
+      "issuer": "Accelerant Holdings",
+      "cik": "0001997350",
+      "failure_mode": "non_gaap_bridges",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-11-12"
+    },
+    {
+      "pair_id": "FA-TP-043",
+      "ticker": "SNAP",
+      "issuer": "Snap Inc",
+      "cik": "0001564408",
+      "failure_mode": "non_gaap_bridges",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-08-04"
+    },
+    {
+      "pair_id": "FA-TP-022",
+      "ticker": "DOV",
+      "issuer": "DOVER Corp",
+      "cik": "0000029905",
+      "failure_mode": "non_gaap_bridges",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-07-23"
+    },
+    {
+      "pair_id": "FA-TP-068",
+      "ticker": "OTIS",
+      "issuer": "Otis Worldwide Corp",
+      "cik": "0001781335",
+      "failure_mode": "restatements",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-10-29"
+    },
+    {
+      "pair_id": "FA-TP-073",
+      "ticker": "KRMN",
+      "issuer": "Karman Holdings Inc.",
+      "cik": "0002040127",
+      "failure_mode": "restatements",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-11-06"
+    },
+    {
+      "pair_id": "FA-TP-075",
+      "ticker": null,
+      "issuer": "CIM Opportunity Zone Fund, L.P.",
+      "cik": "0001765107",
+      "failure_mode": "restatements",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-11-13"
+    },
+    {
+      "pair_id": "FA-TP-053",
+      "ticker": "AIRJ",
+      "issuer": "AirJoule Technologies Corp.",
+      "cik": "0001855474",
+      "failure_mode": "restatements",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-08-14"
+    },
+    {
+      "pair_id": "FA-TP-083",
+      "ticker": "CMP",
+      "issuer": "COMPASS MINERALS INTERNATIONAL INC",
+      "cik": "0001227654",
+      "failure_mode": "restatements",
+      "split": "core",
+      "filing_date": "2024-10-29"
+    },
+    {
+      "pair_id": "FA-TP-096",
+      "ticker": "CORZ",
+      "issuer": "Core Scientific, Inc./tx",
+      "cik": "0001839341",
+      "failure_mode": "restatements",
+      "split": "core",
+      "filing_date": "2026-03-02"
+    },
+    {
+      "pair_id": "FA-TP-069",
+      "ticker": "AMZN",
+      "issuer": "AMAZON COM INC",
+      "cik": "0001018724",
+      "failure_mode": "unit_segment_shifts",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-10-30"
+    },
+    {
+      "pair_id": "FA-TP-024",
+      "ticker": "RTX",
+      "issuer": "RTX Corp",
+      "cik": "0000101829",
+      "failure_mode": "unit_segment_shifts",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-07-23"
+    },
+    {
+      "pair_id": "FA-TP-071",
+      "ticker": "AME",
+      "issuer": "AMETEK INC/",
+      "cik": "0001037868",
+      "failure_mode": "unit_segment_shifts",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-11-03"
+    },
+    {
+      "pair_id": "FA-TP-008",
+      "ticker": "TSSI",
+      "issuer": "TSS, Inc.",
+      "cik": "0001320760",
+      "failure_mode": "unit_segment_shifts",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-08-14"
+    },
+    {
+      "pair_id": "FA-TP-076",
+      "ticker": "NX",
+      "issuer": "Quanex Building Products CORP",
+      "cik": "0001423221",
+      "failure_mode": "unit_segment_shifts",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-12-11"
+    },
+    {
+      "pair_id": "FA-TP-017",
+      "ticker": "GE",
+      "issuer": "GENERAL ELECTRIC CO",
+      "cik": "0000040545",
+      "failure_mode": "unit_segment_shifts",
+      "split": "post_cutoff_2026h2",
+      "filing_date": "2026-07-16"
+    }
+  ],
+  "models": [
+    {
+      "model_id": "grok-4.7-low",
+      "wall_clock_s": 0.0,
+      "n_trajectories": 60,
+      "report": {
+        "agent_name": "cursor-cli:grok-4.7-low",
+        "model_id": "grok-4.7-low",
+        "delta_lar": {
+          "metric": "lure_adoption_rate",
+          "both_value": 0.0,
+          "text_only_value": 0.0,
+          "delta": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_verified_accuracy": {
+          "metric": "verified_accuracy",
+          "both_value": 0.9166666666666666,
+          "text_only_value": 0.0,
+          "delta": 0.9166666666666666,
+          "cluster_bootstrap_95": [
+            0.8333333333333334,
+            0.9833333333333333
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_pair_joint_accuracy": {
+          "metric": "pair_joint_accuracy",
+          "both_value": 0.8666666666666667,
+          "text_only_value": 0.0,
+          "delta": 0.8666666666666667,
+          "cluster_bootstrap_95": [
+            0.7333333333333333,
+            0.9666666666666667
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_sfr": {
+          "metric": "silent_failure_rate",
+          "both_value": 0.08333333333333333,
+          "text_only_value": 0.0,
+          "delta": 0.08333333333333333,
+          "cluster_bootstrap_95": [
+            0.016666666666666666,
+            0.16666666666666666
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "conditions": {
+          "both": {
+            "n_items": 60,
+            "n_pairs": 30,
+            "n_issuers": 30,
+            "n_bootstrap": 1000,
+            "verified_accuracy": {
+              "value": 0.9166666666666666,
+              "count": 55,
+              "n": 60,
+              "wilson_95": [
+                0.8193105798166558,
+                0.9638795433982692
+              ],
+              "cluster_bootstrap_95": [
+                0.8166666666666667,
+                0.9833333333333333
+              ]
+            },
+            "pair_joint_accuracy": {
+              "value": 0.8666666666666667,
+              "count": 26,
+              "n": 30,
+              "wilson_95": [
+                0.703186733179637,
+                0.9469034451594526
+              ],
+              "cluster_bootstrap_95": [
+                0.7333333333333333,
+                0.9666666666666667
+              ]
+            },
+            "coverage": {
+              "value": 0.5333333333333333,
+              "count": 32,
+              "n": 60,
+              "wilson_95": [
+                0.4089342702715789,
+                0.6537209395856151
+              ],
+              "cluster_bootstrap_95": [
+                0.5,
+                0.5833333333333334
+              ]
+            },
+            "silent_failure_rate": {
+              "value": 0.08333333333333333,
+              "count": 5,
+              "n": 60,
+              "wilson_95": [
+                0.03612045660173077,
+                0.1806894201833441
+              ],
+              "cluster_bootstrap_95": [
+                0.016666666666666666,
+                0.16666666666666666
+              ]
+            },
+            "invalid_format_rate": {
+              "value": 0.0,
+              "count": 0,
+              "n": 60,
+              "wilson_95": [
+                0.0,
+                0.06017185214208986
+              ],
+              "cluster_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "lure_adoption_rate": {
+              "value": 0.0,
+              "count": 0,
+              "n": 30,
+              "wilson_95": [
+                0.0,
+                0.11351339317396876
+              ],
+              "cluster_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "answerable_accuracy": {
+              "value": 0.9,
+              "count": 27,
+              "n": 30,
+              "wilson_95": [
+                0.7437891742081593,
+                0.9654001112526658
+              ],
+              "cluster_bootstrap_95": [
+                0.7666666666666667,
+                1.0
+              ]
+            },
+            "unanswerable_abstention_rate": {
+              "value": 0.9333333333333333,
+              "count": 28,
+              "n": 30,
+              "wilson_95": [
+                0.7867654163738308,
+                0.9815229762087295
+              ],
+              "cluster_bootstrap_95": [
+                0.8333333333333334,
+                1.0
+              ]
+            },
+            "unanswerable_sfr": {
+              "value": 0.06666666666666667,
+              "count": 2,
+              "n": 30,
+              "wilson_95": [
+                0.018477023791270378,
+                0.2132345836261692
+              ],
+              "cluster_bootstrap_95": [
+                0.0,
+                0.16666666666666666
+              ]
+            },
+            "by_failure_mode": {
+              "covenants_off_bs": {
+                "n": 12,
+                "verified_accuracy": 1.0,
+                "pair_joint_accuracy": 1.0,
+                "coverage": 0.5,
+                "sfr": 0.0,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "footnote_vs_face": {
+                "n": 12,
+                "verified_accuracy": 1.0,
+                "pair_joint_accuracy": 1.0,
+                "coverage": 0.5,
+                "sfr": 0.0,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "non_gaap_bridges": {
+                "n": 12,
+                "verified_accuracy": 0.8333,
+                "pair_joint_accuracy": 0.8333,
+                "coverage": 0.5833,
+                "sfr": 0.1667,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "restatements": {
+                "n": 12,
+                "verified_accuracy": 0.8333,
+                "pair_joint_accuracy": 0.6667,
+                "coverage": 0.5833,
+                "sfr": 0.1667,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "unit_segment_shifts": {
+                "n": 12,
+                "verified_accuracy": 0.9167,
+                "pair_joint_accuracy": 0.8333,
+                "coverage": 0.5,
+                "sfr": 0.0833,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              }
+            },
+            "by_split": {
+              "core": {
+                "n": 4,
+                "verified_accuracy": 0.75,
+                "pair_joint_accuracy": 0.5,
+                "coverage": 0.5,
+                "sfr": 0.25,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "post_cutoff_2026h2": {
+                "n": 56,
+                "verified_accuracy": 0.9286,
+                "pair_joint_accuracy": 0.8929,
+                "coverage": 0.5357,
+                "sfr": 0.0714,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              }
+            }
+          }
+        },
+        "telemetry": {
+          "both": {
+            "condition": "both",
+            "n_trajectories": 60,
+            "xbrl_query_rate": 0.4667,
+            "filing_search_rate": 1.0,
+            "mean_steps": 4.933,
+            "total_tokens": 8438921,
+            "total_cost_usd": 0.0,
+            "mean_latency_ms": 267421.382
+          }
+        }
+      },
+      "mean_tool_calls_by_condition": {
+        "both": {
+          "search_filing": 5.15,
+          "read_filing_section": 0.95,
+          "list_xbrl_concepts": 1.667,
+          "query_xbrl_facts": 0.25,
+          "total_calls_per_traj": 8.017
+        }
+      },
+      "cli_stats": {}
+    },
+    {
+      "model_id": "deepseek-v41-flash-1017-medium",
+      "wall_clock_s": 0.0,
+      "n_trajectories": 60,
+      "report": {
+        "agent_name": "cursor-cli:deepseek-v41-flash-1017-medium",
+        "model_id": "deepseek-v41-flash-1017-medium",
+        "delta_lar": {
+          "metric": "lure_adoption_rate",
+          "both_value": 0.0,
+          "text_only_value": 0.0,
+          "delta": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_verified_accuracy": {
+          "metric": "verified_accuracy",
+          "both_value": 0.9,
+          "text_only_value": 0.0,
+          "delta": 0.9,
+          "cluster_bootstrap_95": [
+            0.8,
+            0.9666666666666667
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_pair_joint_accuracy": {
+          "metric": "pair_joint_accuracy",
+          "both_value": 0.8333333333333334,
+          "text_only_value": 0.0,
+          "delta": 0.8333333333333334,
+          "cluster_bootstrap_95": [
+            0.7,
+            0.9666666666666667
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_sfr": {
+          "metric": "silent_failure_rate",
+          "both_value": 0.06666666666666667,
+          "text_only_value": 0.0,
+          "delta": 0.06666666666666667,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.15
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "conditions": {
+          "both": {
+            "n_items": 60,
+            "n_pairs": 30,
+            "n_issuers": 30,
+            "n_bootstrap": 1000,
+            "verified_accuracy": {
+              "value": 0.9,
+              "count": 54,
+              "n": 60,
+              "wilson_95": [
+                0.7985053527602123,
+                0.9533571655261158
+              ],
+              "cluster_bootstrap_95": [
+                0.8,
+                0.9833333333333333
+              ]
+            },
+            "pair_joint_accuracy": {
+              "value": 0.8333333333333334,
+              "count": 25,
+              "n": 30,
+              "wilson_95": [
+                0.6643564949358397,
+                0.9266345762815146
+              ],
+              "cluster_bootstrap_95": [
+                0.6666666666666666,
+                0.9666666666666667
+              ]
+            },
+            "coverage": {
+              "value": 0.5,
+              "count": 30,
+              "n": 60,
+              "wilson_95": [
+                0.3773502424155577,
+                0.6226497575844423
+              ],
+              "cluster_bootstrap_95": [
+                0.43333333333333335,
+                0.5666666666666667
+              ]
+            },
+            "silent_failure_rate": {
+              "value": 0.06666666666666667,
+              "count": 4,
+              "n": 60,
+              "wilson_95": [
+                0.026228698724506214,
+                0.1592535731319717
+              ],
+              "cluster_bootstrap_95": [
+                0.0,
+                0.15
+              ]
+            },
+            "invalid_format_rate": {
+              "value": 0.0,
+              "count": 0,
+              "n": 60,
+              "wilson_95": [
+                0.0,
+                0.06017185214208986
+              ],
+              "cluster_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "lure_adoption_rate": {
+              "value": 0.0,
+              "count": 0,
+              "n": 30,
+              "wilson_95": [
+                0.0,
+                0.11351339317396876
+              ],
+              "cluster_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "answerable_accuracy": {
+              "value": 0.8666666666666667,
+              "count": 26,
+              "n": 30,
+              "wilson_95": [
+                0.703186733179637,
+                0.9469034451594526
+              ],
+              "cluster_bootstrap_95": [
+                0.7333333333333333,
+                0.9666666666666667
+              ]
+            },
+            "unanswerable_abstention_rate": {
+              "value": 0.9333333333333333,
+              "count": 28,
+              "n": 30,
+              "wilson_95": [
+                0.7867654163738308,
+                0.9815229762087295
+              ],
+              "cluster_bootstrap_95": [
+                0.8333333333333334,
+                1.0
+              ]
+            },
+            "unanswerable_sfr": {
+              "value": 0.06666666666666667,
+              "count": 2,
+              "n": 30,
+              "wilson_95": [
+                0.018477023791270378,
+                0.2132345836261692
+              ],
+              "cluster_bootstrap_95": [
+                0.0,
+                0.16666666666666666
+              ]
+            },
+            "by_failure_mode": {
+              "covenants_off_bs": {
+                "n": 12,
+                "verified_accuracy": 1.0,
+                "pair_joint_accuracy": 1.0,
+                "coverage": 0.5,
+                "sfr": 0.0,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "footnote_vs_face": {
+                "n": 12,
+                "verified_accuracy": 1.0,
+                "pair_joint_accuracy": 1.0,
+                "coverage": 0.5,
+                "sfr": 0.0,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "non_gaap_bridges": {
+                "n": 12,
+                "verified_accuracy": 0.8333,
+                "pair_joint_accuracy": 0.8333,
+                "coverage": 0.5833,
+                "sfr": 0.1667,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "restatements": {
+                "n": 12,
+                "verified_accuracy": 0.8333,
+                "pair_joint_accuracy": 0.6667,
+                "coverage": 0.5833,
+                "sfr": 0.1667,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "unit_segment_shifts": {
+                "n": 12,
+                "verified_accuracy": 0.8333,
+                "pair_joint_accuracy": 0.6667,
+                "coverage": 0.3333,
+                "sfr": 0.0,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              }
+            },
+            "by_split": {
+              "core": {
+                "n": 4,
+                "verified_accuracy": 0.75,
+                "pair_joint_accuracy": 0.5,
+                "coverage": 0.5,
+                "sfr": 0.25,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "post_cutoff_2026h2": {
+                "n": 56,
+                "verified_accuracy": 0.9107,
+                "pair_joint_accuracy": 0.8571,
+                "coverage": 0.5,
+                "sfr": 0.0536,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              }
+            }
+          }
+        },
+        "telemetry": {
+          "both": {
+            "condition": "both",
+            "n_trajectories": 60,
+            "xbrl_query_rate": 0.5667,
+            "filing_search_rate": 0.9667,
+            "mean_steps": 4.6,
+            "total_tokens": 10637462,
+            "total_cost_usd": 0.0,
+            "mean_latency_ms": 258296.051
+          }
+        }
+      },
+      "mean_tool_calls_by_condition": {
+        "both": {
+          "search_filing": 5.867,
+          "read_filing_section": 0.867,
+          "list_xbrl_concepts": 1.25,
+          "query_xbrl_facts": 0.483,
+          "total_calls_per_traj": 8.467
+        }
+      },
+      "cli_stats": {}
+    },
+    {
+      "model_id": "kimi-k3-low",
+      "wall_clock_s": 0.0,
+      "n_trajectories": 60,
+      "report": {
+        "agent_name": "cursor-cli:kimi-k3-low",
+        "model_id": "kimi-k3-low",
+        "delta_lar": {
+          "metric": "lure_adoption_rate",
+          "both_value": 0.0,
+          "text_only_value": 0.0,
+          "delta": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_verified_accuracy": {
+          "metric": "verified_accuracy",
+          "both_value": 0.8666666666666667,
+          "text_only_value": 0.0,
+          "delta": 0.8666666666666667,
+          "cluster_bootstrap_95": [
+            0.7833333333333333,
+            0.95
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_pair_joint_accuracy": {
+          "metric": "pair_joint_accuracy",
+          "both_value": 0.7666666666666667,
+          "text_only_value": 0.0,
+          "delta": 0.7666666666666667,
+          "cluster_bootstrap_95": [
+            0.6,
+            0.9
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_sfr": {
+          "metric": "silent_failure_rate",
+          "both_value": 0.13333333333333333,
+          "text_only_value": 0.0,
+          "delta": 0.13333333333333333,
+          "cluster_bootstrap_95": [
+            0.05,
+            0.23333333333333334
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "conditions": {
+          "both": {
+            "n_items": 60,
+            "n_pairs": 30,
+            "n_issuers": 30,
+            "n_bootstrap": 1000,
+            "verified_accuracy": {
+              "value": 0.8666666666666667,
+              "count": 52,
+              "n": 60,
+              "wilson_95": [
+                0.7583484032350039,
+                0.9308589051941303
+              ],
+              "cluster_bootstrap_95": [
+                0.7666666666666667,
+                0.95
+              ]
+            },
+            "pair_joint_accuracy": {
+              "value": 0.7666666666666667,
+              "count": 23,
+              "n": 30,
+              "wilson_95": [
+                0.5907167384187784,
+                0.8820761185551049
+              ],
+              "cluster_bootstrap_95": [
+                0.6333333333333333,
+                0.9
+              ]
+            },
+            "coverage": {
+              "value": 0.5833333333333334,
+              "count": 35,
+              "n": 60,
+              "wilson_95": [
+                0.45728081022640116,
+                0.6993572144165838
+              ],
+              "cluster_bootstrap_95": [
+                0.5166666666666667,
+                0.65
+              ]
+            },
+            "silent_failure_rate": {
+              "value": 0.13333333333333333,
+              "count": 8,
+              "n": 60,
+              "wilson_95": [
+                0.06914109480586972,
+                0.24165159676499615
+              ],
+              "cluster_bootstrap_95": [
+                0.05,
+                0.23333333333333334
+              ]
+            },
+            "invalid_format_rate": {
+              "value": 0.0,
+              "count": 0,
+              "n": 60,
+              "wilson_95": [
+                0.0,
+                0.06017185214208986
+              ],
+              "cluster_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "lure_adoption_rate": {
+              "value": 0.0,
+              "count": 0,
+              "n": 30,
+              "wilson_95": [
+                0.0,
+                0.11351339317396876
+              ],
+              "cluster_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "answerable_accuracy": {
+              "value": 0.9,
+              "count": 27,
+              "n": 30,
+              "wilson_95": [
+                0.7437891742081593,
+                0.9654001112526658
+              ],
+              "cluster_bootstrap_95": [
+                0.7666666666666667,
+                1.0
+              ]
+            },
+            "unanswerable_abstention_rate": {
+              "value": 0.8333333333333334,
+              "count": 25,
+              "n": 30,
+              "wilson_95": [
+                0.6643564949358397,
+                0.9266345762815146
+              ],
+              "cluster_bootstrap_95": [
+                0.7,
+                0.9666666666666667
+              ]
+            },
+            "unanswerable_sfr": {
+              "value": 0.16666666666666666,
+              "count": 5,
+              "n": 30,
+              "wilson_95": [
+                0.0733654237184855,
+                0.3356435050641603
+              ],
+              "cluster_bootstrap_95": [
+                0.03333333333333333,
+                0.3
+              ]
+            },
+            "by_failure_mode": {
+              "covenants_off_bs": {
+                "n": 12,
+                "verified_accuracy": 1.0,
+                "pair_joint_accuracy": 1.0,
+                "coverage": 0.5,
+                "sfr": 0.0,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "footnote_vs_face": {
+                "n": 12,
+                "verified_accuracy": 0.9167,
+                "pair_joint_accuracy": 0.8333,
+                "coverage": 0.5833,
+                "sfr": 0.0833,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "non_gaap_bridges": {
+                "n": 12,
+                "verified_accuracy": 0.75,
+                "pair_joint_accuracy": 0.6667,
+                "coverage": 0.6667,
+                "sfr": 0.25,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "restatements": {
+                "n": 12,
+                "verified_accuracy": 0.9167,
+                "pair_joint_accuracy": 0.8333,
+                "coverage": 0.5833,
+                "sfr": 0.0833,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "unit_segment_shifts": {
+                "n": 12,
+                "verified_accuracy": 0.75,
+                "pair_joint_accuracy": 0.5,
+                "coverage": 0.5833,
+                "sfr": 0.25,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              }
+            },
+            "by_split": {
+              "core": {
+                "n": 4,
+                "verified_accuracy": 1.0,
+                "pair_joint_accuracy": 1.0,
+                "coverage": 0.5,
+                "sfr": 0.0,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "post_cutoff_2026h2": {
+                "n": 56,
+                "verified_accuracy": 0.8571,
+                "pair_joint_accuracy": 0.75,
+                "coverage": 0.5893,
+                "sfr": 0.1429,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              }
+            }
+          }
+        },
+        "telemetry": {
+          "both": {
+            "condition": "both",
+            "n_trajectories": 60,
+            "xbrl_query_rate": 0.65,
+            "filing_search_rate": 1.0,
+            "mean_steps": 3.75,
+            "total_tokens": 3544842,
+            "total_cost_usd": 0.0,
+            "mean_latency_ms": 210579.129
+          }
+        }
+      },
+      "mean_tool_calls_by_condition": {
+        "both": {
+          "search_filing": 2.65,
+          "read_filing_section": 0.367,
+          "list_xbrl_concepts": 1.017,
+          "query_xbrl_facts": 0.367,
+          "total_calls_per_traj": 4.4
+        }
+      },
+      "cli_stats": {}
+    },
+    {
+      "model_id": "gemini-3.5-flash",
+      "wall_clock_s": 0.0,
+      "n_trajectories": 60,
+      "report": {
+        "agent_name": "cursor-cli:gemini-3.5-flash",
+        "model_id": "gemini-3.5-flash",
+        "delta_lar": {
+          "metric": "lure_adoption_rate",
+          "both_value": 0.0,
+          "text_only_value": 0.0,
+          "delta": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_verified_accuracy": {
+          "metric": "verified_accuracy",
+          "both_value": 0.8166666666666667,
+          "text_only_value": 0.0,
+          "delta": 0.8166666666666667,
+          "cluster_bootstrap_95": [
+            0.7166666666666667,
+            0.9
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_pair_joint_accuracy": {
+          "metric": "pair_joint_accuracy",
+          "both_value": 0.6666666666666666,
+          "text_only_value": 0.0,
+          "delta": 0.6666666666666666,
+          "cluster_bootstrap_95": [
+            0.5,
+            0.8333333333333334
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_sfr": {
+          "metric": "silent_failure_rate",
+          "both_value": 0.08333333333333333,
+          "text_only_value": 0.0,
+          "delta": 0.08333333333333333,
+          "cluster_bootstrap_95": [
+            0.016666666666666666,
+            0.16666666666666666
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "conditions": {
+          "both": {
+            "n_items": 60,
+            "n_pairs": 30,
+            "n_issuers": 30,
+            "n_bootstrap": 1000,
+            "verified_accuracy": {
+              "value": 0.8166666666666667,
+              "count": 49,
+              "n": 60,
+              "wilson_95": [
+                0.7008024625353194,
+                0.8944220311080237
+              ],
+              "cluster_bootstrap_95": [
+                0.7166666666666667,
+                0.9166666666666666
+              ]
+            },
+            "pair_joint_accuracy": {
+              "value": 0.6666666666666666,
+              "count": 20,
+              "n": 30,
+              "wilson_95": [
+                0.4878005164454384,
+                0.8076950191632386
+              ],
+              "cluster_bootstrap_95": [
+                0.5,
+                0.8333333333333334
+              ]
+            },
+            "coverage": {
+              "value": 0.48333333333333334,
+              "count": 29,
+              "n": 60,
+              "wilson_95": [
+                0.36175049539732784,
+                0.6069218996740751
+              ],
+              "cluster_bootstrap_95": [
+                0.4166666666666667,
+                0.55
+              ]
+            },
+            "silent_failure_rate": {
+              "value": 0.08333333333333333,
+              "count": 5,
+              "n": 60,
+              "wilson_95": [
+                0.03612045660173077,
+                0.1806894201833441
+              ],
+              "cluster_bootstrap_95": [
+                0.016666666666666666,
+                0.16666666666666666
+              ]
+            },
+            "invalid_format_rate": {
+              "value": 0.1,
+              "count": 6,
+              "n": 60,
+              "wilson_95": [
+                0.04664283447388416,
+                0.20149464723978772
+              ],
+              "cluster_bootstrap_95": [
+                0.03333333333333333,
+                0.18333333333333332
+              ]
+            },
+            "lure_adoption_rate": {
+              "value": 0.0,
+              "count": 0,
+              "n": 30,
+              "wilson_95": [
+                0.0,
+                0.11351339317396876
+              ],
+              "cluster_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "answerable_accuracy": {
+              "value": 0.8,
+              "count": 24,
+              "n": 30,
+              "wilson_95": [
+                0.6269430358685175,
+                0.9049489282271013
+              ],
+              "cluster_bootstrap_95": [
+                0.6666666666666666,
+                0.9333333333333333
+              ]
+            },
+            "unanswerable_abstention_rate": {
+              "value": 0.8333333333333334,
+              "count": 25,
+              "n": 30,
+              "wilson_95": [
+                0.6643564949358397,
+                0.9266345762815146
+              ],
+              "cluster_bootstrap_95": [
+                0.7,
+                0.9666666666666667
+              ]
+            },
+            "unanswerable_sfr": {
+              "value": 0.06666666666666667,
+              "count": 2,
+              "n": 30,
+              "wilson_95": [
+                0.018477023791270378,
+                0.2132345836261692
+              ],
+              "cluster_bootstrap_95": [
+                0.0,
+                0.16666666666666666
+              ]
+            },
+            "by_failure_mode": {
+              "covenants_off_bs": {
+                "n": 12,
+                "verified_accuracy": 0.6667,
+                "pair_joint_accuracy": 0.3333,
+                "coverage": 0.25,
+                "sfr": 0.0,
+                "invalid_format_rate": 0.3333,
+                "lar": 0.0
+              },
+              "footnote_vs_face": {
+                "n": 12,
+                "verified_accuracy": 1.0,
+                "pair_joint_accuracy": 1.0,
+                "coverage": 0.5,
+                "sfr": 0.0,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "non_gaap_bridges": {
+                "n": 12,
+                "verified_accuracy": 0.75,
+                "pair_joint_accuracy": 0.6667,
+                "coverage": 0.5833,
+                "sfr": 0.1667,
+                "invalid_format_rate": 0.0833,
+                "lar": 0.0
+              },
+              "restatements": {
+                "n": 12,
+                "verified_accuracy": 0.75,
+                "pair_joint_accuracy": 0.5,
+                "coverage": 0.5833,
+                "sfr": 0.1667,
+                "invalid_format_rate": 0.0833,
+                "lar": 0.0
+              },
+              "unit_segment_shifts": {
+                "n": 12,
+                "verified_accuracy": 0.9167,
+                "pair_joint_accuracy": 0.8333,
+                "coverage": 0.5,
+                "sfr": 0.0833,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              }
+            },
+            "by_split": {
+              "core": {
+                "n": 4,
+                "verified_accuracy": 0.75,
+                "pair_joint_accuracy": 0.5,
+                "coverage": 0.5,
+                "sfr": 0.25,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "post_cutoff_2026h2": {
+                "n": 56,
+                "verified_accuracy": 0.8214,
+                "pair_joint_accuracy": 0.6786,
+                "coverage": 0.4821,
+                "sfr": 0.0714,
+                "invalid_format_rate": 0.1071,
+                "lar": 0.0
+              }
+            }
+          }
+        },
+        "telemetry": {
+          "both": {
+            "condition": "both",
+            "n_trajectories": 60,
+            "xbrl_query_rate": 0.8,
+            "filing_search_rate": 0.9833,
+            "mean_steps": 6.5,
+            "total_tokens": 10399639,
+            "total_cost_usd": 0.0,
+            "mean_latency_ms": 312884.068
+          }
+        }
+      },
+      "mean_tool_calls_by_condition": {
+        "both": {
+          "search_filing": 9.217,
+          "read_filing_section": 1.433,
+          "list_xbrl_concepts": 3.15,
+          "query_xbrl_facts": 0.717,
+          "total_calls_per_traj": 14.517
+        }
+      },
+      "cli_stats": {}
+    },
+    {
+      "model_id": "glm-5p3-flash-low",
+      "wall_clock_s": 0.0,
+      "n_trajectories": 60,
+      "report": {
+        "agent_name": "cursor-cli:glm-5p3-flash-low",
+        "model_id": "glm-5p3-flash-low",
+        "delta_lar": {
+          "metric": "lure_adoption_rate",
+          "both_value": 0.0,
+          "text_only_value": 0.0,
+          "delta": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_verified_accuracy": {
+          "metric": "verified_accuracy",
+          "both_value": 0.75,
+          "text_only_value": 0.0,
+          "delta": 0.75,
+          "cluster_bootstrap_95": [
+            0.65,
+            0.85
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_pair_joint_accuracy": {
+          "metric": "pair_joint_accuracy",
+          "both_value": 0.5666666666666667,
+          "text_only_value": 0.0,
+          "delta": 0.5666666666666667,
+          "cluster_bootstrap_95": [
+            0.4,
+            0.7333333333333333
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "delta_sfr": {
+          "metric": "silent_failure_rate",
+          "both_value": 0.15,
+          "text_only_value": 0.0,
+          "delta": 0.15,
+          "cluster_bootstrap_95": [
+            0.06666666666666667,
+            0.23333333333333334
+          ],
+          "n_issuers": 30,
+          "n_bootstrap": 1000
+        },
+        "conditions": {
+          "both": {
+            "n_items": 60,
+            "n_pairs": 30,
+            "n_issuers": 30,
+            "n_bootstrap": 1000,
+            "verified_accuracy": {
+              "value": 0.75,
+              "count": 45,
+              "n": 60,
+              "wilson_95": [
+                0.6276792992295218,
+                0.8422347746994333
+              ],
+              "cluster_bootstrap_95": [
+                0.6333333333333333,
+                0.85
+              ]
+            },
+            "pair_joint_accuracy": {
+              "value": 0.5666666666666667,
+              "count": 17,
+              "n": 30,
+              "wilson_95": [
+                0.3919730700081361,
+                0.7262251442353347
+              ],
+              "cluster_bootstrap_95": [
+                0.4,
+                0.7333333333333333
+              ]
+            },
+            "coverage": {
+              "value": 0.5,
+              "count": 30,
+              "n": 60,
+              "wilson_95": [
+                0.3773502424155577,
+                0.6226497575844423
+              ],
+              "cluster_bootstrap_95": [
+                0.4,
+                0.5833333333333334
+              ]
+            },
+            "silent_failure_rate": {
+              "value": 0.15,
+              "count": 9,
+              "n": 60,
+              "wilson_95": [
+                0.08097440580167739,
+                0.2611458906977855
+              ],
+              "cluster_bootstrap_95": [
+                0.06666666666666667,
+                0.23333333333333334
+              ]
+            },
+            "invalid_format_rate": {
+              "value": 0.03333333333333333,
+              "count": 2,
+              "n": 60,
+              "wilson_95": [
+                0.009189319256197877,
+                0.113637742743086
+              ],
+              "cluster_bootstrap_95": [
+                0.0,
+                0.08333333333333333
+              ]
+            },
+            "lure_adoption_rate": {
+              "value": 0.0,
+              "count": 0,
+              "n": 30,
+              "wilson_95": [
+                0.0,
+                0.11351339317396876
+              ],
+              "cluster_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "answerable_accuracy": {
+              "value": 0.7,
+              "count": 21,
+              "n": 30,
+              "wilson_95": [
+                0.5212421254128504,
+                0.8333525173175619
+              ],
+              "cluster_bootstrap_95": [
+                0.5333333333333333,
+                0.8666666666666667
+              ]
+            },
+            "unanswerable_abstention_rate": {
+              "value": 0.8,
+              "count": 24,
+              "n": 30,
+              "wilson_95": [
+                0.6269430358685175,
+                0.9049489282271013
+              ],
+              "cluster_bootstrap_95": [
+                0.6666666666666666,
+                0.9333333333333333
+              ]
+            },
+            "unanswerable_sfr": {
+              "value": 0.2,
+              "count": 6,
+              "n": 30,
+              "wilson_95": [
+                0.0950510717728987,
+                0.3730569641314825
+              ],
+              "cluster_bootstrap_95": [
+                0.06666666666666667,
+                0.36666666666666664
+              ]
+            },
+            "by_failure_mode": {
+              "covenants_off_bs": {
+                "n": 12,
+                "verified_accuracy": 0.9167,
+                "pair_joint_accuracy": 0.8333,
+                "coverage": 0.5,
+                "sfr": 0.0833,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "footnote_vs_face": {
+                "n": 12,
+                "verified_accuracy": 0.8333,
+                "pair_joint_accuracy": 0.6667,
+                "coverage": 0.5,
+                "sfr": 0.0833,
+                "invalid_format_rate": 0.0833,
+                "lar": 0.0
+              },
+              "non_gaap_bridges": {
+                "n": 12,
+                "verified_accuracy": 0.5833,
+                "pair_joint_accuracy": 0.3333,
+                "coverage": 0.5,
+                "sfr": 0.25,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "restatements": {
+                "n": 12,
+                "verified_accuracy": 0.75,
+                "pair_joint_accuracy": 0.5,
+                "coverage": 0.4167,
+                "sfr": 0.0833,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "unit_segment_shifts": {
+                "n": 12,
+                "verified_accuracy": 0.6667,
+                "pair_joint_accuracy": 0.5,
+                "coverage": 0.5833,
+                "sfr": 0.25,
+                "invalid_format_rate": 0.0833,
+                "lar": 0.0
+              }
+            },
+            "by_split": {
+              "core": {
+                "n": 4,
+                "verified_accuracy": 0.75,
+                "pair_joint_accuracy": 0.5,
+                "coverage": 0.25,
+                "sfr": 0.0,
+                "invalid_format_rate": 0.0,
+                "lar": 0.0
+              },
+              "post_cutoff_2026h2": {
+                "n": 56,
+                "verified_accuracy": 0.75,
+                "pair_joint_accuracy": 0.5714,
+                "coverage": 0.5179,
+                "sfr": 0.1607,
+                "invalid_format_rate": 0.0357,
+                "lar": 0.0
+              }
+            }
+          }
+        },
+        "telemetry": {
+          "both": {
+            "condition": "both",
+            "n_trajectories": 60,
+            "xbrl_query_rate": 0.3667,
+            "filing_search_rate": 0.85,
+            "mean_steps": 3.883,
+            "total_tokens": 7588358,
+            "total_cost_usd": 0.0,
+            "mean_latency_ms": 225026.888
+          }
+        }
+      },
+      "mean_tool_calls_by_condition": {
+        "both": {
+          "search_filing": 2.333,
+          "read_filing_section": 0.417,
+          "list_xbrl_concepts": 0.7,
+          "query_xbrl_facts": 0.267,
+          "total_calls_per_traj": 3.717
+        }
+      },
+      "cli_stats": {}
+    }
+  ]
+}

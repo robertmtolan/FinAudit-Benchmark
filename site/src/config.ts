@@ -19,6 +19,7 @@ export const SITE = {
     results: 'data/results.json',
     traces: 'data/traces.json',
     corpus: 'data/corpus.json',
+    step2: 'data/step2_twin_pairs.json',
     adversarial: 'data/adversarial_pilot.json',
     schema: 'data/schema.json',
   },

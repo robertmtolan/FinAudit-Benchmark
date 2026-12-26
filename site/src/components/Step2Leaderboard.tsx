@@ -1,0 +1,166 @@
+import { SITE } from '../config';
+import { trackDatasetOrSpecDownload } from '../lib/analytics';
+import { dataUrl } from '../lib/data';
+import { formatPercent } from '../lib/format';
+import type { Step2TwinPairsFile } from '../lib/step2';
+import { DownloadIcon, ExternalIcon } from './ui';
+
+function formatInterval([low, high]: [number, number]): string {
+  return `[${formatPercent(low)}, ${formatPercent(high)}]`;
+}
+
+function formatTokens(tokens: number): string {
+  return `${(tokens / 1_000_000).toFixed(2)}M`;
+}
+
+export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
+  const postCutoffCount = step2.splits.post_cutoff_2026h2 ?? 0;
+  const coreCount = step2.splits.core ?? 0;
+
+  return (
+    <section className="shell mt-8" id="step2" aria-label="Step 2 Twin-Pair Tool-Using Leaderboard">
+      <div className="section-bar">
+        <h2>Step 2 Twin-Pair Leaderboard (Live Agent Eval)</h2>
+        <div className="tools">
+          <a
+            className="action"
+            href={dataUrl(SITE.data.step2)}
+            download="finaudit-step2-twin-pairs.json"
+            onClick={() => trackDatasetOrSpecDownload('step2_twin_pairs.json')}
+          >
+            <DownloadIcon />
+            <span className="hidden sm:inline">Download</span> Step 2 JSON
+          </a>
+          <a className="action" href={SITE.links.repo}>
+            Summary &amp; Harness <ExternalIcon />
+          </a>
+        </div>
+      </div>
+
+      <p className="deck mb-4 max-w-4xl">
+        Five models evaluated under the <code className="font-mono text-[13px]">both</code> condition (filing prose and
+        XBRL CompanyFacts tools enabled together) on <span className="tnum">{step2.n_pairs}</span> stratified twin
+        pairs (<span className="tnum">{step2.n_items}</span> items per model,{' '}
+        <span className="tnum">{postCutoffCount}</span> post-cutoff 2026 H2 pairs and{' '}
+        <span className="tnum">{coreCount}</span> core restatement pairs, seed{' '}
+        <span className="tnum">{step2.seed}</span>, max steps <span className="tnum">{step2.max_steps}</span>). All{' '}
+        <span className="tnum">{step2.total_trajectories}</span> trajectories completed with{' '}
+        <span className="tnum">{step2.total_cli_errors}</span> errors. Paired three-condition{' '}
+        <code className="font-mono text-[13px]">Delta-LAR</code> ablations are pending.
+      </p>
+
+      <div className="corpus-strip" role="region" aria-label="Step 2 summary">
+        <div>
+          <strong className="tnum">{step2.models.length}</strong>
+          <span>Live Models Ranked</span>
+        </div>
+        <div>
+          <strong className="tnum">{step2.n_pairs} ({step2.n_items} items)</strong>
+          <span>Stratified Twin Pairs</span>
+        </div>
+        <div>
+          <strong className="tnum">{step2.total_trajectories}</strong>
+          <span>Verified Trajectories ({step2.total_cli_errors} errors)</span>
+        </div>
+        <div>
+          <strong className="tnum">0.0%</strong>
+          <span>Lure Adoption Rate (both)</span>
+        </div>
+        <div>
+          <strong className="tnum">91.7% / 86.7%</strong>
+          <span>Top VA / Pair-Joint Acc</span>
+        </div>
+        <div>
+          <strong className="tnum">6.7%–15.0%</strong>
+          <span>Silent Failure Range</span>
+        </div>
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="reference-table min-w-[60rem]">
+          <caption className="sr-only">
+            Step 2 five-model live agent evaluation leaderboard under the both tool condition on 30 stratified twin pairs
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Verified Acc (VA)</th>
+              <th scope="col">VA 95% Wilson CI</th>
+              <th scope="col">Pair-Joint Acc (PJA)</th>
+              <th scope="col">Ans. VA</th>
+              <th scope="col">Unans. Abstain</th>
+              <th scope="col">Cit. (Ans.)</th>
+              <th scope="col">SFR</th>
+              <th scope="col">LAR</th>
+              <th scope="col">IFR</th>
+              <th scope="col" className="text-right">Steps / Tools</th>
+              <th scope="col" className="text-right">Latency / Tokens</th>
+            </tr>
+          </thead>
+          <tbody>
+            {step2.models.map((m) => (
+              <tr key={m.model_id}>
+                <th scope="row">
+                  <span className="font-semibold text-ink">{m.display_name}</span>
+                  <span className="block font-mono text-xs font-normal text-ink-muted">{m.model_id}</span>
+                </th>
+                <td className="tnum font-semibold text-ink">
+                  {formatPercent(m.verified_accuracy)} ({m.verified_accuracy_count}/{m.n_items})
+                </td>
+                <td className="tnum text-ink-soft">{formatInterval(m.verified_accuracy_wilson_95)}</td>
+                <td className="tnum">
+                  {formatPercent(m.pair_joint_accuracy)} ({m.pair_joint_accuracy_count}/{m.n_pairs})
+                </td>
+                <td className="tnum">{formatPercent(m.answerable_accuracy)}</td>
+                <td className="tnum">{formatPercent(m.unanswerable_abstention_rate)}</td>
+                <td className="tnum">{formatPercent(m.citation_accuracy_answerable)}</td>
+                <td className="tnum">{formatPercent(m.silent_failure_rate)}</td>
+                <td className="tnum">{formatPercent(m.lure_adoption_rate)}</td>
+                <td className="tnum">{formatPercent(m.invalid_format_rate)}</td>
+                <td className="tnum text-right">
+                  {m.mean_steps.toFixed(2)} / {m.tools_per_trajectory.toFixed(2)}
+                </td>
+                <td className="tnum text-right">
+                  {m.mean_latency_s.toFixed(1)}s / {formatTokens(m.total_tokens)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="mt-6 overflow-x-auto">
+        <table className="reference-table min-w-[42rem]">
+          <caption className="sr-only">
+            Five-model mean performance by failure mode under the Step 2 both condition
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Failure Mode (6 Pairs Each)</th>
+              <th scope="col">Mean VA</th>
+              <th scope="col">Mean PJA</th>
+              <th scope="col">Mean SFR</th>
+              <th scope="col">Mean IFR</th>
+              <th scope="col">Mean LAR</th>
+            </tr>
+          </thead>
+          <tbody>
+            {step2.failure_modes.map((fm) => (
+              <tr key={fm.id}>
+                <th scope="row">
+                  <span className="font-semibold text-ink">{fm.label}</span>
+                  <span className="ml-2 font-mono text-xs font-normal text-ink-muted">{fm.id}</span>
+                </th>
+                <td className="tnum">{formatPercent(fm.mean_verified_accuracy)}</td>
+                <td className="tnum">{formatPercent(fm.mean_pair_joint_accuracy)}</td>
+                <td className="tnum">{formatPercent(fm.mean_sfr)}</td>
+                <td className="tnum">{formatPercent(fm.mean_ifr)}</td>
+                <td className="tnum">{formatPercent(fm.mean_lar)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}

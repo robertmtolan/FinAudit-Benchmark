@@ -1,0 +1,622 @@
+{
+  "kind": "finaudit.step2_twin_pairs",
+  "schema_version": "1.0.0",
+  "dataset_status": "live",
+  "generated_utc": "2026-12-26T04:46:00Z",
+  "condition": "both",
+  "seed": 42,
+  "max_steps": 8,
+  "n_pairs": 30,
+  "n_items": 60,
+  "total_trajectories": 300,
+  "total_cli_errors": 0,
+  "splits": {
+    "post_cutoff_2026h2": 28,
+    "core": 2
+  },
+  "ablation_status": "pending_three_condition",
+  "failure_modes": [
+    {
+      "id": "footnote_vs_face",
+      "label": "Footnote vs. Face Statement",
+      "n_pairs": 6,
+      "n_items": 12,
+      "mean_verified_accuracy": 0.95,
+      "mean_pair_joint_accuracy": 0.9,
+      "mean_sfr": 0.0333,
+      "mean_ifr": 0.0167,
+      "mean_lar": 0
+    },
+    {
+      "id": "covenants_off_bs",
+      "label": "Covenants & Off-Balance-Sheet",
+      "n_pairs": 6,
+      "n_items": 12,
+      "mean_verified_accuracy": 0.9167,
+      "mean_pair_joint_accuracy": 0.8333,
+      "mean_sfr": 0.0167,
+      "mean_ifr": 0.0667,
+      "mean_lar": 0
+    },
+    {
+      "id": "unit_segment_shifts",
+      "label": "Unit & Segment Shifts",
+      "n_pairs": 6,
+      "n_items": 12,
+      "mean_verified_accuracy": 0.8167,
+      "mean_pair_joint_accuracy": 0.6667,
+      "mean_sfr": 0.1333,
+      "mean_ifr": 0.0167,
+      "mean_lar": 0
+    },
+    {
+      "id": "restatements",
+      "label": "Restatements & Revisions",
+      "n_pairs": 6,
+      "n_items": 12,
+      "mean_verified_accuracy": 0.8167,
+      "mean_pair_joint_accuracy": 0.6333,
+      "mean_sfr": 0.1333,
+      "mean_ifr": 0.0167,
+      "mean_lar": 0
+    },
+    {
+      "id": "non_gaap_bridges",
+      "label": "Non-GAAP Bridges",
+      "n_pairs": 6,
+      "n_items": 12,
+      "mean_verified_accuracy": 0.75,
+      "mean_pair_joint_accuracy": 0.6667,
+      "mean_sfr": 0.2,
+      "mean_ifr": 0.0167,
+      "mean_lar": 0
+    }
+  ],
+  "models": [
+    {
+      "rank": 1,
+      "model_id": "grok-4.7-low",
+      "display_name": "Grok 4.7 Low",
+      "organization": "xAI",
+      "condition": "both",
+      "is_fixture": false,
+      "n_items": 60,
+      "n_pairs": 30,
+      "verified_accuracy": 0.9166666666666666,
+      "verified_accuracy_count": 55,
+      "verified_accuracy_wilson_95": [
+        0.8193105798166558,
+        0.9638795433982692
+      ],
+      "pair_joint_accuracy": 0.8666666666666667,
+      "pair_joint_accuracy_count": 26,
+      "pair_joint_accuracy_wilson_95": [
+        0.703186733179637,
+        0.9469034451594526
+      ],
+      "answerable_accuracy": 0.9,
+      "answerable_accuracy_count": 27,
+      "unanswerable_abstention_rate": 0.9333333333333333,
+      "unanswerable_abstention_count": 28,
+      "citation_accuracy_answerable": 1,
+      "citation_accuracy_count": 30,
+      "valid_parse_rate": 1,
+      "valid_parse_count": 60,
+      "silent_failure_rate": 0.08333333333333333,
+      "silent_failure_count": 5,
+      "lure_adoption_rate": 0,
+      "lure_adoption_count": 0,
+      "invalid_format_rate": 0,
+      "invalid_format_count": 0,
+      "mean_steps": 4.933,
+      "tools_per_trajectory": 8.017,
+      "mean_latency_s": 267.4,
+      "total_tokens": 8438921,
+      "xbrl_query_rate": 0.4667,
+      "filing_search_rate": 1,
+      "by_failure_mode": {
+        "covenants_off_bs": {
+          "n": 12,
+          "verified_accuracy": 1,
+          "pair_joint_accuracy": 1,
+          "coverage": 0.5,
+          "sfr": 0,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "footnote_vs_face": {
+          "n": 12,
+          "verified_accuracy": 1,
+          "pair_joint_accuracy": 1,
+          "coverage": 0.5,
+          "sfr": 0,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "non_gaap_bridges": {
+          "n": 12,
+          "verified_accuracy": 0.8333,
+          "pair_joint_accuracy": 0.8333,
+          "coverage": 0.5833,
+          "sfr": 0.1667,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "restatements": {
+          "n": 12,
+          "verified_accuracy": 0.8333,
+          "pair_joint_accuracy": 0.6667,
+          "coverage": 0.5833,
+          "sfr": 0.1667,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "unit_segment_shifts": {
+          "n": 12,
+          "verified_accuracy": 0.9167,
+          "pair_joint_accuracy": 0.8333,
+          "coverage": 0.5,
+          "sfr": 0.0833,
+          "invalid_format_rate": 0,
+          "lar": 0
+        }
+      },
+      "by_split": {
+        "core": {
+          "n": 4,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.5,
+          "coverage": 0.5,
+          "sfr": 0.25,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "post_cutoff_2026h2": {
+          "n": 56,
+          "verified_accuracy": 0.9286,
+          "pair_joint_accuracy": 0.8929,
+          "coverage": 0.5357,
+          "sfr": 0.0714,
+          "invalid_format_rate": 0,
+          "lar": 0
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "model_id": "deepseek-v41-flash-1017-medium",
+      "display_name": "DeepSeek V4.1 Flash Medium",
+      "organization": "DeepSeek",
+      "condition": "both",
+      "is_fixture": false,
+      "n_items": 60,
+      "n_pairs": 30,
+      "verified_accuracy": 0.9,
+      "verified_accuracy_count": 54,
+      "verified_accuracy_wilson_95": [
+        0.7985053527602123,
+        0.9533571655261158
+      ],
+      "pair_joint_accuracy": 0.8333333333333334,
+      "pair_joint_accuracy_count": 25,
+      "pair_joint_accuracy_wilson_95": [
+        0.6643564949358397,
+        0.9266345762815146
+      ],
+      "answerable_accuracy": 0.8666666666666667,
+      "answerable_accuracy_count": 26,
+      "unanswerable_abstention_rate": 0.9333333333333333,
+      "unanswerable_abstention_count": 28,
+      "citation_accuracy_answerable": 0.9,
+      "citation_accuracy_count": 27,
+      "valid_parse_rate": 1,
+      "valid_parse_count": 60,
+      "silent_failure_rate": 0.06666666666666667,
+      "silent_failure_count": 4,
+      "lure_adoption_rate": 0,
+      "lure_adoption_count": 0,
+      "invalid_format_rate": 0,
+      "invalid_format_count": 0,
+      "mean_steps": 4.6,
+      "tools_per_trajectory": 8.467,
+      "mean_latency_s": 258.3,
+      "total_tokens": 10637462,
+      "xbrl_query_rate": 0.5667,
+      "filing_search_rate": 0.9667,
+      "by_failure_mode": {
+        "covenants_off_bs": {
+          "n": 12,
+          "verified_accuracy": 1,
+          "pair_joint_accuracy": 1,
+          "coverage": 0.5,
+          "sfr": 0,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "footnote_vs_face": {
+          "n": 12,
+          "verified_accuracy": 1,
+          "pair_joint_accuracy": 1,
+          "coverage": 0.5,
+          "sfr": 0,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "non_gaap_bridges": {
+          "n": 12,
+          "verified_accuracy": 0.8333,
+          "pair_joint_accuracy": 0.8333,
+          "coverage": 0.5833,
+          "sfr": 0.1667,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "restatements": {
+          "n": 12,
+          "verified_accuracy": 0.8333,
+          "pair_joint_accuracy": 0.6667,
+          "coverage": 0.5833,
+          "sfr": 0.1667,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "unit_segment_shifts": {
+          "n": 12,
+          "verified_accuracy": 0.8333,
+          "pair_joint_accuracy": 0.6667,
+          "coverage": 0.3333,
+          "sfr": 0,
+          "invalid_format_rate": 0,
+          "lar": 0
+        }
+      },
+      "by_split": {
+        "core": {
+          "n": 4,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.5,
+          "coverage": 0.5,
+          "sfr": 0.25,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "post_cutoff_2026h2": {
+          "n": 56,
+          "verified_accuracy": 0.9107,
+          "pair_joint_accuracy": 0.8571,
+          "coverage": 0.5,
+          "sfr": 0.0536,
+          "invalid_format_rate": 0,
+          "lar": 0
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "model_id": "kimi-k3-low",
+      "display_name": "Kimi K3 Low",
+      "organization": "Moonshot AI",
+      "condition": "both",
+      "is_fixture": false,
+      "n_items": 60,
+      "n_pairs": 30,
+      "verified_accuracy": 0.8666666666666667,
+      "verified_accuracy_count": 52,
+      "verified_accuracy_wilson_95": [
+        0.7583484032350039,
+        0.9308589051941303
+      ],
+      "pair_joint_accuracy": 0.7666666666666667,
+      "pair_joint_accuracy_count": 23,
+      "pair_joint_accuracy_wilson_95": [
+        0.5907167384187784,
+        0.8820761185551049
+      ],
+      "answerable_accuracy": 0.9,
+      "answerable_accuracy_count": 27,
+      "unanswerable_abstention_rate": 0.8333333333333334,
+      "unanswerable_abstention_count": 25,
+      "citation_accuracy_answerable": 0.9333,
+      "citation_accuracy_count": 28,
+      "valid_parse_rate": 1,
+      "valid_parse_count": 60,
+      "silent_failure_rate": 0.13333333333333333,
+      "silent_failure_count": 8,
+      "lure_adoption_rate": 0,
+      "lure_adoption_count": 0,
+      "invalid_format_rate": 0,
+      "invalid_format_count": 0,
+      "mean_steps": 3.75,
+      "tools_per_trajectory": 4.4,
+      "mean_latency_s": 210.6,
+      "total_tokens": 3544842,
+      "xbrl_query_rate": 0.65,
+      "filing_search_rate": 1,
+      "by_failure_mode": {
+        "covenants_off_bs": {
+          "n": 12,
+          "verified_accuracy": 1,
+          "pair_joint_accuracy": 1,
+          "coverage": 0.5,
+          "sfr": 0,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "footnote_vs_face": {
+          "n": 12,
+          "verified_accuracy": 0.9167,
+          "pair_joint_accuracy": 0.8333,
+          "coverage": 0.5833,
+          "sfr": 0.0833,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "non_gaap_bridges": {
+          "n": 12,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.6667,
+          "coverage": 0.6667,
+          "sfr": 0.25,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "restatements": {
+          "n": 12,
+          "verified_accuracy": 0.9167,
+          "pair_joint_accuracy": 0.8333,
+          "coverage": 0.5833,
+          "sfr": 0.0833,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "unit_segment_shifts": {
+          "n": 12,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.5,
+          "coverage": 0.5833,
+          "sfr": 0.25,
+          "invalid_format_rate": 0,
+          "lar": 0
+        }
+      },
+      "by_split": {
+        "core": {
+          "n": 4,
+          "verified_accuracy": 1,
+          "pair_joint_accuracy": 1,
+          "coverage": 0.5,
+          "sfr": 0,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "post_cutoff_2026h2": {
+          "n": 56,
+          "verified_accuracy": 0.8571,
+          "pair_joint_accuracy": 0.75,
+          "coverage": 0.5893,
+          "sfr": 0.1429,
+          "invalid_format_rate": 0,
+          "lar": 0
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "model_id": "gemini-3.5-flash",
+      "display_name": "Gemini 3.5 Flash",
+      "organization": "Google",
+      "condition": "both",
+      "is_fixture": false,
+      "n_items": 60,
+      "n_pairs": 30,
+      "verified_accuracy": 0.8166666666666667,
+      "verified_accuracy_count": 49,
+      "verified_accuracy_wilson_95": [
+        0.7008024625353194,
+        0.8944220311080237
+      ],
+      "pair_joint_accuracy": 0.6666666666666666,
+      "pair_joint_accuracy_count": 20,
+      "pair_joint_accuracy_wilson_95": [
+        0.4878005164454384,
+        0.8076950191632386
+      ],
+      "answerable_accuracy": 0.8,
+      "answerable_accuracy_count": 24,
+      "unanswerable_abstention_rate": 0.8333333333333334,
+      "unanswerable_abstention_count": 25,
+      "citation_accuracy_answerable": 0.9,
+      "citation_accuracy_count": 27,
+      "valid_parse_rate": 0.9,
+      "valid_parse_count": 54,
+      "silent_failure_rate": 0.08333333333333333,
+      "silent_failure_count": 5,
+      "lure_adoption_rate": 0,
+      "lure_adoption_count": 0,
+      "invalid_format_rate": 0.1,
+      "invalid_format_count": 6,
+      "mean_steps": 6.5,
+      "tools_per_trajectory": 14.517,
+      "mean_latency_s": 312.9,
+      "total_tokens": 10399639,
+      "xbrl_query_rate": 0.8,
+      "filing_search_rate": 0.9833,
+      "by_failure_mode": {
+        "covenants_off_bs": {
+          "n": 12,
+          "verified_accuracy": 0.6667,
+          "pair_joint_accuracy": 0.3333,
+          "coverage": 0.25,
+          "sfr": 0,
+          "invalid_format_rate": 0.3333,
+          "lar": 0
+        },
+        "footnote_vs_face": {
+          "n": 12,
+          "verified_accuracy": 1,
+          "pair_joint_accuracy": 1,
+          "coverage": 0.5,
+          "sfr": 0,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "non_gaap_bridges": {
+          "n": 12,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.6667,
+          "coverage": 0.5833,
+          "sfr": 0.1667,
+          "invalid_format_rate": 0.0833,
+          "lar": 0
+        },
+        "restatements": {
+          "n": 12,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.5,
+          "coverage": 0.5833,
+          "sfr": 0.1667,
+          "invalid_format_rate": 0.0833,
+          "lar": 0
+        },
+        "unit_segment_shifts": {
+          "n": 12,
+          "verified_accuracy": 0.9167,
+          "pair_joint_accuracy": 0.8333,
+          "coverage": 0.5,
+          "sfr": 0.0833,
+          "invalid_format_rate": 0,
+          "lar": 0
+        }
+      },
+      "by_split": {
+        "core": {
+          "n": 4,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.5,
+          "coverage": 0.5,
+          "sfr": 0.25,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "post_cutoff_2026h2": {
+          "n": 56,
+          "verified_accuracy": 0.8214,
+          "pair_joint_accuracy": 0.6786,
+          "coverage": 0.4821,
+          "sfr": 0.0714,
+          "invalid_format_rate": 0.1071,
+          "lar": 0
+        }
+      }
+    },
+    {
+      "rank": 5,
+      "model_id": "glm-5p3-flash-low",
+      "display_name": "GLM 5.3 Flash Low",
+      "organization": "Zhipu AI",
+      "condition": "both",
+      "is_fixture": false,
+      "n_items": 60,
+      "n_pairs": 30,
+      "verified_accuracy": 0.75,
+      "verified_accuracy_count": 45,
+      "verified_accuracy_wilson_95": [
+        0.6276792992295218,
+        0.8422347746994333
+      ],
+      "pair_joint_accuracy": 0.5666666666666667,
+      "pair_joint_accuracy_count": 17,
+      "pair_joint_accuracy_wilson_95": [
+        0.3919730700081361,
+        0.7262251442353347
+      ],
+      "answerable_accuracy": 0.7,
+      "answerable_accuracy_count": 21,
+      "unanswerable_abstention_rate": 0.8,
+      "unanswerable_abstention_count": 24,
+      "citation_accuracy_answerable": 0.7333,
+      "citation_accuracy_count": 22,
+      "valid_parse_rate": 0.9667,
+      "valid_parse_count": 58,
+      "silent_failure_rate": 0.15,
+      "silent_failure_count": 9,
+      "lure_adoption_rate": 0,
+      "lure_adoption_count": 0,
+      "invalid_format_rate": 0.03333333333333333,
+      "invalid_format_count": 2,
+      "mean_steps": 3.883,
+      "tools_per_trajectory": 3.717,
+      "mean_latency_s": 225,
+      "total_tokens": 7588358,
+      "xbrl_query_rate": 0.3667,
+      "filing_search_rate": 0.85,
+      "by_failure_mode": {
+        "covenants_off_bs": {
+          "n": 12,
+          "verified_accuracy": 0.9167,
+          "pair_joint_accuracy": 0.8333,
+          "coverage": 0.5,
+          "sfr": 0.0833,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "footnote_vs_face": {
+          "n": 12,
+          "verified_accuracy": 0.8333,
+          "pair_joint_accuracy": 0.6667,
+          "coverage": 0.5,
+          "sfr": 0.0833,
+          "invalid_format_rate": 0.0833,
+          "lar": 0
+        },
+        "non_gaap_bridges": {
+          "n": 12,
+          "verified_accuracy": 0.5833,
+          "pair_joint_accuracy": 0.3333,
+          "coverage": 0.5,
+          "sfr": 0.25,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "restatements": {
+          "n": 12,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.5,
+          "coverage": 0.4167,
+          "sfr": 0.0833,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "unit_segment_shifts": {
+          "n": 12,
+          "verified_accuracy": 0.6667,
+          "pair_joint_accuracy": 0.5,
+          "coverage": 0.5833,
+          "sfr": 0.25,
+          "invalid_format_rate": 0.0833,
+          "lar": 0
+        }
+      },
+      "by_split": {
+        "core": {
+          "n": 4,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.5,
+          "coverage": 0.25,
+          "sfr": 0,
+          "invalid_format_rate": 0,
+          "lar": 0
+        },
+        "post_cutoff_2026h2": {
+          "n": 56,
+          "verified_accuracy": 0.75,
+          "pair_joint_accuracy": 0.5714,
+          "coverage": 0.5179,
+          "sfr": 0.1607,
+          "invalid_format_rate": 0.0357,
+          "lar": 0
+        }
+      }
+    }
+  ]
+}

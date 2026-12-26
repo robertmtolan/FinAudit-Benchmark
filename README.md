@@ -84,6 +84,20 @@ For `finaudit export`, provide measured `cost_usd` on every prediction, or a `us
 
 ---
 
+## Step 2 Live Agent Leaderboard (`both` Condition, 30 Stratified Twin Pairs)
+
+Five models evaluated under the `both` condition (filing prose and SEC XBRL CompanyFacts tools enabled together) on 30 stratified twin pairs (60 items per model, 28 `post_cutoff_2026h2` pairs and 2 `core` restatement pairs, `seed = 42`, `max_steps = 8`, 300 trajectories, 0 CLI errors). Full compiled outputs are stored in `results/step2_30pairs/summary.json` and `results/step2_30pairs/summary.md`. Paired three-condition `Delta-LAR` ablations are pending.
+
+| Rank | Model | Verified Acc (VA) [95% Wilson CI] | Pair-Joint Acc (PJA) [95% Wilson CI] | Ans. VA | Unans. Abstain | Citation (Ans.) | Valid Parse | SFR | LAR | Mean Steps | Tools / Traj | Mean Latency | Total Tokens |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | `grok-4.7-low` | **91.7%** (55/60) [81.9–96.4%] | **86.7%** (26/30) [70.3–94.7%] | **90.0%** | **93.3%** | **100.0%** | **100.0%** | 8.3% | 0.0% | 4.93 | 8.02 | 267.4s | 8.44M |
+| 2 | `deepseek-v41-flash-1017-medium` | **90.0%** (54/60) [79.9–95.3%] | **83.3%** (25/30) [66.4–92.7%] | 86.7% | **93.3%** | 90.0% | **100.0%** | **6.7%** | 0.0% | 4.60 | 8.47 | 258.3s | 10.64M |
+| 3 | `kimi-k3-low` | **86.7%** (52/60) [75.8–93.1%] | **76.7%** (23/30) [59.1–88.2%] | **90.0%** | 83.3% | 93.3% | **100.0%** | 13.3% | 0.0% | **3.75** | 4.40 | **210.6s** | **3.54M** |
+| 4 | `gemini-3.5-flash` | **81.7%** (49/60) [70.1–89.4%] | **66.7%** (20/30) [48.8–80.8%] | 80.0% | 83.3% | 90.0% | 90.0% | 8.3% | 0.0% | 6.50 | 14.52 | 312.9s | 10.40M |
+| 5 | `glm-5p3-flash-low` | **75.0%** (45/60) [62.8–84.2%] | **56.7%** (17/30) [39.2–72.6%] | 70.0% | 80.0% | 73.3% | 96.7% | 15.0% | 0.0% | 3.88 | **3.72** | 225.0s | 7.59M |
+
+---
+
 ## Repository Layout
 
 ```text

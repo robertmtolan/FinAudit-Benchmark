@@ -7,16 +7,18 @@ import { MethodologyFaq } from './components/MethodologyFaq';
 import { Reproduce } from './components/Reproduce';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
+import { Step2Leaderboard } from './components/Step2Leaderboard';
 import { TechnicalReport } from './components/TechnicalReport';
 import { TraceExplorer } from './components/TraceExplorer';
 import { SITE } from './config';
 import { loadAdversarialPilot, type AdversarialPilotFile } from './lib/adversarial';
 import { loadCorpus, type CorpusFile } from './lib/corpus';
 import { loadData, type FinAuditData } from './lib/data';
+import { loadStep2TwinPairs, type Step2TwinPairsFile } from './lib/step2';
 
 type LoadState =
   | { status: 'loading' }
-  | { status: 'ready'; data: FinAuditData; corpus: CorpusFile | null; adversarial: AdversarialPilotFile | null }
+  | { status: 'ready'; data: FinAuditData; corpus: CorpusFile | null; adversarial: AdversarialPilotFile | null; step2: Step2TwinPairsFile | null }
   | { status: 'error'; message: string };
 
 function StatusPage({ title, children }: { title: string; children?: ReactNode }) {
@@ -36,9 +38,9 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([loadData(), loadCorpus(), loadAdversarialPilot()]).then(
-      ([data, corpus, adversarial]) => {
-        if (!cancelled) setState({ status: 'ready', data, corpus, adversarial });
+    Promise.all([loadData(), loadCorpus(), loadAdversarialPilot(), loadStep2TwinPairs()]).then(
+      ([data, corpus, adversarial, step2]) => {
+        if (!cancelled) setState({ status: 'ready', data, corpus, adversarial, step2 });
       },
       (error: unknown) => {
         if (!cancelled) setState({ status: 'error', message: error instanceof Error ? error.message : String(error) });
@@ -89,7 +91,7 @@ export default function App() {
   }
 
   const { results, traces } = state.data;
-  const { corpus, adversarial } = state;
+  const { corpus, adversarial, step2 } = state;
   return (
     <>
       <a
@@ -101,6 +103,7 @@ export default function App() {
       <SiteHeader />
       <main id="main">
         <Hero results={results} corpus={corpus} />
+        {step2 && <Step2Leaderboard step2={step2} />}
         {adversarial && <AdversarialSlice pilot={adversarial} />}
         {results.models.length ? (
           <>
