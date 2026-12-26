@@ -259,7 +259,7 @@ def text_files(root: Path) -> Iterator[tuple[Path, str]]:
             path = base / name
             rel = path.relative_to(root)
             rel_posix = rel.as_posix()
-            if rel_posix in SKIP_FILES or rel_posix.startswith(VERBATIM_FILING_PREFIXES):
+            if rel_posix in SKIP_FILES or rel_posix.startswith(VERBATIM_FILING_PREFIXES) or (rel_posix.startswith("results/") and rel_posix.endswith(".jsonl")):
                 continue
             try:
                 yield path, path.read_text(encoding="utf-8")

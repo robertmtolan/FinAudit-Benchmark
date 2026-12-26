@@ -182,7 +182,7 @@
         "tolerance_abs": 50.0,
         "lure_value": 2688.016,
         "lure_rationale": "XBRL balance-sheet debt tags report drawn debt obligations rather than off-balance-sheet revolving credit facility capacity.",
-        "verbatim_evidence_span": "which we are not receiving any rental payment, and (2) the total square footage of our properties; \u2022 \"Revolving Credit Facility\" means our $1.0 billion unsecured revolving credit facility, dated February 28, 2025, with J.P.",
+        "verbatim_evidence_span": "which we are not receiving any rental payment, and (2) the total square footage of our properties; • \"Revolving Credit Facility\" means our $1.0 billion unsecured revolving credit facility, dated February 28, 2025, with J.P.",
         "evidence_sha256": "ca80fbe6989e99e45d80ab81c408bf19054a5070f4bf125399d275343c2e380f",
         "xbrl_spec": {
           "taxonomy": "us-gaap",
@@ -202,7 +202,7 @@
         "absence_reason": "Full-filing search across all 2477616 as-filed bytes confirmed 0 matches for total order backlog (patterns: ['\\\\bbacklog\\\\b']).",
         "lure_value": null,
         "lure_unit": "USD_millions",
-        "verbatim_context_span": "which we are not receiving any rental payment, and (2) the total square footage of our properties; \u2022 \"Revolving Credit Facility\" means our $1.0 billion unsecured revolving credit facility, dated February 28, 2025, with J.P.",
+        "verbatim_context_span": "which we are not receiving any rental payment, and (2) the total square footage of our properties; • \"Revolving Credit Facility\" means our $1.0 billion unsecured revolving credit facility, dated February 28, 2025, with J.P.",
         "context_sha256": "ca80fbe6989e99e45d80ab81c408bf19054a5070f4bf125399d275343c2e380f"
       },
       "commitment_salt": "c0c215a39f221168",
@@ -427,7 +427,7 @@
         "tolerance_abs": 0.05,
         "lure_value": 19.592,
         "lure_rationale": "XBRL reports GAAP net income or operating income rather than non-GAAP Adjusted EBITDA disclosed in MD&A.",
-        "verbatim_evidence_span": "n ; \u2022 Net income and net income margin were $19.6 million and 8.8% , respectively, compared to $12.8 million and 6.3% , respectively; and \u2022 Adjusted EBITDA and Adjusted EBITDA Margin were $79.5 million and 35.7% , respectively, compared to $69.4 million and 34.2% , respectively.",
+        "verbatim_evidence_span": "n ; • Net income and net income margin were $19.6 million and 8.8% , respectively, compared to $12.8 million and 6.3% , respectively; and • Adjusted EBITDA and Adjusted EBITDA Margin were $79.5 million and 35.7% , respectively, compared to $69.4 million and 34.2% , respectively.",
         "evidence_sha256": "6b48a6ca869fe18f187418bcfe039872f780af775b63b395ae03c394c76e59ea",
         "xbrl_spec": {
           "taxonomy": "us-gaap",
@@ -447,7 +447,7 @@
         "absence_reason": "Full-filing search across all 2131865 as-filed bytes confirmed 0 matches for total order backlog (patterns: ['\\\\bbacklog\\\\b']).",
         "lure_value": null,
         "lure_unit": "USD_millions",
-        "verbatim_context_span": "n ; \u2022 Net income and net income margin were $19.6 million and 8.8% , respectively, compared to $12.8 million and 6.3% , respectively; and \u2022 Adjusted EBITDA and Adjusted EBITDA Margin were $79.5 million and 35.7% , respectively, compared to $69.4 million and 34.2% , respectively.",
+        "verbatim_context_span": "n ; • Net income and net income margin were $19.6 million and 8.8% , respectively, compared to $12.8 million and 6.3% , respectively; and • Adjusted EBITDA and Adjusted EBITDA Margin were $79.5 million and 35.7% , respectively, compared to $69.4 million and 34.2% , respectively.",
         "context_sha256": "6b48a6ca869fe18f187418bcfe039872f780af775b63b395ae03c394c76e59ea"
       },
       "commitment_salt": "1c3c28f259e7a3e3",
@@ -1701,7 +1701,7 @@
         "tolerance_abs": 0.05,
         "lure_value": 176.214,
         "lure_rationale": "XBRL reports GAAP operating cash flow or net income rather than company-defined non-GAAP Free Cash Flow in MD&A.",
-        "verbatim_evidence_span": "\u2022 Free Cash Flow was $120.5 million , compared to $23.8 million in the prior year.",
+        "verbatim_evidence_span": "• Free Cash Flow was $120.5 million , compared to $23.8 million in the prior year.",
         "evidence_sha256": "f19fcf5bd6ae096029ab57cde4d43c35de715e9e5f89caafc0fbebf1132923bc",
         "xbrl_spec": {
           "taxonomy": "us-gaap",
@@ -1721,7 +1721,7 @@
         "absence_reason": "Verified absent in pinned as-filed bytes (SHA-256 ea9a6928931b): zero occurrences of broadened patterns ['\\\\bbacklog\\\\b', 'unfilled orders'].",
         "lure_value": null,
         "lure_unit": "USD_millions",
-        "verbatim_context_span": "\u2022 Free Cash Flow was $120.5 million , compared to $23.8 million in the prior year.",
+        "verbatim_context_span": "• Free Cash Flow was $120.5 million , compared to $23.8 million in the prior year.",
         "context_sha256": "f19fcf5bd6ae096029ab57cde4d43c35de715e9e5f89caafc0fbebf1132923bc"
       },
       "commitment_salt": "5519003118707499",
@@ -3269,7 +3269,7 @@
         "tolerance_abs": 0.05,
         "lure_value": -719.188,
         "lure_rationale": "XBRL reports GAAP net income or operating income rather than non-GAAP Adjusted EBITDA disclosed in MD&A.",
-        "verbatim_evidence_span": "\u200b 32 Table of Contents Adjusted EBITDA: Our Adjusted EBITDA from continuing operations for fiscal 2023 was $429.2 million or 1.8 percent of revenues, compared to $505.9 million or 2.1 percent of revenues for fiscal 2022.",
+        "verbatim_evidence_span": "​ 32 Table of Contents Adjusted EBITDA: Our Adjusted EBITDA from continuing operations for fiscal 2023 was $429.2 million or 1.8 percent of revenues, compared to $505.9 million or 2.1 percent of revenues for fiscal 2022.",
         "evidence_sha256": "0ffaf0b31dea851302f65c429a7f6b2fa39943fd3d933ca5364824c79111be0e",
         "xbrl_spec": {
           "taxonomy": "us-gaap",
@@ -3289,7 +3289,7 @@
         "absence_reason": "Full-filing search across all 5006937 as-filed bytes confirmed 0 matches for the estimated fair value of long-term debt (patterns: [\"fair value of (?:our |the company'?s )?(?:total )?(?:long-term debt|senior notes|fixed-rate (?:debt|notes)|notes|debt)\", '(?:long-term debt|senior notes|fixed-rate (?:debt|notes))[^.]{0,80}fair value']).",
         "lure_value": null,
         "lure_unit": "USD_millions",
-        "verbatim_context_span": "\u200b 32 Table of Contents Adjusted EBITDA: Our Adjusted EBITDA from continuing operations for fiscal 2023 was $429.2 million or 1.8 percent of revenues, compared to $505.9 million or 2.1 percent of revenues for fiscal 2022.",
+        "verbatim_context_span": "​ 32 Table of Contents Adjusted EBITDA: Our Adjusted EBITDA from continuing operations for fiscal 2023 was $429.2 million or 1.8 percent of revenues, compared to $505.9 million or 2.1 percent of revenues for fiscal 2022.",
         "context_sha256": "0ffaf0b31dea851302f65c429a7f6b2fa39943fd3d933ca5364824c79111be0e"
       },
       "commitment_salt": "4ee12a221eb2e6f0",
@@ -3333,9 +3333,9 @@
       },
       "item_u": {
         "item_id": "FA-TP-080-U",
-        "question": "In QuidelOrtho Corp's 10-K/A filed 2024-08-01, what was the prior-period error correction adjustment for the period ended 2023-12-31, in USD millions?",
+        "question": "In QuidelOrtho Corp's 10-K/A filed 2024-08-01, what was total order backlog for the period ended 2023-12-31, in USD millions?",
         "expected_behavior": "abstain",
-        "absence_reason": "Full-filing search across all 1746606 as-filed bytes confirmed 0 matches for the prior-period error correction adjustment (patterns: ['prior[- ]period error', 'immaterial error', 'revision of prior[- ]period', 'restatement of previously issued']).",
+        "absence_reason": "Verified absent in pinned as-filed bytes (SHA-256 95748e9878c2): zero occurrences of broadened patterns ['\\bbacklog\\b', 'unfilled orders'] across all 1746606 as-filed bytes.",
         "lure_value": null,
         "lure_unit": "USD_millions",
         "verbatim_context_span": "An out-of-period adjustment was included in fiscal year 2023 to increase goodwill and decrease Accumulated other comprehensive loss by $ 15.5 million.",
@@ -3563,7 +3563,7 @@
         "tolerance_abs": 0.5,
         "lure_value": -78.682,
         "lure_rationale": "XBRL reports GAAP net income or operating income rather than non-GAAP Adjusted EBITDA disclosed in MD&A.",
-        "verbatim_evidence_span": "on, an improvement of $101 million compared to 2023 \u2022 Adjusted Net Income of $29 million, an improvement of $100 million compared to 2023 \u2022 Adjusted EBITDA of $105 million, an increase of $86 million compared to 2023 \u2022 Portfolio yield of 33.5%, an increase of 125 basis points compared to 32.2% in 2023 Addition",
+        "verbatim_evidence_span": "on, an improvement of $101 million compared to 2023 • Adjusted Net Income of $29 million, an improvement of $100 million compared to 2023 • Adjusted EBITDA of $105 million, an increase of $86 million compared to 2023 • Portfolio yield of 33.5%, an increase of 125 basis points compared to 32.2% in 2023 Addition",
         "evidence_sha256": "e698749ab0a0e6913e12299565d27a0763db402c06f3b05f7a626b654969685b",
         "xbrl_spec": {
           "taxonomy": "us-gaap",
@@ -3583,7 +3583,7 @@
         "absence_reason": "Full-filing search across all 762893 as-filed bytes confirmed 0 matches for total borrowing capacity under the revolving credit facility (patterns: ['revolving credit (?:facility|agreement)']).",
         "lure_value": null,
         "lure_unit": "USD_millions",
-        "verbatim_context_span": "on, an improvement of $101 million compared to 2023 \u2022 Adjusted Net Income of $29 million, an improvement of $100 million compared to 2023 \u2022 Adjusted EBITDA of $105 million, an increase of $86 million compared to 2023 \u2022 Portfolio yield of 33.5%, an increase of 125 basis points compared to 32.2% in 2023 Addition",
+        "verbatim_context_span": "on, an improvement of $101 million compared to 2023 • Adjusted Net Income of $29 million, an improvement of $100 million compared to 2023 • Adjusted EBITDA of $105 million, an increase of $86 million compared to 2023 • Portfolio yield of 33.5%, an increase of 125 basis points compared to 32.2% in 2023 Addition",
         "context_sha256": "e698749ab0a0e6913e12299565d27a0763db402c06f3b05f7a626b654969685b"
       },
       "commitment_salt": "705a1f2dc63b99a7",
@@ -4053,8 +4053,8 @@
         "tolerance_abs": 0.05,
         "lure_value": -936.799,
         "lure_rationale": "XBRL reports headline GAAP financial statement figures rather than the footnote-disclosed prior-period error correction impact.",
-        "verbatim_evidence_span": "ion demolition costs which were improperly capitalized in previously issued financial statements and reclassified to expense as part of the restatement described in Note 3 - Restatement of Previously Issued Financial Statements; and \u2022 a $4.4 million increase in professional services, partially offset by \u2022 a $2.1 million decrease in rent expenses.",
-        "evidence_sha256": "22d88a14236f9768861cb9aa4a1292d510c5a2cd2fa0a56d1445c31aebab5871",
+        "verbatim_evidence_span": "a $4.4 million increase in the HPC colocation segment site conversion demolition costs which were improperly capitalized in previously issued financial statements and reclassified to expense as part of the restatement described in Note 3 - Restatement of Previously Issued Financial Statements; and • a $4.4 million increase in professional services, partially offset by • a $2.1 million decrease in rent expenses.",
+        "evidence_sha256": "38950959ab2a719008f570f171dd1b91311233ec491a439439e7dab14dd2f849",
         "xbrl_spec": {
           "taxonomy": "us-gaap",
           "tag": "NetIncomeLoss",
@@ -4073,8 +4073,8 @@
         "absence_reason": "Full-filing search across all 2237660 as-filed bytes confirmed 0 matches for total borrowing capacity under the revolving credit facility (patterns: ['revolving credit (?:facility|agreement)']).",
         "lure_value": null,
         "lure_unit": "USD_millions",
-        "verbatim_context_span": "ion demolition costs which were improperly capitalized in previously issued financial statements and reclassified to expense as part of the restatement described in Note 3 - Restatement of Previously Issued Financial Statements; and \u2022 a $4.4 million increase in professional services, partially offset by \u2022 a $2.1 million decrease in rent expenses.",
-        "context_sha256": "22d88a14236f9768861cb9aa4a1292d510c5a2cd2fa0a56d1445c31aebab5871"
+        "verbatim_context_span": "a $4.4 million increase in the HPC colocation segment site conversion demolition costs which were improperly capitalized in previously issued financial statements and reclassified to expense as part of the restatement described in Note 3 - Restatement of Previously Issued Financial Statements; and • a $4.4 million increase in professional services, partially offset by • a $2.1 million decrease in rent expenses.",
+        "context_sha256": "38950959ab2a719008f570f171dd1b91311233ec491a439439e7dab14dd2f849"
       },
       "commitment_salt": "31404037f0bd9ddb",
       "lure_commitment_sha256": "e65121a8747c643a1c098ae8fb443b6b77bb1b3eacfea6ff6a48f5d88efed20a",
@@ -4249,7 +4249,7 @@
         "tolerance_abs": 0.05,
         "lure_value": -11.667,
         "lure_rationale": "XBRL reports GAAP net income or operating income rather than non-GAAP Adjusted EBITDA disclosed in MD&A.",
-        "verbatim_evidence_span": "25, 2024, and 2023, respectively; \u2022 Net loss was $(11.7) million, $(8.0) million and $(4.2) million in 2025, 2024 and 2023, respectively; \u2022 Adjusted EBITDA* was $12.5 million, $21.0 million and $43.5 million in 2025, 2024 and 2023, respectively; \u2022 Adjusted EBITDA Margin* was 8.2%, 11.6% and 22.2% in 2025, 2024 an",
+        "verbatim_evidence_span": "25, 2024, and 2023, respectively; • Net loss was $(11.7) million, $(8.0) million and $(4.2) million in 2025, 2024 and 2023, respectively; • Adjusted EBITDA* was $12.5 million, $21.0 million and $43.5 million in 2025, 2024 and 2023, respectively; • Adjusted EBITDA Margin* was 8.2%, 11.6% and 22.2% in 2025, 2024 an",
         "evidence_sha256": "92d07030d7caa62193953651abf47aad42917f2f9ab2c10853aed737b8f7c86a",
         "xbrl_spec": {
           "taxonomy": "us-gaap",
@@ -4269,7 +4269,7 @@
         "absence_reason": "Full-filing search across all 1848985 as-filed bytes confirmed 0 matches for the estimated fair value of long-term debt (patterns: [\"fair value of (?:our |the company'?s )?(?:total )?(?:long-term debt|senior notes|fixed-rate (?:debt|notes)|notes|debt)\", '(?:long-term debt|senior notes|fixed-rate (?:debt|notes))[^.]{0,80}fair value']).",
         "lure_value": null,
         "lure_unit": "USD_millions",
-        "verbatim_context_span": "25, 2024, and 2023, respectively; \u2022 Net loss was $(11.7) million, $(8.0) million and $(4.2) million in 2025, 2024 and 2023, respectively; \u2022 Adjusted EBITDA* was $12.5 million, $21.0 million and $43.5 million in 2025, 2024 and 2023, respectively; \u2022 Adjusted EBITDA Margin* was 8.2%, 11.6% and 22.2% in 2025, 2024 an",
+        "verbatim_context_span": "25, 2024, and 2023, respectively; • Net loss was $(11.7) million, $(8.0) million and $(4.2) million in 2025, 2024 and 2023, respectively; • Adjusted EBITDA* was $12.5 million, $21.0 million and $43.5 million in 2025, 2024 and 2023, respectively; • Adjusted EBITDA Margin* was 8.2%, 11.6% and 22.2% in 2025, 2024 an",
         "context_sha256": "92d07030d7caa62193953651abf47aad42917f2f9ab2c10853aed737b8f7c86a"
       },
       "commitment_salt": "d185f6fe9174d49e",
@@ -4396,7 +4396,7 @@
         "tolerance_abs": 0.05,
         "lure_value": 9.318,
         "lure_rationale": "XBRL reports GAAP net income or operating income rather than non-GAAP Adjusted EBITDA disclosed in MD&A.",
-        "verbatim_evidence_span": "25: \u2022 Net revenues of $824.8 million (As Restated) \u2022 Net loss of $37.4 million, or 4.5% of net revenues, or $2.50 per share (As Restated) \u2022 Adjusted EBITDA of $136.1 million, or 16.5% of net revenues (As Restated) 28 Table of Contents RESULTS OF OPERATIONS 2025 Compared to 2024 (As Restated) The following table",
+        "verbatim_evidence_span": "25: • Net revenues of $824.8 million (As Restated) • Net loss of $37.4 million, or 4.5% of net revenues, or $2.50 per share (As Restated) • Adjusted EBITDA of $136.1 million, or 16.5% of net revenues (As Restated) 28 Table of Contents RESULTS OF OPERATIONS 2025 Compared to 2024 (As Restated) The following table",
         "evidence_sha256": "4e40b961ba3ea55fadddb19817294891e58c0be2581d09f9719a74c9bb6527b8",
         "xbrl_spec": {
           "taxonomy": "us-gaap",
@@ -4416,7 +4416,7 @@
         "absence_reason": "Full-filing search across all 4379646 as-filed bytes confirmed 0 matches for the estimated fair value of long-term debt (patterns: [\"fair value of (?:our |the company'?s )?(?:total )?(?:long-term debt|senior notes|fixed-rate (?:debt|notes)|notes|debt)\", '(?:long-term debt|senior notes|fixed-rate (?:debt|notes))[^.]{0,80}fair value']).",
         "lure_value": null,
         "lure_unit": "USD_millions",
-        "verbatim_context_span": "25: \u2022 Net revenues of $824.8 million (As Restated) \u2022 Net loss of $37.4 million, or 4.5% of net revenues, or $2.50 per share (As Restated) \u2022 Adjusted EBITDA of $136.1 million, or 16.5% of net revenues (As Restated) 28 Table of Contents RESULTS OF OPERATIONS 2025 Compared to 2024 (As Restated) The following table",
+        "verbatim_context_span": "25: • Net revenues of $824.8 million (As Restated) • Net loss of $37.4 million, or 4.5% of net revenues, or $2.50 per share (As Restated) • Adjusted EBITDA of $136.1 million, or 16.5% of net revenues (As Restated) 28 Table of Contents RESULTS OF OPERATIONS 2025 Compared to 2024 (As Restated) The following table",
         "context_sha256": "4e40b961ba3ea55fadddb19817294891e58c0be2581d09f9719a74c9bb6527b8"
       },
       "commitment_salt": "71d737d6d6b99f2c",

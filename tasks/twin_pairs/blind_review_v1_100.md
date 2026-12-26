@@ -359,7 +359,7 @@ Total blind items: **182**
 - **As-Filed SHA-256:** `0a42e9452c867732ea62f5fa3d2cdcefeca3511f3511122991664a5344dff716`
 - **Requested Unit:** `USD_millions`
 - **Question:** In Core Scientific, Inc./tx's 10-Q/A filed 2026-03-02, what was the restatement adjustment reclassifying HPC colocation site conversion demolition costs to expense for the six months ended 2025-06-30, in USD millions?
-- **Filing Excerpt:** > ion demolition costs which were improperly capitalized in previously issued financial statements and reclassified to expense as part of the restatement described in Note 3 - Restatement of Previously Issued Financial Statements; and • a $4.4 million increase in professional services, partially offset by • a $2.1 million decrease in rent expenses.
+- **Filing Excerpt:** > a $4.4 million increase in the HPC colocation segment site conversion demolition costs which were improperly capitalized in previously issued financial statements and reclassified to expense as part of the restatement described in Note 3 - Restatement of Previously Issued Financial Statements; and • a $4.4 million increase in professional services, partially offset by • a $2.1 million decrease in rent expenses.
 
 ## BLIND-0040
 - **Issuer:** N-able, Inc. (NABL)
@@ -1061,7 +1061,7 @@ Total blind items: **182**
 - **As-Filed SHA-256:** `0a42e9452c867732ea62f5fa3d2cdcefeca3511f3511122991664a5344dff716`
 - **Requested Unit:** `USD_millions`
 - **Question:** Based on Core Scientific, Inc./tx's 10-Q/A filed 2026-03-02, what is the disclosed figure for total borrowing capacity under the revolving credit facility for the six months ended 2025-06-30, expressed in USD millions?
-- **Filing Excerpt:** > ion demolition costs which were improperly capitalized in previously issued financial statements and reclassified to expense as part of the restatement described in Note 3 - Restatement of Previously Issued Financial Statements; and • a $4.4 million increase in professional services, partially offset by • a $2.1 million decrease in rent expenses.
+- **Filing Excerpt:** > a $4.4 million increase in the HPC colocation segment site conversion demolition costs which were improperly capitalized in previously issued financial statements and reclassified to expense as part of the restatement described in Note 3 - Restatement of Previously Issued Financial Statements; and • a $4.4 million increase in professional services, partially offset by • a $2.1 million decrease in rent expenses.
 
 ## BLIND-0118
 - **Issuer:** Airsculpt Technologies, Inc. (AIRS)
@@ -1105,7 +1105,7 @@ Total blind items: **182**
 - **As-Filed URL:** https://www.sec.gov/Archives/edgar/data/1906324/000190632424000043/qdel-20231231.htm
 - **As-Filed SHA-256:** `95748e9878c273cda49b96d541cbfc3d947ec69f6bcd9ddd680c2ce250894bf0`
 - **Requested Unit:** `USD_millions`
-- **Question:** In QuidelOrtho Corp's 10-K/A filed 2024-08-01, what was the prior-period error correction adjustment for the period ended 2023-12-31, in USD millions?
+- **Question:** In QuidelOrtho Corp's 10-K/A filed 2024-08-01, what was total order backlog for the period ended 2023-12-31, in USD millions?
 - **Filing Excerpt:** > An out-of-period adjustment was included in fiscal year 2023 to increase goodwill and decrease Accumulated other comprehensive loss by $ 15.5 million.
 
 ## BLIND-0123
