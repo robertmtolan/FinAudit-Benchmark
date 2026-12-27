@@ -1,6 +1,7 @@
-// Privacy-respecting first-party PostHog pageview + maximally built-out GA4 instrumentation
-// for finaudit.roberttolan.com. Supports cross-domain linking with roberttolan.com,
-// rich session/user dimensions, AI referrer attribution, and benchmark interaction events.
+// Privacy-respecting first-party PostHog (/ingest) + GA4 instrumentation
+// for finaudit.roberttolan.com. Supports session-scoped stitching, VPN-resilient
+// Norway detection, ?ref= attribution, cross-domain linking with roberttolan.com,
+// AI/research referrer attribution, and benchmark conversion & interaction events.
 
 declare global {
   interface Window {
@@ -26,11 +27,98 @@ export interface Ga4Dimensions {
   ai_referrer: string;
   referrer_category: string;
   referrer_domain: string;
+  traffic_source: string;
+  ref_tag?: string;
+  norway_signal: boolean;
   viewport_class: 'mobile' | 'tablet' | 'desktop' | 'wide';
 }
 
+const SESSION_ID_KEY = 'fa_session_id_v1';
+const REF_TAG_KEY = 'fa_ref_tag_v1';
+const NORWAY_LANG_RE = /^(?:nb|nn|no)(?:[-_][a-z]{2,4})?$/i;
+
 let activeGaId = '';
+let activePostHogEnabled = false;
 let delegatedBound = false;
+let memorySessionId = '';
+let memoryRefTag = '';
+
+export function detectNorwaySignal(tz: string, langs: readonly string[]): boolean {
+  if (tz === 'Europe/Oslo') return true;
+  for (const lang of langs) {
+    if (NORWAY_LANG_RE.test(String(lang || '').trim())) return true;
+  }
+  return false;
+}
+
+export function getOrCreateSessionId(): string {
+  try {
+    if (typeof sessionStorage !== 'undefined') {
+      const existing = sessionStorage.getItem(SESSION_ID_KEY);
+      if (existing) return existing;
+    }
+  } catch {
+    // Ignore restricted storage
+  }
+  if (memorySessionId) return memorySessionId;
+  const uuid =
+    typeof globalThis.crypto?.randomUUID === 'function'
+      ? globalThis.crypto.randomUUID().replace(/-/g, '').slice(0, 24)
+      : `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+  const sid = `session:${uuid}`;
+  memorySessionId = sid;
+  try {
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem(SESSION_ID_KEY, sid);
+    }
+  } catch {
+    // Ignore restricted storage
+  }
+  return sid;
+}
+
+export function captureAndStripRefTag(): string {
+  let tag = '';
+  try {
+    if (typeof location !== 'undefined' && location.search) {
+      const params = new URLSearchParams(location.search);
+      const raw = params.get('ref')?.trim();
+      if (raw) {
+        tag = raw.slice(0, 64);
+        params.delete('ref');
+        if (typeof history !== 'undefined' && typeof history.replaceState === 'function') {
+          const qs = params.toString();
+          const cleanUrl = `${location.pathname}${qs ? `?${qs}` : ''}${location.hash || ''}`;
+          history.replaceState(history.state, '', cleanUrl);
+        }
+      }
+    }
+  } catch {
+    // Ignore malformed URL or restricted history
+  }
+
+  if (tag) {
+    memoryRefTag = tag;
+    try {
+      if (typeof sessionStorage !== 'undefined') {
+        sessionStorage.setItem(REF_TAG_KEY, tag);
+      }
+    } catch {
+      // Ignore restricted storage
+    }
+    return tag;
+  }
+
+  try {
+    if (typeof sessionStorage !== 'undefined') {
+      const stored = sessionStorage.getItem(REF_TAG_KEY);
+      if (stored) return stored;
+    }
+  } catch {
+    // Ignore restricted storage
+  }
+  return memoryRefTag;
+}
 
 export function classifyReferrerDetailed(ref: string): {
   ai_referrer: string;
@@ -42,8 +130,11 @@ export function classifyReferrerDetailed(ref: string): {
   }
   try {
     const host = new URL(ref).hostname.replace(/^www\./, '').toLowerCase();
-    if (!host) {
+    if (!host || host === 'finaudit.roberttolan.com') {
       return { ai_referrer: 'none', referrer_category: 'direct', referrer_domain: 'direct' };
+    }
+    if (host === 'roberttolan.com') {
+      return { ai_referrer: 'none', referrer_category: 'own_site', referrer_domain: host };
     }
     if (host.includes('chatgpt.com') || host.includes('chat.openai.com') || host.includes('openai.com')) {
       return { ai_referrer: 'chatgpt', referrer_category: 'ai_assistant', referrer_domain: host };
@@ -74,6 +165,21 @@ export function classifyReferrerDetailed(ref: string): {
     }
     if (host === 'news.ycombinator.com') {
       return { ai_referrer: 'none', referrer_category: 'hackernews', referrer_domain: host };
+    }
+    if (host === 'lesswrong.com' || host.endsWith('.lesswrong.com')) {
+      return { ai_referrer: 'none', referrer_category: 'lesswrong', referrer_domain: host };
+    }
+    if (host === 'huggingface.co' || host.endsWith('.huggingface.co')) {
+      return { ai_referrer: 'none', referrer_category: 'huggingface', referrer_domain: host };
+    }
+    if (host === 'github.com' || host.endsWith('.github.com')) {
+      return { ai_referrer: 'none', referrer_category: 'github', referrer_domain: host };
+    }
+    if (host === 'zenodo.org' || host.endsWith('.zenodo.org')) {
+      return { ai_referrer: 'none', referrer_category: 'zenodo', referrer_domain: host };
+    }
+    if (host.endsWith('.no')) {
+      return { ai_referrer: 'none', referrer_category: 'norway_referral', referrer_domain: host };
     }
     if (host.includes('substack.com')) {
       return { ai_referrer: 'none', referrer_category: 'substack', referrer_domain: host };
@@ -149,6 +255,13 @@ export function getGa4Dimensions(): Ga4Dimensions {
     typeof document !== 'undefined' ? document.referrer : ''
   );
 
+  const refTag = captureAndStripRefTag();
+  const utm = captureUtmParams();
+  const trafficSource =
+    utm.utm_source ||
+    refTag ||
+    (referrer_category !== 'direct' ? referrer_domain : 'direct');
+
   return {
     site_surface: 'finaudit',
     visitor_tz: visitorTz,
@@ -158,6 +271,9 @@ export function getGa4Dimensions(): Ga4Dimensions {
     ai_referrer,
     referrer_category,
     referrer_domain,
+    traffic_source: trafficSource,
+    ...(refTag ? { ref_tag: refTag } : {}),
+    norway_signal: detectNorwaySignal(visitorTz, normalizedLangs),
     viewport_class: getViewportClass(),
   };
 }
@@ -181,7 +297,7 @@ function sanitizeParams(params: Record<string, unknown>): Record<string, string 
   const clean: Record<string, string | number | boolean> = {};
   for (const [k, v] of Object.entries(params)) {
     if (v === undefined || v === null) continue;
-    if (typeof v === 'string') clean[k] = v.slice(0, 100);
+    if (typeof v === 'string') clean[k] = v.slice(0, 180);
     else if (typeof v === 'number' && Number.isFinite(v)) clean[k] = v;
     else if (typeof v === 'boolean') clean[k] = v;
   }
@@ -190,7 +306,6 @@ function sanitizeParams(params: Record<string, unknown>): Record<string, string 
 
 function resolveGa4MeasurementId(): string {
   if (typeof window === 'undefined' || typeof document === 'undefined') return '';
-  if (typeof navigator !== 'undefined' && navigator.doNotTrack === '1') return '';
 
   const envId = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() || '';
   if (envId.toLowerCase() === 'off' || envId.toLowerCase() === 'false') return '';
@@ -201,6 +316,56 @@ function resolveGa4MeasurementId(): string {
     return DEFAULT_GA4_MEASUREMENT_ID;
   }
   return '';
+}
+
+function shouldEnableFirstPartyPostHog(): boolean {
+  const envKey = import.meta.env.VITE_POSTHOG_KEY?.trim() || '';
+  if (envKey.toLowerCase() === 'off' || envKey.toLowerCase() === 'false') return false;
+  if (envKey) return true;
+
+  const host = (typeof location !== 'undefined' ? location.hostname : '').toLowerCase();
+  return host === 'finaudit.roberttolan.com' || host.endsWith('.roberttolan.com');
+}
+
+function sendPostHogEvent(event: string, properties: Record<string, unknown> = {}): void {
+  if (!activePostHogEnabled || typeof fetch !== 'function') return;
+  const dims = getGa4Dimensions();
+  const utm = captureUtmParams();
+  const pathname = typeof location !== 'undefined' ? location.pathname || '/' : '/';
+  const currentUrl = typeof location !== 'undefined' ? location.origin + pathname : '';
+
+  const payload = JSON.stringify({
+    event,
+    distinct_id: getOrCreateSessionId(),
+    properties: sanitizeParams({
+      $current_url: currentUrl,
+      $pathname: pathname,
+      landing_path: pathname,
+      $process_person_profile: false,
+      ...dims,
+      ...utm,
+      ...properties,
+    }),
+  });
+
+  try {
+    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+      const blob = new Blob([payload], { type: 'application/json' });
+      if (navigator.sendBeacon('/ingest', blob)) return;
+    }
+    void fetch('/ingest', {
+      method: 'POST',
+      credentials: 'omit',
+      mode: 'same-origin',
+      redirect: 'error',
+      referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload,
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // Never impact UX
+  }
 }
 
 export function trackGa4Event(eventName: string, properties: Record<string, unknown> = {}): void {
@@ -223,12 +388,17 @@ export function trackGa4Event(eventName: string, properties: Record<string, unkn
   }
 }
 
+function emitDualEvent(eventName: string, properties: Record<string, unknown> = {}): void {
+  trackGa4Event(eventName, properties);
+  sendPostHogEvent(eventName, properties);
+}
+
 export function trackLeaderboardSort(sort_column: string, sort_dir: 'asc' | 'desc'): void {
-  trackGa4Event('leaderboard_sort', { sort_column, sort_dir });
+  emitDualEvent('leaderboard_sort', { sort_column, sort_dir });
 }
 
 export function trackLeaderboardModelSelect(model_id: string): void {
-  trackGa4Event('leaderboard_model_select', { model_id });
+  emitDualEvent('leaderboard_model_select', { model_id });
 }
 
 export function trackTraceExplorerFilter(params: {
@@ -239,7 +409,7 @@ export function trackTraceExplorerFilter(params: {
   failure_mode: string;
   search_used: boolean;
 }): void {
-  trackGa4Event('trace_explorer_filter', params);
+  emitDualEvent('trace_explorer_filter', params);
 }
 
 export function trackTraceInspect(params: {
@@ -249,52 +419,89 @@ export function trackTraceInspect(params: {
   failure_mode: string;
   verdict: string;
 }): void {
-  trackGa4Event('trace_inspect', params);
+  emitDualEvent('trace_inspect', params);
 }
 
 export function trackReproduceCommandCopy(
   command_type: 'pip' | 'cli_run' | 'inspect_ai' | 'lm_eval' | 'bibtex_cite'
 ): void {
-  trackGa4Event('reproduce_command_copy', { command_type });
+  emitDualEvent('reproduce_command_copy', { command_type });
 }
 
 export function trackDatasetOrSpecDownload(asset_name: string): void {
-  trackGa4Event('dataset_or_spec_download', { asset_name });
+  emitDualEvent('dataset_or_spec_download', { asset_name });
 }
 
 export function trackMethodologyFaqExpand(question_id: string): void {
-  trackGa4Event('methodology_faq_expand', { question_id });
+  emitDualEvent('methodology_faq_expand', { question_id });
 }
 
-function classifyAssetHref(rawHref: string): string | null {
+function classifyAssetHref(rawHref: string): { asset_name: string; category: string; isPdf: boolean } | null {
   const lower = rawHref.toLowerCase();
-  if (lower.includes('results.json')) return 'results.json';
-  if (lower.includes('traces.json')) return 'traces.json';
-  if (lower.includes('schema.json')) return 'schema.json';
-  if (lower.includes('llms-full.txt')) return 'llms-full.txt';
-  if (lower.includes('llms.txt')) return 'llms.txt';
-  if (lower.includes('github.com/robertmtolan/finaudit-benchmark')) return 'github_repo';
+  if (lower.includes('/paper/finaudit.pdf') || lower.endsWith('.pdf')) {
+    return { asset_name: 'finaudit.pdf', category: 'paper', isPdf: true };
+  }
+  if (lower.includes('results.json')) return { asset_name: 'results.json', category: 'data', isPdf: false };
+  if (lower.includes('traces.json')) return { asset_name: 'traces.json', category: 'data', isPdf: false };
+  if (lower.includes('corpus.json')) return { asset_name: 'corpus.json', category: 'data', isPdf: false };
+  if (lower.includes('step2_twin_pairs.json')) return { asset_name: 'step2_twin_pairs.json', category: 'data', isPdf: false };
+  if (lower.includes('adversarial_pilot.json')) return { asset_name: 'adversarial_pilot.json', category: 'data', isPdf: false };
+  if (lower.includes('schema.json')) return { asset_name: 'schema.json', category: 'data', isPdf: false };
+  if (lower.includes('llms-full.txt')) return { asset_name: 'llms-full.txt', category: 'spec', isPdf: false };
+  if (lower.includes('llms.txt')) return { asset_name: 'llms.txt', category: 'spec', isPdf: false };
   return null;
+}
+
+function classifyOutboundHref(rawHref: string): { category: string; destination_host: string } | null {
+  if (!rawHref.startsWith('http')) return null;
+  try {
+    const parsed = new URL(rawHref);
+    const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+    if (typeof location !== 'undefined' && parsed.origin === location.origin) return null;
+    if (host === 'github.com' || host.endsWith('.github.com')) return { category: 'github_repo', destination_host: host };
+    if (host === 'huggingface.co' || host.endsWith('.huggingface.co')) return { category: 'huggingface', destination_host: host };
+    if (host === 'doi.org' || host === 'zenodo.org' || host.endsWith('.zenodo.org')) return { category: 'zenodo_doi', destination_host: host };
+    if (host === 'roberttolan.com') return { category: 'personal_site', destination_host: host };
+    return { category: 'external', destination_host: host };
+  } catch {
+    return null;
+  }
 }
 
 function bindDelegatedAssetTracking(): void {
   if (delegatedBound || typeof document === 'undefined') return;
   delegatedBound = true;
   document.addEventListener('click', (e) => {
-    if (!activeGaId) return;
     const anchor = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
     if (!anchor) return;
     const rawHref = anchor.getAttribute('href') || '';
     const asset = classifyAssetHref(rawHref);
     if (asset) {
-      trackDatasetOrSpecDownload(asset);
+      trackDatasetOrSpecDownload(asset.asset_name);
+      emitDualEvent('download_click', {
+        asset_name: asset.asset_name,
+        category: asset.category,
+        pdf: asset.isPdf,
+      });
+      if (asset.isPdf) {
+        emitDualEvent('pdf_download', { asset_name: asset.asset_name, category: 'paper', pdf: true });
+      }
     }
-    if (rawHref.startsWith('http') && typeof location !== 'undefined' && !rawHref.startsWith(location.origin)) {
+
+    const outbound = classifyOutboundHref(rawHref);
+    if (outbound) {
       pageOutboundClicks += 1;
+      if (outbound.category === 'github_repo') {
+        trackDatasetOrSpecDownload('github_repo');
+      }
+      emitDualEvent('outbound_click', {
+        category: outbound.category,
+        destination_host: outbound.destination_host,
+        destination_url: rawHref.slice(0, 180),
+      });
     }
   });
 }
-
 
 // --- Passage-copy tracking (passage_copied) + Reading quality & return cadence (reading_quality) ---
 
@@ -310,13 +517,12 @@ interface VisitCadence {
 
 const CADENCE_STORAGE_KEY = 'rt_visit_cadence_v1';
 const CADENCE_SESSION_MARK = 'rt_visit_counted_v1';
-let activePostHogKey = '';
 let pageOutboundClicks = 0;
 let engagementBound = false;
 
 export function classifyCopyType(node: Node | null, text: string): CopyType {
   const trimmed = text.trim();
-  if (/^@(?:misc|article|inproceedings|book|techreport)\s*\{/i.test(trimmed)) return 'bibtex';
+  if (/^@(?:misc|article|inproceedings|book|techreport|dataset)\s*\{/i.test(trimmed)) return 'bibtex';
   const el =
     typeof Element !== 'undefined' && node instanceof Element
       ? node
@@ -408,67 +614,19 @@ function findNearestHeading(node: Node | null): string {
   }
 }
 
-function sendPostHogEvent(event: string, properties: Record<string, unknown>): void {
-  if (!activePostHogKey || typeof fetch !== 'function') return;
-  const distinctId =
-    typeof globalThis.crypto?.randomUUID === 'function' ? globalThis.crypto.randomUUID() : `fa_${Date.now()}`;
-  const payload = JSON.stringify({
-    api_key: activePostHogKey,
-    event,
-    distinct_id: distinctId,
-    properties: {
-      $current_url: typeof location !== 'undefined' ? location.origin + location.pathname : '',
-      $process_person_profile: false,
-      $geoip_disable: true,
-      site_surface: 'finaudit',
-      ...properties,
-    },
-  });
-  try {
-    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
-      const blob = new Blob([payload], { type: 'application/json' });
-      if (navigator.sendBeacon('/ingest/i/v0/e/', blob)) return;
-    }
-    void fetch('/ingest/i/v0/e/', {
-      method: 'POST',
-      credentials: 'omit',
-      mode: 'same-origin',
-      redirect: 'error',
-      referrerPolicy: 'no-referrer',
-      headers: { 'Content-Type': 'application/json' },
-      body: payload,
-      keepalive: true,
-    }).catch(() => {});
-  } catch {
-    // Never impact UX
-  }
-}
-
-function emitDualEvent(event: string, properties: Record<string, unknown>): void {
-  trackGa4Event(event, properties);
-  sendPostHogEvent(event, properties);
-}
-
 function bindEngagementTrackers(): void {
-  if (
-    engagementBound ||
-    typeof window === 'undefined' ||
-    typeof document === 'undefined' ||
-    typeof window.addEventListener !== 'function' ||
-    typeof document.addEventListener !== 'function'
-  ) {
-    return;
-  }
+  if (engagementBound || typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (typeof window.addEventListener !== 'function' || typeof document.addEventListener !== 'function') return;
   engagementBound = true;
 
   const cadence = recordVisitCadence();
 
-  // 1. Passage-copy tracking (max 10 per pageview)
+  // 1. Passage-copy tracking
   let copiesThisPage = 0;
   let lastCopied = '';
   let lastCopyTs = 0;
   document.addEventListener('copy', () => {
-    if (copiesThisPage >= 10) return;
+    if (copiesThisPage >= 5) return;
     const active = document.activeElement as HTMLElement | null;
     if (active) {
       const tag = active.tagName?.toLowerCase();
@@ -497,7 +655,7 @@ function bindEngagementTrackers(): void {
     });
   });
 
-  // 2. True reading depth vs. skimming + return cadence
+  // 2. Reading quality & return cadence
   let activeMs = 0;
   let visibleSince = document.visibilityState === 'visible' ? Date.now() : 0;
   let maxScrollPct = 0;
@@ -613,41 +771,23 @@ function initGa4(): void {
     });
   }
 
-  bindDelegatedAssetTracking();
-  bindEngagementTrackers();
   trackGa4Event('page_view', {
     page_title: typeof document !== 'undefined' ? document.title : 'FinAudit-Benchmark',
     page_location: typeof location !== 'undefined' ? location.origin + location.pathname : '',
   });
 }
 
-// One anonymous PostHog pageview per document + privacy-respecting GA4 instrumentation.
-export function initAnalytics() {
+export function initAnalytics(): void {
+  captureAndStripRefTag();
+  activePostHogEnabled = shouldEnableFirstPartyPostHog();
+
   initGa4();
+  bindDelegatedAssetTracking();
+  bindEngagementTrackers();
 
-  const key = import.meta.env.VITE_POSTHOG_KEY?.trim();
-  activePostHogKey = key || '';
-  if (!key || !globalThis.crypto?.randomUUID || navigator.doNotTrack === '1') return;
+  if (!activePostHogEnabled) return;
 
-  void fetch('/ingest/i/v0/e/', {
-    method: 'POST',
-    credentials: 'omit',
-    mode: 'same-origin',
-    redirect: 'error',
-    referrerPolicy: 'no-referrer',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      api_key: key,
-      event: '$pageview',
-      distinct_id: crypto.randomUUID(),
-      properties: {
-        $current_url: location.origin + location.pathname,
-        $process_person_profile: false,
-        $geoip_disable: true,
-      },
-    }),
-    keepalive: true,
-  }).catch(() => {
-    // Blocking analytics must not interrupt the benchmark.
+  sendPostHogEvent('$pageview', {
+    page_title: typeof document !== 'undefined' ? document.title : 'FinAudit-Benchmark',
   });
 }

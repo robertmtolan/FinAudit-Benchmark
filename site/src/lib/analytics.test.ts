@@ -1,8 +1,11 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import {
+  captureAndStripRefTag,
   classifyCopyType,
   classifyReadingQuality,
   classifyReferrerDetailed,
+  detectNorwaySignal,
+  getOrCreateSessionId,
   initAnalytics,
   trackDatasetOrSpecDownload,
   trackLeaderboardModelSelect,
@@ -18,33 +21,67 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-it.each([undefined, '', '   '])('does not initialize telemetry with key %s', (key) => {
+it.each(['off', 'false'])('does not initialize PostHog telemetry when explicitly disabled (%s)', (key) => {
   vi.stubEnv('VITE_POSTHOG_KEY', key);
-  const randomUUID = vi.fn();
-  vi.stubGlobal('crypto', { randomUUID });
+  vi.stubGlobal('location', new URL('https://localhost:5173/'));
   vi.stubGlobal('fetch', vi.fn());
   initAnalytics();
   expect(fetch).not.toHaveBeenCalled();
-  expect(randomUUID).not.toHaveBeenCalled();
 });
 
-it('sends only a first-party pageview without a query string, trace hash or cookies', () => {
+it('sends first-party /ingest pageview with session-scoped distinct_id even when DNT=1', () => {
   vi.stubEnv('VITE_POSTHOG_KEY', ' project ');
-  vi.stubGlobal('location', new URL('https://finaudit.roberttolan.com/?query#traces'));
-  vi.stubGlobal('navigator', { doNotTrack: '0' });
+  vi.stubGlobal('location', new URL('https://finaudit.roberttolan.com/?query=1#traces'));
+  vi.stubGlobal('navigator', { doNotTrack: '1', language: 'en-US', languages: ['en-US'] });
   const send = vi.fn().mockResolvedValue({});
   vi.stubGlobal('fetch', send);
   initAnalytics();
-  expect(send).toHaveBeenCalledExactlyOnceWith('/ingest/i/v0/e/', expect.objectContaining({
-    credentials: 'omit', mode: 'same-origin', referrerPolicy: 'no-referrer',
-  }));
-  expect(JSON.parse(send.mock.calls[0]![1].body)).toMatchObject({
-    api_key: 'project', event: '$pageview',
-    properties: { $current_url: 'https://finaudit.roberttolan.com/', $process_person_profile: false },
+  expect(send).toHaveBeenCalledExactlyOnceWith(
+    '/ingest',
+    expect.objectContaining({
+      method: 'POST',
+      credentials: 'omit',
+      mode: 'same-origin',
+      referrerPolicy: 'no-referrer',
+    })
+  );
+  const body = JSON.parse(send.mock.calls[0]![1].body);
+  expect(body).toMatchObject({
+    event: '$pageview',
+    properties: {
+      $current_url: 'https://finaudit.roberttolan.com/',
+      $process_person_profile: false,
+      site_surface: 'finaudit',
+    },
   });
+  expect(body.distinct_id).toMatch(/^session:/);
+  expect(getOrCreateSessionId()).toBe(body.distinct_id);
 });
 
-it('classifies AI assistants, academic, institutional, social and direct referrers', () => {
+it('captures ?ref= tag into sessionStorage and strips ?ref= from visible URL', () => {
+  const store = new Map<string, string>();
+  const replaceState = vi.fn();
+  vi.stubGlobal('sessionStorage', {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => { store.set(k, v); },
+  });
+  vi.stubGlobal('location', new URL('https://finaudit.roberttolan.com/?ref=hn&tab=1#traces'));
+  vi.stubGlobal('history', { state: null, replaceState });
+
+  expect(captureAndStripRefTag()).toBe('hn');
+  expect(store.get('fa_ref_tag_v1')).toBe('hn');
+  expect(replaceState).toHaveBeenCalledWith(null, '', '/?tab=1#traces');
+});
+
+it('detects VPN-resilient Norway signal from Europe/Oslo timezone or Norwegian language', () => {
+  expect(detectNorwaySignal('Europe/Oslo', ['en-US'])).toBe(true);
+  expect(detectNorwaySignal('America/New_York', ['nb-NO', 'en-US'])).toBe(true);
+  expect(detectNorwaySignal('America/New_York', ['nn'])).toBe(true);
+  expect(detectNorwaySignal('America/New_York', ['no'])).toBe(true);
+  expect(detectNorwaySignal('America/New_York', ['en-US'])).toBe(false);
+});
+
+it('classifies AI assistants, research hubs, Norwegian domains, academic, institutional, social and direct referrers', () => {
   expect(classifyReferrerDetailed('')).toEqual({
     ai_referrer: 'none',
     referrer_category: 'direct',
@@ -62,6 +99,21 @@ it('classifies AI assistants, academic, institutional, social and direct referre
     ai_referrer: 'perplexity',
     referrer_category: 'ai_assistant',
   });
+  expect(classifyReferrerDetailed('https://www.lesswrong.com/posts/abc')).toMatchObject({
+    referrer_category: 'lesswrong',
+  });
+  expect(classifyReferrerDetailed('https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark')).toMatchObject({
+    referrer_category: 'huggingface',
+  });
+  expect(classifyReferrerDetailed('https://github.com/robertmtolan/FinAudit-Benchmark')).toMatchObject({
+    referrer_category: 'github',
+  });
+  expect(classifyReferrerDetailed('https://zenodo.org/records/25619828')).toMatchObject({
+    referrer_category: 'zenodo',
+  });
+  expect(classifyReferrerDetailed('https://www.dn.no/marked/')).toMatchObject({
+    referrer_category: 'norway_referral',
+  });
   expect(classifyReferrerDetailed('https://arxiv.org/abs/2501.00001')).toMatchObject({
     ai_referrer: 'none',
     referrer_category: 'academic_arxiv',
@@ -72,9 +124,10 @@ it('classifies AI assistants, academic, institutional, social and direct referre
   });
 });
 
-it('initializes GA4 with cross-domain linker and emits benchmark custom events', () => {
+it('initializes GA4 with cross-domain linker and emits benchmark custom events to both GA4 and /ingest', () => {
   const gtag = vi.fn();
   const appendChild = vi.fn();
+  const send = vi.fn().mockResolvedValue({});
   const mockWin = { dataLayer: [] as unknown[], gtag, innerWidth: 1440, __faGa4Initialized: false };
   const mockDoc = {
     title: 'FinAudit-Benchmark',
@@ -86,6 +139,8 @@ it('initializes GA4 with cross-domain linker and emits benchmark custom events',
   };
 
   vi.stubEnv('VITE_GA_MEASUREMENT_ID', 'G-XGRVMPLY74');
+  vi.stubEnv('VITE_POSTHOG_KEY', 'phc_test');
+  vi.stubGlobal('fetch', send);
   vi.stubGlobal('window', mockWin);
   vi.stubGlobal('document', mockDoc);
   vi.stubGlobal('location', new URL('https://finaudit.roberttolan.com/'));
@@ -127,9 +182,21 @@ it('initializes GA4 with cross-domain linker and emits benchmark custom events',
   trackDatasetOrSpecDownload('results.json');
   trackMethodologyFaqExpand('submit');
 
-  const events = gtag.mock.calls.filter((c) => c[0] === 'event').map((c) => c[1]);
-  expect(events).toEqual([
+  const gaEvents = gtag.mock.calls.filter((c) => c[0] === 'event').map((c) => c[1]);
+  expect(gaEvents).toEqual([
     'page_view',
+    'leaderboard_sort',
+    'leaderboard_model_select',
+    'trace_explorer_filter',
+    'trace_inspect',
+    'reproduce_command_copy',
+    'dataset_or_spec_download',
+    'methodology_faq_expand',
+  ]);
+
+  const phEvents = send.mock.calls.map((c) => JSON.parse(c[1].body).event);
+  expect(phEvents).toEqual([
+    '$pageview',
     'leaderboard_sort',
     'leaderboard_model_select',
     'trace_explorer_filter',
@@ -150,5 +217,6 @@ it('classifies reading quality tiers accurately', () => {
 
 it('classifies copied passage types (bibtex vs prose)', () => {
   expect(classifyCopyType(null, '@misc{tolan2026finaudit, title={FinAudit-Benchmark}}')).toBe('bibtex');
+  expect(classifyCopyType(null, '@dataset{tolan2026finaudit, title={FinAudit-Benchmark}}')).toBe('bibtex');
   expect(classifyCopyType(null, 'Silent Failure Rate measures uncaught errors in primary filings.')).toBe('prose');
 });

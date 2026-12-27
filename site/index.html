@@ -173,6 +173,25 @@
         ]
       }
     </script>
+    <!-- Google tag (gtag.js) for finaudit.roberttolan.com with cross-domain linking -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XGRVMPLY74"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'G-XGRVMPLY74', {
+        anonymize_ip: true,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        send_page_view: false,
+        cookie_flags: 'SameSite=Lax;Secure',
+        linker: {
+          domains: ['roberttolan.com', 'finaudit.roberttolan.com'],
+          accept_incoming: true
+        }
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>

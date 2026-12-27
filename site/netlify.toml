@@ -4,6 +4,38 @@
   command = "npm run build:prod"
   publish = "dist"
 
+# First-party cookieless PostHog ingest with server-side Netlify Edge geo enrichment
+[[edge_functions]]
+  path = "/ingest"
+  function = "ingest"
+
+# Server-side human & direct asset telemetry (/, /paper/finaudit.pdf, /data/*.json, /llms*.txt)
+[[edge_functions]]
+  path = "/"
+  function = "edge-telemetry"
+
+[[edge_functions]]
+  path = "/paper/finaudit.pdf"
+  function = "edge-telemetry"
+
+[[edge_functions]]
+  path = "/data/*"
+  function = "edge-telemetry"
+
+[[edge_functions]]
+  path = "/llms.txt"
+  function = "edge-telemetry"
+
+[[edge_functions]]
+  path = "/llms-full.txt"
+  function = "edge-telemetry"
+
+# Non-blocking server-side AI & research crawler telemetry
+[[edge_functions]]
+  path = "/*"
+  excludedPath = ["/assets/*", "/favicon*", "/og-card*", "/ingest", "/ingest/*"]
+  function = "ai-crawler-telemetry"
+
 [[redirects]]
   from = "/ingest/static/*"
   to = "https://us-assets.i.posthog.com/static/:splat"
@@ -15,9 +47,3 @@
   to = "https://us.i.posthog.com/:splat"
   status = 200
   force = true
-
-# Non-blocking server-side AI & research crawler telemetry
-[[edge_functions]]
-  path = "/*"
-  excludedPath = ["/assets/*", "/favicon*", "/og-card*", "/ingest/*"]
-  function = "ai-crawler-telemetry"

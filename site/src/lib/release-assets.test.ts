@@ -36,7 +36,7 @@ test('an empty live bundle gives repeatable previews but never passes the deploy
   expect(read('llms-full.txt')).toBe(original);
   expect(original).toContain('Verified model runs: 0');
   expect(original.endsWith('\r\n\r\nKeep this prose.\r\n')).toBe(true);
-  expect(read('sitemap.xml').match(/<lastmod>/g)).toHaveLength(3);
+  expect(read('sitemap.xml').match(/<lastmod>/g)).toHaveLength(4);
   const brief = readFileSync(join(root, 'release-notes/latest-social-brief.md'), 'utf8');
   expect(brief.match(/Pending first verified live model runs/g)).toHaveLength(3);
   expect(brief).not.toContain('%');
