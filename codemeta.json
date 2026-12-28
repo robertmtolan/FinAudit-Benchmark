@@ -1,0 +1,67 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "FinAudit-Benchmark",
+  "identifier": "https://doi.org/10.5281/zenodo.25619827",
+  "version": "0.9.0",
+  "description": "Deterministic financial AI benchmark on SHA-256-pinned primary regulatory filings measuring Verified Accuracy, Pair-Joint Accuracy, Silent Failure Rate, and Lure Adoption Rate across tool-using LLM conditions.",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/robertmtolan/FinAudit-Benchmark",
+  "issueTracker": "https://github.com/robertmtolan/FinAudit-Benchmark/issues",
+  "url": "https://finaudit.roberttolan.com",
+  "downloadUrl": "https://pypi.org/project/finaudit-benchmark/",
+  "datePublished": "2026-12-24",
+  "developmentStatus": "active",
+  "programmingLanguage": [
+    "Python",
+    "TypeScript"
+  ],
+  "runtimePlatform": "Python >=3.11",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-1520-8133",
+      "givenName": "Robert",
+      "familyName": "Tolan",
+      "email": "tolanro@tcd.ie",
+      "url": "https://roberttolan.com"
+    }
+  ],
+  "keywords": [
+    "financial-ai",
+    "benchmark",
+    "sec-edgar",
+    "xbrl",
+    "silent-failure-rate",
+    "selective-abstention",
+    "accounting",
+    "llm-evaluation",
+    "inspect-ai",
+    "lm-eval"
+  ],
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7874619",
+    "identifier": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7874619",
+    "author": {
+      "@id": "https://orcid.org/0000-0002-1520-8133"
+    }
+  },
+  "sameAs": [
+    "https://doi.org/10.5281/zenodo.25619827",
+    "https://doi.org/10.5281/zenodo.25619828",
+    "https://pypi.org/project/finaudit-benchmark/",
+    "https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark"
+  ],
+  "softwareRequirements": [
+    "inspect-ai>=0.3.40",
+    "datasets>=2.20.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.7.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.2.0",
+    "click>=8.1.7",
+    "pyyaml>=6.0.1"
+  ]
+}

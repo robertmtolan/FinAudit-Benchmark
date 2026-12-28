@@ -83,7 +83,8 @@
             "sameAs": [
               "https://doi.org/10.5281/zenodo.25619828",
               "https://doi.org/10.5281/zenodo.25619827",
-              "https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark"
+              "https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark",
+              "https://huggingface.co/api/datasets/robertmtolan/FinAudit-Benchmark/croissant"
             ],
             "description": "Financial audit questions and reference answers grounded in SHA-256-pinned primary regulatory filings across global registries. Tasks measure Silent Failure Rate, selective abstention, citation precision, and tiered-routing cost across six accounting failure modes.",
             "creator": {
@@ -121,6 +122,12 @@
               },
               {
                 "@type": "DataDownload",
+                "name": "Hugging Face Croissant metadata",
+                "encodingFormat": "application/ld+json",
+                "contentUrl": "https://huggingface.co/api/datasets/robertmtolan/FinAudit-Benchmark/croissant"
+              },
+              {
+                "@type": "DataDownload",
                 "name": "Track A model results",
                 "encodingFormat": "application/json",
                 "contentUrl": "https://finaudit.roberttolan.com/data/results.json"
@@ -143,7 +150,8 @@
                 "encodingFormat": "application/json",
                 "contentUrl": "https://finaudit.roberttolan.com/data/corpus.json"
               }
-            ]
+            ],
+            "citation": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7874619"
           },
           {
             "@type": "ScholarlyArticle",
