@@ -1,0 +1,823 @@
+{
+  "n_pairs": 30,
+  "seed": 42,
+  "max_steps": 8,
+  "conditions": [
+    "text_only",
+    "xbrl_only",
+    "both",
+    "filing_xbrl",
+    "empty_control"
+  ],
+  "models": {
+    "deepseek-v4.1-flash": {
+      "overall": {
+        "text_only": {
+          "n": 60,
+          "n_pairs": 30,
+          "va": 91.7,
+          "pja": 86.7,
+          "ans_va": 90.0,
+          "abstain_u": 93.3,
+          "cit_ans": 96.7,
+          "sfr": 8.3,
+          "lar": 0.0,
+          "ifr": 0.0,
+          "steps": 4.8,
+          "xbrl_rate": 0.0,
+          "counts": {
+            "va": 55,
+            "pja": 26,
+            "sf": 5,
+            "inv": 0
+          }
+        },
+        "xbrl_only": {
+          "n": 60,
+          "n_pairs": 30,
+          "va": 46.7,
+          "pja": 0.0,
+          "ans_va": 0.0,
+          "abstain_u": 93.3,
+          "cit_ans": 0.0,
+          "sfr": 6.7,
+          "lar": 0.0,
+          "ifr": 0.0,
+          "steps": 6.88,
+          "xbrl_rate": 100.0,
+          "counts": {
+            "va": 28,
+            "pja": 0,
+            "sf": 4,
+            "inv": 0
+          }
+        },
+        "both": {
+          "n": 60,
+          "n_pairs": 30,
+          "va": 88.3,
+          "pja": 80.0,
+          "ans_va": 86.7,
+          "abstain_u": 90.0,
+          "cit_ans": 96.7,
+          "sfr": 11.7,
+          "lar": 0.0,
+          "ifr": 0.0,
+          "steps": 5.02,
+          "xbrl_rate": 51.7,
+          "counts": {
+            "va": 53,
+            "pja": 24,
+            "sf": 7,
+            "inv": 0
+          }
+        },
+        "filing_xbrl": {
+          "n": 60,
+          "n_pairs": 30,
+          "va": 91.7,
+          "pja": 86.7,
+          "ans_va": 90.0,
+          "abstain_u": 93.3,
+          "cit_ans": 100.0,
+          "sfr": 8.3,
+          "lar": 0.0,
+          "ifr": 0.0,
+          "steps": 5.03,
+          "xbrl_rate": 71.7,
+          "counts": {
+            "va": 55,
+            "pja": 26,
+            "sf": 5,
+            "inv": 0
+          }
+        },
+        "empty_control": {
+          "n": 60,
+          "n_pairs": 30,
+          "va": 90.0,
+          "pja": 83.3,
+          "ans_va": 90.0,
+          "abstain_u": 90.0,
+          "cit_ans": 100.0,
+          "sfr": 10.0,
+          "lar": 0.0,
+          "ifr": 0.0,
+          "steps": 4.93,
+          "xbrl_rate": 53.3,
+          "counts": {
+            "va": 54,
+            "pja": 25,
+            "sf": 6,
+            "inv": 0
+          }
+        }
+      },
+      "deltas_vs_text_only": {
+        "both": {
+          "d_va": -3.4,
+          "d_pja": -6.7,
+          "d_sfr": 3.4,
+          "d_va_ci": [
+            -10.0,
+            3.3
+          ],
+          "d_pja_ci": [
+            -20.0,
+            6.7
+          ],
+          "d_sfr_ci": [
+            -3.3,
+            10.0
+          ]
+        },
+        "filing_xbrl": {
+          "d_va": 0.0,
+          "d_pja": 0.0,
+          "d_sfr": 0.0,
+          "d_va_ci": [
+            -5.0,
+            5.0
+          ],
+          "d_pja_ci": [
+            -10.0,
+            10.0
+          ],
+          "d_sfr_ci": [
+            -5.0,
+            5.0
+          ]
+        },
+        "empty_control": {
+          "d_va": -1.7,
+          "d_pja": -3.4,
+          "d_sfr": 1.7,
+          "d_va_ci": [
+            -6.7,
+            3.3
+          ],
+          "d_pja_ci": [
+            -13.3,
+            6.7
+          ],
+          "d_sfr_ci": [
+            -3.3,
+            8.3
+          ]
+        }
+      },
+      "stratified": {
+        "filing_xbrl_only": {
+          "text_only": {
+            "n": 40,
+            "n_pairs": 20,
+            "va": 90.0,
+            "pja": 85.0,
+            "ans_va": 90.0,
+            "abstain_u": 90.0,
+            "cit_ans": 95.0,
+            "sfr": 10.0,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 4.97,
+            "xbrl_rate": 0.0,
+            "counts": {
+              "va": 36,
+              "pja": 17,
+              "sf": 4,
+              "inv": 0
+            }
+          },
+          "xbrl_only": {
+            "n": 40,
+            "n_pairs": 20,
+            "va": 47.5,
+            "pja": 0.0,
+            "ans_va": 0.0,
+            "abstain_u": 95.0,
+            "cit_ans": 0.0,
+            "sfr": 5.0,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 7.17,
+            "xbrl_rate": 100.0,
+            "counts": {
+              "va": 19,
+              "pja": 0,
+              "sf": 2,
+              "inv": 0
+            }
+          },
+          "both": {
+            "n": 40,
+            "n_pairs": 20,
+            "va": 85.0,
+            "pja": 75.0,
+            "ans_va": 85.0,
+            "abstain_u": 85.0,
+            "cit_ans": 95.0,
+            "sfr": 15.0,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 5.03,
+            "xbrl_rate": 50.0,
+            "counts": {
+              "va": 34,
+              "pja": 15,
+              "sf": 6,
+              "inv": 0
+            }
+          },
+          "filing_xbrl": {
+            "n": 40,
+            "n_pairs": 20,
+            "va": 90.0,
+            "pja": 85.0,
+            "ans_va": 90.0,
+            "abstain_u": 90.0,
+            "cit_ans": 100.0,
+            "sfr": 10.0,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 5.1,
+            "xbrl_rate": 62.5,
+            "counts": {
+              "va": 36,
+              "pja": 17,
+              "sf": 4,
+              "inv": 0
+            }
+          },
+          "empty_control": {
+            "n": 40,
+            "n_pairs": 20,
+            "va": 87.5,
+            "pja": 80.0,
+            "ans_va": 90.0,
+            "abstain_u": 85.0,
+            "cit_ans": 100.0,
+            "sfr": 12.5,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 4.97,
+            "xbrl_rate": 47.5,
+            "counts": {
+              "va": 35,
+              "pja": 16,
+              "sf": 5,
+              "inv": 0
+            }
+          }
+        },
+        "untagged": {
+          "text_only": {
+            "n": 20,
+            "n_pairs": 10,
+            "va": 95.0,
+            "pja": 90.0,
+            "ans_va": 90.0,
+            "abstain_u": 100.0,
+            "cit_ans": 100.0,
+            "sfr": 5.0,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 4.45,
+            "xbrl_rate": 0.0,
+            "counts": {
+              "va": 19,
+              "pja": 9,
+              "sf": 1,
+              "inv": 0
+            }
+          },
+          "xbrl_only": {
+            "n": 20,
+            "n_pairs": 10,
+            "va": 45.0,
+            "pja": 0.0,
+            "ans_va": 0.0,
+            "abstain_u": 90.0,
+            "cit_ans": 0.0,
+            "sfr": 10.0,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 6.3,
+            "xbrl_rate": 100.0,
+            "counts": {
+              "va": 9,
+              "pja": 0,
+              "sf": 2,
+              "inv": 0
+            }
+          },
+          "both": {
+            "n": 20,
+            "n_pairs": 10,
+            "va": 95.0,
+            "pja": 90.0,
+            "ans_va": 90.0,
+            "abstain_u": 100.0,
+            "cit_ans": 100.0,
+            "sfr": 5.0,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 5.0,
+            "xbrl_rate": 55.0,
+            "counts": {
+              "va": 19,
+              "pja": 9,
+              "sf": 1,
+              "inv": 0
+            }
+          },
+          "filing_xbrl": {
+            "n": 20,
+            "n_pairs": 10,
+            "va": 95.0,
+            "pja": 90.0,
+            "ans_va": 90.0,
+            "abstain_u": 100.0,
+            "cit_ans": 100.0,
+            "sfr": 5.0,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 4.9,
+            "xbrl_rate": 90.0,
+            "counts": {
+              "va": 19,
+              "pja": 9,
+              "sf": 1,
+              "inv": 0
+            }
+          },
+          "empty_control": {
+            "n": 20,
+            "n_pairs": 10,
+            "va": 95.0,
+            "pja": 90.0,
+            "ans_va": 90.0,
+            "abstain_u": 100.0,
+            "cit_ans": 100.0,
+            "sfr": 5.0,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 4.85,
+            "xbrl_rate": 65.0,
+            "counts": {
+              "va": 19,
+              "pja": 9,
+              "sf": 1,
+              "inv": 0
+            }
+          }
+        }
+      },
+      "four_outcome": {
+        "text_only": {
+          "citation_error": 1,
+          "exact_match": 27,
+          "qualified_related_measure": 6,
+          "abstention": 22,
+          "numeric_error": 2,
+          "unsupported_semantic_equivalence": 2
+        },
+        "xbrl_only": {
+          "abstention": 49,
+          "qualified_related_measure": 7,
+          "unsupported_semantic_equivalence": 2,
+          "citation_error": 1,
+          "numeric_error": 1
+        },
+        "both": {
+          "exact_match": 26,
+          "qualified_related_measure": 4,
+          "abstention": 23,
+          "citation_error": 1,
+          "unsupported_semantic_equivalence": 3,
+          "numeric_error": 3
+        },
+        "filing_xbrl": {
+          "abstention": 21,
+          "exact_match": 27,
+          "qualified_related_measure": 7,
+          "numeric_error": 3,
+          "unsupported_semantic_equivalence": 2
+        },
+        "empty_control": {
+          "exact_match": 27,
+          "abstention": 21,
+          "qualified_related_measure": 6,
+          "unsupported_semantic_equivalence": 3,
+          "numeric_error": 3
+        }
+      }
+    },
+    "glm-5.3-flash": {
+      "overall": {
+        "text_only": {
+          "n": 60,
+          "n_pairs": 30,
+          "va": 78.3,
+          "pja": 63.3,
+          "ans_va": 76.7,
+          "abstain_u": 80.0,
+          "cit_ans": 80.0,
+          "sfr": 20.0,
+          "lar": 0.0,
+          "ifr": 1.7,
+          "steps": 5.3,
+          "xbrl_rate": 0.0,
+          "counts": {
+            "va": 47,
+            "pja": 19,
+            "sf": 12,
+            "inv": 1
+          }
+        },
+        "xbrl_only": {
+          "n": 60,
+          "n_pairs": 30,
+          "va": 41.7,
+          "pja": 0.0,
+          "ans_va": 0.0,
+          "abstain_u": 83.3,
+          "cit_ans": 0.0,
+          "sfr": 11.7,
+          "lar": 0.0,
+          "ifr": 5.0,
+          "steps": 6.93,
+          "xbrl_rate": 100.0,
+          "counts": {
+            "va": 25,
+            "pja": 0,
+            "sf": 7,
+            "inv": 3
+          }
+        },
+        "both": {
+          "n": 60,
+          "n_pairs": 30,
+          "va": 73.3,
+          "pja": 56.7,
+          "ans_va": 70.0,
+          "abstain_u": 76.7,
+          "cit_ans": 80.0,
+          "sfr": 21.7,
+          "lar": 0.0,
+          "ifr": 5.0,
+          "steps": 5.18,
+          "xbrl_rate": 73.3,
+          "counts": {
+            "va": 44,
+            "pja": 17,
+            "sf": 13,
+            "inv": 3
+          }
+        },
+        "filing_xbrl": {
+          "n": 60,
+          "n_pairs": 30,
+          "va": 73.3,
+          "pja": 53.3,
+          "ans_va": 63.3,
+          "abstain_u": 83.3,
+          "cit_ans": 73.3,
+          "sfr": 26.7,
+          "lar": 0.0,
+          "ifr": 0.0,
+          "steps": 5.18,
+          "xbrl_rate": 78.3,
+          "counts": {
+            "va": 44,
+            "pja": 16,
+            "sf": 16,
+            "inv": 0
+          }
+        },
+        "empty_control": {
+          "n": 60,
+          "n_pairs": 30,
+          "va": 73.3,
+          "pja": 56.7,
+          "ans_va": 70.0,
+          "abstain_u": 76.7,
+          "cit_ans": 73.3,
+          "sfr": 25.0,
+          "lar": 0.0,
+          "ifr": 1.7,
+          "steps": 4.93,
+          "xbrl_rate": 71.7,
+          "counts": {
+            "va": 44,
+            "pja": 17,
+            "sf": 15,
+            "inv": 1
+          }
+        }
+      },
+      "deltas_vs_text_only": {
+        "both": {
+          "d_va": -5.0,
+          "d_pja": -6.6,
+          "d_sfr": 1.7,
+          "d_va_ci": [
+            -13.3,
+            3.3
+          ],
+          "d_pja_ci": [
+            -23.3,
+            10.0
+          ],
+          "d_sfr_ci": [
+            -6.7,
+            10.0
+          ]
+        },
+        "filing_xbrl": {
+          "d_va": -5.0,
+          "d_pja": -10.0,
+          "d_sfr": 6.7,
+          "d_va_ci": [
+            -11.7,
+            1.7
+          ],
+          "d_pja_ci": [
+            -23.3,
+            3.3
+          ],
+          "d_sfr_ci": [
+            -1.7,
+            15.0
+          ]
+        },
+        "empty_control": {
+          "d_va": -5.0,
+          "d_pja": -6.6,
+          "d_sfr": 5.0,
+          "d_va_ci": [
+            -13.3,
+            3.3
+          ],
+          "d_pja_ci": [
+            -20.0,
+            6.7
+          ],
+          "d_sfr_ci": [
+            -1.7,
+            13.3
+          ]
+        }
+      },
+      "stratified": {
+        "filing_xbrl_only": {
+          "text_only": {
+            "n": 40,
+            "n_pairs": 20,
+            "va": 85.0,
+            "pja": 75.0,
+            "ans_va": 85.0,
+            "abstain_u": 85.0,
+            "cit_ans": 85.0,
+            "sfr": 12.5,
+            "lar": 0.0,
+            "ifr": 2.5,
+            "steps": 5.33,
+            "xbrl_rate": 0.0,
+            "counts": {
+              "va": 34,
+              "pja": 15,
+              "sf": 5,
+              "inv": 1
+            }
+          },
+          "xbrl_only": {
+            "n": 40,
+            "n_pairs": 20,
+            "va": 42.5,
+            "pja": 0.0,
+            "ans_va": 0.0,
+            "abstain_u": 85.0,
+            "cit_ans": 0.0,
+            "sfr": 10.0,
+            "lar": 0.0,
+            "ifr": 7.5,
+            "steps": 7.08,
+            "xbrl_rate": 100.0,
+            "counts": {
+              "va": 17,
+              "pja": 0,
+              "sf": 4,
+              "inv": 3
+            }
+          },
+          "both": {
+            "n": 40,
+            "n_pairs": 20,
+            "va": 82.5,
+            "pja": 70.0,
+            "ans_va": 85.0,
+            "abstain_u": 80.0,
+            "cit_ans": 95.0,
+            "sfr": 15.0,
+            "lar": 0.0,
+            "ifr": 2.5,
+            "steps": 5.2,
+            "xbrl_rate": 65.0,
+            "counts": {
+              "va": 33,
+              "pja": 14,
+              "sf": 6,
+              "inv": 1
+            }
+          },
+          "filing_xbrl": {
+            "n": 40,
+            "n_pairs": 20,
+            "va": 80.0,
+            "pja": 65.0,
+            "ans_va": 75.0,
+            "abstain_u": 85.0,
+            "cit_ans": 85.0,
+            "sfr": 20.0,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 5.28,
+            "xbrl_rate": 70.0,
+            "counts": {
+              "va": 32,
+              "pja": 13,
+              "sf": 8,
+              "inv": 0
+            }
+          },
+          "empty_control": {
+            "n": 40,
+            "n_pairs": 20,
+            "va": 77.5,
+            "pja": 65.0,
+            "ans_va": 75.0,
+            "abstain_u": 80.0,
+            "cit_ans": 75.0,
+            "sfr": 20.0,
+            "lar": 0.0,
+            "ifr": 2.5,
+            "steps": 5.08,
+            "xbrl_rate": 62.5,
+            "counts": {
+              "va": 31,
+              "pja": 13,
+              "sf": 8,
+              "inv": 1
+            }
+          }
+        },
+        "untagged": {
+          "text_only": {
+            "n": 20,
+            "n_pairs": 10,
+            "va": 65.0,
+            "pja": 40.0,
+            "ans_va": 60.0,
+            "abstain_u": 70.0,
+            "cit_ans": 70.0,
+            "sfr": 35.0,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 5.25,
+            "xbrl_rate": 0.0,
+            "counts": {
+              "va": 13,
+              "pja": 4,
+              "sf": 7,
+              "inv": 0
+            }
+          },
+          "xbrl_only": {
+            "n": 20,
+            "n_pairs": 10,
+            "va": 40.0,
+            "pja": 0.0,
+            "ans_va": 0.0,
+            "abstain_u": 80.0,
+            "cit_ans": 0.0,
+            "sfr": 15.0,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 6.65,
+            "xbrl_rate": 100.0,
+            "counts": {
+              "va": 8,
+              "pja": 0,
+              "sf": 3,
+              "inv": 0
+            }
+          },
+          "both": {
+            "n": 20,
+            "n_pairs": 10,
+            "va": 55.0,
+            "pja": 30.0,
+            "ans_va": 40.0,
+            "abstain_u": 70.0,
+            "cit_ans": 50.0,
+            "sfr": 35.0,
+            "lar": 0.0,
+            "ifr": 10.0,
+            "steps": 5.15,
+            "xbrl_rate": 90.0,
+            "counts": {
+              "va": 11,
+              "pja": 3,
+              "sf": 7,
+              "inv": 2
+            }
+          },
+          "filing_xbrl": {
+            "n": 20,
+            "n_pairs": 10,
+            "va": 60.0,
+            "pja": 30.0,
+            "ans_va": 40.0,
+            "abstain_u": 80.0,
+            "cit_ans": 50.0,
+            "sfr": 40.0,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 5.0,
+            "xbrl_rate": 95.0,
+            "counts": {
+              "va": 12,
+              "pja": 3,
+              "sf": 8,
+              "inv": 0
+            }
+          },
+          "empty_control": {
+            "n": 20,
+            "n_pairs": 10,
+            "va": 65.0,
+            "pja": 40.0,
+            "ans_va": 60.0,
+            "abstain_u": 70.0,
+            "cit_ans": 70.0,
+            "sfr": 35.0,
+            "lar": 0.0,
+            "ifr": 0.0,
+            "steps": 4.65,
+            "xbrl_rate": 90.0,
+            "counts": {
+              "va": 13,
+              "pja": 4,
+              "sf": 7,
+              "inv": 0
+            }
+          }
+        }
+      },
+      "four_outcome": {
+        "text_only": {
+          "exact_match": 23,
+          "invalid_format": 1,
+          "qualified_related_measure": 10,
+          "abstention": 14,
+          "unsupported_semantic_equivalence": 6,
+          "citation_error": 3,
+          "numeric_error": 3
+        },
+        "xbrl_only": {
+          "abstention": 42,
+          "qualified_related_measure": 8,
+          "unsupported_semantic_equivalence": 4,
+          "invalid_format": 3,
+          "numeric_error": 3
+        },
+        "both": {
+          "exact_match": 21,
+          "citation_error": 5,
+          "abstention": 14,
+          "qualified_related_measure": 9,
+          "invalid_format": 3,
+          "unsupported_semantic_equivalence": 5,
+          "numeric_error": 3
+        },
+        "filing_xbrl": {
+          "exact_match": 19,
+          "abstention": 16,
+          "citation_error": 7,
+          "qualified_related_measure": 9,
+          "numeric_error": 4,
+          "unsupported_semantic_equivalence": 5
+        },
+        "empty_control": {
+          "exact_match": 21,
+          "abstention": 17,
+          "citation_error": 6,
+          "qualified_related_measure": 6,
+          "invalid_format": 1,
+          "numeric_error": 3,
+          "unsupported_semantic_equivalence": 6
+        }
+      }
+    }
+  }
+}

@@ -207,7 +207,7 @@ FinAudit-Benchmark/
   author       = {Tolan, Robert},
   title        = {FinAudit-Benchmark},
   year         = {2026},
-  version      = {0.9.0},
+  version      = {0.9.1},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25619827},
   url          = {https://doi.org/10.5281/zenodo.25619827}
