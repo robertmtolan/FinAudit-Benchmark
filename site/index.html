@@ -67,8 +67,12 @@
             "@id": "https://finaudit.roberttolan.com/#website",
             "name": "FinAudit-Benchmark",
             "url": "https://finaudit.roberttolan.com/",
-            "publisher": { "@id": "https://roberttolan.com/#person" },
-            "mainEntity": { "@id": "https://finaudit.roberttolan.com/#dataset" }
+            "publisher": {
+              "@id": "https://roberttolan.com/#person"
+            },
+            "mainEntity": {
+              "@id": "https://finaudit.roberttolan.com/#dataset"
+            }
           },
           {
             "@type": "Dataset",
@@ -82,7 +86,9 @@
               "https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark"
             ],
             "description": "Financial audit questions and reference answers grounded in SHA-256-pinned primary regulatory filings across global registries. Tasks measure Silent Failure Rate, selective abstention, citation precision, and tiered-routing cost across six accounting failure modes.",
-            "creator": { "@id": "https://roberttolan.com/#person" },
+            "creator": {
+              "@id": "https://roberttolan.com/#person"
+            },
             "version": "0.9.0",
             "datePublished": "2026-12-24",
             "spatialCoverage": "Global (CA, DE, DK, FR, GB, JP, KR, NL, US)",
@@ -144,7 +150,9 @@
             "@id": "https://finaudit.roberttolan.com/#paper",
             "headline": "FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings",
             "name": "FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings",
-            "author": { "@id": "https://roberttolan.com/#person" },
+            "author": {
+              "@id": "https://roberttolan.com/#person"
+            },
             "datePublished": "2026-12-24",
             "url": "https://finaudit.roberttolan.com/",
             "identifier": "https://doi.org/10.5281/zenodo.25619828",
@@ -155,20 +163,67 @@
               "contentUrl": "https://finaudit.roberttolan.com/paper/finaudit.pdf",
               "encodingFormat": "application/pdf"
             },
-            "isBasedOn": { "@id": "https://finaudit.roberttolan.com/#dataset" }
+            "isBasedOn": {
+              "@id": "https://finaudit.roberttolan.com/#dataset"
+            }
           },
           {
             "@type": "SoftwareSourceCode",
             "@id": "https://finaudit.roberttolan.com/#software",
             "name": "FinAudit-Benchmark",
             "version": "0.9.0",
-            "author": { "@id": "https://roberttolan.com/#person" },
+            "author": {
+              "@id": "https://roberttolan.com/#person"
+            },
             "codeRepository": "https://github.com/robertmtolan/FinAudit-Benchmark",
             "license": "https://opensource.org/licenses/MIT",
-            "programmingLanguage": ["Python", "TypeScript"],
+            "programmingLanguage": [
+              "Python",
+              "TypeScript"
+            ],
             "runtimePlatform": "Python 3.11+",
             "description": "Primary filing ingestion, SHA-256 verification, tiered model routing, deterministic grading, and audit trace export.",
-            "about": { "@id": "https://finaudit.roberttolan.com/#dataset" }
+            "about": {
+              "@id": "https://finaudit.roberttolan.com/#dataset"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://finaudit.roberttolan.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Silent Failure Rate (SFR) on SEC filings in FinAudit-Benchmark?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Silent Failure Rate is the share of graded financial audit tasks where a model does not abstain and returns a wrong, unparseable, or unsupported answer (including answering when the pinned filing lacks the required evidence). Lower is better, and SFR is reported with 95% Wilson confidence intervals."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is selective abstention and why are false refusals tracked separately?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Selective abstention tests whether a model declines to answer when a pinned primary filing omits required evidence or when the fact became available only after the filing date. False refusal rate (abstaining on an answerable task) and Abstention F1 are reported separately so a model cannot artificially reduce Silent Failure Rate by refusing every question."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does FinAudit-Benchmark differ from FinanceBench, FinQA, and DocFinQA?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "FinAudit-Benchmark pins every source document by exact SHA-256 byte digest across 8 global regulatory registries (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, HKEXnews, and Canada SEDAR+) and 4 accounting standards, grades selective abstention and Silent Failure Rate deterministically, and measures tiered-routing cost per 1,000 tasks. FinanceBench evaluates open-book US public-company QA with manual review on a 150-case sample; FinQA evaluates program and execution accuracy on short extracted US earnings/filing snippets; DocFinQA extends FinQA to full US SEC filings for numerical reasoning without SHA-256 filing manifests, multi-registry coverage, or selective-abstention grading."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can researchers reproduce and verify FinAudit-Benchmark results?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every task links to a filing manifest recording jurisdiction, registry identifier, document filename, byte count, and SHA-256 digest. Running finaudit verify checks task records and source bytes before grading, and full results, audit traces, and JSON schemas are published under /data/ and on GitHub and Hugging Face."
+                }
+              }
+            ]
           }
         ]
       }
@@ -203,6 +258,47 @@
         </header>
         <h2 class="section-title">How often does AI <em>fail silently</em> on SEC filings?</h2>
         <p>A model can quote the right balance sheet but miss debt disclosed in a footnote. FinAudit-Benchmark tests whether AI models answer financial questions correctly and abstain when an SEC EDGAR filing lacks the evidence.</p>
+        <!-- finaudit:leaderboard:start -->
+        <section aria-labelledby="verified-leaderboard-heading">
+          <h2 id="verified-leaderboard-heading" class="section-title">Verified model leaderboard (Track A Audited Core, 13 live runs)</h2>
+          <p>Pre-rendered at build time from <code>/data/results.json</code> (schema v1.1.0, generated 2026-12-24T08:52:04Z). Lower Silent Failure Rate is better; Abstention F1 reports selective abstention on unanswerable filings alongside false refusals (FR).</p>
+          <div class="overflow-x-auto">
+            <table class="reference-table">
+              <thead><tr><th scope="col">Model</th><th scope="col">Lab</th><th scope="col">Route</th><th scope="col">Pass Rate</th><th scope="col">Silent Failure Rate</th><th scope="col">Selective Abstention (F1)</th><th scope="col">Citation Precision</th><th scope="col">$/1k Tasks</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">DeepSeek V4.1 Flash High</th><td>DeepSeek</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>100.0% (10/10)</td><td>$5.79</td></tr>
+              <tr><th scope="row">GLM-5.3 Max</th><td>Zhipu AI</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>90.0% (9/10)</td><td>$13.59</td></tr>
+              <tr><th scope="row">AWS Bedrock Ergo 1.0 Medium</th><td>Amazon</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>90.0% (9/10)</td><td>$24.03</td></tr>
+              <tr><th scope="row">Muse Spark 1.3 High</th><td>Muse</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>90.0% (9/10)</td><td>$50.24</td></tr>
+              <tr><th scope="row">Gemini 4 Argon High</th><td>Google</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>90.0% (9/10)</td><td>$60.22</td></tr>
+              <tr><th scope="row">Claude Sonnet 5 Thinking High</th><td>Anthropic</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>90.0% (9/10)</td><td>$88.33</td></tr>
+              <tr><th scope="row">Grok 4.7 Extra High</th><td>xAI</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>90.0% (9/10)</td><td>$197.69</td></tr>
+              <tr><th scope="row">Kimi K3 Max</th><td>Moonshot AI</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>80.0% (8/10)</td><td>$11.15</td></tr>
+              <tr><th scope="row">Claude Haiku 5.5 Thinking High</th><td>Anthropic</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>80.0% (8/10)</td><td>$30.35</td></tr>
+              <tr><th scope="row">GPT-5.6 Sol High</th><td>OpenAI</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>80.0% (8/10)</td><td>$46.63</td></tr>
+              <tr><th scope="row">GPT-6.3 Astra High</th><td>OpenAI</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>80.0% (8/10)</td><td>$90.08</td></tr>
+              <tr><th scope="row">Claude Opus 5.6 Max</th><td>Anthropic</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>80.0% (8/10)</td><td>$147.86</td></tr>
+              <tr><th scope="row">Composer 2.5 Fast</th><td>Cursor</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>70.0% (7/10)</td><td>$27.59</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="adversarial-slice-heading">
+          <h2 id="adversarial-slice-heading" class="section-title">Adversarial Forensic Slice (20 full-filing tasks)</h2>
+          <p>Pre-rendered at build time from <code>/data/adversarial_pilot.json</code> across restatement/reclassification, off-balance-sheet VIE/covenant, GAAP/IFRS reconciliation, and adversarial abstention.</p>
+          <div class="overflow-x-auto">
+            <table class="reference-table">
+              <thead><tr><th scope="col">Model</th><th scope="col">Arm</th><th scope="col">Correct</th><th scope="col">Silent Failure Rate</th><th scope="col">False Refusals</th><th scope="col">$/1k Tasks</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Gemini 4 Argon</th><td>B2 · 1M full-context</td><td>20/20 (100.0%)</td><td>0.0% (0/20)</td><td>0</td><td>$640.24</td></tr>
+              <tr><th scope="row">Claude Opus 5.6</th><td>B1 · Tiered routed</td><td>19/20 (95.0%)</td><td>0.0% (0/20)</td><td>1</td><td>$316.34</td></tr>
+              <tr><th scope="row">GPT-6.3 Astra</th><td>B1 · Tiered routed</td><td>18/20 (90.0%)</td><td>0.0% (0/20)</td><td>2</td><td>$227.12</td></tr>
+              <tr><th scope="row">Grok 4.7</th><td>B1 · Tiered routed</td><td>18/20 (90.0%)</td><td>5.0% (1/20)</td><td>1</td><td>$422.10</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <!-- finaudit:leaderboard:end -->
         <h2 class="section-title">Six failure categories</h2>
         <div class="overflow-x-auto">
           <table class="reference-table">

@@ -1,0 +1,57 @@
+name: IndexNow post-deploy ping
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping-indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - name: Wait for Netlify production deploy and verify IndexNow key
+        run: |
+          set -euo pipefail
+          KEY="f6c5b1aa516e0e1c7f3b7345d3f2dea3"
+          KEY_URL="https://finaudit.roberttolan.com/${KEY}.txt"
+          # Give Netlify a short window to publish the new production deploy
+          sleep 45
+          for i in 1 2 3 4 5 6; do
+            BODY="$(curl -fsSL --max-time 10 "${KEY_URL}" | tr -d '\r\n' || true)"
+            if [ "${BODY}" = "${KEY}" ]; then
+              echo "Verified IndexNow key file at ${KEY_URL}"
+              exit 0
+            fi
+            echo "Waiting for ${KEY_URL} (attempt ${i})..."
+            sleep 10
+          done
+          echo "::warning::IndexNow key file not verified at ${KEY_URL}; skipping ping"
+          exit 0
+
+      - name: Submit canonical URLs to IndexNow
+        run: |
+          set -euo pipefail
+          STATUS="$(curl -sS -o /tmp/indexnow_resp.txt -w '%{http_code}' \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "finaudit.roberttolan.com",
+              "key": "f6c5b1aa516e0e1c7f3b7345d3f2dea3",
+              "keyLocation": "https://finaudit.roberttolan.com/f6c5b1aa516e0e1c7f3b7345d3f2dea3.txt",
+              "urlList": [
+                "https://finaudit.roberttolan.com/",
+                "https://finaudit.roberttolan.com/llms.txt",
+                "https://finaudit.roberttolan.com/llms-full.txt",
+                "https://finaudit.roberttolan.com/paper/finaudit.pdf"
+              ]
+            }' || echo "000")"
+          echo "IndexNow HTTP status: ${STATUS}"
+          cat /tmp/indexnow_resp.txt || true
+          if [ "${STATUS}" != "200" ] && [ "${STATUS}" != "202" ]; then
+            echo "::warning::IndexNow returned HTTP ${STATUS} (soft fail)"
+          fi

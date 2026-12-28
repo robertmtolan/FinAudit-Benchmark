@@ -84,17 +84,25 @@ N = counts.n_tasks = correct_pass + correct_abstention + false_refusal + silent_
 
 ## Comparison by Evaluation Design
 
-| Benchmark | Evidence and task | Evaluation focus |
-| --- | --- | --- |
-| FinAudit-Benchmark | SHA-256-pinned global primary filings; deterministic abstention and numeric checks | SFR, Wilson 95% CIs, abstention F1, citation precision, tiered-routing cost |
-| FinanceBench | Open-book questions about public companies, reference answers and evidence strings | Manual review of answers and refusals on a 150-case sample |
-| FinQA | Expert-authored numerical questions over financial report text and tables | Gold reasoning programs, program accuracy and execution accuracy |
-| FinBen | Original suite of 36 datasets across 24 tasks, including extraction, QA, risk and forecasting | Task-specific metrics across financial capabilities |
-| Vals AI Finance Agent | Analyst research using EDGAR search, web search, document parsing and retrieval | Final-answer accuracy, latency, tool use and cost per test |
+FinAudit-Benchmark is designed for deterministic auditability rather than open-book QA alone. Relative to FinanceBench, FinQA, and DocFinQA, three design choices distinguish it:
+
+1. **SHA-256-pinned primary filings:** Every task references an immutable regulatory filing manifest (jurisdiction, canonical registry ID, filename, byte length, and SHA-256 digest) verified against raw source bytes before parsing or normalization, eliminating web drift and silent PDF/snippet mismatches.
+2. **Selective abstention and Silent Failure Rate (SFR):** Unanswerable and post-cutoff questions are graded deterministically alongside answerable tasks. Wrong or unsupported answers count as silent failures; false refusals on answerable tasks are tracked separately via False Refusal Rate and Abstention F1.
+3. **Eight global regulatory registries:** Coverage spans US SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, HKEXnews, and Canada SEDAR+ across US GAAP, IFRS, J-GAAP, and K-IFRS, rather than US SEC filings alone.
+
+| Benchmark | Source Pinning | Selective Abstention / SFR | Regulatory Scope | Evaluation Focus |
+| --- | --- | --- | --- | --- |
+| FinAudit-Benchmark | SHA-256 byte-verified primary filing manifests | Deterministic selective abstention, SFR with 95% Wilson CIs, False Refusal Rate, Abstention F1 | 8 global registries (US, EU/EEA, UK, JP, KR, HK, CA); 4 accounting standards | Silent failure rate, citation precision, tiered-routing cost per 1k tasks |
+| FinanceBench | Public-company PDFs and evidence strings (no SHA-256 manifest verification) | Refusals noted in manual review; no deterministic SFR/abstention F1 split | US public companies (SEC filings) | Open-book QA accuracy and manual review on a 150-case sample |
+| FinQA | Pre-extracted short text/table excerpts from annual reports | Answerable questions only (no selective abstention) | US S&P 500 reports | Gold reasoning programs, program accuracy, and execution accuracy |
+| DocFinQA | Full-document US SEC filings extending FinQA context length | Answerable questions only (no selective abstention) | US SEC filings | Long-context numerical reasoning and execution accuracy |
+| FinBen | Aggregated suite of 36 financial datasets across 24 tasks | Task-dependent (not a primary abstention/SFR benchmark) | Mixed financial datasets | Broad financial extraction, QA, risk, and forecasting capabilities |
+| Vals AI Finance Agent | Live EDGAR search, web search, and tool retrieval | Not pinned to offline SHA-256 filing manifests | US SEC EDGAR + open web | Agentic final-answer accuracy, latency, tool use, and cost per test |
 
 Primary references:
 - FinanceBench: https://arxiv.org/abs/2311.11944
 - FinQA: https://aclanthology.org/2021.emnlp-main.300/
+- DocFinQA: https://aclanthology.org/2024.acl-short.42/
 - FinBen: https://arxiv.org/abs/2402.12659
 - Vals AI Finance Agent: https://www.vals.ai/benchmarks/finance_agent
 
