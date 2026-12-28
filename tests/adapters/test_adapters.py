@@ -57,7 +57,7 @@ def test_inspect_records_and_scorer() -> None:
 
 def test_inspect_register_pinning_and_hf_row_adapter() -> None:
     assert HF_REPO_ID == "robertmtolan/FinAudit-Benchmark"
-    assert DATASET_REVISION == "c2ba8046cca43242503cc9b0d5ede89f9e4ee345"
+    assert DATASET_REVISION == "4fec28adb97f459a7a4c0d687773f2ad50883574"
 
     pyproject = tomllib.loads(
         (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
