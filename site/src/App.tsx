@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { AdversarialSlice } from './components/AdversarialSlice';
 import { CorpusExplorer } from './components/CorpusExplorer';
+import { FailureCard } from './components/FailureCard';
 import { Hero } from './components/Hero';
 import { Leaderboard } from './components/Leaderboard';
 import { MethodologyFaq } from './components/MethodologyFaq';
@@ -103,6 +104,7 @@ export default function App() {
       <SiteHeader />
       <main id="main">
         <Hero results={results} corpus={corpus} step2={step2} />
+        <FailureCard />
         {step2 && <Step2Leaderboard step2={step2} />}
         {adversarial && <AdversarialSlice pilot={adversarial} />}
         {results.models.length ? (

@@ -3,6 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25619827.svg)](https://doi.org/10.5281/zenodo.25619827)
 [![Hugging Face Datasets](https://img.shields.io/badge/Hugging%20Face-Datasets-FFD21E?logo=huggingface&logoColor=000)](https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark)
 [![Hugging Face Space](https://img.shields.io/badge/Hugging%20Face-Leaderboard%20Space-0B0F19?logo=huggingface&logoColor=FFD21E)](https://huggingface.co/spaces/robertmtolan/FinAudit-Benchmark)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/robertmtolan/FinAudit-Benchmark/blob/main/demo/FinAudit_30s_Demo.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 
 **Deterministic, SHA-256-pinned primary-filing benchmark across 8 global regulatory registries (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, HKEXnews, Canada SEDAR+) measuring Silent Failure Rate (`SFR`), Selective Abstention, and `$/1k Tasks` Routing Efficiency for Financial AI.**
@@ -52,6 +53,20 @@ Live interactive tables, confidence intervals, and full per-task audit traces: *
 | Claude Opus 5.6 | B1 · Tiered routed | 95.0% (19/20) | 0.0% | 1 | $316.34 |
 | GPT-6.3 Astra | B1 · Tiered routed | 90.0% (18/20) | 0.0% | 2 | $227.12 |
 | Grok 4.7 | B1 · Tiered routed | 90.0% (18/20) | 5.0% | 1 | $422.10 |
+
+---
+
+## 30-Second Demo (Real 2026 Filing)
+
+Watch a single 2026 SEC filing twin-pair failure in three seconds with no API key required, or point the same script at any OpenAI-compatible or Anthropic model. The script replays Adobe's September 2026 Form 10-Q (pair `FA-TP-061`), where handing a text-reading agent raw EDGAR XBRL tools turned a clean abstention into a $22.16B silent error.
+
+```bash
+python3 demo/demo_single_pair.py --replay
+# Or run live against your own model
+OPENAI_API_KEY=... python3 demo/demo_single_pair.py --model gpt-4.1
+```
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/robertmtolan/FinAudit-Benchmark/blob/main/demo/FinAudit_30s_Demo.ipynb)
 
 ---
 
