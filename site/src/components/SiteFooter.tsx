@@ -7,7 +7,7 @@ export function SiteFooter({ results }: { results: ResultsFile }) {
     <footer className="shell mt-10 border-t-4 border-double border-line py-5 text-xs text-ink-muted">
       <div className="flex flex-wrap justify-between gap-3">
         <p>
-          {SITE.name} · v0.9.0 · By{' '}
+          {SITE.name} · v0.9.1 · By{' '}
           <a href={SITE.links.home} className="font-serif underline decoration-rule underline-offset-2 hover:text-pass">
             {SITE.author}
           </a>{' '}
