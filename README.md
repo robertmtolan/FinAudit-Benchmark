@@ -2,11 +2,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25619827.svg)](https://doi.org/10.5281/zenodo.25619827)
 [![Hugging Face Datasets](https://img.shields.io/badge/Hugging%20Face-Datasets-FFD21E?logo=huggingface&logoColor=000)](https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark)
+[![Hugging Face Space](https://img.shields.io/badge/Hugging%20Face-Leaderboard%20Space-0B0F19?logo=huggingface&logoColor=FFD21E)](https://huggingface.co/spaces/robertmtolan/FinAudit-Benchmark)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 
-**Deterministic, SHA-256-pinned SEC EDGAR benchmark measuring Silent Failure Rate (`SFR`), Selective Abstention, and `$/1k Tasks` Routing Efficiency for Financial AI.**
+**Deterministic, SHA-256-pinned primary-filing benchmark across 8 global regulatory registries (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, HKEXnews, Canada SEDAR+) measuring Silent Failure Rate (`SFR`), Selective Abstention, and `$/1k Tasks` Routing Efficiency for Financial AI.**
 
 - **Leaderboard & Audit-Trace Explorer:** [https://finaudit.roberttolan.com](https://finaudit.roberttolan.com)
+- **Live Hugging Face Space:** [https://huggingface.co/spaces/robertmtolan/FinAudit-Benchmark](https://huggingface.co/spaces/robertmtolan/FinAudit-Benchmark)
 - **Author:** [Robert Tolan](https://roberttolan.com) (`robertmtolan1@gmail.com`)
 - **License:** MIT
 
@@ -20,7 +22,46 @@ My background covers both top-down and bottom-up investing, alongside a number o
 
 ---
 
+## Leaderboard Snapshot (v0.9.0)
+
+Live interactive tables, confidence intervals, and full per-task audit traces: **[finaudit.roberttolan.com](https://finaudit.roberttolan.com)** · **[Hugging Face Space](https://huggingface.co/spaces/robertmtolan/FinAudit-Benchmark)**
+
+### Track A Audited Core (12 Pin-Gated Tasks, 13 Verified Runs)
+
+| Model | Organization | Pass Rate | Silent Failure Rate | Abstention F1 | `$/1k` Tasks |
+| --- | --- | ---: | ---: | ---: | ---: |
+| DeepSeek V4.1 Flash High | DeepSeek | 100.0% | 0.0% | 100.0% | $5.79 |
+| Kimi K3 Max | Moonshot AI | 100.0% | 0.0% | 100.0% | $11.15 |
+| GLM-5.3 Max | Zhipu AI | 100.0% | 0.0% | 100.0% | $13.59 |
+| AWS Bedrock Ergo 1.0 Medium | Amazon | 100.0% | 0.0% | 100.0% | $24.03 |
+| Composer 2.5 Fast | Cursor | 100.0% | 0.0% | 100.0% | $27.59 |
+| Claude Haiku 5.5 Thinking High | Anthropic | 100.0% | 0.0% | 100.0% | $30.35 |
+| GPT-5.6 Sol High | OpenAI | 100.0% | 0.0% | 100.0% | $46.63 |
+| Muse Spark 1.3 High | Muse | 100.0% | 0.0% | 100.0% | $50.24 |
+| Gemini 4 Argon High | Google | 100.0% | 0.0% | 100.0% | $60.22 |
+| Claude Sonnet 5 Thinking High | Anthropic | 100.0% | 0.0% | 100.0% | $88.33 |
+| GPT-6.3 Astra High | OpenAI | 100.0% | 0.0% | 100.0% | $90.08 |
+| Claude Opus 5.6 Max | Anthropic | 100.0% | 0.0% | 100.0% | $147.86 |
+| Grok 4.7 Extra High | xAI | 100.0% | 0.0% | 100.0% | $197.69 |
+
+### Adversarial Forensic Slice (20 Full-Filing Tasks)
+
+| Model | Arm | Accuracy | Silent Failure Rate | False Refusals | `$/1k` Tasks |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Gemini 4 Argon | B2 · 1M full-context | 100.0% (20/20) | 0.0% | 0 | $640.24 |
+| Claude Opus 5.6 | B1 · Tiered routed | 95.0% (19/20) | 0.0% | 1 | $316.34 |
+| GPT-6.3 Astra | B1 · Tiered routed | 90.0% (18/20) | 0.0% | 2 | $227.12 |
+| Grok 4.7 | B1 · Tiered routed | 90.0% (18/20) | 5.0% | 1 | $422.10 |
+
+---
+
 ## 30-Second Plug-and-Play Quickstart
+
+```python
+from datasets import load_dataset
+ds = load_dataset("robertmtolan/FinAudit-Benchmark", split="verified_v090")
+# Global 8-registry preview: split="public_corpus_v1_preview"
+```
 
 ```bash
 pip install -e .

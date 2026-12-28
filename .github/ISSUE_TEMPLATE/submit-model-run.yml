@@ -1,0 +1,57 @@
+name: Submit Model Run
+description: Submit a verified FinAudit-Benchmark evaluation run for the public leaderboard.
+title: "[Submission] <model-id> (<track>)"
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit reproducible evaluation artifacts via a pull request under `submissions/<run-id>/`, then open this issue (or link the PR below) for verification and leaderboard inclusion.
+
+  - type: input
+    id: model_id
+    attributes:
+      label: Model ID & Provider
+      description: Exact model identifier and provider/organization name.
+      placeholder: e.g. openai/gpt-5.6-sol-high (OpenAI)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: track
+    attributes:
+      label: Evaluation Track
+      options:
+        - Track A Audited Core (12 pin-gated tasks)
+        - Adversarial Forensic Slice (20 full-filing tasks)
+        - Twin-Pair Agent Protocol (30 pairs / 60 items)
+        - Global Expansion Preview (8 registries)
+    validations:
+      required: true
+
+  - type: input
+    id: routing_harness
+    attributes:
+      label: Harness & Routing Mode
+      description: Evaluation harness (finaudit-cli, inspect_ai, lm-evaluation-harness) and routing mode (full_context, tiered_routed, or agent condition).
+      placeholder: e.g. finaudit-cli 0.9.0 / full_context
+    validations:
+      required: true
+
+  - type: input
+    id: pr_url
+    attributes:
+      label: Submission PR URL
+      description: Link to your pull request adding artifacts under `submissions/`.
+      placeholder: https://github.com/robertmtolan/FinAudit-Benchmark/pull/...
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Command & Verification Summary
+      description: Exact command run plus `finaudit verify` / `finaudit score` output (Pass Rate, Silent Failure Rate, Abstention F1, measured `$/1k` tasks).
+      render: shell
+    validations:
+      required: true
