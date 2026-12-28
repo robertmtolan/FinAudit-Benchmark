@@ -23,7 +23,8 @@ def test_taxonomy_and_comparison_are_available_without_javascript():
     for kind, field in [("Dataset", "creator"), ("SoftwareSourceCode", "author")]:
         assert nodes[kind][field]["@id"] == nodes["Person"]["@id"]
     summary = html.partition("<noscript>")[2].partition("</noscript>")[0]
-    assert summary.count("<table ") == 2
+    assert "<!-- finaudit:leaderboard:start -->" in summary
+    assert summary.count("<table ") == 4
     llms_index = (PUBLIC / "llms.txt").read_text(encoding="utf-8")
     llms_full = (PUBLIC / "llms-full.txt").read_text(encoding="utf-8")
     core_labels = [*modes, "FinAudit-Benchmark", "Silent Failure Rate", "SHA-256"]

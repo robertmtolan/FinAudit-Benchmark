@@ -55,7 +55,7 @@ def test_reconciled_manifest_byte_counts_and_version_license_sync() -> None:
     assert __version__ == pyproject["project"]["version"] == site_pkg["version"] == "0.9.0"
     assert 'version: "0.9.0"' in citation
     assert "version: 0.9.0" in lm_yaml
-    assert pyproject["project"]["license"]["text"] == site_pkg["license"] == "MIT"
+    assert pyproject["project"]["license"] == site_pkg["license"] == "MIT"
     assert "license: MIT" in citation
 
 
