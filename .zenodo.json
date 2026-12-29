@@ -9,6 +9,13 @@
       "name": "Tolan, Robert"
     }
   ],
+  "contributors": [
+    {
+      "name": "Biswal, Priyabrata",
+      "orcid": "0009-0008-0605-4292",
+      "type": "Researcher"
+    }
+  ],
   "access_right": "open",
   "license": "MIT",
   "language": "eng",
