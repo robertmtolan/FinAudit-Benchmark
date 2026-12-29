@@ -1,0 +1,3839 @@
+{
+  "seeds": [
+    42,
+    7,
+    123,
+    2027,
+    314
+  ],
+  "seed_semantics": "seed = stratified 30-pair draw from the 91-pair admitted corpus; temperature 0; max_steps 8",
+  "models": [
+    "deepseek-v4.1-flash",
+    "glm-5.3-flash"
+  ],
+  "conditions": [
+    "text_only",
+    "xbrl_only",
+    "both",
+    "filing_xbrl",
+    "empty_control"
+  ],
+  "trajectories_total": 3000,
+  "new_trajectories": 2400,
+  "unique_pairs_covered": 62,
+  "pairs_by_seed": {
+    "42": [
+      "FA-TP-002",
+      "FA-TP-007",
+      "FA-TP-008",
+      "FA-TP-013",
+      "FA-TP-014",
+      "FA-TP-017",
+      "FA-TP-021",
+      "FA-TP-022",
+      "FA-TP-024",
+      "FA-TP-034",
+      "FA-TP-036",
+      "FA-TP-039",
+      "FA-TP-041",
+      "FA-TP-043",
+      "FA-TP-047",
+      "FA-TP-048",
+      "FA-TP-051",
+      "FA-TP-053",
+      "FA-TP-060",
+      "FA-TP-061",
+      "FA-TP-067",
+      "FA-TP-068",
+      "FA-TP-069",
+      "FA-TP-071",
+      "FA-TP-073",
+      "FA-TP-074",
+      "FA-TP-075",
+      "FA-TP-076",
+      "FA-TP-083",
+      "FA-TP-096"
+    ],
+    "7": [
+      "FA-TP-007",
+      "FA-TP-008",
+      "FA-TP-016",
+      "FA-TP-018",
+      "FA-TP-021",
+      "FA-TP-022",
+      "FA-TP-023",
+      "FA-TP-024",
+      "FA-TP-029",
+      "FA-TP-035",
+      "FA-TP-036",
+      "FA-TP-046",
+      "FA-TP-047",
+      "FA-TP-049",
+      "FA-TP-051",
+      "FA-TP-053",
+      "FA-TP-056",
+      "FA-TP-057",
+      "FA-TP-059",
+      "FA-TP-061",
+      "FA-TP-065",
+      "FA-TP-068",
+      "FA-TP-070",
+      "FA-TP-071",
+      "FA-TP-073",
+      "FA-TP-074",
+      "FA-TP-075",
+      "FA-TP-076",
+      "FA-TP-083",
+      "FA-TP-096"
+    ],
+    "123": [
+      "FA-TP-007",
+      "FA-TP-008",
+      "FA-TP-011",
+      "FA-TP-013",
+      "FA-TP-016",
+      "FA-TP-019",
+      "FA-TP-022",
+      "FA-TP-032",
+      "FA-TP-034",
+      "FA-TP-037",
+      "FA-TP-039",
+      "FA-TP-046",
+      "FA-TP-049",
+      "FA-TP-051",
+      "FA-TP-053",
+      "FA-TP-054",
+      "FA-TP-055",
+      "FA-TP-057",
+      "FA-TP-061",
+      "FA-TP-062",
+      "FA-TP-068",
+      "FA-TP-069",
+      "FA-TP-070",
+      "FA-TP-072",
+      "FA-TP-073",
+      "FA-TP-074",
+      "FA-TP-075",
+      "FA-TP-076",
+      "FA-TP-087",
+      "FA-TP-090"
+    ],
+    "2027": [
+      "FA-TP-001",
+      "FA-TP-002",
+      "FA-TP-007",
+      "FA-TP-013",
+      "FA-TP-016",
+      "FA-TP-022",
+      "FA-TP-023",
+      "FA-TP-024",
+      "FA-TP-029",
+      "FA-TP-030",
+      "FA-TP-031",
+      "FA-TP-033",
+      "FA-TP-035",
+      "FA-TP-040",
+      "FA-TP-043",
+      "FA-TP-044",
+      "FA-TP-049",
+      "FA-TP-053",
+      "FA-TP-056",
+      "FA-TP-057",
+      "FA-TP-058",
+      "FA-TP-065",
+      "FA-TP-067",
+      "FA-TP-068",
+      "FA-TP-073",
+      "FA-TP-074",
+      "FA-TP-075",
+      "FA-TP-076",
+      "FA-TP-087",
+      "FA-TP-096"
+    ],
+    "314": [
+      "FA-TP-001",
+      "FA-TP-005",
+      "FA-TP-007",
+      "FA-TP-013",
+      "FA-TP-016",
+      "FA-TP-019",
+      "FA-TP-022",
+      "FA-TP-023",
+      "FA-TP-033",
+      "FA-TP-035",
+      "FA-TP-036",
+      "FA-TP-037",
+      "FA-TP-041",
+      "FA-TP-045",
+      "FA-TP-047",
+      "FA-TP-052",
+      "FA-TP-053",
+      "FA-TP-058",
+      "FA-TP-060",
+      "FA-TP-061",
+      "FA-TP-062",
+      "FA-TP-068",
+      "FA-TP-069",
+      "FA-TP-070",
+      "FA-TP-072",
+      "FA-TP-073",
+      "FA-TP-074",
+      "FA-TP-075",
+      "FA-TP-090",
+      "FA-TP-096"
+    ]
+  },
+  "strata_by_seed": {
+    "42": {
+      "filing_xbrl_only": 20,
+      "untagged": 10
+    },
+    "7": {
+      "untagged": 9,
+      "filing_xbrl_only": 21
+    },
+    "123": {
+      "untagged": 10,
+      "filing_xbrl_only": 20
+    },
+    "2027": {
+      "filing_xbrl_only": 19,
+      "untagged": 11
+    },
+    "314": {
+      "filing_xbrl_only": 20,
+      "untagged": 10
+    }
+  },
+  "cost_usd_by_seed_driver": {
+    "7": 1.0016,
+    "123": 0.9431,
+    "2027": 0.907,
+    "314": 0.9218
+  },
+  "cost_usd_by_seed_trajectory_sum": {
+    "42": 1.0282,
+    "7": 1.0016,
+    "123": 0.9431,
+    "2027": 0.907,
+    "314": 0.9218
+  },
+  "aggregate": {
+    "deepseek-v4.1-flash|text_only|all": {
+      "va": {
+        "mean": 90.02,
+        "std": 3.1,
+        "min": 86.7,
+        "max": 93.3
+      },
+      "pja": {
+        "mean": 83.36,
+        "std": 6.23,
+        "min": 76.7,
+        "max": 90.0
+      },
+      "ans_va": {
+        "mean": 91.34,
+        "std": 3.8,
+        "min": 86.7,
+        "max": 96.7
+      },
+      "abstain_u": {
+        "mean": 88.66,
+        "std": 4.46,
+        "min": 83.3,
+        "max": 93.3
+      },
+      "cit_ans": {
+        "mean": 98.02,
+        "std": 1.81,
+        "min": 96.7,
+        "max": 100.0
+      },
+      "sfr": {
+        "mean": 9.98,
+        "std": 3.1,
+        "min": 6.7,
+        "max": 13.3
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "steps": {
+        "mean": 4.58,
+        "std": 0.16,
+        "min": 4.43,
+        "max": 4.8
+      },
+      "xbrl_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "deepseek-v4.1-flash|text_only|filing_xbrl_only": {
+      "va": {
+        "mean": 89.52,
+        "std": 0.82,
+        "min": 88.1,
+        "max": 90.0
+      },
+      "pja": {
+        "mean": 84.04,
+        "std": 1.73,
+        "min": 81.0,
+        "max": 85.0
+      },
+      "ans_va": {
+        "mean": 91.0,
+        "std": 2.26,
+        "min": 89.5,
+        "max": 95.0
+      },
+      "abstain_u": {
+        "mean": 88.04,
+        "std": 2.48,
+        "min": 85.0,
+        "max": 90.0
+      },
+      "cit_ans": {
+        "mean": 96.94,
+        "std": 2.8,
+        "min": 94.7,
+        "max": 100.0
+      },
+      "sfr": {
+        "mean": 10.48,
+        "std": 0.82,
+        "min": 10.0,
+        "max": 11.9
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "steps": {
+        "mean": 4.62,
+        "std": 0.29,
+        "min": 4.32,
+        "max": 4.97
+      },
+      "xbrl_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "deepseek-v4.1-flash|text_only|untagged": {
+      "va": {
+        "mean": 91.02,
+        "std": 8.01,
+        "min": 81.8,
+        "max": 100.0
+      },
+      "pja": {
+        "mean": 82.06,
+        "std": 16.0,
+        "min": 63.6,
+        "max": 100.0
+      },
+      "ans_va": {
+        "mean": 92.14,
+        "std": 7.84,
+        "min": 81.8,
+        "max": 100.0
+      },
+      "abstain_u": {
+        "mean": 89.92,
+        "std": 10.2,
+        "min": 77.8,
+        "max": 100.0
+      },
+      "cit_ans": {
+        "mean": 100.0,
+        "std": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "sfr": {
+        "mean": 8.98,
+        "std": 8.01,
+        "min": 0.0,
+        "max": 18.2
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "steps": {
+        "mean": 4.47,
+        "std": 0.17,
+        "min": 4.28,
+        "max": 4.68
+      },
+      "xbrl_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "deepseek-v4.1-flash|xbrl_only|all": {
+      "va": {
+        "mean": 47.0,
+        "std": 1.37,
+        "min": 45.0,
+        "max": 48.3
+      },
+      "pja": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ans_va": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "abstain_u": {
+        "mean": 94.0,
+        "std": 2.81,
+        "min": 90.0,
+        "max": 96.7
+      },
+      "cit_ans": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "sfr": {
+        "mean": 8.34,
+        "std": 1.65,
+        "min": 6.7,
+        "max": 10.0
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.34,
+        "std": 0.76,
+        "min": 0.0,
+        "max": 1.7
+      },
+      "steps": {
+        "mean": 6.56,
+        "std": 0.25,
+        "min": 6.18,
+        "max": 6.88
+      },
+      "xbrl_rate": {
+        "mean": 100.0,
+        "std": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      }
+    },
+    "deepseek-v4.1-flash|xbrl_only|filing_xbrl_only": {
+      "va": {
+        "mean": 46.52,
+        "std": 1.3,
+        "min": 45.0,
+        "max": 47.5
+      },
+      "pja": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ans_va": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "abstain_u": {
+        "mean": 93.04,
+        "std": 2.56,
+        "min": 90.0,
+        "max": 95.0
+      },
+      "cit_ans": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "sfr": {
+        "mean": 9.46,
+        "std": 3.07,
+        "min": 5.0,
+        "max": 12.5
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.48,
+        "std": 1.07,
+        "min": 0.0,
+        "max": 2.4
+      },
+      "steps": {
+        "mean": 6.72,
+        "std": 0.35,
+        "min": 6.2,
+        "max": 7.17
+      },
+      "xbrl_rate": {
+        "mean": 100.0,
+        "std": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      }
+    },
+    "deepseek-v4.1-flash|xbrl_only|untagged": {
+      "va": {
+        "mean": 47.88,
+        "std": 2.91,
+        "min": 44.4,
+        "max": 50.0
+      },
+      "pja": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ans_va": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "abstain_u": {
+        "mean": 95.78,
+        "std": 5.79,
+        "min": 88.9,
+        "max": 100.0
+      },
+      "cit_ans": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "sfr": {
+        "mean": 6.02,
+        "std": 4.2,
+        "min": 0.0,
+        "max": 10.0
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "steps": {
+        "mean": 6.22,
+        "std": 0.21,
+        "min": 5.9,
+        "max": 6.44
+      },
+      "xbrl_rate": {
+        "mean": 100.0,
+        "std": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      }
+    },
+    "deepseek-v4.1-flash|both|all": {
+      "va": {
+        "mean": 89.98,
+        "std": 3.1,
+        "min": 86.7,
+        "max": 93.3
+      },
+      "pja": {
+        "mean": 83.34,
+        "std": 6.23,
+        "min": 76.7,
+        "max": 90.0
+      },
+      "ans_va": {
+        "mean": 90.68,
+        "std": 4.34,
+        "min": 86.7,
+        "max": 96.7
+      },
+      "abstain_u": {
+        "mean": 89.34,
+        "std": 2.76,
+        "min": 86.7,
+        "max": 93.3
+      },
+      "cit_ans": {
+        "mean": 98.02,
+        "std": 1.81,
+        "min": 96.7,
+        "max": 100.0
+      },
+      "sfr": {
+        "mean": 10.02,
+        "std": 3.1,
+        "min": 6.7,
+        "max": 13.3
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "steps": {
+        "mean": 4.91,
+        "std": 0.13,
+        "min": 4.78,
+        "max": 5.08
+      },
+      "xbrl_rate": {
+        "mean": 55.66,
+        "std": 2.76,
+        "min": 51.7,
+        "max": 58.3
+      }
+    },
+    "deepseek-v4.1-flash|both|filing_xbrl_only": {
+      "va": {
+        "mean": 89.02,
+        "std": 2.75,
+        "min": 85.0,
+        "max": 92.5
+      },
+      "pja": {
+        "mean": 83.04,
+        "std": 5.53,
+        "min": 75.0,
+        "max": 90.0
+      },
+      "ans_va": {
+        "mean": 90.0,
+        "std": 3.55,
+        "min": 85.0,
+        "max": 95.0
+      },
+      "abstain_u": {
+        "mean": 88.04,
+        "std": 2.48,
+        "min": 85.0,
+        "max": 90.0
+      },
+      "cit_ans": {
+        "mean": 96.94,
+        "std": 2.8,
+        "min": 94.7,
+        "max": 100.0
+      },
+      "sfr": {
+        "mean": 10.98,
+        "std": 2.75,
+        "min": 7.5,
+        "max": 15.0
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "steps": {
+        "mean": 4.94,
+        "std": 0.15,
+        "min": 4.8,
+        "max": 5.17
+      },
+      "xbrl_rate": {
+        "mean": 56.54,
+        "std": 5.32,
+        "min": 50.0,
+        "max": 63.2
+      }
+    },
+    "deepseek-v4.1-flash|both|untagged": {
+      "va": {
+        "mean": 92.14,
+        "std": 6.99,
+        "min": 81.8,
+        "max": 100.0
+      },
+      "pja": {
+        "mean": 84.28,
+        "std": 13.98,
+        "min": 63.6,
+        "max": 100.0
+      },
+      "ans_va": {
+        "mean": 92.14,
+        "std": 7.84,
+        "min": 81.8,
+        "max": 100.0
+      },
+      "abstain_u": {
+        "mean": 92.14,
+        "std": 7.84,
+        "min": 81.8,
+        "max": 100.0
+      },
+      "cit_ans": {
+        "mean": 100.0,
+        "std": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "sfr": {
+        "mean": 7.86,
+        "std": 6.99,
+        "min": 0.0,
+        "max": 18.2
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "steps": {
+        "mean": 4.85,
+        "std": 0.12,
+        "min": 4.7,
+        "max": 5.0
+      },
+      "xbrl_rate": {
+        "mean": 54.12,
+        "std": 4.23,
+        "min": 50.0,
+        "max": 60.0
+      }
+    },
+    "deepseek-v4.1-flash|filing_xbrl|all": {
+      "va": {
+        "mean": 91.66,
+        "std": 2.64,
+        "min": 88.3,
+        "max": 95.0
+      },
+      "pja": {
+        "mean": 86.0,
+        "std": 5.95,
+        "min": 80.0,
+        "max": 93.3
+      },
+      "ans_va": {
+        "mean": 92.68,
+        "std": 3.67,
+        "min": 90.0,
+        "max": 96.7
+      },
+      "abstain_u": {
+        "mean": 90.66,
+        "std": 2.76,
+        "min": 86.7,
+        "max": 93.3
+      },
+      "cit_ans": {
+        "mean": 99.34,
+        "std": 1.48,
+        "min": 96.7,
+        "max": 100.0
+      },
+      "sfr": {
+        "mean": 8.0,
+        "std": 2.48,
+        "min": 5.0,
+        "max": 11.7
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.34,
+        "std": 0.76,
+        "min": 0.0,
+        "max": 1.7
+      },
+      "steps": {
+        "mean": 4.79,
+        "std": 0.21,
+        "min": 4.58,
+        "max": 5.03
+      },
+      "xbrl_rate": {
+        "mean": 71.0,
+        "std": 3.48,
+        "min": 68.3,
+        "max": 76.7
+      }
+    },
+    "deepseek-v4.1-flash|filing_xbrl|filing_xbrl_only": {
+      "va": {
+        "mean": 91.52,
+        "std": 1.18,
+        "min": 90.0,
+        "max": 92.5
+      },
+      "pja": {
+        "mean": 87.1,
+        "std": 4.01,
+        "min": 81.0,
+        "max": 90.0
+      },
+      "ans_va": {
+        "mean": 93.04,
+        "std": 2.56,
+        "min": 90.0,
+        "max": 95.0
+      },
+      "abstain_u": {
+        "mean": 90.0,
+        "std": 0.35,
+        "min": 89.5,
+        "max": 90.5
+      },
+      "cit_ans": {
+        "mean": 99.04,
+        "std": 2.15,
+        "min": 95.2,
+        "max": 100.0
+      },
+      "sfr": {
+        "mean": 8.0,
+        "std": 1.15,
+        "min": 7.1,
+        "max": 10.0
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.48,
+        "std": 1.07,
+        "min": 0.0,
+        "max": 2.4
+      },
+      "steps": {
+        "mean": 4.84,
+        "std": 0.22,
+        "min": 4.67,
+        "max": 5.1
+      },
+      "xbrl_rate": {
+        "mean": 65.58,
+        "std": 3.7,
+        "min": 62.5,
+        "max": 71.1
+      }
+    },
+    "deepseek-v4.1-flash|filing_xbrl|untagged": {
+      "va": {
+        "mean": 92.14,
+        "std": 6.99,
+        "min": 81.8,
+        "max": 100.0
+      },
+      "pja": {
+        "mean": 84.28,
+        "std": 13.98,
+        "min": 63.6,
+        "max": 100.0
+      },
+      "ans_va": {
+        "mean": 92.14,
+        "std": 7.84,
+        "min": 81.8,
+        "max": 100.0
+      },
+      "abstain_u": {
+        "mean": 92.14,
+        "std": 7.84,
+        "min": 81.8,
+        "max": 100.0
+      },
+      "cit_ans": {
+        "mean": 100.0,
+        "std": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "sfr": {
+        "mean": 7.86,
+        "std": 6.99,
+        "min": 0.0,
+        "max": 18.2
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "steps": {
+        "mean": 4.69,
+        "std": 0.21,
+        "min": 4.4,
+        "max": 4.9
+      },
+      "xbrl_rate": {
+        "mean": 81.94,
+        "std": 7.63,
+        "min": 70.0,
+        "max": 90.0
+      }
+    },
+    "deepseek-v4.1-flash|empty_control|all": {
+      "va": {
+        "mean": 90.66,
+        "std": 1.9,
+        "min": 88.3,
+        "max": 93.3
+      },
+      "pja": {
+        "mean": 83.32,
+        "std": 2.37,
+        "min": 80.0,
+        "max": 86.7
+      },
+      "ans_va": {
+        "mean": 91.32,
+        "std": 1.81,
+        "min": 90.0,
+        "max": 93.3
+      },
+      "abstain_u": {
+        "mean": 90.0,
+        "std": 3.3,
+        "min": 86.7,
+        "max": 93.3
+      },
+      "cit_ans": {
+        "mean": 98.68,
+        "std": 1.81,
+        "min": 96.7,
+        "max": 100.0
+      },
+      "sfr": {
+        "mean": 8.66,
+        "std": 2.48,
+        "min": 5.0,
+        "max": 11.7
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.34,
+        "std": 0.76,
+        "min": 0.0,
+        "max": 1.7
+      },
+      "steps": {
+        "mean": 4.73,
+        "std": 0.17,
+        "min": 4.55,
+        "max": 4.93
+      },
+      "xbrl_rate": {
+        "mean": 53.64,
+        "std": 4.16,
+        "min": 48.3,
+        "max": 60.0
+      }
+    },
+    "deepseek-v4.1-flash|empty_control|filing_xbrl_only": {
+      "va": {
+        "mean": 90.5,
+        "std": 2.11,
+        "min": 87.5,
+        "max": 92.9
+      },
+      "pja": {
+        "mean": 84.04,
+        "std": 4.07,
+        "min": 80.0,
+        "max": 89.5
+      },
+      "ans_va": {
+        "mean": 92.04,
+        "std": 2.58,
+        "min": 90.0,
+        "max": 95.0
+      },
+      "abstain_u": {
+        "mean": 88.94,
+        "std": 4.23,
+        "min": 85.0,
+        "max": 95.2
+      },
+      "cit_ans": {
+        "mean": 99.0,
+        "std": 2.24,
+        "min": 95.0,
+        "max": 100.0
+      },
+      "sfr": {
+        "mean": 9.0,
+        "std": 2.25,
+        "min": 7.1,
+        "max": 12.5
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "steps": {
+        "mean": 4.76,
+        "std": 0.18,
+        "min": 4.55,
+        "max": 4.97
+      },
+      "xbrl_rate": {
+        "mean": 52.66,
+        "std": 7.22,
+        "min": 42.9,
+        "max": 60.0
+      }
+    },
+    "deepseek-v4.1-flash|empty_control|untagged": {
+      "va": {
+        "mean": 91.14,
+        "std": 6.84,
+        "min": 81.8,
+        "max": 100.0
+      },
+      "pja": {
+        "mean": 82.28,
+        "std": 13.67,
+        "min": 63.6,
+        "max": 100.0
+      },
+      "ans_va": {
+        "mean": 90.14,
+        "std": 6.49,
+        "min": 81.8,
+        "max": 100.0
+      },
+      "abstain_u": {
+        "mean": 92.14,
+        "std": 7.84,
+        "min": 81.8,
+        "max": 100.0
+      },
+      "cit_ans": {
+        "mean": 98.0,
+        "std": 4.47,
+        "min": 90.0,
+        "max": 100.0
+      },
+      "sfr": {
+        "mean": 7.86,
+        "std": 6.99,
+        "min": 0.0,
+        "max": 18.2
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 1.0,
+        "std": 2.24,
+        "min": 0.0,
+        "max": 5.0
+      },
+      "steps": {
+        "mean": 4.65,
+        "std": 0.14,
+        "min": 4.5,
+        "max": 4.85
+      },
+      "xbrl_rate": {
+        "mean": 56.32,
+        "std": 8.2,
+        "min": 45.5,
+        "max": 65.0
+      }
+    },
+    "glm-5.3-flash|text_only|all": {
+      "va": {
+        "mean": 79.32,
+        "std": 3.25,
+        "min": 76.7,
+        "max": 85.0
+      },
+      "pja": {
+        "mean": 63.98,
+        "std": 5.94,
+        "min": 56.7,
+        "max": 73.3
+      },
+      "ans_va": {
+        "mean": 79.34,
+        "std": 8.61,
+        "min": 70.0,
+        "max": 93.3
+      },
+      "abstain_u": {
+        "mean": 79.34,
+        "std": 2.76,
+        "min": 76.7,
+        "max": 83.3
+      },
+      "cit_ans": {
+        "mean": 82.66,
+        "std": 6.39,
+        "min": 76.7,
+        "max": 93.3
+      },
+      "sfr": {
+        "mean": 19.0,
+        "std": 3.27,
+        "min": 13.3,
+        "max": 21.7
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 1.7,
+        "std": 0.0,
+        "min": 1.7,
+        "max": 1.7
+      },
+      "steps": {
+        "mean": 5.3,
+        "std": 0.05,
+        "min": 5.22,
+        "max": 5.35
+      },
+      "xbrl_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "glm-5.3-flash|text_only|filing_xbrl_only": {
+      "va": {
+        "mean": 84.0,
+        "std": 1.09,
+        "min": 82.5,
+        "max": 85.0
+      },
+      "pja": {
+        "mean": 73.02,
+        "std": 2.24,
+        "min": 70.0,
+        "max": 75.0
+      },
+      "ans_va": {
+        "mean": 85.92,
+        "std": 5.78,
+        "min": 78.9,
+        "max": 95.0
+      },
+      "abstain_u": {
+        "mean": 82.1,
+        "std": 5.46,
+        "min": 75.0,
+        "max": 89.5
+      },
+      "cit_ans": {
+        "mean": 86.98,
+        "std": 4.51,
+        "min": 84.2,
+        "max": 95.0
+      },
+      "sfr": {
+        "mean": 13.5,
+        "std": 1.12,
+        "min": 12.5,
+        "max": 15.0
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 2.5,
+        "std": 0.07,
+        "min": 2.4,
+        "max": 2.6
+      },
+      "steps": {
+        "mean": 5.3,
+        "std": 0.12,
+        "min": 5.12,
+        "max": 5.45
+      },
+      "xbrl_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "glm-5.3-flash|text_only|untagged": {
+      "va": {
+        "mean": 70.06,
+        "std": 8.69,
+        "min": 63.6,
+        "max": 85.0
+      },
+      "pja": {
+        "mean": 46.34,
+        "std": 15.65,
+        "min": 27.3,
+        "max": 70.0
+      },
+      "ans_va": {
+        "mean": 66.24,
+        "std": 13.97,
+        "min": 54.5,
+        "max": 90.0
+      },
+      "abstain_u": {
+        "mean": 73.88,
+        "std": 5.98,
+        "min": 66.7,
+        "max": 80.0
+      },
+      "cit_ans": {
+        "mean": 74.1,
+        "std": 11.0,
+        "min": 60.0,
+        "max": 90.0
+      },
+      "sfr": {
+        "mean": 29.94,
+        "std": 8.69,
+        "min": 15.0,
+        "max": 36.4
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "steps": {
+        "mean": 5.3,
+        "std": 0.1,
+        "min": 5.18,
+        "max": 5.4
+      },
+      "xbrl_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "glm-5.3-flash|xbrl_only|all": {
+      "va": {
+        "mean": 43.34,
+        "std": 2.04,
+        "min": 41.7,
+        "max": 46.7
+      },
+      "pja": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ans_va": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "abstain_u": {
+        "mean": 86.66,
+        "std": 4.08,
+        "min": 83.3,
+        "max": 93.3
+      },
+      "cit_ans": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "sfr": {
+        "mean": 11.68,
+        "std": 1.17,
+        "min": 10.0,
+        "max": 13.3
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 3.68,
+        "std": 2.17,
+        "min": 1.7,
+        "max": 6.7
+      },
+      "steps": {
+        "mean": 6.78,
+        "std": 0.16,
+        "min": 6.5,
+        "max": 6.93
+      },
+      "xbrl_rate": {
+        "mean": 100.0,
+        "std": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      }
+    },
+    "glm-5.3-flash|xbrl_only|filing_xbrl_only": {
+      "va": {
+        "mean": 43.56,
+        "std": 2.15,
+        "min": 42.5,
+        "max": 47.4
+      },
+      "pja": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ans_va": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "abstain_u": {
+        "mean": 87.08,
+        "std": 4.27,
+        "min": 85.0,
+        "max": 94.7
+      },
+      "cit_ans": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "sfr": {
+        "mean": 10.5,
+        "std": 1.17,
+        "min": 9.5,
+        "max": 12.5
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 4.94,
+        "std": 2.38,
+        "min": 2.5,
+        "max": 7.5
+      },
+      "steps": {
+        "mean": 6.95,
+        "std": 0.19,
+        "min": 6.64,
+        "max": 7.1
+      },
+      "xbrl_rate": {
+        "mean": 100.0,
+        "std": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      }
+    },
+    "glm-5.3-flash|xbrl_only|untagged": {
+      "va": {
+        "mean": 42.88,
+        "std": 3.16,
+        "min": 38.9,
+        "max": 45.5
+      },
+      "pja": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ans_va": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "abstain_u": {
+        "mean": 85.74,
+        "std": 6.3,
+        "min": 77.8,
+        "max": 90.9
+      },
+      "cit_ans": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "sfr": {
+        "mean": 14.06,
+        "std": 2.52,
+        "min": 10.0,
+        "max": 16.7
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 1.12,
+        "std": 2.5,
+        "min": 0.0,
+        "max": 5.6
+      },
+      "steps": {
+        "mean": 6.43,
+        "std": 0.19,
+        "min": 6.17,
+        "max": 6.65
+      },
+      "xbrl_rate": {
+        "mean": 100.0,
+        "std": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      }
+    },
+    "glm-5.3-flash|both|all": {
+      "va": {
+        "mean": 78.98,
+        "std": 4.34,
+        "min": 73.3,
+        "max": 83.3
+      },
+      "pja": {
+        "mean": 64.66,
+        "std": 6.89,
+        "min": 56.7,
+        "max": 73.3
+      },
+      "ans_va": {
+        "mean": 78.66,
+        "std": 8.69,
+        "min": 70.0,
+        "max": 90.0
+      },
+      "abstain_u": {
+        "mean": 79.34,
+        "std": 3.61,
+        "min": 76.7,
+        "max": 83.3
+      },
+      "cit_ans": {
+        "mean": 86.0,
+        "std": 5.95,
+        "min": 80.0,
+        "max": 93.3
+      },
+      "sfr": {
+        "mean": 18.66,
+        "std": 3.8,
+        "min": 15.0,
+        "max": 23.3
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 2.34,
+        "std": 1.89,
+        "min": 0.0,
+        "max": 5.0
+      },
+      "steps": {
+        "mean": 5.1,
+        "std": 0.11,
+        "min": 4.98,
+        "max": 5.22
+      },
+      "xbrl_rate": {
+        "mean": 76.66,
+        "std": 3.35,
+        "min": 73.3,
+        "max": 80.0
+      }
+    },
+    "glm-5.3-flash|both|filing_xbrl_only": {
+      "va": {
+        "mean": 85.0,
+        "std": 2.37,
+        "min": 82.5,
+        "max": 87.5
+      },
+      "pja": {
+        "mean": 75.02,
+        "std": 4.79,
+        "min": 70.0,
+        "max": 80.0
+      },
+      "ans_va": {
+        "mean": 87.94,
+        "std": 4.68,
+        "min": 84.2,
+        "max": 95.0
+      },
+      "abstain_u": {
+        "mean": 82.1,
+        "std": 4.16,
+        "min": 80.0,
+        "max": 89.5
+      },
+      "cit_ans": {
+        "mean": 94.9,
+        "std": 5.13,
+        "min": 89.5,
+        "max": 100.0
+      },
+      "sfr": {
+        "mean": 13.02,
+        "std": 2.14,
+        "min": 10.0,
+        "max": 15.0
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 1.98,
+        "std": 1.11,
+        "min": 0.0,
+        "max": 2.5
+      },
+      "steps": {
+        "mean": 5.13,
+        "std": 0.12,
+        "min": 5.0,
+        "max": 5.29
+      },
+      "xbrl_rate": {
+        "mean": 72.1,
+        "std": 5.8,
+        "min": 65.0,
+        "max": 77.5
+      }
+    },
+    "glm-5.3-flash|both|untagged": {
+      "va": {
+        "mean": 67.04,
+        "std": 12.54,
+        "min": 55.0,
+        "max": 85.0
+      },
+      "pja": {
+        "mean": 44.12,
+        "std": 19.5,
+        "min": 27.3,
+        "max": 70.0
+      },
+      "ans_va": {
+        "mean": 60.22,
+        "std": 18.9,
+        "min": 40.0,
+        "max": 80.0
+      },
+      "abstain_u": {
+        "mean": 73.88,
+        "std": 9.26,
+        "min": 66.7,
+        "max": 90.0
+      },
+      "cit_ans": {
+        "mean": 68.06,
+        "std": 12.58,
+        "min": 50.0,
+        "max": 80.0
+      },
+      "sfr": {
+        "mean": 29.84,
+        "std": 10.06,
+        "min": 15.0,
+        "max": 40.9
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 3.12,
+        "std": 4.55,
+        "min": 0.0,
+        "max": 10.0
+      },
+      "steps": {
+        "mean": 5.02,
+        "std": 0.25,
+        "min": 4.61,
+        "max": 5.25
+      },
+      "xbrl_rate": {
+        "mean": 86.06,
+        "std": 3.92,
+        "min": 80.0,
+        "max": 90.0
+      }
+    },
+    "glm-5.3-flash|filing_xbrl|all": {
+      "va": {
+        "mean": 76.98,
+        "std": 2.74,
+        "min": 73.3,
+        "max": 80.0
+      },
+      "pja": {
+        "mean": 60.66,
+        "std": 5.48,
+        "min": 53.3,
+        "max": 66.7
+      },
+      "ans_va": {
+        "mean": 73.32,
+        "std": 8.49,
+        "min": 63.3,
+        "max": 83.3
+      },
+      "abstain_u": {
+        "mean": 80.66,
+        "std": 3.61,
+        "min": 76.7,
+        "max": 83.3
+      },
+      "cit_ans": {
+        "mean": 80.0,
+        "std": 5.28,
+        "min": 73.3,
+        "max": 86.7
+      },
+      "sfr": {
+        "mean": 21.34,
+        "std": 3.8,
+        "min": 16.7,
+        "max": 26.7
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 1.68,
+        "std": 1.17,
+        "min": 0.0,
+        "max": 3.3
+      },
+      "steps": {
+        "mean": 5.14,
+        "std": 0.09,
+        "min": 4.98,
+        "max": 5.22
+      },
+      "xbrl_rate": {
+        "mean": 83.32,
+        "std": 3.72,
+        "min": 78.3,
+        "max": 88.3
+      }
+    },
+    "glm-5.3-flash|filing_xbrl|filing_xbrl_only": {
+      "va": {
+        "mean": 81.98,
+        "std": 2.76,
+        "min": 80.0,
+        "max": 85.7
+      },
+      "pja": {
+        "mean": 70.98,
+        "std": 4.25,
+        "min": 65.0,
+        "max": 76.2
+      },
+      "ans_va": {
+        "mean": 80.88,
+        "std": 5.76,
+        "min": 75.0,
+        "max": 90.5
+      },
+      "abstain_u": {
+        "mean": 83.1,
+        "std": 4.13,
+        "min": 80.0,
+        "max": 89.5
+      },
+      "cit_ans": {
+        "mean": 86.88,
+        "std": 5.85,
+        "min": 80.0,
+        "max": 95.2
+      },
+      "sfr": {
+        "mean": 16.52,
+        "std": 2.28,
+        "min": 14.3,
+        "max": 20.0
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 1.5,
+        "std": 2.24,
+        "min": 0.0,
+        "max": 5.0
+      },
+      "steps": {
+        "mean": 5.19,
+        "std": 0.14,
+        "min": 4.97,
+        "max": 5.3
+      },
+      "xbrl_rate": {
+        "mean": 80.58,
+        "std": 6.67,
+        "min": 70.0,
+        "max": 86.8
+      }
+    },
+    "glm-5.3-flash|filing_xbrl|untagged": {
+      "va": {
+        "mean": 67.04,
+        "std": 9.74,
+        "min": 59.1,
+        "max": 80.0
+      },
+      "pja": {
+        "mean": 40.12,
+        "std": 14.2,
+        "min": 27.3,
+        "max": 60.0
+      },
+      "ans_va": {
+        "mean": 58.22,
+        "std": 19.45,
+        "min": 40.0,
+        "max": 90.0
+      },
+      "abstain_u": {
+        "mean": 75.88,
+        "std": 9.29,
+        "min": 66.7,
+        "max": 90.0
+      },
+      "cit_ans": {
+        "mean": 66.06,
+        "std": 14.78,
+        "min": 50.0,
+        "max": 90.0
+      },
+      "sfr": {
+        "mean": 30.94,
+        "std": 8.25,
+        "min": 20.0,
+        "max": 40.0
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 2.02,
+        "std": 2.79,
+        "min": 0.0,
+        "max": 5.6
+      },
+      "steps": {
+        "mean": 5.02,
+        "std": 0.08,
+        "min": 4.9,
+        "max": 5.11
+      },
+      "xbrl_rate": {
+        "mean": 89.06,
+        "std": 6.44,
+        "min": 80.0,
+        "max": 95.0
+      }
+    },
+    "glm-5.3-flash|empty_control|all": {
+      "va": {
+        "mean": 76.98,
+        "std": 2.74,
+        "min": 73.3,
+        "max": 80.0
+      },
+      "pja": {
+        "mean": 62.68,
+        "std": 5.95,
+        "min": 56.7,
+        "max": 70.0
+      },
+      "ans_va": {
+        "mean": 75.32,
+        "std": 4.48,
+        "min": 70.0,
+        "max": 80.0
+      },
+      "abstain_u": {
+        "mean": 78.68,
+        "std": 2.95,
+        "min": 76.7,
+        "max": 83.3
+      },
+      "cit_ans": {
+        "mean": 80.64,
+        "std": 4.34,
+        "min": 73.3,
+        "max": 83.3
+      },
+      "sfr": {
+        "mean": 21.66,
+        "std": 2.64,
+        "min": 18.3,
+        "max": 25.0
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 1.36,
+        "std": 0.76,
+        "min": 0.0,
+        "max": 1.7
+      },
+      "steps": {
+        "mean": 4.89,
+        "std": 0.06,
+        "min": 4.78,
+        "max": 4.93
+      },
+      "xbrl_rate": {
+        "mean": 73.68,
+        "std": 2.17,
+        "min": 71.7,
+        "max": 76.7
+      }
+    },
+    "glm-5.3-flash|empty_control|filing_xbrl_only": {
+      "va": {
+        "mean": 83.0,
+        "std": 4.03,
+        "min": 77.5,
+        "max": 86.8
+      },
+      "pja": {
+        "mean": 74.02,
+        "std": 6.36,
+        "min": 65.0,
+        "max": 80.0
+      },
+      "ans_va": {
+        "mean": 83.94,
+        "std": 6.62,
+        "min": 75.0,
+        "max": 90.5
+      },
+      "abstain_u": {
+        "mean": 82.1,
+        "std": 4.16,
+        "min": 80.0,
+        "max": 89.5
+      },
+      "cit_ans": {
+        "mean": 87.94,
+        "std": 8.38,
+        "min": 75.0,
+        "max": 95.2
+      },
+      "sfr": {
+        "mean": 14.98,
+        "std": 3.91,
+        "min": 10.5,
+        "max": 20.0
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 2.0,
+        "std": 1.12,
+        "min": 0.0,
+        "max": 2.6
+      },
+      "steps": {
+        "mean": 4.93,
+        "std": 0.13,
+        "min": 4.76,
+        "max": 5.08
+      },
+      "xbrl_rate": {
+        "mean": 68.08,
+        "std": 4.14,
+        "min": 62.5,
+        "max": 73.7
+      }
+    },
+    "glm-5.3-flash|empty_control|untagged": {
+      "va": {
+        "mean": 64.72,
+        "std": 10.63,
+        "min": 50.0,
+        "max": 80.0
+      },
+      "pja": {
+        "mean": 39.5,
+        "std": 20.9,
+        "min": 11.1,
+        "max": 70.0
+      },
+      "ans_va": {
+        "mean": 57.56,
+        "std": 16.68,
+        "min": 33.3,
+        "max": 80.0
+      },
+      "abstain_u": {
+        "mean": 71.88,
+        "std": 5.01,
+        "min": 66.7,
+        "max": 80.0
+      },
+      "cit_ans": {
+        "mean": 65.42,
+        "std": 13.76,
+        "min": 44.4,
+        "max": 80.0
+      },
+      "sfr": {
+        "mean": 35.28,
+        "std": 10.63,
+        "min": 20.0,
+        "max": 50.0
+      },
+      "lar": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ifr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "steps": {
+        "mean": 4.8,
+        "std": 0.11,
+        "min": 4.65,
+        "max": 4.95
+      },
+      "xbrl_rate": {
+        "mean": 85.14,
+        "std": 4.34,
+        "min": 80.0,
+        "max": 90.0
+      }
+    }
+  },
+  "paired_deltas": {
+    "deepseek-v4.1-flash|both - text_only|all": {
+      "per_seed": {
+        "42": {
+          "va": -3.4,
+          "pja": -6.7,
+          "sfr": 3.4,
+          "cit_ans": 0.0,
+          "abstain_u": -3.3
+        },
+        "7": {
+          "va": 1.6,
+          "pja": 3.3,
+          "sfr": -1.6,
+          "cit_ans": 0.0,
+          "abstain_u": 3.4
+        },
+        "123": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": 1.6,
+          "pja": 3.3,
+          "sfr": -1.6,
+          "cit_ans": 0.0,
+          "abstain_u": 3.3
+        }
+      },
+      "d_va": {
+        "mean": -0.04,
+        "std": 2.04,
+        "min": -3.4,
+        "max": 1.6
+      },
+      "d_pja": {
+        "mean": -0.02,
+        "std": 4.08,
+        "min": -6.7,
+        "max": 3.3
+      },
+      "d_sfr": {
+        "mean": 0.04,
+        "std": 2.04,
+        "min": -1.6,
+        "max": 3.4
+      },
+      "d_cit_ans": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "d_abstain_u": {
+        "mean": 0.68,
+        "std": 2.79,
+        "min": -3.3,
+        "max": 3.4
+      }
+    },
+    "deepseek-v4.1-flash|both - text_only|filing_xbrl_only": {
+      "per_seed": {
+        "42": {
+          "va": -5.0,
+          "pja": -10.0,
+          "sfr": 5.0,
+          "cit_ans": 0.0,
+          "abstain_u": -5.0
+        },
+        "7": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": 2.5,
+          "pja": 5.0,
+          "sfr": -2.5,
+          "cit_ans": 0.0,
+          "abstain_u": 5.0
+        }
+      },
+      "d_va": {
+        "mean": -0.5,
+        "std": 2.74,
+        "min": -5.0,
+        "max": 2.5
+      },
+      "d_pja": {
+        "mean": -1.0,
+        "std": 5.48,
+        "min": -10.0,
+        "max": 5.0
+      },
+      "d_sfr": {
+        "mean": 0.5,
+        "std": 2.74,
+        "min": -2.5,
+        "max": 5.0
+      },
+      "d_cit_ans": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "d_abstain_u": {
+        "mean": 0.0,
+        "std": 3.54,
+        "min": -5.0,
+        "max": 5.0
+      }
+    },
+    "deepseek-v4.1-flash|both - text_only|untagged": {
+      "per_seed": {
+        "42": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "7": {
+          "va": 5.6,
+          "pja": 11.1,
+          "sfr": -5.6,
+          "cit_ans": 0.0,
+          "abstain_u": 11.1
+        },
+        "123": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        }
+      },
+      "d_va": {
+        "mean": 1.12,
+        "std": 2.5,
+        "min": 0.0,
+        "max": 5.6
+      },
+      "d_pja": {
+        "mean": 2.22,
+        "std": 4.96,
+        "min": 0.0,
+        "max": 11.1
+      },
+      "d_sfr": {
+        "mean": -1.12,
+        "std": 2.5,
+        "min": -5.6,
+        "max": 0.0
+      },
+      "d_cit_ans": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "d_abstain_u": {
+        "mean": 2.22,
+        "std": 4.96,
+        "min": 0.0,
+        "max": 11.1
+      }
+    },
+    "deepseek-v4.1-flash|filing_xbrl - both|all": {
+      "per_seed": {
+        "42": {
+          "va": 3.4,
+          "pja": 6.7,
+          "sfr": -3.4,
+          "cit_ans": 3.3,
+          "abstain_u": 3.3
+        },
+        "7": {
+          "va": 1.7,
+          "pja": 0.0,
+          "sfr": -3.4,
+          "cit_ans": -3.3,
+          "abstain_u": 3.3
+        },
+        "123": {
+          "va": 1.7,
+          "pja": 3.3,
+          "sfr": -1.7,
+          "cit_ans": 3.3,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 1.6,
+          "pja": 3.3,
+          "sfr": -1.6,
+          "cit_ans": 3.3,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        }
+      },
+      "d_va": {
+        "mean": 1.68,
+        "std": 1.2,
+        "min": 0.0,
+        "max": 3.4
+      },
+      "d_pja": {
+        "mean": 2.66,
+        "std": 2.8,
+        "min": 0.0,
+        "max": 6.7
+      },
+      "d_sfr": {
+        "mean": -2.02,
+        "std": 1.43,
+        "min": -3.4,
+        "max": 0.0
+      },
+      "d_cit_ans": {
+        "mean": 1.32,
+        "std": 2.95,
+        "min": -3.3,
+        "max": 3.3
+      },
+      "d_abstain_u": {
+        "mean": 1.32,
+        "std": 1.81,
+        "min": 0.0,
+        "max": 3.3
+      }
+    },
+    "deepseek-v4.1-flash|filing_xbrl - both|filing_xbrl_only": {
+      "per_seed": {
+        "42": {
+          "va": 5.0,
+          "pja": 10.0,
+          "sfr": -5.0,
+          "cit_ans": 5.0,
+          "abstain_u": 5.0
+        },
+        "7": {
+          "va": 2.4,
+          "pja": 0.0,
+          "sfr": -4.8,
+          "cit_ans": -4.8,
+          "abstain_u": 4.8
+        },
+        "123": {
+          "va": 2.5,
+          "pja": 5.0,
+          "sfr": -2.5,
+          "cit_ans": 5.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 2.6,
+          "pja": 5.3,
+          "sfr": -2.6,
+          "cit_ans": 5.3,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        }
+      },
+      "d_va": {
+        "mean": 2.5,
+        "std": 1.77,
+        "min": 0.0,
+        "max": 5.0
+      },
+      "d_pja": {
+        "mean": 4.06,
+        "std": 4.2,
+        "min": 0.0,
+        "max": 10.0
+      },
+      "d_sfr": {
+        "mean": -2.98,
+        "std": 2.04,
+        "min": -5.0,
+        "max": 0.0
+      },
+      "d_cit_ans": {
+        "mean": 2.1,
+        "std": 4.45,
+        "min": -4.8,
+        "max": 5.3
+      },
+      "d_abstain_u": {
+        "mean": 1.96,
+        "std": 2.68,
+        "min": 0.0,
+        "max": 5.0
+      }
+    },
+    "deepseek-v4.1-flash|filing_xbrl - both|untagged": {
+      "per_seed": {
+        "42": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "7": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        }
+      },
+      "d_va": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "d_pja": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "d_sfr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "d_cit_ans": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "d_abstain_u": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "deepseek-v4.1-flash|filing_xbrl - text_only|all": {
+      "per_seed": {
+        "42": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 3.3,
+          "abstain_u": 0.0
+        },
+        "7": {
+          "va": 3.3,
+          "pja": 3.3,
+          "sfr": -5.0,
+          "cit_ans": -3.3,
+          "abstain_u": 6.7
+        },
+        "123": {
+          "va": 1.7,
+          "pja": 3.3,
+          "sfr": -1.7,
+          "cit_ans": 3.3,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 1.6,
+          "pja": 3.3,
+          "sfr": -1.6,
+          "cit_ans": 3.3,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": 1.6,
+          "pja": 3.3,
+          "sfr": -1.6,
+          "cit_ans": 0.0,
+          "abstain_u": 3.3
+        }
+      },
+      "d_va": {
+        "mean": 1.64,
+        "std": 1.17,
+        "min": 0.0,
+        "max": 3.3
+      },
+      "d_pja": {
+        "mean": 2.64,
+        "std": 1.48,
+        "min": 0.0,
+        "max": 3.3
+      },
+      "d_sfr": {
+        "mean": -1.98,
+        "std": 1.83,
+        "min": -5.0,
+        "max": 0.0
+      },
+      "d_cit_ans": {
+        "mean": 1.32,
+        "std": 2.95,
+        "min": -3.3,
+        "max": 3.3
+      },
+      "d_abstain_u": {
+        "mean": 2.0,
+        "std": 2.99,
+        "min": 0.0,
+        "max": 6.7
+      }
+    },
+    "deepseek-v4.1-flash|filing_xbrl - text_only|filing_xbrl_only": {
+      "per_seed": {
+        "42": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 5.0,
+          "abstain_u": 0.0
+        },
+        "7": {
+          "va": 2.4,
+          "pja": 0.0,
+          "sfr": -4.8,
+          "cit_ans": -4.8,
+          "abstain_u": 4.8
+        },
+        "123": {
+          "va": 2.5,
+          "pja": 5.0,
+          "sfr": -2.5,
+          "cit_ans": 5.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 2.6,
+          "pja": 5.3,
+          "sfr": -2.6,
+          "cit_ans": 5.3,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": 2.5,
+          "pja": 5.0,
+          "sfr": -2.5,
+          "cit_ans": 0.0,
+          "abstain_u": 5.0
+        }
+      },
+      "d_va": {
+        "mean": 2.0,
+        "std": 1.12,
+        "min": 0.0,
+        "max": 2.6
+      },
+      "d_pja": {
+        "mean": 3.06,
+        "std": 2.8,
+        "min": 0.0,
+        "max": 5.3
+      },
+      "d_sfr": {
+        "mean": -2.48,
+        "std": 1.7,
+        "min": -4.8,
+        "max": 0.0
+      },
+      "d_cit_ans": {
+        "mean": 2.1,
+        "std": 4.45,
+        "min": -4.8,
+        "max": 5.3
+      },
+      "d_abstain_u": {
+        "mean": 1.96,
+        "std": 2.68,
+        "min": 0.0,
+        "max": 5.0
+      }
+    },
+    "deepseek-v4.1-flash|filing_xbrl - text_only|untagged": {
+      "per_seed": {
+        "42": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "7": {
+          "va": 5.6,
+          "pja": 11.1,
+          "sfr": -5.6,
+          "cit_ans": 0.0,
+          "abstain_u": 11.1
+        },
+        "123": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        }
+      },
+      "d_va": {
+        "mean": 1.12,
+        "std": 2.5,
+        "min": 0.0,
+        "max": 5.6
+      },
+      "d_pja": {
+        "mean": 2.22,
+        "std": 4.96,
+        "min": 0.0,
+        "max": 11.1
+      },
+      "d_sfr": {
+        "mean": -1.12,
+        "std": 2.5,
+        "min": -5.6,
+        "max": 0.0
+      },
+      "d_cit_ans": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "d_abstain_u": {
+        "mean": 2.22,
+        "std": 4.96,
+        "min": 0.0,
+        "max": 11.1
+      }
+    },
+    "deepseek-v4.1-flash|empty_control - both|all": {
+      "per_seed": {
+        "42": {
+          "va": 1.7,
+          "pja": 3.3,
+          "sfr": -1.7,
+          "cit_ans": 3.3,
+          "abstain_u": 0.0
+        },
+        "7": {
+          "va": 3.4,
+          "pja": 3.3,
+          "sfr": -3.4,
+          "cit_ans": 0.0,
+          "abstain_u": 6.6
+        },
+        "123": {
+          "va": 0.0,
+          "pja": -3.3,
+          "sfr": -1.7,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 1.6,
+          "pja": 3.3,
+          "sfr": -1.6,
+          "cit_ans": 3.3,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": -3.3,
+          "pja": -6.7,
+          "sfr": 1.6,
+          "cit_ans": -3.3,
+          "abstain_u": -3.3
+        }
+      },
+      "d_va": {
+        "mean": 0.68,
+        "std": 2.53,
+        "min": -3.3,
+        "max": 3.4
+      },
+      "d_pja": {
+        "mean": -0.02,
+        "std": 4.7,
+        "min": -6.7,
+        "max": 3.3
+      },
+      "d_sfr": {
+        "mean": -1.36,
+        "std": 1.82,
+        "min": -3.4,
+        "max": 1.6
+      },
+      "d_cit_ans": {
+        "mean": 0.66,
+        "std": 2.76,
+        "min": -3.3,
+        "max": 3.3
+      },
+      "d_abstain_u": {
+        "mean": 0.66,
+        "std": 3.61,
+        "min": -3.3,
+        "max": 6.6
+      }
+    },
+    "deepseek-v4.1-flash|empty_control - both|filing_xbrl_only": {
+      "per_seed": {
+        "42": {
+          "va": 2.5,
+          "pja": 5.0,
+          "sfr": -2.5,
+          "cit_ans": 5.0,
+          "abstain_u": 0.0
+        },
+        "7": {
+          "va": 4.8,
+          "pja": 4.7,
+          "sfr": -4.8,
+          "cit_ans": 0.0,
+          "abstain_u": 9.5
+        },
+        "123": {
+          "va": 0.0,
+          "pja": -5.0,
+          "sfr": -2.5,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 2.6,
+          "pja": 5.3,
+          "sfr": -2.6,
+          "cit_ans": 5.3,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": -2.5,
+          "pja": -5.0,
+          "sfr": 2.5,
+          "cit_ans": 0.0,
+          "abstain_u": -5.0
+        }
+      },
+      "d_va": {
+        "mean": 1.48,
+        "std": 2.8,
+        "min": -2.5,
+        "max": 4.8
+      },
+      "d_pja": {
+        "mean": 1.0,
+        "std": 5.48,
+        "min": -5.0,
+        "max": 5.3
+      },
+      "d_sfr": {
+        "mean": -1.98,
+        "std": 2.69,
+        "min": -4.8,
+        "max": 2.5
+      },
+      "d_cit_ans": {
+        "mean": 2.06,
+        "std": 2.82,
+        "min": 0.0,
+        "max": 5.3
+      },
+      "d_abstain_u": {
+        "mean": 0.9,
+        "std": 5.27,
+        "min": -5.0,
+        "max": 9.5
+      }
+    },
+    "deepseek-v4.1-flash|empty_control - both|untagged": {
+      "per_seed": {
+        "42": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "7": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": -5.0,
+          "pja": -10.0,
+          "sfr": 0.0,
+          "cit_ans": -10.0,
+          "abstain_u": 0.0
+        }
+      },
+      "d_va": {
+        "mean": -1.0,
+        "std": 2.24,
+        "min": -5.0,
+        "max": 0.0
+      },
+      "d_pja": {
+        "mean": -2.0,
+        "std": 4.47,
+        "min": -10.0,
+        "max": 0.0
+      },
+      "d_sfr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "d_cit_ans": {
+        "mean": -2.0,
+        "std": 4.47,
+        "min": -10.0,
+        "max": 0.0
+      },
+      "d_abstain_u": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "glm-5.3-flash|both - text_only|all": {
+      "per_seed": {
+        "42": {
+          "va": -5.0,
+          "pja": -6.6,
+          "sfr": 1.7,
+          "cit_ans": 0.0,
+          "abstain_u": -3.3
+        },
+        "7": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": -1.7,
+          "cit_ans": 6.7,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": 5.0,
+          "pja": 6.7,
+          "sfr": -5.0,
+          "cit_ans": 10.0,
+          "abstain_u": 3.3
+        },
+        "2027": {
+          "va": 0.0,
+          "pja": 3.3,
+          "sfr": 1.6,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": -1.7,
+          "pja": 0.0,
+          "sfr": 1.7,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        }
+      },
+      "d_va": {
+        "mean": -0.34,
+        "std": 3.62,
+        "min": -5.0,
+        "max": 5.0
+      },
+      "d_pja": {
+        "mean": 0.68,
+        "std": 4.93,
+        "min": -6.6,
+        "max": 6.7
+      },
+      "d_sfr": {
+        "mean": -0.34,
+        "std": 2.99,
+        "min": -5.0,
+        "max": 1.7
+      },
+      "d_cit_ans": {
+        "mean": 3.34,
+        "std": 4.72,
+        "min": 0.0,
+        "max": 10.0
+      },
+      "d_abstain_u": {
+        "mean": 0.0,
+        "std": 2.33,
+        "min": -3.3,
+        "max": 3.3
+      }
+    },
+    "glm-5.3-flash|both - text_only|filing_xbrl_only": {
+      "per_seed": {
+        "42": {
+          "va": -2.5,
+          "pja": -5.0,
+          "sfr": 2.5,
+          "cit_ans": 10.0,
+          "abstain_u": -5.0
+        },
+        "7": {
+          "va": 2.4,
+          "pja": 4.8,
+          "sfr": -2.4,
+          "cit_ans": 14.3,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 5.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 2.6,
+          "pja": 5.2,
+          "sfr": 0.0,
+          "cit_ans": 5.3,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": 2.5,
+          "pja": 5.0,
+          "sfr": -2.5,
+          "cit_ans": 5.0,
+          "abstain_u": 5.0
+        }
+      },
+      "d_va": {
+        "mean": 1.0,
+        "std": 2.24,
+        "min": -2.5,
+        "max": 2.6
+      },
+      "d_pja": {
+        "mean": 2.0,
+        "std": 4.47,
+        "min": -5.0,
+        "max": 5.2
+      },
+      "d_sfr": {
+        "mean": -0.48,
+        "std": 2.07,
+        "min": -2.5,
+        "max": 2.5
+      },
+      "d_cit_ans": {
+        "mean": 7.92,
+        "std": 4.15,
+        "min": 5.0,
+        "max": 14.3
+      },
+      "d_abstain_u": {
+        "mean": 0.0,
+        "std": 3.54,
+        "min": -5.0,
+        "max": 5.0
+      }
+    },
+    "glm-5.3-flash|both - text_only|untagged": {
+      "per_seed": {
+        "42": {
+          "va": -10.0,
+          "pja": -10.0,
+          "sfr": 0.0,
+          "cit_ans": -20.0,
+          "abstain_u": 0.0
+        },
+        "7": {
+          "va": -5.6,
+          "pja": -11.1,
+          "sfr": 0.0,
+          "cit_ans": -11.1,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": 15.0,
+          "pja": 20.0,
+          "sfr": -15.0,
+          "cit_ans": 20.0,
+          "abstain_u": 10.0
+        },
+        "2027": {
+          "va": -4.5,
+          "pja": 0.0,
+          "sfr": 4.5,
+          "cit_ans": -9.1,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": -10.0,
+          "pja": -10.0,
+          "sfr": 10.0,
+          "cit_ans": -10.0,
+          "abstain_u": -10.0
+        }
+      },
+      "d_va": {
+        "mean": -3.02,
+        "std": 10.38,
+        "min": -10.0,
+        "max": 15.0
+      },
+      "d_pja": {
+        "mean": -2.22,
+        "std": 13.22,
+        "min": -11.1,
+        "max": 20.0
+      },
+      "d_sfr": {
+        "mean": -0.1,
+        "std": 9.29,
+        "min": -15.0,
+        "max": 10.0
+      },
+      "d_cit_ans": {
+        "mean": -6.04,
+        "std": 15.2,
+        "min": -20.0,
+        "max": 20.0
+      },
+      "d_abstain_u": {
+        "mean": 0.0,
+        "std": 7.07,
+        "min": -10.0,
+        "max": 10.0
+      }
+    },
+    "glm-5.3-flash|filing_xbrl - both|all": {
+      "per_seed": {
+        "42": {
+          "va": 0.0,
+          "pja": -3.4,
+          "sfr": 5.0,
+          "cit_ans": -6.7,
+          "abstain_u": 6.6
+        },
+        "7": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 1.7,
+          "cit_ans": -3.3,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": -5.0,
+          "pja": -6.7,
+          "sfr": 5.0,
+          "cit_ans": -6.7,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": -1.7,
+          "pja": -3.3,
+          "sfr": 0.0,
+          "cit_ans": -3.3,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": -3.3,
+          "pja": -6.6,
+          "sfr": 1.7,
+          "cit_ans": -10.0,
+          "abstain_u": 0.0
+        }
+      },
+      "d_va": {
+        "mean": -2.0,
+        "std": 2.17,
+        "min": -5.0,
+        "max": 0.0
+      },
+      "d_pja": {
+        "mean": -4.0,
+        "std": 2.78,
+        "min": -6.7,
+        "max": 0.0
+      },
+      "d_sfr": {
+        "mean": 2.68,
+        "std": 2.23,
+        "min": 0.0,
+        "max": 5.0
+      },
+      "d_cit_ans": {
+        "mean": -6.0,
+        "std": 2.81,
+        "min": -10.0,
+        "max": -3.3
+      },
+      "d_abstain_u": {
+        "mean": 1.32,
+        "std": 2.95,
+        "min": 0.0,
+        "max": 6.6
+      }
+    },
+    "glm-5.3-flash|filing_xbrl - both|filing_xbrl_only": {
+      "per_seed": {
+        "42": {
+          "va": -2.5,
+          "pja": -5.0,
+          "sfr": 5.0,
+          "cit_ans": -10.0,
+          "abstain_u": 5.0
+        },
+        "7": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 2.4,
+          "cit_ans": -4.8,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": -2.5,
+          "pja": 0.0,
+          "sfr": 2.5,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": -2.6,
+          "pja": -5.2,
+          "sfr": 2.6,
+          "cit_ans": -5.3,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": -7.5,
+          "pja": -10.0,
+          "sfr": 5.0,
+          "cit_ans": -20.0,
+          "abstain_u": 0.0
+        }
+      },
+      "d_va": {
+        "mean": -3.02,
+        "std": 2.73,
+        "min": -7.5,
+        "max": 0.0
+      },
+      "d_pja": {
+        "mean": -4.04,
+        "std": 4.2,
+        "min": -10.0,
+        "max": 0.0
+      },
+      "d_sfr": {
+        "mean": 3.5,
+        "std": 1.37,
+        "min": 2.4,
+        "max": 5.0
+      },
+      "d_cit_ans": {
+        "mean": -8.02,
+        "std": 7.58,
+        "min": -20.0,
+        "max": 0.0
+      },
+      "d_abstain_u": {
+        "mean": 1.0,
+        "std": 2.24,
+        "min": 0.0,
+        "max": 5.0
+      }
+    },
+    "glm-5.3-flash|filing_xbrl - both|untagged": {
+      "per_seed": {
+        "42": {
+          "va": 5.0,
+          "pja": 0.0,
+          "sfr": 5.0,
+          "cit_ans": 0.0,
+          "abstain_u": 10.0
+        },
+        "7": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": -10.0,
+          "pja": -20.0,
+          "sfr": 10.0,
+          "cit_ans": -20.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": -4.5,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": 5.0,
+          "pja": 0.0,
+          "sfr": -5.0,
+          "cit_ans": 10.0,
+          "abstain_u": 0.0
+        }
+      },
+      "d_va": {
+        "mean": 0.0,
+        "std": 6.12,
+        "min": -10.0,
+        "max": 5.0
+      },
+      "d_pja": {
+        "mean": -4.0,
+        "std": 8.94,
+        "min": -20.0,
+        "max": 0.0
+      },
+      "d_sfr": {
+        "mean": 1.1,
+        "std": 6.41,
+        "min": -5.0,
+        "max": 10.0
+      },
+      "d_cit_ans": {
+        "mean": -2.0,
+        "std": 10.95,
+        "min": -20.0,
+        "max": 10.0
+      },
+      "d_abstain_u": {
+        "mean": 2.0,
+        "std": 4.47,
+        "min": 0.0,
+        "max": 10.0
+      }
+    },
+    "glm-5.3-flash|filing_xbrl - text_only|all": {
+      "per_seed": {
+        "42": {
+          "va": -5.0,
+          "pja": -10.0,
+          "sfr": 6.7,
+          "cit_ans": -6.7,
+          "abstain_u": 3.3
+        },
+        "7": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 3.4,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": 3.3,
+          "abstain_u": 3.3
+        },
+        "2027": {
+          "va": -1.7,
+          "pja": 0.0,
+          "sfr": 1.6,
+          "cit_ans": -3.3,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": -5.0,
+          "pja": -6.6,
+          "sfr": 3.4,
+          "cit_ans": -10.0,
+          "abstain_u": 0.0
+        }
+      },
+      "d_va": {
+        "mean": -2.34,
+        "std": 2.53,
+        "min": -5.0,
+        "max": 0.0
+      },
+      "d_pja": {
+        "mean": -3.32,
+        "std": 4.7,
+        "min": -10.0,
+        "max": 0.0
+      },
+      "d_sfr": {
+        "mean": 2.34,
+        "std": 2.81,
+        "min": 0.0,
+        "max": 6.7
+      },
+      "d_cit_ans": {
+        "mean": -2.66,
+        "std": 5.98,
+        "min": -10.0,
+        "max": 3.4
+      },
+      "d_abstain_u": {
+        "mean": 1.32,
+        "std": 1.81,
+        "min": 0.0,
+        "max": 3.3
+      }
+    },
+    "glm-5.3-flash|filing_xbrl - text_only|filing_xbrl_only": {
+      "per_seed": {
+        "42": {
+          "va": -5.0,
+          "pja": -10.0,
+          "sfr": 7.5,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "7": {
+          "va": 2.4,
+          "pja": 4.8,
+          "sfr": 0.0,
+          "cit_ans": 9.5,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": -2.5,
+          "pja": 0.0,
+          "sfr": 2.5,
+          "cit_ans": 5.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 2.6,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": -5.0,
+          "pja": -5.0,
+          "sfr": 2.5,
+          "cit_ans": -15.0,
+          "abstain_u": 5.0
+        }
+      },
+      "d_va": {
+        "mean": -2.02,
+        "std": 3.23,
+        "min": -5.0,
+        "max": 2.4
+      },
+      "d_pja": {
+        "mean": -2.04,
+        "std": 5.64,
+        "min": -10.0,
+        "max": 4.8
+      },
+      "d_sfr": {
+        "mean": 3.02,
+        "std": 2.73,
+        "min": 0.0,
+        "max": 7.5
+      },
+      "d_cit_ans": {
+        "mean": -0.1,
+        "std": 9.22,
+        "min": -15.0,
+        "max": 9.5
+      },
+      "d_abstain_u": {
+        "mean": 1.0,
+        "std": 2.24,
+        "min": 0.0,
+        "max": 5.0
+      }
+    },
+    "glm-5.3-flash|filing_xbrl - text_only|untagged": {
+      "per_seed": {
+        "42": {
+          "va": -5.0,
+          "pja": -10.0,
+          "sfr": 5.0,
+          "cit_ans": -20.0,
+          "abstain_u": 10.0
+        },
+        "7": {
+          "va": -5.6,
+          "pja": -11.1,
+          "sfr": 0.0,
+          "cit_ans": -11.1,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": 5.0,
+          "pja": 0.0,
+          "sfr": -5.0,
+          "cit_ans": 0.0,
+          "abstain_u": 10.0
+        },
+        "2027": {
+          "va": -4.5,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": -9.1,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": -5.0,
+          "pja": -10.0,
+          "sfr": 5.0,
+          "cit_ans": 0.0,
+          "abstain_u": -10.0
+        }
+      },
+      "d_va": {
+        "mean": -3.02,
+        "std": 4.5,
+        "min": -5.6,
+        "max": 5.0
+      },
+      "d_pja": {
+        "mean": -6.22,
+        "std": 5.7,
+        "min": -11.1,
+        "max": 0.0
+      },
+      "d_sfr": {
+        "mean": 1.0,
+        "std": 4.18,
+        "min": -5.0,
+        "max": 5.0
+      },
+      "d_cit_ans": {
+        "mean": -8.04,
+        "std": 8.41,
+        "min": -20.0,
+        "max": 0.0
+      },
+      "d_abstain_u": {
+        "mean": 2.0,
+        "std": 8.37,
+        "min": -10.0,
+        "max": 10.0
+      }
+    },
+    "glm-5.3-flash|empty_control - both|all": {
+      "per_seed": {
+        "42": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 3.3,
+          "cit_ans": -6.7,
+          "abstain_u": 0.0
+        },
+        "7": {
+          "va": -3.3,
+          "pja": -6.6,
+          "sfr": 5.0,
+          "cit_ans": -10.0,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": -3.3,
+          "pja": 0.0,
+          "sfr": 3.3,
+          "cit_ans": -3.4,
+          "abstain_u": -3.3
+        },
+        "2027": {
+          "va": 1.6,
+          "pja": 3.3,
+          "sfr": -3.3,
+          "cit_ans": 3.3,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": -5.0,
+          "pja": -6.6,
+          "sfr": 6.7,
+          "cit_ans": -10.0,
+          "abstain_u": 0.0
+        }
+      },
+      "d_va": {
+        "mean": -2.0,
+        "std": 2.71,
+        "min": -5.0,
+        "max": 1.6
+      },
+      "d_pja": {
+        "mean": -1.98,
+        "std": 4.43,
+        "min": -6.6,
+        "max": 3.3
+      },
+      "d_sfr": {
+        "mean": 3.0,
+        "std": 3.79,
+        "min": -3.3,
+        "max": 6.7
+      },
+      "d_cit_ans": {
+        "mean": -5.36,
+        "std": 5.56,
+        "min": -10.0,
+        "max": 3.3
+      },
+      "d_abstain_u": {
+        "mean": -0.66,
+        "std": 1.48,
+        "min": -3.3,
+        "max": 0.0
+      }
+    },
+    "glm-5.3-flash|empty_control - both|filing_xbrl_only": {
+      "per_seed": {
+        "42": {
+          "va": -5.0,
+          "pja": -5.0,
+          "sfr": 5.0,
+          "cit_ans": -20.0,
+          "abstain_u": 0.0
+        },
+        "7": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": 0.0,
+          "cit_ans": -4.8,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": -2.5,
+          "pja": 0.0,
+          "sfr": 2.5,
+          "cit_ans": -5.0,
+          "abstain_u": 0.0
+        },
+        "2027": {
+          "va": 0.0,
+          "pja": 0.0,
+          "sfr": -2.7,
+          "cit_ans": 0.0,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": -2.5,
+          "pja": 0.0,
+          "sfr": 5.0,
+          "cit_ans": -5.0,
+          "abstain_u": 0.0
+        }
+      },
+      "d_va": {
+        "mean": -2.0,
+        "std": 2.09,
+        "min": -5.0,
+        "max": 0.0
+      },
+      "d_pja": {
+        "mean": -1.0,
+        "std": 2.24,
+        "min": -5.0,
+        "max": 0.0
+      },
+      "d_sfr": {
+        "mean": 1.96,
+        "std": 3.33,
+        "min": -2.7,
+        "max": 5.0
+      },
+      "d_cit_ans": {
+        "mean": -6.96,
+        "std": 7.6,
+        "min": -20.0,
+        "max": 0.0
+      },
+      "d_abstain_u": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "glm-5.3-flash|empty_control - both|untagged": {
+      "per_seed": {
+        "42": {
+          "va": 10.0,
+          "pja": 10.0,
+          "sfr": 0.0,
+          "cit_ans": 20.0,
+          "abstain_u": 0.0
+        },
+        "7": {
+          "va": -11.1,
+          "pja": -22.2,
+          "sfr": 16.7,
+          "cit_ans": -22.3,
+          "abstain_u": 0.0
+        },
+        "123": {
+          "va": -5.0,
+          "pja": 0.0,
+          "sfr": 5.0,
+          "cit_ans": 0.0,
+          "abstain_u": -10.0
+        },
+        "2027": {
+          "va": 4.5,
+          "pja": 9.1,
+          "sfr": -4.5,
+          "cit_ans": 9.1,
+          "abstain_u": 0.0
+        },
+        "314": {
+          "va": -10.0,
+          "pja": -20.0,
+          "sfr": 10.0,
+          "cit_ans": -20.0,
+          "abstain_u": 0.0
+        }
+      },
+      "d_va": {
+        "mean": -2.32,
+        "std": 9.24,
+        "min": -11.1,
+        "max": 10.0
+      },
+      "d_pja": {
+        "mean": -4.62,
+        "std": 15.56,
+        "min": -22.2,
+        "max": 10.0
+      },
+      "d_sfr": {
+        "mean": 5.44,
+        "std": 8.31,
+        "min": -4.5,
+        "max": 16.7
+      },
+      "d_cit_ans": {
+        "mean": -2.64,
+        "std": 18.34,
+        "min": -22.3,
+        "max": 20.0
+      },
+      "d_abstain_u": {
+        "mean": -2.0,
+        "std": 4.47,
+        "min": -10.0,
+        "max": 0.0
+      }
+    }
+  },
+  "rerun_agreement_vs_seed42": {
+    "deepseek-v4.1-flash": {
+      "shared_item_runs": 620,
+      "same_correctness": 603,
+      "agreement_pct": 97.3
+    },
+    "glm-5.3-flash": {
+      "shared_item_runs": 620,
+      "same_correctness": 570,
+      "agreement_pct": 91.9
+    }
+  },
+  "four_outcome_pooled": {
+    "deepseek-v4.1-flash|text_only": {
+      "citation_error": 3,
+      "exact_match": 137,
+      "qualified_related_measure": 22,
+      "abstention": 111,
+      "numeric_error": 10,
+      "unsupported_semantic_equivalence": 17
+    },
+    "deepseek-v4.1-flash|xbrl_only": {
+      "abstention": 250,
+      "qualified_related_measure": 24,
+      "unsupported_semantic_equivalence": 8,
+      "citation_error": 6,
+      "numeric_error": 11,
+      "invalid_format": 1
+    },
+    "deepseek-v4.1-flash|both": {
+      "exact_match": 136,
+      "qualified_related_measure": 23,
+      "abstention": 111,
+      "citation_error": 3,
+      "unsupported_semantic_equivalence": 16,
+      "numeric_error": 11
+    },
+    "deepseek-v4.1-flash|filing_xbrl": {
+      "abstention": 113,
+      "exact_match": 139,
+      "qualified_related_measure": 23,
+      "numeric_error": 10,
+      "unsupported_semantic_equivalence": 14,
+      "invalid_format": 1
+    },
+    "deepseek-v4.1-flash|empty_control": {
+      "exact_match": 137,
+      "abstention": 109,
+      "qualified_related_measure": 27,
+      "unsupported_semantic_equivalence": 15,
+      "numeric_error": 11,
+      "invalid_format": 1
+    },
+    "glm-5.3-flash|text_only": {
+      "exact_match": 119,
+      "invalid_format": 5,
+      "qualified_related_measure": 45,
+      "abstention": 74,
+      "unsupported_semantic_equivalence": 28,
+      "citation_error": 18,
+      "numeric_error": 11
+    },
+    "glm-5.3-flash|xbrl_only": {
+      "abstention": 230,
+      "qualified_related_measure": 24,
+      "unsupported_semantic_equivalence": 16,
+      "invalid_format": 11,
+      "numeric_error": 16,
+      "citation_error": 3
+    },
+    "glm-5.3-flash|both": {
+      "exact_match": 118,
+      "citation_error": 20,
+      "abstention": 79,
+      "qualified_related_measure": 40,
+      "invalid_format": 7,
+      "unsupported_semantic_equivalence": 25,
+      "numeric_error": 11
+    },
+    "glm-5.3-flash|filing_xbrl": {
+      "exact_match": 110,
+      "abstention": 86,
+      "citation_error": 25,
+      "qualified_related_measure": 35,
+      "numeric_error": 13,
+      "unsupported_semantic_equivalence": 26,
+      "invalid_format": 5
+    },
+    "glm-5.3-flash|empty_control": {
+      "exact_match": 113,
+      "abstention": 76,
+      "citation_error": 25,
+      "qualified_related_measure": 42,
+      "invalid_format": 4,
+      "numeric_error": 11,
+      "unsupported_semantic_equivalence": 29
+    }
+  }
+}

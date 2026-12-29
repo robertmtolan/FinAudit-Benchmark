@@ -1,0 +1,258 @@
+{
+  "FA-TP-056": {
+    "corpus_sha256": "06224d1569e8160f26a7ec3e4f11fd7b7a05c8d85e3bbb7e29aabdd7d01c3757",
+    "refetched_sha256": "83de5b0fb7a92fa81d0f321ae81e47364502cb1f5d868e0e79186f97c5c2a5ee",
+    "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000042/tgt-20260801.htm",
+    "bytes": 1123587,
+    "stripped_sha256": "fef5491f50ff0a069b7c8cd2ff89047e740d5a974e6cd78be91c8bd2da08283e",
+    "tag_found": true
+  },
+  "FA-TP-065": {
+    "corpus_sha256": "95f81cfd7e69cc00ceb9608fae9bc730e9226975f0580c22a4bf1427a5ff15ed",
+    "refetched_sha256": "21ba0973d0899f1013d868a41365c7236b3b5710d5b455f760515a0fb20a6ad4",
+    "url": "https://www.sec.gov/Archives/edgar/data/78814/000162828026068089/pbi-20260930.htm",
+    "bytes": 2181214,
+    "stripped_sha256": "bce05d6425096ae8e6e03a846d714544bb563897b946ff523d94ea21e74461f2",
+    "tag_found": true
+  },
+  "FA-TP-029": {
+    "corpus_sha256": "9d2bdf83e3070b6186360a92cf8f4d4dc7e4b0ea12fb5495f1e1810137593d13",
+    "refetched_sha256": "fd14ba72a46505fcbca199fe595d62ebd70fc362f2a663c42b88a71e48e9d959",
+    "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404026000045/spgi-20260630.htm",
+    "bytes": 2558993,
+    "stripped_sha256": "5a2d492c406b8277220d57609b9cd077f6dd56dcbf7ba793c4d77856d42d010a",
+    "tag_found": true
+  },
+  "FA-TP-046": {
+    "corpus_sha256": "b77ea217b51e5f802378b72129c8b62f7905e0a26c0b14600d04706adfda105c",
+    "refetched_sha256": "414158411ad0cd0c95cafbf46ed4b53dcb882e6b1e925311e95304bc9d4ea9e6",
+    "url": "https://www.sec.gov/Archives/edgar/data/49826/000004982626000049/itw-20260630.htm",
+    "bytes": 1455104,
+    "stripped_sha256": "10e85483c9e940861f7bbb45523fcd5401e44dae0a10924201458c056480e30c",
+    "tag_found": true
+  },
+  "FA-TP-018": {
+    "corpus_sha256": "20b1fe94e55baabc4436f2a9c557d0d500a4fbc9343608086e068145142a9e2f",
+    "refetched_sha256": "211aed4e29b21bf682e03e0f88597c25200c726154a7783d5efd73d7c2788726",
+    "url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000105/fdx-20260531.htm",
+    "bytes": 3570243,
+    "stripped_sha256": "514bdc2a5cd4f38e25f87d0a7112f5a29bb42d8d610ca798dcc59f81c830eef0",
+    "tag_found": true
+  },
+  "FA-TP-016": {
+    "corpus_sha256": "2d9bbf0ede63cf9ebee3de048d53934f61c10d92a06f6fbbac0d0124e73dec79",
+    "refetched_sha256": "e352c3fe992046bb0d6600086fad6cbebd7ed3f937d79becd218620d6d27b3cd",
+    "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm",
+    "bytes": 2824469,
+    "stripped_sha256": "6dd837804f1ede7b42ea6511402f3d01e59331ed3a362a88e1e4fc7269d7d41a",
+    "tag_found": true
+  },
+  "FA-TP-057": {
+    "corpus_sha256": "0eafd4d7b7978f8b8d7db2f72715d62b2d1c3b5acac246b2c16fa716c8719654",
+    "refetched_sha256": "f5ce771de78c6f6da7909e62eb2dcc943dc22cc14b2f7bcf07437b6d6be66707",
+    "url": "https://www.sec.gov/Archives/edgar/data/1090872/000109087226000064/a-20260731.htm",
+    "bytes": 2187726,
+    "stripped_sha256": "3371118ce001add95fa944b2d828bf6a7b1e74578e316608a525f1cbbfae8ddf",
+    "tag_found": true
+  },
+  "FA-TP-059": {
+    "corpus_sha256": "462130db507ac7a5c67490ffe1a6114efe8e5467a56aa7b3e50bc1b696fa71ee",
+    "refetched_sha256": "d82c833ef0bd6e7aa9bea890f1d6d7528449de6c76cb4e31bfa1a3c3722f0ebc",
+    "url": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000037/intu-20260731.htm",
+    "bytes": 2812668,
+    "stripped_sha256": "d5c8746a7232ebbc871cdd784b669a41d1623fa82815fbd8e5c72f3daba631a0",
+    "tag_found": true
+  },
+  "FA-TP-049": {
+    "corpus_sha256": "9773c846efc4d6c1dea7f6df57f905d7707896a22293bdc7befbd6045824e1ea",
+    "refetched_sha256": "c66155f0dac414ec63bd3dde94a44e5210f3398148a5d5482f39af20f744fd74",
+    "url": "https://www.sec.gov/Archives/edgar/data/1804745/000180474526000075/drvn-20260627.htm",
+    "bytes": 2538619,
+    "stripped_sha256": "ddc707a3323350ed9b3b24a0123d31327910d7a80ab2b96623215419e20f0909",
+    "tag_found": true
+  },
+  "FA-TP-070": {
+    "corpus_sha256": "a32e1f0af9ca510a8dee98ff8e7bebea4552f92c53cb066a4dae673d80cbf86c",
+    "refetched_sha256": "3766be33f04ba8f5c505c2f0bd4842c2935896818d04bf96bb268d8b56177373",
+    "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476126000156/aes-20260930.htm",
+    "bytes": 3749493,
+    "stripped_sha256": "c8c2ccda0443fe9988685d16c785dee8e6e5cb7c3171fa4a8195047d66882761",
+    "tag_found": true
+  },
+  "FA-TP-035": {
+    "corpus_sha256": "9bd5ab7eebaf27cac580dc7d781563491b72842afd116e46f60c054dd8a7ac95",
+    "refetched_sha256": "99c728b1d6e2576de71f0bdb8a512b928b7a0c5568e07282d21cebb0d58ccb86",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "bytes": 8585610,
+    "stripped_sha256": "4bcf2da2871acc19e32c5a62f36f6d83d6aae03cdc4aaa9a86a9a21ee8223f02",
+    "tag_found": true
+  },
+  "FA-TP-023": {
+    "corpus_sha256": "e5af0ab5a0b7401b89f5dc4b5c7bf1740faa19aea58d5947bb057f710df82844",
+    "refetched_sha256": "0476881e3c94b22bb61530d923cf5d80c1251b6ee2a21621f5e3dfdb7e4c849f",
+    "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000078/ibm-20260630.htm",
+    "bytes": 3669336,
+    "stripped_sha256": "84458f9e2d4eb751290c5b5c9635ca013da77d68cb821d739c635b4920f972eb",
+    "tag_found": true
+  },
+  "FA-TP-054": {
+    "corpus_sha256": "e64d5b5847e7999a0fa395a4001078ff6f891b18056e309d17d57a3c2a305227",
+    "refetched_sha256": "55a3a5a1f64c067a97a898bcd17fa4be44d977585884e6ad91921c3ff12297cc",
+    "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/crm-20260731.htm",
+    "bytes": 2126560,
+    "stripped_sha256": "a6d4da1fbe51d6a2296bfc4c42e9fb1f0d971a57b5b46c891db0b45a85e8a478",
+    "tag_found": true
+  },
+  "FA-TP-037": {
+    "corpus_sha256": "2e8d92b358513660a59194a19d448b90bb0b2d2cba49cfc6cc975a7f79a6fce6",
+    "refetched_sha256": "c317807d9e9ddc104c00be5b0c087abc0a0d71fcb5e78e75e8ad08db4c7b3e46",
+    "url": "https://www.sec.gov/Archives/edgar/data/47111/000162828026050900/hsy-20260628.htm",
+    "bytes": 2050050,
+    "stripped_sha256": "7624641503fa8668df7fc221675a5089d045877a5ab0fb6490ba1d817bef7a39",
+    "tag_found": true
+  },
+  "FA-TP-019": {
+    "corpus_sha256": "550cd83744770e1607986151ad94273d550ed72c5582e9924f90d926bac87ecc",
+    "refetched_sha256": "3fc44fff4e58205566cf63ea57ff509aaecf80bf22e9ba8b68c9d9d9aadf4699",
+    "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000246/mmm-20260630.htm",
+    "bytes": 2252398,
+    "stripped_sha256": "e59e5387e25d2966c912410948d992fc9cff7bb73b31ab03ac665349ddbd3b33",
+    "tag_found": true
+  },
+  "FA-TP-011": {
+    "corpus_sha256": "bbcc5990b6adaacb8587a307ab5b7d9b91fb891c18a1bb9d23ec863c3908788f",
+    "refetched_sha256": "47717a5d6923f2d2396a2465cd213213d53dc70c4250903fa7975c36308ad957",
+    "url": "https://www.sec.gov/Archives/edgar/data/824142/000082414226000086/aaon-20260331.htm",
+    "bytes": 1598275,
+    "stripped_sha256": "d475970ccfa813336d9a77f28e67c758ca382ecdb5bf73e148b97eef10f4b453",
+    "tag_found": true
+  },
+  "FA-TP-072": {
+    "corpus_sha256": "793e5f019a5f586a9e3aabd8f5b0b30c13a131bad3dfa251b49ee4141528ae42",
+    "refetched_sha256": "4408c837042e513024fcd14790a2a99966b54be31cf5b2dfb9e6b8dfe83d37d5",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
+    "bytes": 3031003,
+    "stripped_sha256": "544c7f5c26c92ff7bac124af8d414e6cb07f66e40b262f0f9c7314587fcbac04",
+    "tag_found": true
+  },
+  "FA-TP-090": {
+    "corpus_sha256": "899d81a0522cba1abbeb96e3afdcb79b356bbec7c187f97e10d5ce05c9453139",
+    "refetched_sha256": "53d57fe6994e538800d024fcff2cea4fb972c1fc2008d348e3d956c505049b5c",
+    "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276225000241/form10q.htm",
+    "bytes": 4895245,
+    "stripped_sha256": "dead11ee076c0eb80ba4046efd7011a55af463b0a5d82e28b25040876e70d5fe",
+    "tag_found": true
+  },
+  "FA-TP-087": {
+    "corpus_sha256": "017b3d887650eeb61336b42a5e8ab771b1024b8240b50eafdada8d545e4c689a",
+    "refetched_sha256": "768c94ee2c929ccfaa5681e07dc10028f22d500e7afddcae8dc8470eddacc531",
+    "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+    "bytes": 1931834,
+    "stripped_sha256": "b03ee9aabbda0dc98199f8bc526e9fc430a0a0ce0dae1d249d54b4b94f8d28aa",
+    "tag_found": true
+  },
+  "FA-TP-062": {
+    "corpus_sha256": "2bfda946ca7dd481c7c89057ced64dbc9fa1e77db662c06140b4c3694d57ec9a",
+    "refetched_sha256": "b946d8a39713a663a7fdd887bdf8af6dc32b427e868f796f426fc099c9fe1062",
+    "url": "https://www.sec.gov/Archives/edgar/data/75362/000119312526436124/pcar-20260930.htm",
+    "bytes": 7803998,
+    "stripped_sha256": "dac680c3515a98ebb738e6d2dba821a09f30a158ee5ccbb79c9fe63a7bc6929f",
+    "tag_found": true
+  },
+  "FA-TP-055": {
+    "corpus_sha256": "ede8e8099ab3e2031c6e4bffded82899fc0e41d220e79c95117b6ea4b828d3b2",
+    "refetched_sha256": "00b7328053b067b488ff9ba253ffb0ddeb1a60ac354cf5e1d1284acede545c6a",
+    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000031/crwd-20260731.htm",
+    "bytes": 2281152,
+    "stripped_sha256": "496e90560b4daaf992d261dd6eba3824e808e48fb12812205046a191e41318c1",
+    "tag_found": true
+  },
+  "FA-TP-032": {
+    "corpus_sha256": "691102cfc3424b65309235f40de9a11ae87db2bbd399a052e37053db8aac55f3",
+    "refetched_sha256": "004467b5858d3a46ea77c786584d94a684dcda6a30ff8781e375440ffe797699",
+    "url": "https://www.sec.gov/Archives/edgar/data/30625/000003062526000020/fls-20260630.htm",
+    "bytes": 2312946,
+    "stripped_sha256": "2c3aedf4602437af64875daec3b369da7754ad8701f090f31635b368208c9c79",
+    "tag_found": true
+  },
+  "FA-TP-058": {
+    "corpus_sha256": "a7a3cba252ca0b2513a931a642416e82c52a3e8ae16c5455876d464dc18afb64",
+    "refetched_sha256": "e40bf5bfb227f1e1f851f48091e7c7c1b14672b892864ad4b1245f500412407e",
+    "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+    "bytes": 3373671,
+    "stripped_sha256": "9a1a1bac10a3bc20572d5ee1e0a9d1539f3d87b52f583aa0991094d1f536bdbb",
+    "tag_found": true
+  },
+  "FA-TP-030": {
+    "corpus_sha256": "2e6f2606b62e86a4a02ed39fa76f0337217dda0872dfb8e860fa3fc770d413d1",
+    "refetched_sha256": "07442c31e45eac172193867ba35bd8db2e7d5f1d171b75872c55efcefa257d92",
+    "url": "https://www.sec.gov/Archives/edgar/data/1053507/000105350726000133/amt-20260630.htm",
+    "bytes": 2592234,
+    "stripped_sha256": "2657fe95bce830e7b39e7e837d1032bbd0870431db6f85fd23203a19251a5988",
+    "tag_found": true
+  },
+  "FA-TP-001": {
+    "corpus_sha256": "ba6d99a0f7eb075a40d5a5a8d82878daba21df73e571315ffc5c809e6e9bd0b8",
+    "refetched_sha256": "bbb166dc94b3c117219431a3473e6bdcdc5cbd0f48be8803c31b1edfe648bba5",
+    "url": "https://www.sec.gov/Archives/edgar/data/1871638/000187163826000035/blz-20260331.htm",
+    "bytes": 959697,
+    "stripped_sha256": "d4482f3a09adda6d4a863aee1e090f173141e8b2d44ad8fe9d6bbfe7840084a6",
+    "tag_found": true
+  },
+  "FA-TP-040": {
+    "corpus_sha256": "2fa53cf4cdc973c5e6d3f09590d42d559c3fd9f61b363fd091d5ed9f1ebabe8c",
+    "refetched_sha256": "6b58587091392b737c8cd16c1f323a9923d8b1f34082620c22e3a56f0bf080b4",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000026/abbv-20260630.htm",
+    "bytes": 2114423,
+    "stripped_sha256": "059ede1b19657d3b6a87a15b44d49e71489ba22ea0c9f38c969a21a3f880a5c5",
+    "tag_found": true
+  },
+  "FA-TP-031": {
+    "corpus_sha256": "dc8414f312c533bbd357a62226a51641209b3189b6a581ff2fb37c286917719c",
+    "refetched_sha256": "b99ed7883fd263e75c19db00c8265f25838a2f2ebaca7a59d6563cfb70a46263",
+    "url": "https://www.sec.gov/Archives/edgar/data/24741/000002474126000255/glw-20260630.htm",
+    "bytes": 1754470,
+    "stripped_sha256": "5ce0dc355e9ec6c0d9131ad9e698e8a2bd9951426ee3ce8f51d9b7d0c8980ac1",
+    "tag_found": true
+  },
+  "FA-TP-044": {
+    "corpus_sha256": "0a040244edd7314d0a719205a6d7015cd92ea0be3e4f0acf4ecdeea9e77f0999",
+    "refetched_sha256": "74d6022d26ffd11408227483c4e23ee5d6755aa270b81846a3dceb184fc4a48a",
+    "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000046/cat-20260630.htm",
+    "bytes": 4580609,
+    "stripped_sha256": "f6301706109a306d94a06c341f58c2b6e19f7ad425f3fb3d68a12dd7f13412ea",
+    "tag_found": true
+  },
+  "FA-TP-033": {
+    "corpus_sha256": "6ae3a90ce9f66919b301a67e935de816da1387c08218393d2b408b8eff346c71",
+    "refetched_sha256": "e8ff022ea40dc2b86edbcf7aef0487c0c3a6b8cd1d34b1b54d9733968db70c36",
+    "url": "https://www.sec.gov/Archives/edgar/data/40533/000004053326000032/gd-20260705.htm",
+    "bytes": 1549578,
+    "stripped_sha256": "36ac37325b0d3c4e525d4cb95231e7b47e85ddb9907990b57664600f4ba8f0cc",
+    "tag_found": true
+  },
+  "FA-TP-045": {
+    "corpus_sha256": "0e859f1e5f0b51c5f39b7df2c3ff21a22c24b5bbce8406aca802f5b0391d6b55",
+    "refetched_sha256": "c2ae8d1b0cd4d928ffb23f889041259b3d6ceb8ee4dbfc35d87e407123ed8d49",
+    "url": "https://www.sec.gov/Archives/edgar/data/31462/000162828026053886/ecl-20260630.htm",
+    "bytes": 2471303,
+    "stripped_sha256": "e7f4323d48165a47f7c7ab2b70ae495d9399c43a1315be65c0917e91bdc39266",
+    "tag_found": true
+  },
+  "FA-TP-005": {
+    "corpus_sha256": "079f90b2d21336f0bb5747a73c29a6a558fbba6741c287a05924f6cf400d4133",
+    "refetched_sha256": "3c2d2fb2b976aa93f0b859de41d5866d0dc23a1ddb974bc872e1ddcf8d6fab86",
+    "url": "https://www.sec.gov/Archives/edgar/data/944148/000094414826000094/cbz-20251231.htm",
+    "bytes": 2068192,
+    "stripped_sha256": "2c83e2b7f0831fa60300e760c2870dc46116d23f2c2886ac572647bb09628221",
+    "tag_found": true
+  },
+  "FA-TP-052": {
+    "corpus_sha256": "b5845c697a6a75a48ad2127509e8410c4b65c4e3dc83697e31f7b83ea79d640d",
+    "refetched_sha256": "3b0936fc894f06bf016fea9802672abf91794beeabb8f7071d6024a56c0a8dae",
+    "url": "https://www.sec.gov/Archives/edgar/data/1085243/000143774926027657/vtsi20260630_10q.htm",
+    "bytes": 1799446,
+    "stripped_sha256": "ec2ce8d294b0818325c3ed19385d121d4eddd9e26d4c7daadd0671b88b4c1005",
+    "tag_found": true
+  }
+}

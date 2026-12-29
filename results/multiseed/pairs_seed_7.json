@@ -1,0 +1,152 @@
+[
+  {
+    "pair_id": "FA-TP-021",
+    "failure_mode": "covenants_off_bs",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-056",
+    "failure_mode": "covenants_off_bs",
+    "refetched": true
+  },
+  {
+    "pair_id": "FA-TP-065",
+    "failure_mode": "covenants_off_bs",
+    "refetched": true
+  },
+  {
+    "pair_id": "FA-TP-051",
+    "failure_mode": "covenants_off_bs",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-029",
+    "failure_mode": "covenants_off_bs",
+    "refetched": true
+  },
+  {
+    "pair_id": "FA-TP-046",
+    "failure_mode": "covenants_off_bs",
+    "refetched": true
+  },
+  {
+    "pair_id": "FA-TP-018",
+    "failure_mode": "footnote_vs_face",
+    "refetched": true
+  },
+  {
+    "pair_id": "FA-TP-016",
+    "failure_mode": "footnote_vs_face",
+    "refetched": true
+  },
+  {
+    "pair_id": "FA-TP-057",
+    "failure_mode": "footnote_vs_face",
+    "refetched": true
+  },
+  {
+    "pair_id": "FA-TP-059",
+    "failure_mode": "footnote_vs_face",
+    "refetched": true
+  },
+  {
+    "pair_id": "FA-TP-061",
+    "failure_mode": "footnote_vs_face",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-047",
+    "failure_mode": "footnote_vs_face",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-049",
+    "failure_mode": "non_gaap_bridges",
+    "refetched": true
+  },
+  {
+    "pair_id": "FA-TP-036",
+    "failure_mode": "non_gaap_bridges",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-007",
+    "failure_mode": "non_gaap_bridges",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-022",
+    "failure_mode": "non_gaap_bridges",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-074",
+    "failure_mode": "non_gaap_bridges",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-070",
+    "failure_mode": "non_gaap_bridges",
+    "refetched": true
+  },
+  {
+    "pair_id": "FA-TP-075",
+    "failure_mode": "restatements",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-073",
+    "failure_mode": "restatements",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-053",
+    "failure_mode": "restatements",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-068",
+    "failure_mode": "restatements",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-096",
+    "failure_mode": "restatements",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-083",
+    "failure_mode": "restatements",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-076",
+    "failure_mode": "unit_segment_shifts",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-035",
+    "failure_mode": "unit_segment_shifts",
+    "refetched": true
+  },
+  {
+    "pair_id": "FA-TP-008",
+    "failure_mode": "unit_segment_shifts",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-023",
+    "failure_mode": "unit_segment_shifts",
+    "refetched": true
+  },
+  {
+    "pair_id": "FA-TP-071",
+    "failure_mode": "unit_segment_shifts",
+    "refetched": false
+  },
+  {
+    "pair_id": "FA-TP-024",
+    "failure_mode": "unit_segment_shifts",
+    "refetched": false
+  }
+]
