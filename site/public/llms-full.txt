@@ -16,7 +16,7 @@ Repository: https://github.com/robertmtolan/FinAudit-Benchmark
 Hugging Face Dataset: https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark
 Zenodo Version DOI: https://doi.org/10.5281/zenodo.25619828
 Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25619827
-Version: 0.9.1
+Version: 0.9.2
 Dataset license: MIT
 Code license: MIT
 JSON Schema: https://finaudit.roberttolan.com/data/schema.json
@@ -114,7 +114,7 @@ Primary references:
   title   = {{FinAudit-Benchmark}: Measuring Silent Failure Rate,
              Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings},
   year    = {2026},
-  version = {0.9.1},
+  version = {0.9.2},
   doi     = {10.5281/zenodo.25619828},
   url     = {https://finaudit.roberttolan.com},
   note    = {https://github.com/robertmtolan/FinAudit-Benchmark. MIT License}

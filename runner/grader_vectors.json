@@ -1,7 +1,7 @@
 {
   "kind": "finaudit.grader_vectors",
   "protocol": "finaudit-reply/1",
-  "grader": "finaudit-reference-grader/0.9.1",
+  "grader": "finaudit-reference-grader/0.9.2",
   "tasks_sha256": "65176e86767fe4fef083b4330d19987b68d521364e878eb9c6d4bad14ca6874c",
   "vectors": [
     {

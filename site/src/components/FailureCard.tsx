@@ -136,9 +136,10 @@ export function FailureCard() {
 
         <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-ink bg-paper-deep px-5 py-3 text-[13px] md:flex-nowrap">
           <p className="font-serif text-ink">
-            One 2026 filing, one model, two opposite outcomes. Handing a text-reading agent raw EDGAR XBRL tools turned a clean abstention into a{' '}
-            <span className="tnum font-semibold text-claret">$22.16B</span> silent error, and{' '}
-            <span className="tnum">glm-5.3-flash</span> made the exact same mistake.
+            One 2026 filing, one model, two outcomes in a single run. Across four reruns the same model made this{' '}
+            <span className="tnum font-semibold text-claret">$22.16B</span> error in 1 of 4 text-only runs and 2 of 4 runs
+            with XBRL tools, so it is a borderline item, not a tool effect.{' '}
+            <span className="tnum">glm-5.3-flash</span> made it in every run.
           </p>
           <a
             href="#reproduce"

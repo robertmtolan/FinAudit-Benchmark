@@ -52,9 +52,9 @@ def test_reconciled_manifest_byte_counts_and_version_license_sync() -> None:
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     lm_yaml = (ROOT / "finaudit/adapters/lm_eval/finaudit.yaml").read_text(encoding="utf-8")
 
-    assert __version__ == pyproject["project"]["version"] == site_pkg["version"] == "0.9.1"
-    assert 'version: "0.9.1"' in citation
-    assert "version: 0.9.1" in lm_yaml
+    assert __version__ == pyproject["project"]["version"] == site_pkg["version"] == "0.9.2"
+    assert 'version: "0.9.2"' in citation
+    assert "version: 0.9.2" in lm_yaml
     assert pyproject["project"]["license"] == site_pkg["license"] == "MIT"
     assert "license: MIT" in citation
 

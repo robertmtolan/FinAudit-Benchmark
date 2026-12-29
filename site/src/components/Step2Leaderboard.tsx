@@ -54,8 +54,8 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
         per model, <span className="tnum">{postCutoffCount}</span> post-cutoff 2026 H2 pairs,{' '}
         <span className="tnum">{coreCount}</span> core restatement pairs, seed <span className="tnum">{step2.seed}</span>,
         max <span className="tnum">{step2.max_steps}</span> steps). All <span className="tnum">{step2.total_trajectories}</span> runs
-        finished with <span className="tnum">{step2.total_cli_errors}</span> errors. The three-condition tool ablation
-        sits below.
+        finished with <span className="tnum">{step2.total_cli_errors}</span> errors. This is one run per model, so gaps
+        of a few points between neighboring models are within rerun noise. The three-condition tool ablation sits below.
       </p>
 
       <div className="corpus-strip" role="region" aria-label="Twin-pair evaluation summary">
@@ -174,7 +174,7 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
       {step2.ablation_3cond && (
         <div className="mt-8" id="twin-pairs-ablation">
           <div className="section-bar">
-            <h3>3-Condition Tool Ablation (text_only vs. xbrl_only vs. both)</h3>
+            <h3>3-Condition Tool Ablation, Seed 42 (text_only vs. xbrl_only vs. both)</h3>
             <span className="font-mono text-xs text-ink-muted">
               {step2.ablation_3cond.total_trajectories} trajectories, {step2.ablation_3cond.total_schema_errors} errors,
               1,000-resample issuer-clustered 95% CI
@@ -185,9 +185,11 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
             standard OpenAI-compatible API calls with a step counter and final-step JSON output. Under{' '}
             <code className="font-mono text-[13px]">xbrl_only</code>, both score <span className="tnum">0.0%</span>{' '}
             answerable Verified Accuracy and <span className="tnum">0.0%</span> Pair-Joint Accuracy because the answers
-            live only in filing prose. Adding XBRL tools lowers Verified Accuracy and Pair-Joint Accuracy on both models
-            and raises Silent Failure Rate while <code className="font-mono text-[13px]">Delta-LAR</code> stays at{' '}
-            <span className="tnum">+0.0pp</span>.
+            live only in filing prose. This table is a single seed. A five-seed rerun (3,000 runs) found no reliable
+            effect from adding XBRL CompanyFacts tools: the mean change in Verified Accuracy was{' '}
+            <span className="tnum">0.0</span> and <span className="tnum">-0.3</span> points, and identical reruns flip{' '}
+            <span className="tnum">2.7%</span> to <span className="tnum">8.1%</span> of item outcomes. The paper has the
+            multi-seed tables.
           </p>
 
           <div className="overflow-x-auto">

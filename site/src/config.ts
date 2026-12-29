@@ -39,7 +39,7 @@ export const BIBTEX = `@dataset{tolan2026finaudit,
   title   = {{FinAudit-Benchmark}: Measuring Silent Failure Rate,
              Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings},
   year    = {2026},
-  version = {0.9.1},
+  version = {0.9.2},
   doi     = {${SITE.doi}},
   url     = {https://${SITE.host}},
   note    = {${REPO}. MIT License}

@@ -1,6 +1,6 @@
 {
   "name": "finaudit-benchmark-site",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "private": true,
   "description": "Static leaderboard and audit-trace explorer for FinAudit-Benchmark.",
   "author": "Robert Tolan",

@@ -58,7 +58,7 @@ Live interactive tables, confidence intervals, and full per-task audit traces: *
 
 ## 30-Second Demo (Real 2026 Filing)
 
-Watch a single 2026 SEC filing twin-pair failure in three seconds with no API key required, or point the same script at any OpenAI-compatible or Anthropic model. The script replays Adobe's September 2026 Form 10-Q (pair `FA-TP-061`), where handing a text-reading agent raw EDGAR XBRL tools turned a clean abstention into a $22.16B silent error.
+Watch a single 2026 SEC filing twin-pair failure in three seconds with no API key required, or point the same script at any OpenAI-compatible or Anthropic model. The script replays Adobe's September 2026 Form 10-Q (pair `FA-TP-061`). In this run, an agent with raw EDGAR XBRL tools called Adobe's remaining performance obligations its order backlog, a $22.16B silent error. Reruns show the item is borderline (the same model also made the error with text tools alone in 1 of 4 runs), so treat it as an example of the failure, not as a tool effect.
 
 ```bash
 python3 demo/demo_single_pair.py --replay
@@ -159,13 +159,37 @@ Eight models evaluated under the `both` condition (filing prose and SEC XBRL Com
 | 7 | `glm-5p3-flash-low` | **75.0%** (45/60) [62.8–84.2%] | **56.7%** (17/30) [39.2–72.6%] | 70.0% | 80.0% | 73.3% | 96.7% | 15.0% | 0.0% | 3.88 | 3.72 | 225.0s | 7.59M |
 | 8 | `gpt-5.2` | **63.3%** (38/60) [50.7–74.4%] | **33.3%** (10/30) [19.2–51.2%] | 36.7% | 90.0% | 36.7% | 91.7% | **3.3%** | 0.0% | **2.33** | 2.83 | **110.6s** | **3.08M** |
 
-Note that `gpt-5.2` abstains on 78.3% of tasks (21.7% coverage), so its 3.3% SFR reflects low coverage rather than high accuracy.
+Note that `gpt-5.2` abstains on 78.3% of tasks (21.7% coverage), so its 3.3% SFR reflects low coverage rather than high accuracy. This leaderboard is one run per model. Identical reruns flip 3% to 8% of item outcomes, so gaps of a few points between neighboring models are not a firm ranking.
 
 ---
 
-### Paired Three-Condition Ablation (`text_only`, `xbrl_only`, `both`)
+### Five-Seed Robustness Check (v0.9.2)
 
-Evaluated over the exact same 30 stratified twin pairs (`seed = 42`, `max_steps = 8`, 360 trajectories, 0 schema errors) using standard OpenAI-compatible API inference with per-step budget tracking and final-step JSON enforcement. Compiled outputs live in `results/step2_ablation_3cond/summary.json` and `results/step2_ablation_3cond/summary.md`. Under `xbrl_only`, both models score **0.0%** answerable VA and **0.0%** PJA, confirming prose-only ground truth.
+I reran the five-condition ablation (`text_only`, `xbrl_only`, `both` with CompanyFacts, `filing_xbrl`, `empty_control`) on five seeds (42, 7, 123, 2027, 314). Each seed is a different stratified draw of 30 pairs, run at temperature 0 with `max_steps = 8`: 3,000 trajectories covering 62 of the 91 pairs. Full outputs are in [`results/multiseed/`](https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/results/multiseed).
+
+| Model | Condition | VA (mean ± std) | PJA (mean ± std) | SFR (mean ± std) |
+| --- | --- | ---: | ---: | ---: |
+| `deepseek-v4.1-flash` | `text_only` | 90.0% ± 3.1 | 83.4% ± 6.2 | 10.0% ± 3.1 |
+| `deepseek-v4.1-flash` | `xbrl_only` | 47.0% ± 1.4 | 0.0% ± 0.0 | 8.3% ± 1.6 |
+| `deepseek-v4.1-flash` | `both` | 90.0% ± 3.1 | 83.3% ± 6.2 | 10.0% ± 3.1 |
+| `deepseek-v4.1-flash` | `filing_xbrl` | 91.7% ± 2.6 | 86.0% ± 6.0 | 8.0% ± 2.5 |
+| `deepseek-v4.1-flash` | `empty_control` | 90.7% ± 1.9 | 83.3% ± 2.4 | 8.7% ± 2.5 |
+| `glm-5.3-flash` | `text_only` | 79.3% ± 3.2 | 64.0% ± 5.9 | 19.0% ± 3.3 |
+| `glm-5.3-flash` | `xbrl_only` | 43.3% ± 2.0 | 0.0% ± 0.0 | 11.7% ± 1.2 |
+| `glm-5.3-flash` | `both` | 79.0% ± 4.3 | 64.7% ± 6.9 | 18.7% ± 3.8 |
+| `glm-5.3-flash` | `filing_xbrl` | 77.0% ± 2.7 | 60.7% ± 5.5 | 21.3% ± 3.8 |
+| `glm-5.3-flash` | `empty_control` | 77.0% ± 2.7 | 62.7% ± 6.0 | 21.7% ± 2.6 |
+
+- **Adding CompanyFacts to text tools has no reliable effect.** The mean paired change in VA is 0.0 pp (DeepSeek) and -0.3 pp (GLM). The seed-42 drop (-3.3 and -5.0 pp) did not recur on the other four draws.
+- **Filing-level XBRL is model-dependent and small.** It adds +1.7 pp VA for DeepSeek (never negative, all of it on XBRL-tagged pairs) and costs -2.0 pp for GLM. An always-empty tool scores about the same as `filing_xbrl`.
+- **Stable across seeds:** `xbrl_only` scores 0% PJA on every seed for both models.
+- **Rerun noise:** identical reruns at temperature 0 flip 2.7% (DeepSeek) and 8.1% (GLM) of item outcomes, so single-run differences of 3 to 5 pp are within noise.
+
+The single-seed tool-effect claims in v0.9.1 (that adding CompanyFacts lowers accuracy and that filing-level XBRL recovers it) are superseded.
+
+### Paired Three-Condition Ablation (`text_only`, `xbrl_only`, `both`), Seed 42 Only
+
+Evaluated over the exact same 30 stratified twin pairs (`seed = 42`, `max_steps = 8`, 360 trajectories, 0 schema errors) using standard OpenAI-compatible API inference with per-step budget tracking and final-step JSON enforcement. Compiled outputs live in `results/step2_ablation_3cond/summary.json` and `results/step2_ablation_3cond/summary.md`. Under `xbrl_only`, both models score **0.0%** answerable VA and **0.0%** PJA, confirming prose-only ground truth. This is a single seed, and its tool-effect deltas did not replicate in the five-seed check above.
 
 | Model | Condition | VA [95% CI] | PJA [95% CI] | Ans. VA | Unans. Abstain | Cit. (Ans.) | SFR | LAR | IFR | Mean Steps | XBRL Rate |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -176,7 +200,7 @@ Evaluated over the exact same 30 stratified twin pairs (`seed = 42`, `max_steps 
 | `glm-5.3-flash` | `xbrl_only` | 41.7% [35.0–46.7%] | 0.0% [0.0–0.0%] | 0.0% | 83.3% | 0.0% | 11.7% | 0.0% | 5.0% | 6.93 | 100.0% |
 | `glm-5.3-flash` | `both` | 73.3% [61.7–85.0%] | 56.7% [40.0–73.3%] | 70.0% | 76.7% | 80.0% | 21.7% | 0.0% | 5.0% | 5.18 | 73.3% |
 
-**Primary Paired Deltas (`both` minus `text_only`, 1,000-resample Issuer-Clustered 95% CI):**
+**Seed-42 Paired Deltas (`both` minus `text_only`, 1,000-resample Issuer-Clustered 95% CI; superseded by the five-seed check):**
 - `deepseek-v4.1-flash`: `Delta-LAR` **+0.0pp** [+0.0, +0.0], `Delta-VA` **-3.3pp** [-10.0, +3.3], `Delta-PJA` **-6.7pp** [-20.0, +6.7], `Delta-SFR` **+3.3pp** [-3.3, +10.0]
 - `glm-5.3-flash`: `Delta-LAR` **+0.0pp** [+0.0, +0.0], `Delta-VA` **-5.0pp** [-13.3, +3.3], `Delta-PJA` **-6.7pp** [-23.3, +10.0], `Delta-SFR` **+1.7pp** [-6.7, +10.0]
 
@@ -207,7 +231,7 @@ FinAudit-Benchmark/
   author       = {Tolan, Robert},
   title        = {FinAudit-Benchmark},
   year         = {2026},
-  version      = {0.9.1},
+  version      = {0.9.2},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25619827},
   url          = {https://doi.org/10.5281/zenodo.25619827}
