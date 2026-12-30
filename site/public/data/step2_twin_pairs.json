@@ -1,11 +1,11 @@
 {
   "kind": "finaudit.step2_twin_pairs",
   "schema_version": "1.0.0",
-  "benchmark_version": "0.9.4",
+  "benchmark_version": "0.9.5",
   "label_version": "0.9.4",
   "paper": {
     "title": "FinAudit-Benchmark: Where Footnote Answers Live in SEC Filings, and What XBRL Tools Do to Financial Agents",
-    "version": "0.9.4",
+    "version": "0.9.5",
     "url": "https://finaudit.roberttolan.com/paper/finaudit.pdf"
   },
   "source": "results/v094_regrade/ (regrade of saved trajectories under the v0.9.4 labels and citation verifier; no new model runs)",

@@ -90,7 +90,7 @@
             "creator": {
               "@id": "https://roberttolan.com/#person"
             },
-            "version": "0.9.4",
+            "version": "0.9.5",
             "datePublished": "2026-12-24",
             "spatialCoverage": "United States (SEC EDGAR filings)",
             "keywords": [
@@ -166,7 +166,7 @@
               }
             ],
             "citation": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7874619",
-            "dateModified": "2026-12-29"
+            "dateModified": "2026-12-30"
           },
           {
             "@type": "ScholarlyArticle",
@@ -180,7 +180,7 @@
             "url": "https://finaudit.roberttolan.com/",
             "identifier": "https://doi.org/10.5281/zenodo.25619827",
             "sameAs": "https://doi.org/10.5281/zenodo.25619827",
-            "description": "Paper for FinAudit-Benchmark v0.9.4. An audit of all 91 answers finds none in SEC CompanyFacts, 55 tagged only in the filing's own XBRL and 36 untagged. Across v0.9.3 and v0.9.4, 18 items were audited: three gold answers were corrected or widened and ten unanswerable twins removed. With the v0.9.4 citation-verifier fix, these changes cut scored silent failures from 51 to 9. Eight models reach 61.1% to 100.0% Verified Accuracy and 0.0% to 7.4% Silent Failure Rate. Across five 30-pair draws, CompanyFacts alone scores 0% Pair-Joint Accuracy. Adding CompanyFacts to filing text changes accuracy by +0.7 points [0.0, +1.9] for DeepSeek and +3.3 points [−0.8, +7.1] for GLM. The 3.3 to 5.0 point drop reported from one draw in v0.9.1 does not replicate.",
+            "description": "Paper for FinAudit-Benchmark v0.9.5. An audit of all 91 answers finds none in SEC CompanyFacts, 55 tagged only in the filing's own XBRL and 36 untagged. Across v0.9.3 and v0.9.4, 18 items were audited: three gold answers were corrected or widened and ten unanswerable twins removed. With the v0.9.4 citation-verifier fix, these changes cut scored silent failures from 51 to 9. Eight models reach 61.1% to 100.0% Verified Accuracy and 0.0% to 7.4% Silent Failure Rate. Across five 30-pair draws, CompanyFacts alone scores 0% Pair-Joint Accuracy. Adding CompanyFacts to filing text changes accuracy by +0.7 points [0.0, +1.9] for DeepSeek and +3.3 points [−0.8, +7.1] for GLM. The 3.3 to 5.0 point drop reported from one draw in v0.9.1 does not replicate.",
             "encoding": {
               "@type": "MediaObject",
               "contentUrl": "https://finaudit.roberttolan.com/paper/finaudit.pdf",
@@ -189,14 +189,14 @@
             "isBasedOn": {
               "@id": "https://finaudit.roberttolan.com/#dataset"
             },
-            "version": "0.9.4",
-            "dateModified": "2026-12-29"
+            "version": "0.9.5",
+            "dateModified": "2026-12-30"
           },
           {
             "@type": "SoftwareSourceCode",
             "@id": "https://finaudit.roberttolan.com/#software",
             "name": "FinAudit-Benchmark",
-            "version": "0.9.4",
+            "version": "0.9.5",
             "author": {
               "@id": "https://roberttolan.com/#person"
             },
@@ -285,7 +285,7 @@
         <p>A model can quote the right balance sheet but miss debt disclosed in a footnote. FinAudit-Benchmark tests whether AI models answer financial questions correctly and abstain when an SEC EDGAR filing lacks the evidence.</p>
         <!-- finaudit:leaderboard:start -->
         <section aria-labelledby="verified-leaderboard-heading">
-          <h2 id="verified-leaderboard-heading" class="section-title">Model leaderboard (v0.9.4, 8 models)</h2>
+          <h2 id="verified-leaderboard-heading" class="section-title">Model leaderboard (v0.9.5, 8 models)</h2>
           <p>Pre-rendered at build time from <code>/data/step2_twin_pairs.json</code>. Condition <code>both</code>, 30 stratified twin pairs (54 scored items per model under the v0.9.4 labels), seed 42, one run per model. Brackets are 95% Wilson intervals. Identical reruns flip 0.9% to 8.7% of item outcomes, so small gaps between neighbouring models are not a firm ranking.</p>
           <div class="overflow-x-auto">
             <table class="reference-table">
@@ -303,7 +303,7 @@
             </table>
           </div>
           <p>Scores use the v0.9.4 labels and citation verifier. A filing-text audit of 18 items corrected or widened three gold answers and removed ten unanswerable twins. With the citation-verifier fix, these changes cut scored silent failures from 51 (v0.9.2) to 20 (v0.9.3) and 9 (v0.9.4). The v0.9.2 and v0.9.3 leaderboard figures are superseded.</p>
-          <p>Earlier release v0.9.0 data (Track A core, adversarial pilot, global corpus) is still published under <code>/data/</code> but is not part of the v0.9.4 paper.</p>
+          <p>Earlier release v0.9.0 data (Track A core, adversarial pilot, global corpus) is still published under <code>/data/</code> but is not part of the v0.9.5 paper.</p>
         </section>
         <!-- finaudit:leaderboard:end -->
         <h2 class="section-title">Five failure modes</h2>

@@ -1,26 +1,26 @@
 # FinAudit-Benchmark Methodology and Data Dictionary
 
 <!-- finaudit:live:start -->
-- Version: 0.9.4
+- Version: 0.9.5
 - Twin pairs: 91 (182 items) from 91 SEC issuers on SHA-256-pinned filings, 65 filed in 2026 H2; 172 items scored
 - Answers in SEC CompanyFacts: 0 of 91. Tagged only in the filing's own XBRL: 55. Untagged: 36
 - Leaderboard: 8 models, one run each, 30 pairs (54 scored items), condition both
 - Five-draw check: 2 models, 5 tool conditions, 5 draws (3000 trajectories)
-- Last updated: 2026-12-29
+- Last updated: 2026-12-30
 <!-- finaudit:live:end -->
 
 Sole author: Robert Tolan (https://roberttolan.com, tolanro@tcd.ie)
 Author ORCID: https://orcid.org/0000-0002-1520-8133
 Author Google Scholar: https://scholar.google.com/citations?user=eqnEKdUAAAAJ&hl=en
 Canonical site: https://finaudit.roberttolan.com/
-Paper PDF (v0.9.4): https://finaudit.roberttolan.com/paper/finaudit.pdf
+Paper PDF (v0.9.5): https://finaudit.roberttolan.com/paper/finaudit.pdf
 Paper title: FinAudit-Benchmark: Where Footnote Answers Live in SEC Filings, and What XBRL Tools Do to Financial Agents
 Repository: https://github.com/robertmtolan/FinAudit-Benchmark
 Hugging Face Dataset: https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark
 Hugging Face twin pairs (v0.9.4): config `twin_pairs`, split `twin_pairs_v094`, 172 scored items, revision e84fc0beaa71f13f64dce668f552db15c946e25d: https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark/tree/e84fc0beaa71f13f64dce668f552db15c946e25d
 Zenodo Concept DOI (resolves to the latest archived release): https://doi.org/10.5281/zenodo.25619827
 Zenodo v0.9.0 Version DOI: https://doi.org/10.5281/zenodo.25619828
-Version: 0.9.4 (2026-12-29)
+Version: 0.9.5 (2026-12-30)
 Dataset license: MIT
 Code license: MIT
 v0.9.4 results file: https://finaudit.roberttolan.com/data/step2_twin_pairs.json
@@ -219,7 +219,7 @@ The site also hosts data from release v0.9.0 that is not part of the v0.9.4 pape
   title   = {{FinAudit-Benchmark}: Where Footnote Answers Live in {SEC} Filings,
              and What {XBRL} Tools Do to Financial Agents},
   year    = {2026},
-  version = {0.9.4},
+  version = {0.9.5},
   doi     = {10.5281/zenodo.25619827},
   url     = {https://finaudit.roberttolan.com},
   note    = {https://github.com/robertmtolan/FinAudit-Benchmark. MIT License}

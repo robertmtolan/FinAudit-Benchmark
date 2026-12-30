@@ -1,25 +1,25 @@
 # FinAudit-Benchmark
 
 <!-- finaudit:live:start -->
-- Version: 0.9.4
+- Version: 0.9.5
 - Twin pairs: 91 (182 items) from 91 SEC issuers on SHA-256-pinned filings, 65 filed in 2026 H2; 172 items scored
 - Answers in SEC CompanyFacts: 0 of 91. Tagged only in the filing's own XBRL: 55. Untagged: 36
 - Leaderboard: 8 models, one run each, 30 pairs (54 scored items), condition both
 - Five-draw check: 2 models, 5 tool conditions, 5 draws (3000 trajectories)
-- Last updated: 2026-12-29
+- Last updated: 2026-12-30
 <!-- finaudit:live:end -->
 
 > Twin-pair benchmark of 91 answerable and unanswerable footnote questions on SHA-256-pinned, unedited SEC filings. It measures whether tool-using agents answer with a verbatim numeric citation or abstain, and where the answers sit in XBRL.
 
 Sole author: [Robert Tolan](https://roberttolan.com) (tolanro@tcd.ie).
 ORCID: [0000-0002-1520-8133](https://orcid.org/0000-0002-1520-8133) | Google Scholar: [Profile](https://scholar.google.com/citations?user=eqnEKdUAAAAJ&hl=en)
-Version: 0.9.4 (2026-12-29). Dataset license: MIT. Code license: MIT.
+Version: 0.9.5 (2026-12-30). Dataset license: MIT. Code license: MIT.
 Paper: "FinAudit-Benchmark: Where Footnote Answers Live in SEC Filings, and What XBRL Tools Do to Financial Agents".
 Zenodo DOI (concept, resolves to the latest archived release): [10.5281/zenodo.25619827](https://doi.org/10.5281/zenodo.25619827)
 
 ## Canonical Links
 - [Benchmark Site](https://finaudit.roberttolan.com/)
-- [Paper PDF (v0.9.4)](https://finaudit.roberttolan.com/paper/finaudit.pdf)
+- [Paper PDF (v0.9.5)](https://finaudit.roberttolan.com/paper/finaudit.pdf)
 - [GitHub Repository](https://github.com/robertmtolan/FinAudit-Benchmark)
 - [Hugging Face Dataset](https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark)
 - [v0.9.4 twin pairs on Hugging Face (split `twin_pairs_v094`, 172 scored items, revision e84fc0be)](https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark/tree/e84fc0beaa71f13f64dce668f552db15c946e25d)
