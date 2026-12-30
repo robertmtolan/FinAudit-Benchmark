@@ -79,8 +79,6 @@ const thread = [
 assert(thread.every((post) => post.length <= 280), 'Shorten the thread before release');
 const brief = `# FinAudit-Benchmark | ${date}
 
-Drafts by Robert Tolan for human review. Nothing has been posted.
-
 ## X thread
 
 ${thread.join('\n\n')}
