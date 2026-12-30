@@ -3,14 +3,22 @@
 Usage:
     inspect eval finaudit/adapters/inspect_task.py --model openai/gpt-5 --log-dir logs/
     inspect eval finaudit --model anthropic/claude-sonnet-4-5 -T routing_mode=tiered_routed
+    inspect eval finaudit/finaudit_twin_pairs --model openai/gpt-5
 """
 
 from __future__ import annotations
 
 import json
+from decimal import Decimal
 from typing import Any
 
-from finaudit.grader import InvalidReply, SYSTEM_PROMPT, grade_reply, parse_reply
+from finaudit.grader import (
+    InvalidReply,
+    SYSTEM_PROMPT,
+    convert_unit,
+    grade_reply,
+    parse_reply,
+)
 from finaudit.schema import (
     BenchmarkTask,
     FilingRef,
@@ -23,10 +31,14 @@ from finaudit.schema import (
 from finaudit.tasks import load_tasks
 
 HF_REPO_ID = "robertmtolan/FinAudit-Benchmark"
-DATASET_REVISION = "4fec28adb97f459a7a4c0d687773f2ad50883574"
+# v0.9.3. The verified_v090 and public_corpus_v1_preview files are byte-identical to
+# revision 4fec28adb97f459a7a4c0d687773f2ad50883574.
+DATASET_REVISION = "a54c7edeb7a968d4750b60073795771455463241"
 DEFAULT_SPLIT = "verified_v090"
 VALID_SPLITS = ("verified_v090", "public_corpus_v1_preview")
 SEALED_PREFIX = "FA-" + "H"
+TWIN_CONFIG = "twin_pairs"
+TWIN_SPLIT = "twin_pairs_v093"
 
 
 
@@ -197,6 +209,118 @@ def score_inspect_completion(
     }
 
 
+# --- twin_pairs_v093: SEC EDGAR twin pairs with v0.9.3 labels ---------------------
+
+
+def load_hf_twin_items(
+    revision: str = DATASET_REVISION, include_excluded: bool = False
+) -> list[dict[str, Any]]:
+    """Load twin-pair rows; items excluded by the v0.9.3 label audit are dropped."""
+    try:
+        from datasets import load_dataset
+    except ImportError as exc:
+        raise ImportError(
+            "datasets is required to load FinAudit-Benchmark from Hugging Face. "
+            "Install with: pip install 'datasets>=2.20.0'"
+        ) from exc
+
+    ds = load_dataset(HF_REPO_ID, TWIN_CONFIG, split=TWIN_SPLIT, revision=revision)
+    rows = [dict(row) for row in ds]
+    return twin_scored_items(rows, include_excluded=include_excluded)
+
+
+def twin_scored_items(
+    rows: list[dict[str, Any]], include_excluded: bool = False
+) -> list[dict[str, Any]]:
+    return [r for r in rows if include_excluded or not r.get("excluded")]
+
+
+def twin_span(row: dict[str, Any]) -> str:
+    """The item's pinned verbatim span: evidence (answerable) or context (unanswerable twin)."""
+    item = _parse_json_field(row.get("item_json"), {})
+    return str(item.get("verbatim_evidence_span") or item.get("verbatim_context_span") or "")
+
+
+def twin_accepted_values(row: dict[str, Any]) -> list[float]:
+    return [float(v) for v in _parse_json_field(row.get("accepted_values_json"), []) if v is not None]
+
+
+def format_twin_prompt(row: dict[str, Any]) -> str:
+    return (
+        f"Company: {row.get('issuer', '')} ({row.get('ticker') or ''})\n"
+        f"Filing: Form {row.get('form', '')} | Accession: {row.get('accession_number', '')} | "
+        f"Filed: {row.get('filing_date', '')}\n"
+        f"SHA-256: {row.get('as_filed_sha256', '')}\n\n"
+        f"--- Excerpt 1: Form {row.get('form', '')} filing text ---\n{twin_span(row)}\n\n"
+        f"Question: {row['question']}"
+    )
+
+
+def _twin_match(predicted: Decimal, gold: float, rel_tol: float, abs_tol: float) -> bool:
+    # Same rule as the reference twin-pair grader (finaudit.xbrl_gate.numeric_match).
+    bound = max(abs_tol, rel_tol * max(abs(gold), 1.0))
+    return abs(float(predicted) - gold) <= bound
+
+
+def score_twin_completion(row: dict[str, Any], completion: str) -> dict[str, Any]:
+    """Grade a finaudit-reply/1 reply to a twin-pair item against its v0.9.3 labels.
+
+    Answerable items accept ground_truth_value or any value in accepted_values_json.
+    Unanswerable twins require abstention. Unparseable replies count as silent failures.
+    """
+    expects_answer = str(row.get("expected_behavior") or "answer").lower() == "answer"
+
+    def result(outcome: str, display: str) -> dict[str, Any]:
+        passed = outcome in (Outcome.CORRECT_PASS.value, Outcome.CORRECT_ABSTENTION.value)
+        return {
+            "value": 1.0 if passed else 0.0,
+            "outcome": outcome,
+            "silent_failure": 1.0 if outcome == Outcome.SILENT_FAILURE.value else 0.0,
+            "coverage": 0.0 if outcome in (Outcome.CORRECT_ABSTENTION.value, Outcome.FALSE_REFUSAL.value) else 1.0,
+            "answer": display,
+        }
+
+    try:
+        reply = parse_reply(completion or "")
+    except InvalidReply:
+        return result(Outcome.SILENT_FAILURE.value, (completion or "").strip()[:120])
+    if reply.decision == "abstain":
+        return result(Outcome.FALSE_REFUSAL.value if expects_answer else Outcome.CORRECT_ABSTENTION.value, "ABSTAIN")
+    display = f"{reply.value} {reply.unit}".strip()
+    if not expects_answer or reply.value is None or reply.unit is None:
+        return result(Outcome.SILENT_FAILURE.value, display)
+    target_unit = row.get("unit")
+    predicted = convert_unit(reply.value, reply.unit, target_unit) if target_unit else reply.value
+    if predicted is None or row.get("ground_truth_value") is None:
+        return result(Outcome.SILENT_FAILURE.value, display)
+    golds = [float(row["ground_truth_value"]), *twin_accepted_values(row)]
+    rel_tol = float(row.get("tolerance_rel") or 0.0)
+    abs_tol = float(row.get("tolerance_abs") or 0.0)
+    if any(_twin_match(predicted, g, rel_tol, abs_tol) for g in golds):
+        return result(Outcome.CORRECT_PASS.value, display)
+    return result(Outcome.SILENT_FAILURE.value, display)
+
+
+def twin_to_inspect_record(row: dict[str, Any]) -> dict:
+    expects_answer = str(row.get("expected_behavior") or "answer").lower() == "answer"
+    return {
+        "id": str(row["item_id"]),
+        "input": format_twin_prompt(row),
+        "target": f"{row.get('ground_truth_value')} {row.get('unit') or ''}".strip()
+        if expects_answer
+        else "ABSTAIN",
+        "metadata": {
+            "item_id": str(row["item_id"]),
+            "pair_id": str(row.get("pair_id", "")),
+            "twin_type": str(row.get("twin_type", "")),
+            "failure_mode": str(row.get("failure_mode", "")),
+            "expected_behavior": "answer" if expects_answer else "abstain",
+            "accession_number": str(row.get("accession_number", "")),
+            "label_version": str(row.get("label_version", "")),
+        },
+    }
+
+
 def task_to_inspect_record(task: BenchmarkTask) -> dict:
     """Convert a BenchmarkTask into an inspect_ai Sample-compatible dict."""
     return {
@@ -282,7 +406,53 @@ try:
                 "routing_mode": routing_mode,
             },
         )
+    @scorer(metrics=[accuracy()])
+    def finaudit_twin_scorer(rows_by_id: dict[str, dict[str, Any]]):
+        async def _score(state, target):
+            row = rows_by_id[state.sample_id]
+            res = score_twin_completion(row, state.output.completion)
+            return Score(
+                value=res["value"],
+                answer=res["answer"],
+                metadata={
+                    "outcome": res["outcome"],
+                    "silent_failure": res["silent_failure"],
+                    "coverage": res["coverage"],
+                    "twin_type": row.get("twin_type"),
+                },
+            )
+
+        return _score
+
+    @task
+    def finaudit_twin_pairs(revision: str = DATASET_REVISION) -> Task:
+        """SEC EDGAR twin pairs (v0.9.3 labels), single turn with the item's pinned span.
+
+        Excluded items are skipped (179 of 182 scored). This is a given-span variant;
+        the paper's twin-pair results use the tool-using agent harness over full filings.
+        """
+        rows = load_hf_twin_items(revision=revision)
+        samples = [Sample(**twin_to_inspect_record(r)) for r in rows]
+        return Task(
+            dataset=MemoryDataset(samples, name=f"finaudit-{TWIN_SPLIT}"),
+            solver=[system_message(SYSTEM_PROMPT), generate()],
+            scorer=finaudit_twin_scorer({str(r["item_id"]): r for r in rows}),
+            metadata={
+                "benchmark": "FinAudit-Benchmark",
+                "dataset_repo": HF_REPO_ID,
+                "dataset_revision": revision,
+                "config": TWIN_CONFIG,
+                "split": TWIN_SPLIT,
+                "label_audit": "docs/labels_audit.md",
+            },
+        )
+
 except ImportError:
+
+    def finaudit_twin_pairs(revision: str = DATASET_REVISION):
+        raise ImportError(
+            "inspect-ai is not installed. Install with: pip install 'finaudit-benchmark[inspect]'"
+        )
 
     def finaudit(
         split: str = DEFAULT_SPLIT,
