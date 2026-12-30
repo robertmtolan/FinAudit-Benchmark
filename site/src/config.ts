@@ -5,6 +5,7 @@ export const SITE = {
   author: 'Robert Tolan',
   host: 'finaudit.roberttolan.com',
   license: 'MIT',
+  version: '0.9.3',
   doi: '10.5281/zenodo.25619827',
   links: {
     home: 'https://roberttolan.com',

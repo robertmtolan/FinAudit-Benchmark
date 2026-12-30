@@ -2,7 +2,7 @@ import { SITE } from '../config';
 import { trackDatasetOrSpecDownload } from '../lib/analytics';
 import { dataUrl } from '../lib/data';
 import { formatPercent } from '../lib/format';
-import type { Step2TwinPairsFile } from '../lib/step2';
+import type { Step2Multiseed, Step2TwinPairsFile } from '../lib/step2';
 import { DownloadIcon, ExternalIcon } from './ui';
 
 function formatInterval([low, high]: [number, number]): string {
@@ -11,16 +11,6 @@ function formatInterval([low, high]: [number, number]): string {
 
 function formatTokens(tokens: number): string {
   return `${(tokens / 1_000_000).toFixed(2)}M`;
-}
-
-function formatDeltaPp(delta: number): string {
-  const pp = delta * 100;
-  const sign = pp > 0 ? '+' : pp < 0 ? '' : '+';
-  return `${sign}${pp.toFixed(1)}pp`;
-}
-
-function formatDeltaInterval([low, high]: [number, number]): string {
-  return `[${formatDeltaPp(low)}, ${formatDeltaPp(high)}]`;
 }
 
 export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
@@ -184,121 +174,117 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
         </table>
       </div>
 
-      {step2.ablation_3cond && (
-        <div className="mt-8" id="twin-pairs-ablation">
-          <div className="section-bar">
-            <h3>3-Condition Tool Ablation, Seed 42 (text_only vs. xbrl_only vs. both)</h3>
-            <span className="font-mono text-xs text-ink-muted">
-              {step2.ablation_3cond.total_trajectories} trajectories, {step2.ablation_3cond.total_schema_errors} errors,
-              1,000-resample issuer-clustered 95% CI
-            </span>
-          </div>
-          <p className="deck mb-4 max-w-4xl">
-            Both models ran on the same <span className="tnum">{step2.ablation_3cond.n_pairs}</span> twin pairs over
-            standard OpenAI-compatible API calls with a step counter and final-step JSON output. Under{' '}
-            <code className="font-mono text-[13px]">xbrl_only</code>, both score <span className="tnum">0.0%</span>{' '}
-            answerable Verified Accuracy and <span className="tnum">0.0%</span> Pair-Joint Accuracy because the answers
-            live only in filing prose. This table is a single draw. Across five different 30-pair draws (3,000 runs), when
-            the model could already read the filing text, adding XBRL CompanyFacts tools changed Verified Accuracy by
-            less than rerun noise: the pooled change was <span className="tnum">0.0</span> and{' '}
-            <span className="tnum">+1.7</span> points, and identical reruns flip <span className="tnum">2.3%</span> to{' '}
-            <span className="tnum">9.4%</span> of item outcomes. The paper has the five-draw tables.
-          </p>
-
-          <div className="overflow-x-auto">
-            <table className="reference-table min-w-[60rem]">
-              <caption className="sr-only">
-                Three-condition ablation metrics across text_only, xbrl_only, and both on 30 stratified twin pairs
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Model</th>
-                  <th scope="col">Condition</th>
-                  <th scope="col">VA [95% CI]</th>
-                  <th scope="col">PJA [95% CI]</th>
-                  <th scope="col">Ans. VA</th>
-                  <th scope="col">Unans. Abstain</th>
-                  <th scope="col">Cit. (Ans.)</th>
-                  <th scope="col">SFR</th>
-                  <th scope="col">LAR</th>
-                  <th scope="col">IFR</th>
-                  <th scope="col" className="text-right">Steps / XBRL Rate</th>
-                </tr>
-              </thead>
-              <tbody>
-                {step2.ablation_3cond.models.flatMap((m) =>
-                  m.conditions.map((c) => (
-                    <tr key={`${m.model_id}-${c.condition}`}>
-                      <th scope="row">
-                        <span className="font-semibold text-ink">{m.display_name}</span>
-                        <span className="block font-mono text-xs font-normal text-ink-muted">{m.model_id}</span>
-                      </th>
-                      <td className="font-mono text-xs">{c.condition}</td>
-                      <td className="tnum font-semibold text-ink">
-                        {formatPercent(c.verified_accuracy)} {formatInterval(c.verified_accuracy_ci95)}
-                      </td>
-                      <td className="tnum">
-                        {formatPercent(c.pair_joint_accuracy)} {formatInterval(c.pair_joint_accuracy_ci95)}
-                      </td>
-                      <td className="tnum">{formatPercent(c.answerable_accuracy)}</td>
-                      <td className="tnum">{formatPercent(c.unanswerable_abstention_rate)}</td>
-                      <td className="tnum">{formatPercent(c.citation_accuracy_answerable)}</td>
-                      <td className="tnum">{formatPercent(c.silent_failure_rate)}</td>
-                      <td className="tnum">{formatPercent(c.lure_adoption_rate)}</td>
-                      <td className="tnum">{formatPercent(c.invalid_format_rate)}</td>
-                      <td className="tnum text-right">
-                        {c.mean_steps.toFixed(2)} / {formatPercent(c.xbrl_query_rate)}
-                      </td>
-                    </tr>
-                  )),
-                )}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="mt-4 overflow-x-auto">
-            <table className="reference-table min-w-[46rem]">
-              <caption className="sr-only">
-                Paired causal deltas (both minus text_only) with 1,000-resample issuer-clustered 95% bootstrap intervals
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Model (both minus text_only)</th>
-                  <th scope="col">Delta-LAR [95% CI]</th>
-                  <th scope="col">Delta-VA [95% CI]</th>
-                  <th scope="col">Delta-PJA [95% CI]</th>
-                  <th scope="col">Delta-SFR [95% CI]</th>
-                </tr>
-              </thead>
-              <tbody>
-                {step2.ablation_3cond.models.map((m) => {
-                  const d = m.deltas_both_minus_text_only;
-                  return (
-                    <tr key={`delta-${m.model_id}`}>
-                      <th scope="row">
-                        <span className="font-semibold text-ink">{m.display_name}</span>
-                        <span className="ml-2 font-mono text-xs font-normal text-ink-muted">{m.model_id}</span>
-                      </th>
-                      <td className="tnum">
-                        {formatDeltaPp(d.delta_lar)} {formatDeltaInterval(d.delta_lar_ci95)}
-                      </td>
-                      <td className="tnum">
-                        {formatDeltaPp(d.delta_va)} {formatDeltaInterval(d.delta_va_ci95)}
-                      </td>
-                      <td className="tnum">
-                        {formatDeltaPp(d.delta_pja)} {formatDeltaInterval(d.delta_pja_ci95)}
-                      </td>
-                      <td className="tnum">
-                        {formatDeltaPp(d.delta_sfr)} {formatDeltaInterval(d.delta_sfr_ci95)}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
+      {step2.multiseed && <FiveDrawAblation multiseed={step2.multiseed} labelVersion={step2.label_version} />}
     </section>
+  );
+}
+
+const CONDITION_ORDER = ['text_only', 'xbrl_only', 'both', 'filing_xbrl', 'empty_control'];
+const CONTRAST_ORDER = ['both - text_only', 'filing_xbrl - both', 'empty_control - both', 'xbrl_only - text_only'];
+const CONTRAST_LABELS: Record<string, string> = {
+  'both - text_only': 'Add CompanyFacts to filing text',
+  'filing_xbrl - both': 'Filing XBRL instead of CompanyFacts',
+  'empty_control - both': 'Always-empty tool instead of CompanyFacts',
+  'xbrl_only - text_only': 'CompanyFacts only vs. filing text only',
+};
+
+function pp(value: number): string {
+  const rounded = Math.round(value * 10 + 1e-9) / 10;
+  return (rounded === 0 ? 0 : rounded).toFixed(1);
+}
+
+function signedPp(value: number): string {
+  return (Number(pp(value)) > 0 ? '+' : '') + pp(value);
+}
+
+function FiveDrawAblation({ multiseed, labelVersion }: { multiseed: Step2Multiseed; labelVersion?: string }) {
+  const metrics = [...multiseed.metrics].sort(
+    (a, b) => a.model_id.localeCompare(b.model_id) || CONDITION_ORDER.indexOf(a.condition) - CONDITION_ORDER.indexOf(b.condition),
+  );
+  const deltas = [...multiseed.paired_deltas].sort(
+    (a, b) => a.model_id.localeCompare(b.model_id) || CONTRAST_ORDER.indexOf(a.contrast) - CONTRAST_ORDER.indexOf(b.contrast),
+  );
+  const flips = Object.values(multiseed.rerun_agreement_vs_seed42).map((r) => r.flip_pct).sort((a, b) => a - b);
+
+  return (
+    <div className="mt-8" id="ablation">
+      <div className="section-bar">
+        <h3>Five-Draw Tool Ablation</h3>
+        <span className="font-mono text-xs text-ink-muted">
+          {multiseed.trajectories_total.toLocaleString('en-US')} trajectories · {multiseed.models.length} models ·{' '}
+          {multiseed.conditions.length} conditions · {multiseed.seeds.length} draws
+        </span>
+      </div>
+      <p className="deck mb-4 max-w-4xl">
+        Two models ran under five tool conditions on {multiseed.seeds.length} stratified 30-pair draws covering{' '}
+        <span className="tnum">{multiseed.unique_pairs_covered}</span> pairs, at temperature 0. Values are percentage points,
+        mean ± sample standard deviation across draws{labelVersion ? ` under the v${labelVersion} labels` : ''}. Identical reruns
+        flip <span className="tnum">{pp(flips[0] ?? 0)}%</span> to <span className="tnum">{pp(flips.at(-1) ?? 0)}%</span> of item
+        outcomes, so a single draw cannot resolve tool effects of a few points.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="reference-table min-w-[40rem]">
+          <caption className="sr-only">Five-draw tool ablation: mean and standard deviation by model and tool condition</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Condition</th>
+              <th scope="col">VA</th>
+              <th scope="col">PJA</th>
+              <th scope="col">Unans. Abstain</th>
+              <th scope="col">SFR</th>
+            </tr>
+          </thead>
+          <tbody>
+            {metrics.map((m) => (
+              <tr key={`${m.model_id}|${m.condition}`}>
+                <th scope="row" className="font-mono text-xs font-normal">{m.model_id}</th>
+                <td className="font-mono text-xs">{m.condition}</td>
+                <td className="tnum">{pp(m.va.mean)} ± {pp(m.va.std)}</td>
+                <td className="tnum">{pp(m.pja.mean)} ± {pp(m.pja.std)}</td>
+                <td className="tnum">{pp(m.abstain_u.mean)} ± {pp(m.abstain_u.std)}</td>
+                <td className="tnum">{pp(m.sfr.mean)} ± {pp(m.sfr.std)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-6 overflow-x-auto">
+        <table className="reference-table min-w-[48rem]">
+          <caption className="sr-only">Paired Verified Accuracy deltas per draw and pooled, with 95% bootstrap intervals</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Contrast</th>
+              <th scope="col">ΔVA per draw (seeds {multiseed.seeds.join(', ')})</th>
+              <th scope="col">Pooled ΔVA [95% CI]</th>
+              <th scope="col">Pooled ΔSFR [95% CI]</th>
+            </tr>
+          </thead>
+          <tbody>
+            {deltas.map((d) => (
+              <tr key={`${d.model_id}|${d.contrast}`}>
+                <th scope="row" className="font-mono text-xs font-normal">{d.model_id}</th>
+                <td>
+                  {CONTRAST_LABELS[d.contrast] ?? d.contrast}
+                  <span className="ml-2 font-mono text-xs text-ink-muted">{d.contrast}</span>
+                </td>
+                <td className="tnum">{multiseed.seeds.map((s) => signedPp(d.va_per_seed[String(s)] ?? 0)).join(', ')}</td>
+                <td className="tnum">
+                  {signedPp(d.pooled_va)} [{signedPp(d.pooled_va_ci95[0])}, {signedPp(d.pooled_va_ci95[1])}]
+                </td>
+                <td className="tnum">
+                  {signedPp(d.pooled_sfr)} [{signedPp(d.pooled_sfr_ci95[0])}, {signedPp(d.pooled_sfr_ci95[1])}]
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 max-w-4xl text-sm text-ink-soft">
+        The 3.3 to 5.0 point drop from adding CompanyFacts, reported from one draw in v0.9.1, does not replicate and is
+        retracted.
+      </p>
+    </div>
   );
 }

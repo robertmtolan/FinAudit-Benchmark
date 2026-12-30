@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <title>FinAudit-Benchmark by Robert Tolan</title>
-  <desc>50 pinned primary filings (CA, DE, DK, FR, GB, JP, KR, NL, US). 13 verified model runs. </desc>
+  <desc>91 SEC twin pairs from 91 issuers. 8 models ranked. 0 of 91 answers in SEC CompanyFacts.</desc>
   <rect width="1200" height="630" fill="#FFFFFF"/>
   <path d="M58 165H1142M58 169H1142M58 456H1142M58 535H1142" stroke="#111" stroke-width="2"/>
   <g text-anchor="middle" fill="#111" font-family="Georgia,serif" font-weight="bold">
@@ -8,11 +8,11 @@
     <text x="600" y="284" font-size="90">How often does AI</text>
     <text x="600" y="382" font-size="88"><tspan fill="#B11A2B" font-style="italic">fail silently</tspan> on filings?</text>
   </g>
-  <path d="M455 480V510M919 480V510" stroke="#aaa" stroke-width="2"/>
+  <path d="M381 480V510M731 480V510" stroke="#aaa" stroke-width="2"/>
   <g text-anchor="middle" fill="#111" font-family="monospace" font-size="24" font-weight="bold">
-    <text x="256" y="504">50 PINNED FILINGS</text>
-    <text x="687" y="504">13 VERIFIED MODEL RUNS</text>
-    <text x="1030" y="504" fill="#B11A2B">LIVE</text>
+    <text x="219" y="504">91 SEC TWIN PAIRS</text>
+    <text x="555" y="504">8 MODELS RANKED</text>
+    <text x="936" y="504" fill="#B11A2B">0 ANSWERS IN COMPANYFACTS</text>
   </g>
   <g font-family="Arial,sans-serif" font-size="29" fill="#111">
     <text x="58" y="592">By <tspan font-weight="bold">Robert Tolan</tspan></text>

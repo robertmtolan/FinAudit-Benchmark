@@ -7,7 +7,7 @@ export function SiteHeader() {
       <div className="masthead">
         <p>
           <a href={SITE.links.home} className="font-serif hover:text-pass">roberttolan.com</a>{' '}
-          <span>·</span> v0.9.3 <span>·</span> Global Primary Filings
+          <span>·</span> v{SITE.version} <span>·</span> SEC Footnote Twin Pairs
         </p>
         <a className="nameplate" href="#top">{SITE.name}</a>
         <div className="flex items-center justify-end gap-4">
@@ -21,14 +21,12 @@ export function SiteHeader() {
       </div>
       <nav aria-label="Sections" className="sections">
         <a href="#twin-pairs">Twin-Pair Eval</a>
-        <a href="#adversarial">Adversarial<span className="hidden lg:inline"> Slice</span></a>
-        <a href="#leaderboard">Leaderboard</a>
         <a href="#frontier">Frontier</a>
-        <a href="#corpus">Corpus</a>
-        <a href="#traces">Traces</a>
+        <a href="#ablation">Tool Ablation</a>
         <a href="#paper">Paper</a>
         <a href="#methodology">Methodology</a>
         <a href="#reproduce">Cite</a>
+        <a href="#archive">Archive</a>
       </nav>
     </header>
   );

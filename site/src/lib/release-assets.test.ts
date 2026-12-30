@@ -46,7 +46,7 @@ test('an empty live bundle gives repeatable previews but never passes the deploy
   expect(brief).not.toContain('%');
 
   run('generate-og-card.mjs');
-  expect(read('og-card.svg')).toContain('0 VERIFIED MODEL RUNS');
+  expect(read('og-card.svg')).toContain('91 SEC TWIN PAIRS');
   const png = readFileSync(output('og-card.png'));
   expect(png.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);

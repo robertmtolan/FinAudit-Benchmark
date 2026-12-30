@@ -2,14 +2,20 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { deflateSync, inflateSync } from 'node:zlib';
-import { pending, publicDir, releaseData } from './release-data.mjs';
+import { publicDir, releaseData } from './release-data.mjs';
 
-const { pins, runs } = releaseData();
+// Fails on draft or inconsistent release data before anything is written.
+releaseData();
+const step2 = JSON.parse(readFileSync(resolve(publicDir, 'data/step2_twin_pairs.json'), 'utf8'));
+assert.equal(step2.kind, 'finaudit.step2_twin_pairs');
+const { corpus, xbrl_availability_audit: audit } = step2;
+assert(corpus && audit, 'step2_twin_pairs.json needs corpus and xbrl_availability_audit');
+const pairs = corpus.n_pairs;
+const models = step2.models.filter((m) => m.is_fixture === false).length;
+const inCompanyFacts = audit.in_companyfacts;
 const width = 1200;
 const height = 630;
-const status = runs.length ? 'LIVE' : 'PENDING';
-const jurisdictions = [...new Set(pins.map((p) => p.jurisdiction ?? 'US'))].sort().join(', ');
-const summary = `${pins.length} pinned primary filings (${jurisdictions}). ${runs.length} verified model runs. ${runs.length ? '' : pending}`;
+const summary = `${pairs} SEC twin pairs from ${corpus.n_unique_ciks} issuers. ${models} models ranked. ${inCompanyFacts} of ${audit.n_answerable} answers in SEC CompanyFacts.`;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <title>FinAudit-Benchmark by Robert Tolan</title>
   <desc>${summary}</desc>
@@ -20,11 +26,11 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
     <text x="600" y="284" font-size="90">How often does AI</text>
     <text x="600" y="382" font-size="88"><tspan fill="#B11A2B" font-style="italic">fail silently</tspan> on filings?</text>
   </g>
-  <path d="M455 480V510M919 480V510" stroke="#aaa" stroke-width="2"/>
+  <path d="M381 480V510M731 480V510" stroke="#aaa" stroke-width="2"/>
   <g text-anchor="middle" fill="#111" font-family="monospace" font-size="24" font-weight="bold">
-    <text x="256" y="504">${pins.length} PINNED FILINGS</text>
-    <text x="687" y="504">${runs.length} VERIFIED MODEL RUNS</text>
-    <text x="1030" y="504" fill="#B11A2B">${status}</text>
+    <text x="219" y="504">${pairs} SEC TWIN PAIRS</text>
+    <text x="555" y="504">${models} MODELS RANKED</text>
+    <text x="936" y="504" fill="#B11A2B">${inCompanyFacts} ANSWERS IN COMPANYFACTS</text>
   </g>
   <g font-family="Arial,sans-serif" font-size="29" fill="#111">
     <text x="58" y="592">By <tspan font-weight="bold">Robert Tolan</tspan></text>
@@ -34,7 +40,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
 `;
 
 // The original typeset artwork is bundled as unfiltered RGB8 scanlines with
-// one IDAT. Its last 40px hold digits and both status labels, never exported.
+// one IDAT. Its last 40px hold black digits (x = d * 20) and red digits (x = 200 + d * 20),
+// never exported. The band labels are baked into the artwork; numbers are stamped.
 // No OS fonts, browser, image libraries or network access are needed.
 const art = readFileSync(new URL('./og-artwork.png', import.meta.url));
 const stride = 1 + width * 3;
@@ -50,17 +57,17 @@ function stamp(sourceX, x, w) {
   }
 }
 
-function number(value, right) {
+function number(value, right, maxDigits, sprite = 0) {
   const digits = String(value);
-  assert(digits.length <= 5, 'Widen the card count column before publishing');
+  assert(Number.isInteger(value) && value >= 0, 'Card counts must be non-negative integers');
+  assert(digits.length <= maxDigits, 'Widen the card count column before publishing');
   for (const [i, digit] of [...digits].entries()) {
-    stamp(Number(digit) * 20, right - (digits.length - i) * 18, 20);
+    stamp(sprite + Number(digit) * 20, right - (digits.length - i) * 18, 20);
   }
 }
-number(pins.length, 150);
-number(runs.length, 570);
-if (runs.length) stamp(600, 1002, 56);
-else stamp(400, 981, 98);
+number(pairs, 129, 3);
+number(models, 463, 3);
+number(inCompanyFacts, 772, 2, 200);
 
 function chunk(name, data) {
   const out = Buffer.alloc(12 + data.length);
