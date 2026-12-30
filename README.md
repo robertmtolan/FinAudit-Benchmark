@@ -10,7 +10,7 @@
 
 - **Leaderboard & Audit-Trace Explorer:** [https://finaudit.roberttolan.com](https://finaudit.roberttolan.com)
 - **Live Hugging Face Space:** [https://huggingface.co/spaces/robertmtolan/FinAudit-Benchmark](https://huggingface.co/spaces/robertmtolan/FinAudit-Benchmark)
-- **Paper (v0.9.3, KDD 2027 Datasets & Benchmarks submission):** [docs/paper/finaudit.pdf](docs/paper/finaudit.pdf) · label audit: [docs/labels_audit.md](docs/labels_audit.md)
+- **Paper (v0.9.3):** [docs/paper/finaudit.pdf](docs/paper/finaudit.pdf) · label audit: [docs/labels_audit.md](docs/labels_audit.md)
 - **Author:** [Robert Tolan](https://roberttolan.com) (`robertmtolan1@gmail.com`)
 - **License:** MIT
 
@@ -162,7 +162,7 @@ For `finaudit export`, provide measured `cost_usd` on every prediction, or a `us
 
 ---
 
-## Twin-Pair Agent Results (v0.9.3, KDD 2027 Datasets & Benchmarks submission)
+## Twin-Pair Agent Results (v0.9.3)
 
 The twin-pair corpus has **91 pairs from 91 SEC issuers** (182 items; **179 scored in v0.9.3**), 65 of them filed in the second half of 2026. Each pair joins an answerable footnote question, whose answer is absent from SEC CompanyFacts, with an unanswerable twin on the same filing. The paper is [`docs/paper/finaudit.pdf`](docs/paper/finaudit.pdf). Every number below is produced by [`tools/regrade_v093.py`](tools/regrade_v093.py) from [`results/v093_regrade/`](results/v093_regrade/), using the saved trajectories and no new model runs.
 

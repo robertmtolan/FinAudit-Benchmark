@@ -216,6 +216,6 @@ The site also hosts data from release v0.9.0 that is not part of the v0.9.3 pape
 
 ## Reproduce and Verify
 
-1. Install Python 3.11+, run `pip install -e .`, then `finaudit verify`.
+1. Install Python 3.11+ and run `pip install -e .`. Each twin pair records the EDGAR URL and the SHA-256 of the as-filed document, so you can download the filing and compare digests. `python tools/regrade_v093.py --check` re-scores the saved trajectories and fails if any committed v0.9.3 number differs.
 2. Every v0.9.3 number comes from `python tools/regrade_v093.py`, which re-scores the saved trajectories in `results/v093_regrade/trajectory_outcomes.csv.gz` under the corrected labels (no new model runs) and writes `results/v093_regrade/v093_results.json`. Per-model leaderboard metrics are also in `/data/step2_twin_pairs.json`. The label evidence is in `docs/labels_audit.md` and the XBRL audit script in `tools/audit_filing_xbrl.py`. Summaries under `results/step2_*` and `results/multiseed/` were scored with the old labels and are superseded.
 3. Submission guide: https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/submissions
