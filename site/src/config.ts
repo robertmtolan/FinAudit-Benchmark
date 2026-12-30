@@ -36,10 +36,10 @@ export const COMMANDS = [
 
 export const BIBTEX = `@dataset{tolan2026finaudit,
   author  = {Tolan, Robert},
-  title   = {{FinAudit-Benchmark}: Where {SEC} Footnote Answers Live in {XBRL},
-             and Why Single-Run Agent Tool Ablations Mislead},
+  title   = {{FinAudit-Benchmark}: Where Footnote Answers Live in {SEC} Filings,
+             and What {XBRL} Tools Do to Financial Agents},
   year    = {2026},
-  version = {0.9.2},
+  version = {0.9.3},
   doi     = {${SITE.doi}},
   url     = {https://${SITE.host}},
   note    = {${REPO}. MIT License}

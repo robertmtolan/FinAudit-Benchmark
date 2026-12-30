@@ -86,7 +86,7 @@ export function buildCorpus() {
     kind: 'finaudit.corpus',
     schema_version: '1.0.0',
     dataset_status: 'live',
-    notice: 'Pinned global filing corpus from release v0.9.0. Not part of the v0.9.2 preprint, which uses 91 SEC twin pairs. The v0.9.2 leaderboard and multi-seed check are in /data/step2_twin_pairs.json.',
+    notice: 'Pinned global filing corpus from release v0.9.0. Not part of the v0.9.3 paper, which uses 91 SEC twin pairs. The v0.9.3 leaderboard and five-draw ablation are in /data/step2_twin_pairs.json.',
     generated_at: `${date}T00:00:00Z`,
     summary: {
       n_tasks: rows.length,

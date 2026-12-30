@@ -3,7 +3,7 @@
   "kind": "finaudit.traces",
   "schema_version": "1.1.0",
   "dataset_status": "live",
-  "notice": "Audit traces for the v0.9.0 Track A audited core. Not part of the v0.9.2 preprint. The v0.9.2 preprint leaderboard and multi-seed check are in /data/step2_twin_pairs.json.",
+  "notice": "Audit traces for the v0.9.0 Track A audited core. Not part of the v0.9.3 paper. The v0.9.3 leaderboard and five-draw ablation are in /data/step2_twin_pairs.json.",
   "generated_at": "2026-12-24T08:52:04Z",
   "benchmark_version": "0.9.0",
   "traces": [

@@ -26,12 +26,18 @@ function formatDeltaInterval([low, high]: [number, number]): string {
 export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
   const postCutoffCount = step2.splits.post_cutoff_2026h2 ?? 0;
   const coreCount = step2.splits.core ?? 0;
+  const pct = formatPercent;
+  const top = step2.models.reduce((best, m) => (m.verified_accuracy > best.verified_accuracy ? m : best), step2.models[0]!);
+  const sfrs = step2.models.map((m) => m.silent_failure_rate);
+  const minSfr = Math.min(...sfrs);
+  const maxSfr = Math.max(...sfrs);
+  const maxLar = Math.max(...step2.models.map((m) => m.lure_adoption_rate));
 
   return (
     <section className="shell mt-8" id="twin-pairs" aria-label="Twin-Pair Tool-Using Leaderboard">
       <span id="step2" className="sr-only" aria-hidden="true" />
       <div className="section-bar">
-        <h2>Twin-Pair Evaluation (60-Item Agent Eval)</h2>
+        <h2>Twin-Pair Evaluation ({step2.n_items_scored ?? step2.n_items}-Item Agent Eval)</h2>
         <div className="tools">
           <a
             className="action"
@@ -50,12 +56,19 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
 
       <p className="deck mb-4 max-w-4xl">
         Eight models ran under the <code className="font-mono text-[13px]">both</code> condition with filing search and
-        XBRL tools enabled on <span className="tnum">{step2.n_pairs}</span> twin pairs (<span className="tnum">{step2.n_items}</span> items
+        XBRL tools enabled on <span className="tnum">{step2.n_pairs}</span> twin pairs (<span className="tnum">{step2.n_items_scored ?? step2.n_items}</span> scored items
         per model, <span className="tnum">{postCutoffCount}</span> post-cutoff 2026 H2 pairs,{' '}
         <span className="tnum">{coreCount}</span> core restatement pairs, seed <span className="tnum">{step2.seed}</span>,
         max <span className="tnum">{step2.max_steps}</span> steps). All <span className="tnum">{step2.total_trajectories}</span> runs
         finished with <span className="tnum">{step2.total_cli_errors}</span> errors. This is one run per model, so gaps
-        of a few points between neighboring models are within rerun noise. The three-condition tool ablation sits below.
+        of a few points between neighboring models are within rerun noise.{step2.silent_failures && (
+          <>
+            {' '}Scores use the v{step2.label_version} labels: a filing-text audit corrected three gold answers and removed three
+            unanswerable twins, which cut scored silent failures from{' '}
+            <span className="tnum">{step2.silent_failures['v0.9.2_labels'].count}</span> to{' '}
+            <span className="tnum">{step2.silent_failures['v0.9.3_labels'].count}</span>. The v0.9.2 figures are superseded.
+          </>
+        )}
       </p>
 
       <div className="corpus-strip" role="region" aria-label="Twin-pair evaluation summary">
@@ -64,7 +77,7 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
           <span>Live Models Ranked</span>
         </div>
         <div>
-          <strong className="tnum">{step2.n_pairs} ({step2.n_items} items)</strong>
+          <strong className="tnum">{step2.n_pairs} ({step2.n_items_scored ?? step2.n_items} items)</strong>
           <span>Stratified Twin Pairs</span>
         </div>
         <div>
@@ -72,15 +85,15 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
           <span>Verified Trajectories ({step2.total_cli_errors} errors)</span>
         </div>
         <div>
-          <strong className="tnum">0.0%</strong>
-          <span>Lure Adoption Rate (both)</span>
+          <strong className="tnum">{pct(maxLar)}</strong>
+          <span>{maxLar === 0 ? 'Lure Adoption Rate (all models)' : 'Max Lure Adoption Rate'}</span>
         </div>
         <div>
-          <strong className="tnum">91.7% / 86.7%</strong>
+          <strong className="tnum">{pct(top.verified_accuracy)} / {pct(top.pair_joint_accuracy)}</strong>
           <span>Top VA / Pair-Joint Acc</span>
         </div>
         <div>
-          <strong className="tnum">3.3%–18.3%</strong>
+          <strong className="tnum">{pct(minSfr)}–{pct(maxSfr)}</strong>
           <span>Silent Failure Range</span>
         </div>
       </div>

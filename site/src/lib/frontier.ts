@@ -52,7 +52,8 @@ export function plotPoints(models: ModelResult[], scope: Scope) {
 export function twinPairPlotPoints(models: Step2ModelRow[], scope: TwinPairScope): TwinPairPoint[] {
   const points = models.flatMap((model) => {
     if (!model.n_items || model.total_tokens <= 0) return [];
-    const tokensPerTask = model.total_tokens / model.n_items;
+    // total_tokens covers every run, including items later excluded from scoring.
+    const tokensPerTask = model.total_tokens / (model.n_items_run ?? model.n_items);
     if (scope === 'all') {
       return [{
         model,

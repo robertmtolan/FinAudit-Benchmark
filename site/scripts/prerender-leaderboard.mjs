@@ -27,11 +27,14 @@ function ci(pair) {
   return `[${(pair[0] * 100).toFixed(1)}, ${(pair[1] * 100).toFixed(1)}]`;
 }
 
-// The v0.9.2 preprint leaderboard: one run per model under the `both` condition.
+// The paper's leaderboard: one run per model under the `both` condition.
 const step2 = JSON.parse(readFileSync(step2Path, 'utf8'));
 assert.equal(step2.kind, 'finaudit.step2_twin_pairs');
 const models = (step2.models ?? []).filter((m) => !m.is_fixture).sort((a, b) => a.rank - b.rank);
-assert(models.length > 0, 'No v0.9.2 leaderboard rows in step2_twin_pairs.json');
+assert(models.length > 0, 'No leaderboard rows in step2_twin_pairs.json');
+const flips = Object.values(step2.multiseed?.rerun_agreement_vs_seed42 ?? {}).map((r) => r.flip_pct).sort((x, y) => x - y);
+assert(flips.length > 0, 'No rerun agreement in step2_twin_pairs.json');
+const flipRange = flips.length > 1 ? `${flips[0].toFixed(1)}% to ${flips.at(-1).toFixed(1)}%` : `${flips[0].toFixed(1)}%`;
 
 const rows = models.map((m) => [
   '              <tr>',
@@ -49,7 +52,7 @@ const sections = [
   `        ${START}`,
   '        <section aria-labelledby="verified-leaderboard-heading">',
   `          <h2 id="verified-leaderboard-heading" class="section-title">Model leaderboard (v${esc(step2.benchmark_version)}, ${models.length} models)</h2>`,
-  `          <p>Pre-rendered at build time from <code>/data/step2_twin_pairs.json</code>. Condition <code>${esc(step2.condition)}</code>, ${step2.n_pairs} stratified twin pairs (${step2.n_items} items per model), seed ${step2.seed}, one run per model. Brackets are 95% Wilson intervals. Identical reruns flip 3% to 8% of item outcomes, so small gaps between neighbouring models are not a firm ranking.</p>`,
+  `          <p>Pre-rendered at build time from <code>/data/step2_twin_pairs.json</code>. Condition <code>${esc(step2.condition)}</code>, ${step2.n_pairs} stratified twin pairs (${step2.n_items_scored ?? step2.n_items} scored items per model under the v${esc(step2.label_version ?? step2.benchmark_version)} labels), seed ${step2.seed}, one run per model. Brackets are 95% Wilson intervals. Identical reruns flip ${flipRange} of item outcomes, so small gaps between neighbouring models are not a firm ranking.</p>`,
   '          <div class="overflow-x-auto">',
   '            <table class="reference-table">',
   '              <thead><tr><th scope="col">Model</th><th scope="col">Lab</th><th scope="col">Verified Accuracy</th><th scope="col">Pair-Joint Accuracy</th><th scope="col">Abstention on unanswerable</th><th scope="col">Silent Failure Rate</th><th scope="col">Invalid Format Rate</th></tr></thead>',
@@ -58,7 +61,8 @@ const sections = [
   '              </tbody>',
   '            </table>',
   '          </div>',
-  '          <p>Earlier release v0.9.0 data (Track A core, adversarial pilot, global corpus) is still published under <code>/data/</code> but is not part of the v0.9.2 preprint.</p>',
+  ...(step2.silent_failures ? [`          <p>Scores use the v${esc(step2.label_version)} labels. A filing-text audit corrected three gold answers and removed three unanswerable twins, which cut scored silent failures from ${step2.silent_failures['v0.9.2_labels'].count} to ${step2.silent_failures['v0.9.3_labels'].count}. The v0.9.2 leaderboard figures are superseded.</p>`] : []),
+  `          <p>Earlier release v0.9.0 data (Track A core, adversarial pilot, global corpus) is still published under <code>/data/</code> but is not part of the v${esc(step2.benchmark_version)} paper.</p>`,
   '        </section>',
   `        ${END}`,
 ];

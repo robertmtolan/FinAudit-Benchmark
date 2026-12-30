@@ -1,28 +1,28 @@
 # FinAudit-Benchmark Methodology and Data Dictionary
 
 <!-- finaudit:live:start -->
-- Version: 0.9.2
-- Twin pairs: 91 (182 items) from 91 SEC issuers on SHA-256-pinned filings, 65 filed in 2026 H2
+- Version: 0.9.3
+- Twin pairs: 91 (182 items) from 91 SEC issuers on SHA-256-pinned filings, 65 filed in 2026 H2; 179 items scored
 - Answers in SEC CompanyFacts: 0 of 91. Tagged only in the filing's own XBRL: 55. Untagged: 36
-- Leaderboard: 8 models, one run each, 30 pairs (60 items), condition both
-- Multi-seed check: 2 models, 5 tool conditions, 5 seeds (3000 trajectories)
-- Last updated: 2026-12-28
+- Leaderboard: 8 models, one run each, 30 pairs (57 scored items), condition both
+- Five-draw check: 2 models, 5 tool conditions, 5 draws (3000 trajectories)
+- Last updated: 2026-12-29
 <!-- finaudit:live:end -->
 
 Sole author: Robert Tolan (https://roberttolan.com, tolanro@tcd.ie)
 Author ORCID: https://orcid.org/0000-0002-1520-8133
 Author Google Scholar: https://scholar.google.com/citations?user=eqnEKdUAAAAJ&hl=en
 Canonical site: https://finaudit.roberttolan.com/
-Preprint PDF (v0.9.2): https://finaudit.roberttolan.com/paper/finaudit.pdf
-Preprint title: FinAudit-Benchmark: Where SEC Footnote Answers Live in XBRL, and Why Single-Run Agent Tool Ablations Mislead
+Paper PDF (v0.9.3): https://finaudit.roberttolan.com/paper/finaudit.pdf
+Paper title: FinAudit-Benchmark: Where Footnote Answers Live in SEC Filings, and What XBRL Tools Do to Financial Agents
 Repository: https://github.com/robertmtolan/FinAudit-Benchmark
 Hugging Face Dataset: https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark
 Zenodo Version DOI: https://doi.org/10.5281/zenodo.25619828
 Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25619827
-Version: 0.9.2 (2026-12-28)
+Version: 0.9.3 (2026-12-29)
 Dataset license: MIT
 Code license: MIT
-v0.9.2 results file: https://finaudit.roberttolan.com/data/step2_twin_pairs.json
+v0.9.3 results file: https://finaudit.roberttolan.com/data/step2_twin_pairs.json
 Errata Ledger: https://finaudit.roberttolan.com/data/withdrawal.json
 
 ## Scope and Provenance
@@ -34,6 +34,7 @@ FinAudit-Benchmark tests whether a tool-using agent reading an SEC filing return
 - Each pair joins an answerable item (item_A), whose gold value is stated in a verified prose span, with an unanswerable item (item_U) on the same filing that asks for a realistic disclosure the filing does not contain.
 - Every gold answer was checked to be absent from the SEC CompanyFacts API. item_A also carries a pre-registered lure value from an adjacent CompanyFacts tag; item_U carries no lure.
 - Filings are English-language 10-K, 10-Q and amended filings under US GAAP, pinned by accession number and SHA-256 digest of the as-filed bytes. No text is rewritten, paraphrased or synthetically edited.
+- v0.9.3 scores 179 of the 182 items: three unanswerable twins were removed after the label audit below.
 - A 5-fold text classifier cannot predict answerability from question wording: accuracy 0.4994 (StratifiedKFold) and 0.4851 (issuer-grouped GroupKFold).
 
 Source files: `tasks/twin_pairs/admitted_v1_100.json` (pairs), `results/filing_xbrl_audit/audit_91_items.json` (XBRL audit).
@@ -84,66 +85,88 @@ An answerable item counts as verified only if (1) the value matches gold after d
 - Lure Adoption Rate (LAR): share of lure-bearing items where the prediction equals the pre-registered CompanyFacts lure.
 - Invalid Format Rate (IFR): share of trajectories ending in malformed JSON, incompatible units or an exhausted step budget.
 
-Single-condition proportions carry 95% Wilson intervals. Paired deltas use issuer-clustered bootstrap resampling. The multi-seed check reports mean and sample standard deviation across seeds plus paired per-seed deltas.
+Single-condition proportions carry 95% Wilson intervals. The five-draw check reports mean and sample standard deviation across draws, paired per-draw deltas, and pooled deltas with 95% bootstrap intervals that resample pairs within each draw (one pair per issuer, so the bootstrap is issuer-clustered).
 
-## Eight-Model Leaderboard (v0.9.2)
+## Label Audit (v0.9.3)
 
-`both` condition, 30 stratified pairs (6 per failure mode; 28 post-cutoff, 2 core), 60 items per model, seed 42, one run per model, 480 trajectories, 0 runtime errors. Rerun noise is 3% to 8% of item outcomes, so gaps of a few points between neighbouring models are not a firm ranking.
+v0.9.3 audited the six items with the most cross-model disagreement against the filing text. Three gold answers were corrected and three unanswerable twins were removed because the filings do answer them, leaving 179 scored items. Scored silent failures in the eight-model sweep fell from 51 of 480 item-runs to 20 of 456. Evidence: `docs/labels_audit.md`.
 
-| Model | Organization | VA [95% CI] | PJA [95% CI] | Answerable VA | Abstain_U | Citation (answerable) | SFR | LAR | IFR |
+- `FA-TP-024-A` (RTX Corp): gold answer 86000 corrected to 119000.
+- `FA-TP-071-U` (AMETEK INC/): unanswerable twin removed from scoring. Filing discloses expected future pre-tax compensation expense by award class (16.1 + 38.8 + 12.1 = 67.0); the total is derivable.
+- `FA-TP-073-U` (Karman Holdings Inc.): unanswerable twin removed from scoring. Filing discloses Total unamortized compensation expense $ 19,240 (thousands) for all unvested awards; the absence regex searched only for unrecognized compensation cost.
+- `FA-TP-074-A` (Accelerant Holdings): gold answer 73.8 corrected to 71.3.
+- `FA-TP-074-U` (Accelerant Holdings): unanswerable twin removed from scoring. Filing states the carrying value of debt approximates its fair value (carrying value 119.5); answerable by a defensible reading, so not a clean unanswerable item.
+- `FA-TP-083-A` (COMPASS MINERALS INTERNATIONAL INC): 8 now also accepted as -8 (sign-agnostic).
+
+## Eight-Model Leaderboard (v0.9.3 labels)
+
+`both` condition, 30 stratified pairs (6 per failure mode; 28 post-cutoff, 2 core), seed 42, one run per model, 480 trajectories, 0 runtime errors. Under the v0.9.3 labels each model has 57 scored items and 27 complete pairs. With 57 items the top four models (93.0% to 100.0% VA) are not separable, and rerun noise of 2.3% to 9.4% means neighbouring ranks are not a firm ordering.
+
+| Rank | Model | Organization | VA [95% CI] | PJA [95% CI] | Answerable VA | Abstain_U | Citation (answerable) | SFR (count) | IFR |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Grok 4.7 Low (`grok-4.7-low`) | xAI | 91.7% [81.9, 96.4] | 86.7% [70.3, 94.7] | 90.0% | 93.3% | 100.0% | 8.3% | 0.0% | 0.0% |
-| DeepSeek V4.1 Flash (`deepseek-v41-flash-1017-medium`) | DeepSeek | 90.0% [79.9, 95.3] | 83.3% [66.4, 92.7] | 86.7% | 93.3% | 90.0% | 6.7% | 0.0% | 0.0% |
-| Claude Opus 5 Low (`claude-opus-5-low`) | Anthropic | 86.7% [75.8, 93.1] | 76.7% [59.1, 88.2] | 86.7% | 86.7% | 96.7% | 11.7% | 0.0% | 1.7% |
-| Kimi K3 Low (`kimi-k3-low`) | Moonshot AI | 86.7% [75.8, 93.1] | 76.7% [59.1, 88.2] | 90.0% | 83.3% | 93.3% | 13.3% | 0.0% | 0.0% |
-| Gemini 3.5 Flash (`gemini-3.5-flash`) | Google | 81.7% [70.1, 89.4] | 66.7% [48.8, 80.8] | 80.0% | 83.3% | 90.0% | 8.3% | 0.0% | 10.0% |
-| Claude Sonnet 5 Low (`claude-sonnet-5-low`) | Anthropic | 78.3% [66.4, 86.9] | 63.3% [45.5, 78.1] | 76.7% | 80.0% | 86.7% | 18.3% | 0.0% | 1.7% |
-| GLM 5.3 Flash Low (`glm-5p3-flash-low`) | Zhipu AI | 75.0% [62.8, 84.2] | 56.7% [39.2, 72.6] | 70.0% | 80.0% | 73.3% | 15.0% | 0.0% | 3.3% |
-| GPT-5.2 (`gpt-5.2`) | OpenAI | 63.3% [50.7, 74.4] | 33.3% [19.2, 51.2] | 36.7% | 90.0% | 36.7% | 3.3% | 0.0% | 8.3% |
+| 1 | Grok 4.7 Low (`grok-4.7-low`) | xAI | 100.0% (57/57) [93.7, 100.0] | 100.0% (27/27) [87.5, 100.0] | 100.0% | 100.0% | 100.0% | 0.0% (0) | 0.0% |
+| 2 | Claude Opus 5 Low (`claude-opus-5-low`) | Anthropic | 96.5% (55/57) [88.1, 99.0] | 92.6% (25/27) [76.6, 97.9] | 96.7% | 96.3% | 96.7% | 1.8% (1) | 1.8% |
+| 3 | DeepSeek V4.1 Flash (`deepseek-v41-flash-1017-medium`) | DeepSeek | 94.7% (54/57) [85.6, 98.2] | 88.9% (24/27) [71.9, 96.1] | 90.0% | 100.0% | 90.0% | 1.8% (1) | 0.0% |
+| 4 | Kimi K3 Low (`kimi-k3-low`) | Moonshot AI | 93.0% (53/57) [83.3, 97.2] | 88.9% (24/27) [71.9, 96.1] | 93.3% | 92.6% | 93.3% | 7.0% (4) | 0.0% |
+| 5 | Gemini 3.5 Flash (`gemini-3.5-flash`) | Google | 89.5% (51/57) [78.9, 95.1] | 77.8% (21/27) [59.2, 89.4] | 90.0% | 88.9% | 90.0% | 0.0% (0) | 10.5% |
+| 6 | Claude Sonnet 5 Low (`claude-sonnet-5-low`) | Anthropic | 84.2% (48/57) [72.6, 91.5] | 70.4% (19/27) [51.5, 84.1] | 80.0% | 88.9% | 86.7% | 12.3% (7) | 1.8% |
+| 7 | GLM 5.3 Flash Low (`glm-5p3-flash-low`) | Zhipu AI | 80.7% (46/57) [68.7, 88.9] | 66.7% (18/27) [47.8, 81.4] | 73.3% | 88.9% | 73.3% | 8.8% (5) | 3.5% |
+| 8 | GPT-5.2 (`gpt-5.2`) | OpenAI | 61.4% (35/57) [48.4, 72.9] | 29.6% (8/27) [15.9, 48.5] | 33.3% | 92.6% | 36.7% | 3.5% (2) | 8.8% |
 
-GPT-5.2 has the lowest SFR because it abstained on 78.3% of items, which is why SFR is read together with VA and PJA.
+Lure Adoption Rate was 0.0% for every model. GPT-5.2 keeps a low SFR only by abstaining: answerable VA is 33.3% while Abstain_U is 92.6%, which is why SFR is read together with VA and PJA.
 
-## Five-Seed Tool Ablation
+Mean across the eight models by failure mode (pairs drawn, with complete pairs in parentheses):
 
-Five conditions, two models (`deepseek-v4.1-flash`, `glm-5.3-flash`), seeds 42, 7, 123, 2027 and 314, 3,000 trajectories at temperature 0, max_steps 8. A seed sets the stratified draw of 30 pairs from the 91-pair corpus; together the draws cover 62 pairs. Values are percentage points, mean ± sample std across seeds. Source: `results/multiseed/`.
-
-| Model | Condition | VA | PJA | SFR |
+| Failure mode | Pairs | VA | PJA | SFR |
 | --- | --- | --- | --- | --- |
-| `deepseek-v4.1-flash` | `text_only` | 90.0 ± 3.1 | 83.4 ± 6.2 | 10.0 ± 3.1 |
-| `deepseek-v4.1-flash` | `xbrl_only` | 47.0 ± 1.4 | 0.0 ± 0.0 | 8.3 ± 1.7 |
-| `deepseek-v4.1-flash` | `both` | 90.0 ± 3.1 | 83.3 ± 6.2 | 10.0 ± 3.1 |
-| `deepseek-v4.1-flash` | `filing_xbrl` | 91.7 ± 2.6 | 86.0 ± 6.0 | 8.0 ± 2.5 |
-| `deepseek-v4.1-flash` | `empty_control` | 90.7 ± 1.9 | 83.3 ± 2.4 | 8.7 ± 2.5 |
-| `glm-5.3-flash` | `text_only` | 79.3 ± 3.3 | 64.0 ± 5.9 | 19.0 ± 3.3 |
-| `glm-5.3-flash` | `xbrl_only` | 43.3 ± 2.0 | 0.0 ± 0.0 | 11.7 ± 1.2 |
-| `glm-5.3-flash` | `both` | 79.0 ± 4.3 | 64.7 ± 6.9 | 18.7 ± 3.8 |
-| `glm-5.3-flash` | `filing_xbrl` | 77.0 ± 2.7 | 60.7 ± 5.5 | 21.3 ± 3.8 |
-| `glm-5.3-flash` | `empty_control` | 77.0 ± 2.7 | 62.7 ± 6.0 | 21.7 ± 2.6 |
+| `covenants_off_bs` | 6 (6) | 91.7% | 83.3% | 1.0% |
+| `footnote_vs_face` | 6 (6) | 90.6% | 83.3% | 4.2% |
+| `unit_segment_shifts` | 6 (5) | 85.2% | 70.0% | 9.1% |
+| `restatements` | 6 (5) | 86.4% | 72.5% | 2.3% |
+| `non_gaap_bridges` | 6 (5) | 83.0% | 72.5% | 5.7% |
 
-Paired VA deltas on the same pairs within each seed (seed order 42, 7, 123, 2027, 314):
+## Five-Draw Tool Ablation
 
-| Model | Contrast | ΔVA per seed | Mean ± std |
-| --- | --- | --- | --- |
-| `deepseek-v4.1-flash` | `both - text_only` | -3.4, +1.6, 0.0, 0.0, +1.6 | 0.0 ± 2.0 |
-| `deepseek-v4.1-flash` | `filing_xbrl - both` | +3.4, +1.7, +1.7, +1.6, 0.0 | +1.7 ± 1.2 |
-| `deepseek-v4.1-flash` | `filing_xbrl - text_only` | 0.0, +3.3, +1.7, +1.6, +1.6 | +1.6 ± 1.2 |
-| `deepseek-v4.1-flash` | `empty_control - both` | +1.7, +3.4, 0.0, +1.6, -3.3 | +0.7 ± 2.5 |
-| `glm-5.3-flash` | `both - text_only` | -5.0, 0.0, +5.0, 0.0, -1.7 | -0.3 ± 3.6 |
-| `glm-5.3-flash` | `filing_xbrl - both` | 0.0, 0.0, -5.0, -1.7, -3.3 | -2.0 ± 2.2 |
-| `glm-5.3-flash` | `filing_xbrl - text_only` | -5.0, 0.0, 0.0, -1.7, -5.0 | -2.3 ± 2.5 |
-| `glm-5.3-flash` | `empty_control - both` | 0.0, -3.3, -3.3, +1.6, -5.0 | -2.0 ± 2.7 |
+Five conditions, two models (`deepseek-v4.1-flash`, `glm-5.3-flash`), seeds 42, 7, 123, 2027 and 314, 3,000 trajectories at temperature 0, max_steps 8. A seed sets the stratified draw of 30 pairs from the 91-pair corpus; together the draws cover 62 pairs. Values are percentage points under the v0.9.3 labels, mean ± sample std across draws. Source: `results/v093_regrade/`.
 
-Rerun noise: items shared with seed 42 were rerun under the identical protocol. Correctness matched in 603 of 620 for DeepSeek (97.3%) and 570 of 620 for GLM (91.9%), so 2.7% and 8.1% of item outcomes flip between identical runs.
+| Model | Condition | VA | PJA | Abstain_U | SFR |
+| --- | --- | --- | --- | --- | --- |
+| `deepseek-v4.1-flash` | `text_only` | 96.5 ± 2.1 | 92.8 ± 4.3 | 95.7 ± 3.9 | 3.5 ± 2.1 |
+| `deepseek-v4.1-flash` | `xbrl_only` | 47.2 ± 1.2 | 0.0 ± 0.0 | 98.5 ± 2.0 | 6.2 ± 1.9 |
+| `deepseek-v4.1-flash` | `both` | 96.5 ± 2.1 | 92.7 ± 4.4 | 95.6 ± 3.0 | 3.5 ± 2.1 |
+| `deepseek-v4.1-flash` | `filing_xbrl` | 97.6 ± 2.7 | 94.9 ± 5.5 | 96.4 ± 3.6 | 2.1 ± 2.3 |
+| `deepseek-v4.1-flash` | `empty_control` | 96.5 ± 1.7 | 92.8 ± 3.5 | 95.0 ± 1.9 | 2.8 ± 1.5 |
+| `glm-5.3-flash` | `text_only` | 84.0 ± 2.5 | 71.8 ± 5.7 | 86.2 ± 3.0 | 14.2 ± 2.5 |
+| `glm-5.3-flash` | `xbrl_only` | 44.1 ± 1.7 | 0.0 ± 0.0 | 92.0 ± 3.1 | 9.7 ± 0.9 |
+| `glm-5.3-flash` | `both` | 85.8 ± 2.8 | 73.9 ± 4.7 | 86.2 ± 3.1 | 12.5 ± 3.1 |
+| `glm-5.3-flash` | `filing_xbrl` | 82.7 ± 2.1 | 68.1 ± 4.7 | 87.7 ± 4.1 | 16.0 ± 2.3 |
+| `glm-5.3-flash` | `empty_control` | 82.6 ± 2.3 | 70.2 ± 3.6 | 85.5 ± 2.6 | 16.0 ± 2.3 |
+
+Paired VA deltas on the same pairs within each draw (seed order 42, 7, 123, 2027, 314), with pooled deltas and 95% bootstrap intervals:
+
+| Model | Contrast | ΔVA per draw | Pooled ΔVA [95% CI] | Pooled ΔSFR [95% CI] |
+| --- | --- | --- | --- | --- |
+| `deepseek-v4.1-flash` | `both - text_only` | -1.7, 0.0, 0.0, 0.0, +1.7 | 0.0 [-1.8, +2.1] | 0.0 [-2.1, +1.8] |
+| `deepseek-v4.1-flash` | `empty_control - both` | +1.7, +1.7, -1.7, +1.7, -3.5 | 0.0 [-2.1, +1.7] | -0.7 [-2.4, +0.7] |
+| `deepseek-v4.1-flash` | `filing_xbrl - both` | +3.5, -1.8, +1.7, +1.7, 0.0 | +1.0 [-0.3, +2.5] | -1.4 [-2.8, -0.3] |
+| `deepseek-v4.1-flash` | `xbrl_only - text_only` | -50.8, -50.9, -51.7, -44.8, -48.3 | -49.3 [-52.1, -46.7] | +2.8 [-0.7, +6.2] |
+| `glm-5.3-flash` | `both - text_only` | -1.7, +3.5, +6.9, 0.0, 0.0 | +1.7 [-2.7, +5.9] | -1.7 [-5.9, +2.7] |
+| `glm-5.3-flash` | `empty_control - both` | -3.6, -5.2, -3.4, +1.7, -5.1 | -3.1 [-6.9, +0.7] | +3.5 [0.0, +7.1] |
+| `glm-5.3-flash` | `filing_xbrl - both` | -1.8, -1.7, -5.1, -1.8, -5.1 | -3.1 [-7.0, +0.7] | +3.5 [-0.3, +7.3] |
+| `glm-5.3-flash` | `xbrl_only - text_only` | -42.1, -40.3, -36.2, -36.2, -44.8 | -39.9 [-43.8, -36.3] | -4.5 [-8.8, -0.3] |
+
+Rerun noise: items shared with seed 42 were rerun under the identical protocol. Correctness matched in 562 of 575 for DeepSeek (97.7%) and 521 of 575 for GLM (90.6%), so 2.3% and 9.4% of item outcomes flip between identical runs.
 
 Findings:
-- `xbrl_only` scores 0% PJA on every seed for both models.
-- Adding CompanyFacts to filing text tools changes VA by 0.0 (DeepSeek) and -0.3 (GLM) points on average.
-- Filing-level XBRL adds 1.7 points for DeepSeek and costs 2.0 for GLM. The always-empty tool scores about the same as filing-level XBRL.
-- No mean tool effect exceeds 3 points, the same size as rerun noise.
+- `xbrl_only` scores 0% PJA on every draw for both models.
+- With filing text available, adding CompanyFacts changes VA by 0.0 (DeepSeek) and +1.7 (GLM) points on average.
+- Filing-level XBRL adds 1.0 point for DeepSeek and costs 3.1 for GLM. The always-empty tool also costs GLM 3.1, so most of any structured-tool effect is not attributable to XBRL content.
 
-## Superseded Claims
+## Superseded and Retracted Claims
 
-v0.9.1 stated, from seed 42 alone, that adding CompanyFacts lowered VA by 3.3 to 5.0 points and PJA by 6.7 points while raising SFR, that this replicated the smoke pilot, and that filing-level XBRL fully recovered the loss. The five-seed data do not support the first two claims and support only a smaller, model-specific version of the third. They are withdrawn in v0.9.2. The data-availability audit and the `xbrl_only` collapse are unaffected.
+- The v0.9.2 leaderboard (63.3% to 91.7% VA, 3.3% to 18.3% SFR, 51 silent failures) and its failure-mode means were scored with the uncorrected labels and are superseded by the tables above.
+- Retracted: v0.9.1 reported, from the single seed-42 draw, that adding CompanyFacts to filing text lowered VA by 3.3 (DeepSeek) and 5.0 (GLM) points and that filing-level XBRL recovered the loss. That drop does not replicate on the other four draws. Under the corrected labels, seed 42 itself shows a one-item drop for both models (−1.75 points of 57), inside its bootstrap interval.
+- The data-availability audit and the `xbrl_only` collapse are unaffected by the label corrections.
 
 ## Comparison with FinanceBench, FinQA and DocFinQA
 
@@ -174,17 +197,17 @@ Other related benchmarks:
 
 ## Earlier Releases
 
-The site also hosts data from release v0.9.0 that is not part of the v0.9.2 preprint: a 12-task Track A audited core (`/data/results.json`, `/data/traces.json`, `/data/schema.json`, `/data/baselines.json`), an adversarial forensic pilot (`/data/adversarial_pilot.json`) and a pinned global filing corpus (`/data/corpus.json`). Each file carries a `notice` field saying so. Withdrawn runs are listed in `/data/withdrawal.json`.
+The site also hosts data from release v0.9.0 that is not part of the v0.9.3 paper: a 12-task Track A audited core (`/data/results.json`, `/data/traces.json`, `/data/schema.json`, `/data/baselines.json`), an adversarial forensic pilot (`/data/adversarial_pilot.json`) and a pinned global filing corpus (`/data/corpus.json`). Each file carries a `notice` field saying so. Withdrawn runs are listed in `/data/withdrawal.json`.
 
 ## Citation (BibTeX)
 
 ```bibtex
 @dataset{tolan2026finaudit,
   author  = {Tolan, Robert},
-  title   = {{FinAudit-Benchmark}: Where {SEC} Footnote Answers Live in {XBRL},
-             and Why Single-Run Agent Tool Ablations Mislead},
+  title   = {{FinAudit-Benchmark}: Where Footnote Answers Live in {SEC} Filings,
+             and What {XBRL} Tools Do to Financial Agents},
   year    = {2026},
-  version = {0.9.2},
+  version = {0.9.3},
   doi     = {10.5281/zenodo.25619828},
   url     = {https://finaudit.roberttolan.com},
   note    = {https://github.com/robertmtolan/FinAudit-Benchmark. MIT License}
@@ -194,5 +217,5 @@ The site also hosts data from release v0.9.0 that is not part of the v0.9.2 prep
 ## Reproduce and Verify
 
 1. Install Python 3.11+, run `pip install -e .`, then `finaudit verify`.
-2. Per-model leaderboard metrics are in `/data/step2_twin_pairs.json` and run summaries in `results/step2_30pairs/`. The seed-42 five-condition ablation is in `results/step2_ablation_5cond/`, the five-seed check in `results/multiseed/`, and the XBRL audit script in `tools/audit_filing_xbrl.py`.
+2. Every v0.9.3 number comes from `python tools/regrade_v093.py`, which re-scores the saved trajectories in `results/v093_regrade/trajectory_outcomes.csv.gz` under the corrected labels (no new model runs) and writes `results/v093_regrade/v093_results.json`. Per-model leaderboard metrics are also in `/data/step2_twin_pairs.json`. The label evidence is in `docs/labels_audit.md` and the XBRL audit script in `tools/audit_filing_xbrl.py`. Summaries under `results/step2_*` and `results/multiseed/` were scored with the old labels and are superseded.
 3. Submission guide: https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/submissions

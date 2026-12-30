@@ -24,6 +24,9 @@ export interface Step2ModeBreakdown {
 }
 
 export interface Step2ModelRow {
+  /** Runs per model, including items later excluded from scoring; total_tokens covers all of them. */
+  n_items_run?: number;
+  n_pairs_drawn?: number;
   rank: number;
   model_id: string;
   display_name: string;
@@ -64,7 +67,15 @@ export interface Step2ModelRow {
   by_split: Record<string, Step2ModeBreakdown>;
 }
 
+export interface Step2SilentFailureCount {
+  count: number;
+  item_runs: number;
+}
+
 export interface Step2TwinPairsFile {
+  label_version?: string;
+  n_items_scored?: number;
+  silent_failures?: Record<'v0.9.2_labels' | 'v0.9.3_labels', Step2SilentFailureCount>;
   kind: 'finaudit.step2_twin_pairs';
   schema_version: string;
   dataset_status: 'live';

@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { pending, publicDir, releaseData, root, site } from './release-data.mjs';
 
 const { date: pinDate, pins, runs } = releaseData();
-// v0.9.2 twin-pair release facts, copied into step2_twin_pairs.json from the repo artefacts.
+// Twin-pair release facts, copied into step2_twin_pairs.json from the repo artefacts.
 const step2 = JSON.parse(readFileSync(resolve(publicDir, 'data/step2_twin_pairs.json'), 'utf8'));
 const version = step2.benchmark_version;
 assert.match(version, /^\d+\.\d+\.\d+$/, 'step2_twin_pairs.json needs benchmark_version');
@@ -27,10 +27,10 @@ const { corpus, xbrl_availability_audit: audit, multiseed } = step2;
 const metadata = [
   start,
   `- Version: ${version}`,
-  `- Twin pairs: ${corpus.n_pairs} (${corpus.n_items} items) from ${corpus.n_unique_ciks} SEC issuers on SHA-256-pinned filings, ${corpus.n_post_cutoff_2026h2} filed in 2026 H2`,
+  `- Twin pairs: ${corpus.n_pairs} (${corpus.n_items} items) from ${corpus.n_unique_ciks} SEC issuers on SHA-256-pinned filings, ${corpus.n_post_cutoff_2026h2} filed in 2026 H2; ${corpus.n_items_scored ?? corpus.n_items} items scored`,
   `- Answers in SEC CompanyFacts: ${audit.in_companyfacts} of ${audit.n_answerable}. Tagged only in the filing's own XBRL: ${audit.filing_xbrl_only}. Untagged: ${audit.untagged}`,
-  `- Leaderboard: ${step2.models.length} models, one run each, ${step2.n_pairs} pairs (${step2.n_items} items), condition ${step2.condition}`,
-  `- Multi-seed check: ${multiseed.models.length} models, ${multiseed.conditions.length} tool conditions, ${multiseed.seeds.length} seeds (${multiseed.trajectories_total} trajectories)`,
+  `- Leaderboard: ${step2.models.length} models, one run each, ${step2.n_pairs} pairs (${step2.n_items_scored ?? step2.n_items} scored items), condition ${step2.condition}`,
+  `- Five-draw check: ${multiseed.models.length} models, ${multiseed.conditions.length} tool conditions, ${multiseed.seeds.length} draws (${multiseed.trajectories_total} trajectories)`,
   `- Last updated: ${date}`,
   end,
 ];
