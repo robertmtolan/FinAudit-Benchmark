@@ -5,14 +5,14 @@ export const SITE = {
   author: 'Robert Tolan',
   host: 'finaudit.roberttolan.com',
   license: 'MIT',
-  doi: '10.5281/zenodo.25619828',
+  doi: '10.5281/zenodo.25619827',
   links: {
     home: 'https://roberttolan.com',
     repo: REPO,
     license: `${REPO}/blob/main/LICENSE`,
     paper: '/paper/finaudit.pdf',
     huggingface: 'https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark',
-    zenodo: 'https://doi.org/10.5281/zenodo.25619828',
+    zenodo: 'https://doi.org/10.5281/zenodo.25619827',
     newPullRequest: `${REPO}/compare`,
   },
   data: {

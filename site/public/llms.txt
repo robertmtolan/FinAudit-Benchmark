@@ -15,7 +15,7 @@ Sole author: [Robert Tolan](https://roberttolan.com) (tolanro@tcd.ie).
 ORCID: [0000-0002-1520-8133](https://orcid.org/0000-0002-1520-8133) | Google Scholar: [Profile](https://scholar.google.com/citations?user=eqnEKdUAAAAJ&hl=en)
 Version: 0.9.3 (2026-12-29). Dataset license: MIT. Code license: MIT.
 Paper: "FinAudit-Benchmark: Where Footnote Answers Live in SEC Filings, and What XBRL Tools Do to Financial Agents".
-Zenodo DOI: [10.5281/zenodo.25619828](https://doi.org/10.5281/zenodo.25619828) (Concept DOI: [10.5281/zenodo.25619827](https://doi.org/10.5281/zenodo.25619827))
+Zenodo DOI (concept, resolves to the latest archived release): [10.5281/zenodo.25619827](https://doi.org/10.5281/zenodo.25619827)
 
 ## Canonical Links
 - [Benchmark Site](https://finaudit.roberttolan.com/)
@@ -27,7 +27,7 @@ Zenodo DOI: [10.5281/zenodo.25619828](https://doi.org/10.5281/zenodo.25619828) (
 
 ## v0.9.3 Results (from the paper)
 - Corpus: 91 twin pairs (182 items) from 91 SEC issuers, one pair per issuer, 65 from filings made in the second half of 2026. Each pair joins an answerable footnote question with an unanswerable twin on the same filing. 179 items are scored in v0.9.3.
-- Label corrections: v0.9.3 audited the six items with the most cross-model disagreement against the filing text. Three gold answers were corrected and three unanswerable twins were removed because the filings do answer them, leaving 179 scored items. Scored silent failures in the eight-model sweep fell from 51 of 480 item-runs to 20 of 456. Evidence: `docs/labels_audit.md`.
+- Label corrections: v0.9.3 audited the six items with the most cross-model disagreement against the filing text. Three gold answers were corrected and three unanswerable twins were removed (one the filing answers directly, two ambiguous), leaving 179 scored items. Scored silent failures in the eight-model sweep fell from 51 of 480 item-runs to 20 of 456. Evidence: `docs/labels_audit.md`.
 - Data-availability audit: 0 of 91 answers are in the flat SEC CompanyFacts API. 55 (60.4%) are tagged only in the filing's own XBRL instance (44 dimensional standard tags, 11 company extensions). 36 (39.6%) are not tagged at all, including 17 of 21 non-GAAP bridges.
 - Answerability cannot be predicted from question wording: cross-validated classifier accuracy 0.4994 (stratified) and 0.4851 (issuer-grouped).
 - Leaderboard: 8 models under the `both` tool condition on 30 stratified pairs (57 scored items and 27 complete pairs each, one run, seed 42). Verified Accuracy 61.4% to 100.0%, Silent Failure Rate 0.0% to 12.3%. Lure Adoption Rate was 0.0% for every model. The top four models (93.0% to 100.0% VA) are not separable at this sample size.

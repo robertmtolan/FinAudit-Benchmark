@@ -198,11 +198,11 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
             standard OpenAI-compatible API calls with a step counter and final-step JSON output. Under{' '}
             <code className="font-mono text-[13px]">xbrl_only</code>, both score <span className="tnum">0.0%</span>{' '}
             answerable Verified Accuracy and <span className="tnum">0.0%</span> Pair-Joint Accuracy because the answers
-            live only in filing prose. This table is a single seed. A five-seed rerun (3,000 runs) found no reliable
-            effect from adding XBRL CompanyFacts tools: the mean change in Verified Accuracy was{' '}
-            <span className="tnum">0.0</span> and <span className="tnum">-0.3</span> points, and identical reruns flip{' '}
-            <span className="tnum">2.7%</span> to <span className="tnum">8.1%</span> of item outcomes. The paper has the
-            multi-seed tables.
+            live only in filing prose. This table is a single draw. Across five different 30-pair draws (3,000 runs), when
+            the model could already read the filing text, adding XBRL CompanyFacts tools changed Verified Accuracy by
+            less than rerun noise: the pooled change was <span className="tnum">0.0</span> and{' '}
+            <span className="tnum">+1.7</span> points, and identical reruns flip <span className="tnum">2.3%</span> to{' '}
+            <span className="tnum">9.4%</span> of item outcomes. The paper has the five-draw tables.
           </p>
 
           <div className="overflow-x-auto">

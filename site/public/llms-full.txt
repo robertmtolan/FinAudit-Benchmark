@@ -17,8 +17,8 @@ Paper PDF (v0.9.3): https://finaudit.roberttolan.com/paper/finaudit.pdf
 Paper title: FinAudit-Benchmark: Where Footnote Answers Live in SEC Filings, and What XBRL Tools Do to Financial Agents
 Repository: https://github.com/robertmtolan/FinAudit-Benchmark
 Hugging Face Dataset: https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark
-Zenodo Version DOI: https://doi.org/10.5281/zenodo.25619828
-Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25619827
+Zenodo Concept DOI (resolves to the latest archived release): https://doi.org/10.5281/zenodo.25619827
+Zenodo v0.9.0 Version DOI: https://doi.org/10.5281/zenodo.25619828
 Version: 0.9.3 (2026-12-29)
 Dataset license: MIT
 Code license: MIT
@@ -89,7 +89,7 @@ Single-condition proportions carry 95% Wilson intervals. The five-draw check rep
 
 ## Label Audit (v0.9.3)
 
-v0.9.3 audited the six items with the most cross-model disagreement against the filing text. Three gold answers were corrected and three unanswerable twins were removed because the filings do answer them, leaving 179 scored items. Scored silent failures in the eight-model sweep fell from 51 of 480 item-runs to 20 of 456. Evidence: `docs/labels_audit.md`.
+v0.9.3 audited the six items with the most cross-model disagreement against the filing text. Three gold answers were corrected and three unanswerable twins were removed (one the filing answers directly, two ambiguous), leaving 179 scored items. Scored silent failures in the eight-model sweep fell from 51 of 480 item-runs to 20 of 456. Evidence: `docs/labels_audit.md`.
 
 - `FA-TP-024-A` (RTX Corp): gold answer 86000 corrected to 119000.
 - `FA-TP-071-U` (AMETEK INC/): unanswerable twin removed from scoring. Filing discloses expected future pre-tax compensation expense by award class (16.1 + 38.8 + 12.1 = 67.0); the total is derivable.
@@ -193,7 +193,7 @@ Other related benchmarks:
 - 91 pairs from US SEC filers under US GAAP; no IFRS or non-US filings. The restatements slice has 9 pairs, so per-mode estimates are wide.
 - Fixed tool interface and an 8-step budget (6 in the pre-merge pilot).
 - Very small bare integers can still collide with section labels such as "Note 5".
-- The multi-seed check covers two models and 62 of 91 pairs, and 32 of its filings were re-fetched rather than read from pinned bytes (SEC appends a randomized script tag, so re-fetched bytes cannot match the pin; re-fetched hashes are in `results/multiseed/refetch_manifest.json`). It rules out large tool effects rather than showing there are none.
+- The five-draw check covers two models and 62 of 91 pairs, and 32 of its filings were re-fetched rather than read from pinned bytes (SEC appends a randomized script tag, so re-fetched bytes cannot match the pin; re-fetched hashes are in `results/multiseed/refetch_manifest.json`). It rules out large tool effects rather than showing there are none.
 
 ## Earlier Releases
 
@@ -208,7 +208,7 @@ The site also hosts data from release v0.9.0 that is not part of the v0.9.3 pape
              and What {XBRL} Tools Do to Financial Agents},
   year    = {2026},
   version = {0.9.3},
-  doi     = {10.5281/zenodo.25619828},
+  doi     = {10.5281/zenodo.25619827},
   url     = {https://finaudit.roberttolan.com},
   note    = {https://github.com/robertmtolan/FinAudit-Benchmark. MIT License}
 }
