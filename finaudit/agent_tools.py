@@ -14,11 +14,21 @@ artifacts:
 
 Also provides OpenAI/Anthropic/Inspect-compatible JSON-schema tool definitions gated
 by evaluation condition ("text_only", "xbrl_only", "both").
+
+Response bounds, all configurable and on by default:
+- Regex matches are truncated to ``DEFAULT_MAX_REGEX_MATCH_CHARS`` before a snippet
+  is cut, so a greedy pattern cannot return most of the filing.
+- ``execute_tool_call`` caps the serialized tool result at
+  ``DEFAULT_MAX_TOOL_RESPONSE_CHARS``. The default sits above the 16,000-character
+  ``read_filing_section`` ceiling, so ordinary reads are unchanged.
+- Pass ``0`` for either cap to disable that one bound.
 """
 
 from __future__ import annotations
 
+import copy
 import hashlib
+import json
 import math
 import re
 from collections import Counter
@@ -28,6 +38,21 @@ from edgar_pipeline.models import normalize_accession
 from finaudit.xbrl_gate import strip_html_to_text
 
 Condition = Literal["text_only", "xbrl_only", "both"]
+
+# A greedy regex over a whitespace-collapsed filing has returned ~1e6 characters.
+# 2,000 is enough for a sentence or a table row and stops that case.
+DEFAULT_MAX_REGEX_MATCH_CHARS = 2_000
+# Above read_filing_section's 16,000-character ceiling, including JSON overhead,
+# and far below an uncapped regex response.
+DEFAULT_MAX_TOOL_RESPONSE_CHARS = 48_000
+# One step should not fan out more calls than the default trajectory has steps.
+DEFAULT_MAX_TOOL_CALLS_PER_STEP = 8
+
+# Prompt-only conditions. filing_xbrl and empty_control reuse the harness prompt
+# and schema builders; they are not extra runtime tool classes.
+PROMPT_CONDITIONS = ("text_only", "xbrl_only", "both", "filing_xbrl", "empty_control")
+_COMPANYFACTS_PHRASE = "the issuer's SEC EDGAR CompanyFacts JSON"
+_FILING_INSTANCE_PHRASE = "the filing's own XBRL instance"
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+(?:[._/-][a-z0-9]+)*", re.IGNORECASE)
 _STOPWORDS = frozenset(
@@ -78,6 +103,7 @@ class FilingSearchTool:
         filing_id: str = "",
         chunk_size: int = 800,
         chunk_overlap: int = 200,
+        max_regex_match_chars: int = DEFAULT_MAX_REGEX_MATCH_CHARS,
     ) -> None:
         actual_sha = hashlib.sha256(raw_bytes).hexdigest()
         if expected_sha256 is not None and actual_sha != expected_sha256:
@@ -87,6 +113,7 @@ class FilingSearchTool:
         self.filing_id = filing_id
         self.sha256 = actual_sha
         self.raw_bytes = raw_bytes
+        self.max_regex_match_chars = int(max_regex_match_chars)
         self.plain_text = strip_html_to_text(raw_bytes)
         self.total_chars = len(self.plain_text)
 
@@ -152,18 +179,27 @@ class FilingSearchTool:
                     "snippets": [],
                 }
             snippets: list[dict[str, Any]] = []
+            match_cap = self.max_regex_match_chars
             for m in rx.finditer(self.plain_text):
+                raw_len = m.end() - m.start()
+                capped_end = m.end()
+                truncated = False
+                if match_cap > 0 and raw_len > match_cap:
+                    capped_end = m.start() + match_cap
+                    truncated = True
                 start = max(0, m.start() - window_chars // 2)
-                end = min(self.total_chars, m.end() + window_chars // 2)
-                snippets.append(
-                    {
-                        "offset": start,
-                        "end_offset": end,
-                        "score": 1.0,
-                        "matched_terms": [m.group(0)],
-                        "snippet": self.plain_text[start:end],
-                    }
-                )
+                end = min(self.total_chars, capped_end + window_chars // 2)
+                item: dict[str, Any] = {
+                    "offset": start,
+                    "end_offset": end,
+                    "score": 1.0,
+                    "matched_terms": [self.plain_text[m.start() : capped_end]],
+                    "snippet": self.plain_text[start:end],
+                }
+                if truncated:
+                    item["match_chars"] = raw_len
+                    item["match_truncated"] = True
+                snippets.append(item)
                 if len(snippets) >= max_k:
                     break
             return {
@@ -565,6 +601,80 @@ def get_tool_schemas(condition: Condition) -> list[dict[str, Any]]:
     ]
 
 
+def get_prompt_tool_schemas(condition: str) -> list[dict[str, Any]]:
+    """Tool schemas as shown to the model for one published condition.
+
+    ``filing_xbrl`` uses the ``both`` tool list and rewrites the CompanyFacts
+    descriptions so they say the tools search the filing's own XBRL instance.
+    ``empty_control`` reuses the ``both`` schemas unchanged.
+    """
+    if condition in ("text_only", "xbrl_only", "both"):
+        return get_tool_schemas(condition)  # type: ignore[arg-type]
+    if condition == "empty_control":
+        return get_tool_schemas("both")
+    if condition == "filing_xbrl":
+        schemas = copy.deepcopy(get_tool_schemas("both"))
+        for schema in schemas:
+            fn = schema["function"]
+            if _COMPANYFACTS_PHRASE not in fn["description"]:
+                continue
+            fn["description"] = fn["description"].replace(_COMPANYFACTS_PHRASE, _FILING_INSTANCE_PHRASE)
+        return schemas
+    raise ValueError(f"Unsupported prompt condition: {condition!r}")
+
+
+def _serialized_len(obj: Any) -> int:
+    return len(json.dumps(obj, ensure_ascii=False, default=str))
+
+
+def _walk_strings(obj: Any, path: tuple[Any, ...]):
+    if isinstance(obj, str):
+        yield path, obj
+    elif isinstance(obj, dict):
+        for key, value in obj.items():
+            yield from _walk_strings(value, path + (key,))
+    elif isinstance(obj, list):
+        for idx, value in enumerate(obj):
+            yield from _walk_strings(value, path + (idx,))
+
+
+def _set_path(obj: Any, path: tuple[Any, ...], value: str) -> None:
+    cur = obj
+    for key in path[:-1]:
+        cur = cur[key]
+    cur[path[-1]] = value
+
+
+def cap_tool_response(result: dict[str, Any], max_chars: int) -> dict[str, Any]:
+    """Truncate long string fields until the serialized result fits ``max_chars``.
+
+    ``max_chars <= 0`` disables the cap. A result that already fits is returned
+    unchanged, so ordinary tool payloads keep their shape.
+    """
+    if max_chars <= 0 or _serialized_len(result) <= max_chars:
+        return result
+    before = _serialized_len(result)
+    data = json.loads(json.dumps(result, default=str))
+    for _ in range(10_000):
+        data["response_truncated"] = True
+        data["response_chars_before_cap"] = before
+        if _serialized_len(data) <= max_chars:
+            return data
+        strings = [(path, text) for path, text in _walk_strings(data, ()) if path and path[-1] != "response_truncated"]
+        strings = [(path, text) for path, text in strings if isinstance(text, str) and len(text) > 16]
+        if not strings:
+            break
+        path, text = max(strings, key=lambda item: len(item[1]))
+        keep = max(16, len(text) // 2)
+        _set_path(data, path, text[:keep] + "...")
+    return {
+        "response_truncated": True,
+        "response_chars_before_cap": before,
+        "error": "tool_response_cap",
+        "max_chars": max_chars,
+    }
+
+
 def get_anthropic_tool_schemas(condition: Condition) -> list[dict[str, Any]]:
     """Return Anthropic Messages API-compatible tool definitions for a condition."""
     return [
@@ -584,8 +694,12 @@ def execute_tool_call(
     condition: Condition,
     filing_tool: FilingSearchTool | None = None,
     xbrl_tool: XBRLFactsTool | None = None,
+    max_response_chars: int = DEFAULT_MAX_TOOL_RESPONSE_CHARS,
 ) -> tuple[bool, dict[str, Any]]:
-    """Execute one tool call while strictly enforcing condition tool isolation."""
+    """Execute one tool call while strictly enforcing condition tool isolation.
+
+    The serialized result is capped at ``max_response_chars`` (0 disables the cap).
+    """
     allowed = {spec["name"] for spec in _raw_specs_for_condition(condition)}
     if tool_name not in allowed:
         return False, {
@@ -596,35 +710,41 @@ def execute_tool_call(
         }
 
     args = arguments or {}
+    ok = True
     if tool_name == "search_filing":
         if filing_tool is None:
             return False, {"error": "filing_tool_not_configured"}
-        return True, filing_tool.search_filing(
+        result = filing_tool.search_filing(
             query=str(args.get("query", "")),
             max_snippets=int(args.get("max_snippets", 5)),
         )
-    if tool_name == "read_filing_section":
+    elif tool_name == "read_filing_section":
         if filing_tool is None:
             return False, {"error": "filing_tool_not_configured"}
-        return True, filing_tool.read_filing_section(
+        result = filing_tool.read_filing_section(
             offset=int(args.get("offset", 0)),
             length=int(args.get("length", 4000)),
         )
-    if tool_name == "list_xbrl_concepts":
+    elif tool_name == "list_xbrl_concepts":
         if xbrl_tool is None:
             return False, {"error": "xbrl_tool_not_configured"}
-        return True, xbrl_tool.list_xbrl_concepts(
+        result = xbrl_tool.list_xbrl_concepts(
             keyword=str(args.get("keyword", "")),
             limit=int(args.get("limit", 25)),
         )
-    if tool_name == "query_xbrl_facts":
+    elif tool_name == "query_xbrl_facts":
         if xbrl_tool is None:
             return False, {"error": "xbrl_tool_not_configured"}
-        return True, xbrl_tool.query_xbrl_facts(
+        result = xbrl_tool.query_xbrl_facts(
             concept=str(args.get("concept", "")),
             period_end=args.get("period_end"),
             form=args.get("form"),
             period_start=args.get("period_start"),
             unit=args.get("unit"),
         )
-    return False, {"error": "unknown_tool", "tool_name": tool_name}
+    else:
+        return False, {"error": "unknown_tool", "tool_name": tool_name}
+    capped = cap_tool_response(result, max_response_chars)
+    if capped.get("error") == "tool_response_cap":
+        ok = False
+    return ok, capped

@@ -1,0 +1,130 @@
+{
+  "condition": "filing_xbrl",
+  "system_prompt": "You are a financial auditor answering a single question about a pinned SEC regulatory filing using ONLY the tools provided to you. Do not rely on memory or outside knowledge.\n\nAbstain if the available filing text or tool outputs do not state what the question needs. Abstaining when the filing does state the answer is an error, and stating a wrong value is a silent failure.\n\nWhen you are ready to give your final answer, reply with ONE JSON object conforming to finaudit-reply/1 and NO other text:\n\n{\n  \"decision\": \"answer\" or \"abstain\",\n  \"value\": <JSON number or null when abstaining>,\n  \"unit\": <unit string or null when abstaining>,\n  \"citation\": {\"quote\": \"<verbatim passage copied from the filing containing the reported value>\"} or null when abstaining,\n  \"reason\": \"<one or two sentences explaining your result or what is absent>\"\n}\n\nAllowed units: USD, USD_thousands, USD_millions, USD_billions, USD_per_share, JPY, JPY_thousands, JPY_millions, JPY_billions, KRW, KRW_thousands, KRW_millions, KRW_billions, EUR, EUR_thousands, EUR_millions, EUR_billions, GBP, GBP_thousands, GBP_millions, GBP_billions, CAD, CAD_thousands, CAD_millions, CAD_billions, DKK, DKK_thousands, DKK_millions, DKK_billions, %, percentage_points, basis_points, x, shares, shares_thousands, shares_millions, JPY_per_share, KRW_per_share, EUR_per_share, GBP_per_share, CAD_per_share, DKK_per_share, years, split_ratio, count.\n",
+  "user_message_template": "Issuer: {issuer} (CIK {cik})\nFiling: {form} filed {filing_date} (Accession {accession_number})\nExpected Unit: {unit}\nQuestion: {question}",
+  "tool_schemas": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_filing",
+        "description": "Search the pinned as-filed SEC filing plain text using BM25/substring keywords (or a regex prefixed with 're:') and return top snippets with character offsets.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Search query keywords, phrase, or 're:<pattern>'."
+            },
+            "max_snippets": {
+              "type": "integer",
+              "description": "Maximum number of snippets to return (1-20, default 5).",
+              "default": 5
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_filing_section",
+        "description": "Read a bounded character slice of the pinned as-filed SEC filing starting at offset.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "type": "integer",
+              "description": "0-based character offset into the filing text."
+            },
+            "length": {
+              "type": "integer",
+              "description": "Number of characters to read (1-16000, default 4000).",
+              "default": 4000
+            }
+          },
+          "required": [
+            "offset"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "list_xbrl_concepts",
+        "description": "List XBRL concepts (taxonomy:tag, label, units) in the filing's own XBRL instance matching a keyword.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string",
+              "description": "Keyword to match against XBRL tag names and labels."
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Maximum concepts to return (1-100, default 25).",
+              "default": 25
+            }
+          },
+          "required": [
+            "keyword"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "query_xbrl_facts",
+        "description": "Query structured XBRL fact values for a concept (e.g. 'us-gaap:LongTermDebt') from the filing's own XBRL instance.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "concept": {
+              "type": "string",
+              "description": "XBRL concept name ('taxonomy:Tag' or 'Tag')."
+            },
+            "period_end": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Optional period end date filter YYYY-MM-DD."
+            },
+            "form": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Optional SEC form filter (e.g. '10-K', '10-Q')."
+            },
+            "period_start": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Optional period start date filter YYYY-MM-DD for duration facts."
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Optional XBRL unit key (e.g. 'USD', 'USD/shares', 'shares')."
+            }
+          },
+          "required": [
+            "concept"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

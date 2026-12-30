@@ -48,7 +48,7 @@ One run per model through a third-party command-line agent at low reasoning effo
 | 7 | `glm-5p3-flash-low` | 85.2% (46/54) [73.4–92.3] | 75.0% (18/24) [55.1–88.0] | 73.3% | 100.0% | 73.3% | 3.7% (2) | 3.7% | 3.78 |
 | 8 | `gpt-5.2` | 61.1% (33/54) [47.8–73.0] | 29.2% (7/24) [14.9–49.2] | 33.3% | 95.8% | 36.7% | 1.9% (1) | 9.3% | 2.28 |
 
-Scored silent failures across the eight models fall from 51 (of 480 item-runs, v0.9.2 labels) to 20 (of 456, v0.9.3) and 9 (of 432, v0.9.4). Of the last step, 9 come from the v0.9.4 labels and 2 from the verifier fix. VA spans 61.1% to 100.0%, PJA 29.2% to 100.0% and SFR 0.0% to 7.4%. No model adopted a pre-registered CompanyFacts lure (LAR 0.0% on every run). `gpt-5.2` abstains on most answerable items (answerable VA 33.3%), so its low SFR reflects low coverage, not accuracy. Identical reruns flip 0.9% to 8.7% of item outcomes, so gaps of a few points between neighbouring models are not a firm ranking.
+Scored silent failures across the eight models fall from 51 (of 480 item-runs, v0.9.2 labels) to 20 (of 456, v0.9.3) and 9 (of 432, v0.9.4). Of the last step, 9 come from the v0.9.4 labels and 2 from the verifier fix. VA spans 61.1% to 100.0%, PJA 29.2% to 100.0% and SFR 0.0% to 7.4%. No model adopted a pre-registered CompanyFacts lure (LAR 0.0% on every run). The lure-adoption count, the `gpt-5.2` reply breakdown and the pair-clustered intervals are recomputed in `results/v095_clarifications/clarifications.json` by `tools/v095_clarifications.py`. Identical reruns flip 0.9% to 8.7% of item outcomes, so gaps of a few points between neighbouring models are not a firm ranking.
 
 Silent failure rate by step (label effect, then verifier effect):
 

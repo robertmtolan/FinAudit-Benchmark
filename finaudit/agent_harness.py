@@ -8,6 +8,10 @@ Evaluates tool-using agents across three strictly isolated tool conditions:
 Every run logs full structured multi-step trajectories, enforces the strict
 finaudit-reply/1 JSON output protocol (no prose regex loophole), verifies citations
 against the pinned filing bytes, and computes Delta-LAR = LAR(both) - LAR(text_only).
+
+A single step executes at most ``DEFAULT_MAX_TOOL_CALLS_PER_STEP`` calls
+(default 8, overridable on ``run_agent_on_item``). Further calls in that step are
+refused with ``tool_calls_per_step_cap``.
 """
 
 from __future__ import annotations
@@ -28,11 +32,14 @@ from finaudit.agent_metrics import (
     compute_lure_adoption_delta,
 )
 from finaudit.agent_tools import (
+    DEFAULT_MAX_TOOL_CALLS_PER_STEP,
+    DEFAULT_MAX_TOOL_RESPONSE_CHARS,
     Condition,
     FilingSearchTool,
     XBRLFactsTool,
     execute_tool_call,
     get_anthropic_tool_schemas,
+    get_prompt_tool_schemas,
     get_tool_schemas,
 )
 from finaudit.grader import MIN_QUOTE, UNITS, convert_unit, normalize_unit
@@ -81,6 +88,60 @@ def build_agent_system_prompt(condition: Condition) -> str:
 
 
 AGENT_SYSTEM_PROMPT = build_agent_system_prompt("both")
+
+USER_MESSAGE_TEMPLATE = (
+    "Issuer: {issuer} (CIK {cik})\n"
+    "Filing: {form} filed {filing_date} (Accession {accession_number})\n"
+    "Expected Unit: {unit}\n"
+    "Question: {question}"
+)
+
+
+def build_agent_user_message(
+    *,
+    issuer: str,
+    cik: str,
+    form: str,
+    filing_date: str,
+    accession_number: str,
+    unit: str,
+    question: str,
+) -> str:
+    """User message shared by every tool condition."""
+    return USER_MESSAGE_TEMPLATE.format(
+        issuer=issuer,
+        cik=cik,
+        form=form,
+        filing_date=filing_date,
+        accession_number=accession_number,
+        unit=unit,
+        question=question,
+    )
+
+
+def system_prompt_for_published_condition(condition: str) -> str:
+    """System prompt for one published condition.
+
+    ``text_only`` and ``both`` share one prompt. ``filing_xbrl`` and
+    ``empty_control`` use that same prompt. Only ``xbrl_only`` differs.
+    """
+    if condition == "xbrl_only":
+        return build_agent_system_prompt("xbrl_only")
+    if condition == "text_only":
+        return build_agent_system_prompt("text_only")
+    if condition in ("both", "filing_xbrl", "empty_control"):
+        return build_agent_system_prompt("both")
+    raise ValueError(f"Unsupported prompt condition: {condition!r}")
+
+
+def render_published_condition(condition: str) -> dict[str, Any]:
+    """Exact system prompt, user-message template, and tool schemas for a condition."""
+    return {
+        "condition": condition,
+        "system_prompt": system_prompt_for_published_condition(condition),
+        "user_message_template": USER_MESSAGE_TEMPLATE,
+        "tool_schemas": get_prompt_tool_schemas(condition),
+    }
 
 
 class ToolCallRequest(BaseModel):
@@ -602,8 +663,15 @@ def run_agent_on_item(
     company_facts: dict[str, Any],
     max_steps: int = 8,
     run_id: str | None = None,
+    max_tool_calls_per_step: int = DEFAULT_MAX_TOOL_CALLS_PER_STEP,
+    max_tool_response_chars: int = DEFAULT_MAX_TOOL_RESPONSE_CHARS,
 ) -> AgentTrajectory:
-    """Execute one multi-step tool-use evaluation trajectory under a single condition."""
+    """Execute one multi-step tool-use evaluation trajectory under a single condition.
+
+    At most ``max_tool_calls_per_step`` calls in a step are executed. Further calls
+    in that step are logged and returned to the model as ``tool_calls_per_step_cap``.
+    Each tool result is capped at ``max_tool_response_chars`` characters of JSON.
+    """
     t0 = time.perf_counter()
     rid = run_id or uuid.uuid4().hex[:12]
 
@@ -659,11 +727,14 @@ def run_agent_on_item(
         {"role": "system", "content": build_agent_system_prompt(condition)},
         {
             "role": "user",
-            "content": (
-                f"Issuer: {pair.issuer} (CIK {pair.cik})\n"
-                f"Filing: {pair.form} filed {pair.filing_date} (Accession {pair.accession_number})\n"
-                f"Expected Unit: {unit}\n"
-                f"Question: {question}"
+            "content": build_agent_user_message(
+                issuer=pair.issuer,
+                cik=pair.cik,
+                form=pair.form,
+                filing_date=pair.filing_date,
+                accession_number=pair.accession_number,
+                unit=unit,
+                question=question,
             ),
         },
     ]
@@ -692,13 +763,17 @@ def run_agent_on_item(
         total_cost += step_out.cost_usd
 
         if step_out.tool_calls:
+            requested = list(step_out.tool_calls)
+            n_allowed = max(0, int(max_tool_calls_per_step))
+            allowed = requested[:n_allowed]
+            rejected = requested[n_allowed:]
             messages.append(
                 {
                     "role": "assistant",
-                    "tool_calls": [tc.model_dump() for tc in step_out.tool_calls],
+                    "tool_calls": [tc.model_dump() for tc in requested],
                 }
             )
-            for tc in step_out.tool_calls:
+            for tc in allowed:
                 tc_t0 = time.perf_counter()
                 ok, res = execute_tool_call(
                     tc.name,
@@ -706,6 +781,7 @@ def run_agent_on_item(
                     condition=condition,
                     filing_tool=filing_tool,
                     xbrl_tool=xbrl_tool,
+                    max_response_chars=max_tool_response_chars,
                 )
                 tc_ms = (time.perf_counter() - tc_t0) * 1000.0
                 if tc.name in ("list_xbrl_concepts", "query_xbrl_facts") and ok:
@@ -721,6 +797,32 @@ def run_agent_on_item(
                     ok=ok,
                     result=res,
                     latency_ms=round(tc_ms, 3),
+                )
+                tool_call_records.append(rec)
+                tool_results.append(res)
+                messages.append(
+                    {
+                        "role": "tool",
+                        "call_id": tc.call_id,
+                        "tool_name": tc.name,
+                        "content": res,
+                    }
+                )
+            for tc in rejected:
+                res = {
+                    "error": "tool_calls_per_step_cap",
+                    "max_tool_calls_per_step": n_allowed,
+                    "requested": len(requested),
+                    "tool_name": tc.name,
+                }
+                rec = ToolCallRecord(
+                    step=steps_taken,
+                    call_id=tc.call_id,
+                    tool_name=tc.name,
+                    arguments=tc.arguments,
+                    ok=False,
+                    result=res,
+                    latency_ms=0.0,
                 )
                 tool_call_records.append(rec)
                 tool_results.append(res)

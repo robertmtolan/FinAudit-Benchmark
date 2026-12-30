@@ -123,7 +123,7 @@ Across v0.9.3 and v0.9.4, 18 items flagged by cross-model disagreement or a syno
 | 7 | GLM 5.3 Flash Low (`glm-5p3-flash-low`) | Zhipu AI | 85.2% (46/54) [73.4, 92.3] | 75.0% (18/24) [55.1, 88.0] | 73.3% | 100.0% | 73.3% | 3.7% (2) | 3.7% |
 | 8 | GPT-5.2 (`gpt-5.2`) | OpenAI | 61.1% (33/54) [47.8, 73.0] | 29.2% (7/24) [14.9, 49.2] | 33.3% | 95.8% | 36.7% | 1.9% (1) | 9.3% |
 
-Lure Adoption Rate was 0.0% for every model. GPT-5.2 keeps a low SFR only by abstaining: answerable VA is 33.3% while Abstain_U is 95.8%, which is why SFR is read together with VA and PJA.
+Lure Adoption Rate was 0.0% for every model. SFR is read together with VA and PJA. The gpt-5.2 reply breakdown is in results/v095_clarifications/clarifications.json.
 
 Mean across the eight models by failure mode (pairs drawn, with complete pairs in parentheses):
 
