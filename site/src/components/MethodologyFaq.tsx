@@ -34,13 +34,13 @@ export function MethodologyFaq() {
             <h3>What does Pair-Joint Accuracy add?</h3>
             <p>A pair counts only when both twins are right: the answerable item with a verified value and quote, and the
               unanswerable item with an abstention. Answering everything or abstaining on everything both score low.
-              Three unanswerable twins were removed in v0.9.3, so PJA is reported on complete pairs only.</p>
+              Ten unanswerable twins were removed (three in v0.9.3, seven in v0.9.4), so PJA is reported on complete pairs only.</p>
           </div>
           <div>
             <h3>How do I verify and submit a run?</h3>
             <p>Each twin pair records the EDGAR URL and the SHA-256 of the as-filed document, so you can download the
-              filing and compare digests. <code>python tools/regrade_v093.py --check</code> re-scores the saved trajectories
-              and fails if any committed v0.9.3 number differs. To add a run, follow the{' '}<a href={`${SITE.links.repo}/tree/main/submissions`}>submission guide</a>.</p>
+              filing and compare digests. <code>python tools/regrade_v094.py --check</code> re-scores the saved trajectories
+              and fails if any committed v0.9.4 number differs. To add a run, follow the{' '}<a href={`${SITE.links.repo}/tree/main/submissions`}>submission guide</a>.</p>
           </div>
         </div>
         <div className="min-w-0">

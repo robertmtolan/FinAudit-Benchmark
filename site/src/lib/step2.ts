@@ -75,7 +75,7 @@ export interface Step2SilentFailureCount {
 export interface Step2TwinPairsFile {
   label_version?: string;
   n_items_scored?: number;
-  silent_failures?: Record<'v0.9.2_labels' | 'v0.9.3_labels', Step2SilentFailureCount>;
+  silent_failures?: Record<'v0.9.2_labels' | 'v0.9.3_labels' | 'v0.9.4_labels' | 'v0.9.4_labels_and_verifier', Step2SilentFailureCount>;
   kind: 'finaudit.step2_twin_pairs';
   schema_version: string;
   dataset_status: 'live';

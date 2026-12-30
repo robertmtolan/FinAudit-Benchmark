@@ -47,7 +47,7 @@ export function Reproduce() {
             {SITE.author} (2026). <em>{SITE.name}: Where Footnote Answers Live in SEC Filings, and What XBRL Tools Do to Financial Agents.</em>
           </p>
           <p className="mb-4 font-mono text-xs text-ink-muted">
-            Version 0.9.3 · <a href={SITE.links.zenodo} className="text-pass hover:underline">DOI {SITE.doi}</a> ·{' '}
+            Version {SITE.version} · <a href={SITE.links.zenodo} className="text-pass hover:underline">DOI {SITE.doi}</a> ·{' '}
             <a href={SITE.links.paper} className="text-pass hover:underline">Paper PDF</a> ·{' '}
             <a href={SITE.links.huggingface} className="text-pass hover:underline">Hugging Face</a>
           </p>

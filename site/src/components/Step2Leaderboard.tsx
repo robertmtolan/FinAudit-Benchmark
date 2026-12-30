@@ -53,10 +53,12 @@ export function Step2Leaderboard({ step2 }: { step2: Step2TwinPairsFile }) {
         finished with <span className="tnum">{step2.total_cli_errors}</span> errors. This is one run per model, so gaps
         of a few points between neighboring models are within rerun noise.{step2.silent_failures && (
           <>
-            {' '}Scores use the v{step2.label_version} labels: a filing-text audit corrected three gold answers and removed three
-            unanswerable twins, which cut scored silent failures from{' '}
-            <span className="tnum">{step2.silent_failures['v0.9.2_labels'].count}</span> to{' '}
-            <span className="tnum">{step2.silent_failures['v0.9.3_labels'].count}</span>. The v0.9.2 figures are superseded.
+            {' '}Scores use the v{step2.label_version} labels and citation verifier: a filing-text audit of 18 items corrected or widened
+            three gold answers and removed ten unanswerable twins. With the citation-verifier fix, these changes cut scored silent
+            failures from <span className="tnum">{step2.silent_failures['v0.9.2_labels'].count}</span> (v0.9.2) to{' '}
+            <span className="tnum">{step2.silent_failures['v0.9.3_labels'].count}</span> (v0.9.3) and{' '}
+            <span className="tnum">{step2.silent_failures['v0.9.4_labels_and_verifier'].count}</span> (v0.9.4). The v0.9.2 and v0.9.3
+            figures are superseded.
           </>
         )}
       </p>

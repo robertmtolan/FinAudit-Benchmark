@@ -52,7 +52,7 @@ function sections(step2: Step2TwinPairsFile) {
     const dropped = corrections.filter((c) => c.change === 'excluded').length;
     out.push({
       title: `Label Audit (v${step2.label_version})`,
-      summary: `A filing-text audit of the ${count(corrections.length)} items with the most cross-model disagreement corrected ${count(fixed)} gold answers and removed ${count(dropped)} unanswerable twins (one the filing answers directly, two ambiguous), leaving ${corpus?.n_items_scored ?? step2.n_items_scored} scored items. Scored silent failures in the eight-model sweep fell from ${step2.silent_failures['v0.9.2_labels'].count} to ${step2.silent_failures['v0.9.3_labels'].count}. The evidence for each item is in docs/labels_audit.md.`,
+      summary: `A filing-text audit checked 18 items flagged by cross-model disagreement or a synonym scan. It corrected or widened ${count(fixed)} gold answers and removed ${count(dropped)} unanswerable twins (three whose filing states the answer, two whose answer is a sum of disclosed components, and five whose filing discloses a near-equivalent measure), leaving ${corpus?.n_items_scored ?? step2.n_items_scored} scored items. The v0.9.4 citation verifier also retries quotes after joining text split across inline HTML tags, changing 23 of 1,399 saved citation verdicts from fail to pass. Scored silent failures in the eight-model sweep fell from ${step2.silent_failures['v0.9.2_labels'].count} (v0.9.2) to ${step2.silent_failures['v0.9.3_labels'].count} (v0.9.3) and ${step2.silent_failures['v0.9.4_labels_and_verifier'].count} (v0.9.4). The evidence for each item is in docs/labels_audit.md.`,
     });
   }
   out.push({
@@ -65,7 +65,7 @@ function sections(step2: Step2TwinPairsFile) {
     const pooled = (contrast: string) =>
       multiseed.paired_deltas
         .filter((d) => d.contrast === contrast)
-        .map((d) => `${signed(d.pooled_va)} (${d.model_id})`)
+        .map((d) => `${signed(d.pooled_va)} [${signed(d.pooled_va_ci95[0])}, ${signed(d.pooled_va_ci95[1])}] (${d.model_id})`)
         .join(' and ');
     const flips = Object.entries(multiseed.rerun_agreement_vs_seed42)
       .map(([model, a]) => `${pp(a.flip_pct)}% (${model})`)
@@ -78,7 +78,7 @@ function sections(step2: Step2TwinPairsFile) {
   out.push({
     title: 'Corrections and Withdrawals',
     summary:
-      'The 3.3 to 5.0 point drop from adding CompanyFacts, reported from one draw in v0.9.1, does not replicate across five draws and is retracted. The v0.9.2 leaderboard was scored before the label corrections and is superseded. Three early pilot runs covering six tasks were withdrawn after their pinned digests failed to reproduce against the filings on EDGAR; they are listed in data/withdrawal.json.',
+      'The 3.3 to 5.0 point drop from adding CompanyFacts, reported from one draw in v0.9.1, does not replicate across five draws and is retracted. The v0.9.2 and v0.9.3 leaderboards are superseded. Three early pilot runs covering six tasks were withdrawn after their pinned digests failed to reproduce against the filings on EDGAR; they are listed in data/withdrawal.json.',
   });
   return out;
 }

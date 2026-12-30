@@ -61,7 +61,7 @@ const sections = [
   '              </tbody>',
   '            </table>',
   '          </div>',
-  ...(step2.silent_failures ? [`          <p>Scores use the v${esc(step2.label_version)} labels. A filing-text audit corrected three gold answers and removed three unanswerable twins, which cut scored silent failures from ${step2.silent_failures['v0.9.2_labels'].count} to ${step2.silent_failures['v0.9.3_labels'].count}. The v0.9.2 leaderboard figures are superseded.</p>`] : []),
+  ...(step2.silent_failures ? [`          <p>Scores use the v${esc(step2.label_version)} labels and citation verifier. A filing-text audit of 18 items corrected or widened three gold answers and removed ten unanswerable twins. With the citation-verifier fix, these changes cut scored silent failures from ${step2.silent_failures['v0.9.2_labels'].count} (v0.9.2) to ${step2.silent_failures['v0.9.3_labels'].count} (v0.9.3) and ${step2.silent_failures['v0.9.4_labels_and_verifier'].count} (v0.9.4). The v0.9.2 and v0.9.3 leaderboard figures are superseded.</p>`] : []),
   `          <p>Earlier release v0.9.0 data (Track A core, adversarial pilot, global corpus) is still published under <code>/data/</code> but is not part of the v${esc(step2.benchmark_version)} paper.</p>`,
   '        </section>',
   `        ${END}`,

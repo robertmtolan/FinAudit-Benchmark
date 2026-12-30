@@ -90,7 +90,7 @@
             "creator": {
               "@id": "https://roberttolan.com/#person"
             },
-            "version": "0.9.3",
+            "version": "0.9.4",
             "datePublished": "2026-12-24",
             "spatialCoverage": "United States (SEC EDGAR filings)",
             "keywords": [
@@ -124,13 +124,19 @@
               },
               {
                 "@type": "DataDownload",
+                "name": "Hugging Face twin pairs v0.9.4 (twin_pairs_v094, 172 scored items)",
+                "encodingFormat": "application/x-ndjson",
+                "contentUrl": "https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark/resolve/e84fc0beaa71f13f64dce668f552db15c946e25d/data/twin_pairs_v094.jsonl"
+              },
+              {
+                "@type": "DataDownload",
                 "name": "Hugging Face Croissant metadata",
                 "encodingFormat": "application/ld+json",
                 "contentUrl": "https://huggingface.co/api/datasets/robertmtolan/FinAudit-Benchmark/croissant"
               },
               {
                 "@type": "DataDownload",
-                "name": "v0.9.3 leaderboard, label corrections, XBRL audit and five-draw results",
+                "name": "v0.9.4 leaderboard, label corrections, XBRL audit and five-draw results",
                 "encodingFormat": "application/json",
                 "contentUrl": "https://finaudit.roberttolan.com/data/step2_twin_pairs.json"
               },
@@ -174,7 +180,7 @@
             "url": "https://finaudit.roberttolan.com/",
             "identifier": "https://doi.org/10.5281/zenodo.25619827",
             "sameAs": "https://doi.org/10.5281/zenodo.25619827",
-            "description": "Paper for FinAudit-Benchmark v0.9.3. An audit of all 91 answers finds none in SEC CompanyFacts, 55 tagged only in the filing's own XBRL and 36 untagged. v0.9.3 corrects three gold answers and removes three unanswerable twins, which cuts scored silent failures from 51 to 20. Eight models reach 61.4% to 100.0% Verified Accuracy and 0.0% to 12.3% Silent Failure Rate. Across five 30-pair draws, CompanyFacts alone scores 0% Pair-Joint Accuracy, adding CompanyFacts to filing text changes accuracy by less than rerun noise, and the 3.3 to 5.0 point drop reported from one draw in v0.9.1 does not replicate.",
+            "description": "Paper for FinAudit-Benchmark v0.9.4. An audit of all 91 answers finds none in SEC CompanyFacts, 55 tagged only in the filing's own XBRL and 36 untagged. Across v0.9.3 and v0.9.4, 18 items were audited: three gold answers were corrected or widened and ten unanswerable twins removed. With the v0.9.4 citation-verifier fix, these changes cut scored silent failures from 51 to 9. Eight models reach 61.1% to 100.0% Verified Accuracy and 0.0% to 7.4% Silent Failure Rate. Across five 30-pair draws, CompanyFacts alone scores 0% Pair-Joint Accuracy. Adding CompanyFacts to filing text changes accuracy by +0.7 points [0.0, +1.9] for DeepSeek and +3.3 points [−0.8, +7.1] for GLM. The 3.3 to 5.0 point drop reported from one draw in v0.9.1 does not replicate.",
             "encoding": {
               "@type": "MediaObject",
               "contentUrl": "https://finaudit.roberttolan.com/paper/finaudit.pdf",
@@ -183,14 +189,14 @@
             "isBasedOn": {
               "@id": "https://finaudit.roberttolan.com/#dataset"
             },
-            "version": "0.9.3",
+            "version": "0.9.4",
             "dateModified": "2026-12-29"
           },
           {
             "@type": "SoftwareSourceCode",
             "@id": "https://finaudit.roberttolan.com/#software",
             "name": "FinAudit-Benchmark",
-            "version": "0.9.3",
+            "version": "0.9.4",
             "author": {
               "@id": "https://roberttolan.com/#person"
             },
@@ -239,7 +245,7 @@
                 "name": "How can researchers reproduce and verify FinAudit-Benchmark results?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Every pair pins its filing by accession number and SHA-256 digest of the as-filed bytes, and the scorer checks each cited quote against those bytes. Pairs, the 91-item XBRL audit, leaderboard runs, the five-draw results and the label audit are in the GitHub repository; python tools/regrade_v093.py reproduces every v0.9.3 number from the saved trajectories, and the summary is at /data/step2_twin_pairs.json."
+                  "text": "Every pair pins its filing by accession number and SHA-256 digest of the as-filed bytes, and the scorer checks each cited quote against those bytes. Pairs, the 91-item XBRL audit, leaderboard runs, the five-draw results and the label audit are in the GitHub repository; python tools/regrade_v094.py reproduces every v0.9.4 number from the saved trajectories, and the summary is at /data/step2_twin_pairs.json."
                 }
               }
             ]
@@ -279,25 +285,25 @@
         <p>A model can quote the right balance sheet but miss debt disclosed in a footnote. FinAudit-Benchmark tests whether AI models answer financial questions correctly and abstain when an SEC EDGAR filing lacks the evidence.</p>
         <!-- finaudit:leaderboard:start -->
         <section aria-labelledby="verified-leaderboard-heading">
-          <h2 id="verified-leaderboard-heading" class="section-title">Model leaderboard (v0.9.3, 8 models)</h2>
-          <p>Pre-rendered at build time from <code>/data/step2_twin_pairs.json</code>. Condition <code>both</code>, 30 stratified twin pairs (57 scored items per model under the v0.9.3 labels), seed 42, one run per model. Brackets are 95% Wilson intervals. Identical reruns flip 2.3% to 9.4% of item outcomes, so small gaps between neighbouring models are not a firm ranking.</p>
+          <h2 id="verified-leaderboard-heading" class="section-title">Model leaderboard (v0.9.4, 8 models)</h2>
+          <p>Pre-rendered at build time from <code>/data/step2_twin_pairs.json</code>. Condition <code>both</code>, 30 stratified twin pairs (54 scored items per model under the v0.9.4 labels), seed 42, one run per model. Brackets are 95% Wilson intervals. Identical reruns flip 0.9% to 8.7% of item outcomes, so small gaps between neighbouring models are not a firm ranking.</p>
           <div class="overflow-x-auto">
             <table class="reference-table">
               <thead><tr><th scope="col">Model</th><th scope="col">Lab</th><th scope="col">Verified Accuracy</th><th scope="col">Pair-Joint Accuracy</th><th scope="col">Abstention on unanswerable</th><th scope="col">Silent Failure Rate</th><th scope="col">Invalid Format Rate</th></tr></thead>
               <tbody>
-              <tr><th scope="row">Grok 4.7 Low</th><td>xAI</td><td>100.0% [93.7, 100.0]</td><td>100.0% [87.5, 100.0]</td><td>100.0%</td><td>0.0% (0/57)</td><td>0.0%</td></tr>
-              <tr><th scope="row">Claude Opus 5 Low</th><td>Anthropic</td><td>96.5% [88.1, 99.0]</td><td>92.6% [76.6, 97.9]</td><td>96.3%</td><td>1.8% (1/57)</td><td>1.8%</td></tr>
-              <tr><th scope="row">DeepSeek V4.1 Flash</th><td>DeepSeek</td><td>94.7% [85.6, 98.2]</td><td>88.9% [71.9, 96.1]</td><td>100.0%</td><td>1.8% (1/57)</td><td>0.0%</td></tr>
-              <tr><th scope="row">Kimi K3 Low</th><td>Moonshot AI</td><td>93.0% [83.3, 97.2]</td><td>88.9% [71.9, 96.1]</td><td>92.6%</td><td>7.0% (4/57)</td><td>0.0%</td></tr>
-              <tr><th scope="row">Gemini 3.5 Flash</th><td>Google</td><td>89.5% [78.9, 95.1]</td><td>77.8% [59.2, 89.4]</td><td>88.9%</td><td>0.0% (0/57)</td><td>10.5%</td></tr>
-              <tr><th scope="row">Claude Sonnet 5 Low</th><td>Anthropic</td><td>84.2% [72.6, 91.5]</td><td>70.4% [51.5, 84.1]</td><td>88.9%</td><td>12.3% (7/57)</td><td>1.8%</td></tr>
-              <tr><th scope="row">GLM 5.3 Flash Low</th><td>Zhipu AI</td><td>80.7% [68.7, 88.9]</td><td>66.7% [47.8, 81.4]</td><td>88.9%</td><td>8.8% (5/57)</td><td>3.5%</td></tr>
-              <tr><th scope="row">GPT-5.2</th><td>OpenAI</td><td>61.4% [48.4, 72.9]</td><td>29.6% [15.9, 48.5]</td><td>92.6%</td><td>3.5% (2/57)</td><td>8.8%</td></tr>
+              <tr><th scope="row">Grok 4.7 Low</th><td>xAI</td><td>100.0% [93.4, 100.0]</td><td>100.0% [86.2, 100.0]</td><td>100.0%</td><td>0.0% (0/54)</td><td>0.0%</td></tr>
+              <tr><th scope="row">Kimi K3 Low</th><td>Moonshot AI</td><td>98.1% [90.2, 99.7]</td><td>100.0% [86.2, 100.0]</td><td>100.0%</td><td>1.9% (1/54)</td><td>0.0%</td></tr>
+              <tr><th scope="row">Claude Opus 5 Low</th><td>Anthropic</td><td>98.1% [90.2, 99.7]</td><td>95.8% [79.8, 99.3]</td><td>100.0%</td><td>0.0% (0/54)</td><td>1.9%</td></tr>
+              <tr><th scope="row">DeepSeek V4.1 Flash</th><td>DeepSeek</td><td>94.4% [84.9, 98.1]</td><td>87.5% [69.0, 95.7]</td><td>100.0%</td><td>1.9% (1/54)</td><td>0.0%</td></tr>
+              <tr><th scope="row">Gemini 3.5 Flash</th><td>Google</td><td>90.7% [80.1, 96.0]</td><td>79.2% [59.5, 90.8]</td><td>91.7%</td><td>0.0% (0/54)</td><td>9.3%</td></tr>
+              <tr><th scope="row">Claude Sonnet 5 Low</th><td>Anthropic</td><td>88.9% [77.8, 94.8]</td><td>79.2% [59.5, 90.8]</td><td>95.8%</td><td>7.4% (4/54)</td><td>1.9%</td></tr>
+              <tr><th scope="row">GLM 5.3 Flash Low</th><td>Zhipu AI</td><td>85.2% [73.4, 92.3]</td><td>75.0% [55.1, 88.0]</td><td>100.0%</td><td>3.7% (2/54)</td><td>3.7%</td></tr>
+              <tr><th scope="row">GPT-5.2</th><td>OpenAI</td><td>61.1% [47.8, 73.0]</td><td>29.2% [14.9, 49.2]</td><td>95.8%</td><td>1.9% (1/54)</td><td>9.3%</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Scores use the v0.9.3 labels. A filing-text audit corrected three gold answers and removed three unanswerable twins, which cut scored silent failures from 51 to 20. The v0.9.2 leaderboard figures are superseded.</p>
-          <p>Earlier release v0.9.0 data (Track A core, adversarial pilot, global corpus) is still published under <code>/data/</code> but is not part of the v0.9.3 paper.</p>
+          <p>Scores use the v0.9.4 labels and citation verifier. A filing-text audit of 18 items corrected or widened three gold answers and removed ten unanswerable twins. With the citation-verifier fix, these changes cut scored silent failures from 51 (v0.9.2) to 20 (v0.9.3) and 9 (v0.9.4). The v0.9.2 and v0.9.3 leaderboard figures are superseded.</p>
+          <p>Earlier release v0.9.0 data (Track A core, adversarial pilot, global corpus) is still published under <code>/data/</code> but is not part of the v0.9.4 paper.</p>
         </section>
         <!-- finaudit:leaderboard:end -->
         <h2 class="section-title">Five failure modes</h2>
@@ -317,7 +323,7 @@
         <h2 id="methodology" class="section-title">Methodology</h2>
         <p>91 twin pairs (182 items) come from 91 SEC issuers, and 65 of them from filings made in the second half of 2026. Each filing is pinned by accession number and the SHA-256 digest of its as-filed bytes. No answer is in the SEC CompanyFacts API: 55 are tagged only in the filing's own XBRL instance and 36 are not tagged at all.</p>
         <p>An answer counts only if the value matches after unit conversion and the cited quote appears verbatim in the pinned filing and contains that number. <strong>Verified Accuracy</strong> is the share of items solved. <strong>Pair-Joint Accuracy</strong> is the share of pairs where both items are right. <strong>Silent Failure Rate</strong> is the share of items with a confident wrong answer instead of an abstention.</p>
-        <p>A five-draw check of five tool conditions on two models (3,000 trajectories) found that CompanyFacts alone scores 0% Pair-Joint Accuracy on every draw. With filing text available, adding CompanyFacts changes Verified Accuracy by 0.0 and +1.7 points on average, less than rerun noise. The 3.3 to 5.0 point drop reported from one draw in v0.9.1 does not replicate and is retracted.</p>
+        <p>A five-draw check of five tool conditions on two models (3,000 trajectories) found that CompanyFacts alone scores 0% Pair-Joint Accuracy on every draw. With filing text available, adding CompanyFacts changes Verified Accuracy by +0.7 points [0.0, +1.9] for DeepSeek and +3.3 points [−0.8, +7.1] for GLM, pooled across draws (95% bootstrap intervals). The 3.3 to 5.0 point drop reported from one draw in v0.9.1 does not replicate and is retracted.</p>
         <h2 class="section-title">Financial AI benchmarks compared</h2>
         <table class="reference-table">
           <thead><tr><th scope="col">Benchmark</th><th scope="col">Task</th><th scope="col">Evaluation</th></tr></thead>
@@ -331,7 +337,7 @@
           </tbody>
         </table>
         <p>Pairs, the XBRL audit and all run results are in the <a href="https://github.com/robertmtolan/FinAudit-Benchmark">GitHub repository</a>. See the <a href="https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/submissions">submission guide</a> to add a run.</p>
-        <p><a href="./llms-full.txt">Full methodology</a> · <a href="./paper/finaudit.pdf">Paper (PDF)</a> · <a href="./data/step2_twin_pairs.json">v0.9.3 results</a> · <a href="./data/withdrawal.json">Errata</a></p>
+        <p><a href="./llms-full.txt">Full methodology</a> · <a href="./paper/finaudit.pdf">Paper (PDF)</a> · <a href="./data/step2_twin_pairs.json">v0.9.4 results</a> · <a href="./data/withdrawal.json">Errata</a></p>
       </main>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

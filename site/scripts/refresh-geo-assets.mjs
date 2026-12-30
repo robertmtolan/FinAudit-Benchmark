@@ -9,7 +9,18 @@ const step2 = JSON.parse(readFileSync(resolve(publicDir, 'data/step2_twin_pairs.
 const version = step2.benchmark_version;
 assert.match(version, /^\d+\.\d+\.\d+$/, 'step2_twin_pairs.json needs benchmark_version');
 const notesPath = resolve(root, `release-notes/v${version}.md`);
-const releaseDate = existsSync(notesPath) ? readFileSync(notesPath, 'utf8').match(/\((\d{4}-\d{2}-\d{2})\)/)?.[1] : undefined;
+function parseReleaseDate(text) {
+  const heading = text.split('\n')[0];
+  const iso = text.match(/\((\d{4}-\d{2}-\d{2})\)/)?.[1];
+  if (iso) return iso;
+  const named = heading.match(/\(([A-Z][a-z]+) (\d{1,2}), (\d{4})\)/);
+  if (!named) return undefined;
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const month = months.indexOf(named[1]);
+  if (month < 0) return undefined;
+  return named[3] + '-' + String(month + 1).padStart(2, '0') + '-' + named[2].padStart(2, '0');
+}
+const releaseDate = existsSync(notesPath) ? parseReleaseDate(readFileSync(notesPath, 'utf8')) : undefined;
 const date = [pinDate, releaseDate].filter(Boolean).sort().at(-1);
 const guides = ['llms.txt', 'llms-full.txt'];
 const start = '<!-- finaudit:live:start -->';
