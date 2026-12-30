@@ -1,4 +1,4 @@
-table,model_or_slice,condition,metric,published_v0.9.x,proposed_v0.9.3,changed
+table,model_or_slice,condition,metric,published_v0.9.x,v0.9.3,changed
 tab:step2_main,claude-opus-5-low,both,VA %,86.7,96.5,yes
 tab:step2_main,claude-opus-5-low,both,VA Wilson lo %,75.8,88.1,yes
 tab:step2_main,claude-opus-5-low,both,VA Wilson hi %,93.1,99.0,yes
