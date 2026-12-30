@@ -21,7 +21,7 @@ export function MethodologyFaq() {
           <div className="space-y-3">
             <h3>Why I built FinAudit-Benchmark</h3>
             <p>This benchmark tracks how fast agents are catching up to seasoned sector analysts. Sooner or later they will pass them.</p>
-          <p>Reading filings is not a textbook exercise. Real credit and equity work breaks when a model trusts a superseded table, misses a debt basket in the footnotes, or states a wrong number with total confidence. Catching those traps is part of how machines become market wizards. Agents can learn GAAP and IFRS rules, yet they rarely have the judgment on statement interpretation you pick up in a sell-side or buy-side seat.</p>
+          <p>Reading filings is not a textbook exercise. Real credit and equity work breaks when a model trusts a superseded table, misses a debt basket in the footnotes, or states a wrong number with total confidence. Agents can learn GAAP and IFRS rules, yet they rarely have the judgment on statement interpretation you pick up in a sell-side or buy-side seat.</p>
           <p>My background covers both top-down and bottom-up investing. The gap between a model that sounds fluent on an earnings call and one you can trust with capital is still wide, and almost nobody measures it in public.</p>
           </div>
           <div>
@@ -38,10 +38,9 @@ export function MethodologyFaq() {
           </div>
           <div>
             <h3>How do I verify and submit a run?</h3>
-            <p>Run <code>finaudit verify</code> to check the pinned records. Each twin pair records the EDGAR URL and the
-              SHA-256 of the as-filed document, so you can download the filing and compare digests.{' '}
-              <code>python tools/regrade_v093.py</code> reproduces every v0.9.3 score from the saved trajectories. To add a
-              run, follow the{' '}<a href={`${SITE.links.repo}/tree/main/submissions`}>submission guide</a>.</p>
+            <p>Each twin pair records the EDGAR URL and the SHA-256 of the as-filed document, so you can download the
+              filing and compare digests. <code>python tools/regrade_v093.py --check</code> re-scores the saved trajectories
+              and fails if any committed v0.9.3 number differs. To add a run, follow the{' '}<a href={`${SITE.links.repo}/tree/main/submissions`}>submission guide</a>.</p>
           </div>
         </div>
         <div className="min-w-0">

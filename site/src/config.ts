@@ -27,12 +27,8 @@ export const SITE = {
 } as const;
 
 export const COMMANDS = [
-  { label: 'Inspect AI', command: 'inspect eval finaudit --model <provider>/<model> --log-dir logs/' },
-  {
-    label: 'LM Eval',
-    command: 'lm_eval --tasks finaudit --model hf \\\n  --model_args pretrained=<org>/<model> \\\n  --output_path results/ --log_samples',
-  },
-  { label: 'FinAudit-Benchmark CLI', command: 'finaudit verify\nfinaudit run --provider openai --model gpt-5 --routing-mode tiered_routed --extractor-model gpt-4.1-mini --out-dir logs/audit' },
+  { label: 'Reproduce v0.9.3', command: 'pip install -e .\npython tools/regrade_v093.py --check' },
+  { label: 'Inspect AI (twin pairs)', command: 'pip install -e ".[inspect]"\ninspect eval finaudit/finaudit_twin_pairs --model openai/gpt-5' },
 ] as const;
 
 export const BIBTEX = `@dataset{tolan2026finaudit,

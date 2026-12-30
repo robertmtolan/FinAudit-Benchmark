@@ -75,6 +75,20 @@ OPENAI_API_KEY=... python3 demo/demo_single_pair.py --model gpt-4.1
 
 ## 30-Second Plug-and-Play Quickstart
 
+### Reproduce the v0.9.3 results
+```bash
+pip install -e .
+python tools/regrade_v093.py --check    # fails if the committed JSON differs
+```
+
+Run the twin pairs on a new model with Inspect:
+```bash
+pip install -e ".[inspect]"
+inspect eval finaudit/finaudit_twin_pairs --model openai/gpt-5
+```
+
+The commands below load and run the v0.9.0 Track A task set.
+
 ```python
 from datasets import load_dataset
 ds = load_dataset("robertmtolan/FinAudit-Benchmark", split="verified_v090")
