@@ -58,7 +58,7 @@ from pathlib import Path
 from statistics import NormalDist
 from typing import Any, Callable, Mapping, Sequence
 
-TOOL_VERSION = "0.9.4"
+TOOL_VERSION = "0.9.5"
 PROTOCOL = "finaudit-reply/1"
 GRADER = f"finaudit-reference-grader/{TOOL_VERSION}"
 SCHEMA_VERSION = "1.1.0"

@@ -53,9 +53,9 @@ def test_reconciled_manifest_byte_counts_and_version_license_sync() -> None:
     lm_yaml = (ROOT / "finaudit/adapters/lm_eval/finaudit.yaml").read_text(encoding="utf-8")
 
     # site/ is the deployed website and is versioned with its own data refresh.
-    assert __version__ == pyproject["project"]["version"] == "0.9.4"
-    assert 'version: "0.9.4"' in citation
-    assert "version: 0.9.4" in lm_yaml
+    assert __version__ == pyproject["project"]["version"] == "0.9.5"
+    assert 'version: "0.9.5"' in citation
+    assert "version: 0.9.5" in lm_yaml
     assert pyproject["project"]["license"] == site_pkg["license"] == "MIT"
     assert "license: MIT" in citation
 

@@ -608,7 +608,7 @@ class RunTests(unittest.TestCase):
             sent, {"model": "m", "max_tokens": 500, "system": prompt.system, "messages": [{"role": "user", "content": prompt.user}]}
         )
         self.assertEqual(headers["anthropic-version"], tool.ANTHROPIC_VERSION)
-        self.assertEqual(headers["user-agent"], "finaudit-reference-runner/0.9.4")
+        self.assertEqual(headers["user-agent"], "finaudit-reference-runner/0.9.5")
         url, headers, sent = body("anthropic", auth="x-api-key", api_version="2023-06-01", temperature=0.0)
         self.assertEqual((headers["x-api-key"], headers["anthropic-version"], sent["temperature"]), (SECRET, "2023-06-01", 0.0))
         self.assertNotIn("authorization", headers)
@@ -798,7 +798,7 @@ class PublishTests(unittest.TestCase):
         first, second = self.results["models"]
         self.assertEqual((first["display_name"], first["organization"], first["access"]), ("Example A", "anthropic", "frontier"))
         self.assertEqual(first["run"]["run_id"], "run-a")
-        self.assertEqual((first["run"]["harness"], first["run"]["finaudit_version"]), ("finaudit-cli", "0.9.4"))
+        self.assertEqual((first["run"]["harness"], first["run"]["finaudit_version"]), ("finaudit-cli", "0.9.5"))
         self.assertEqual(first["run"]["submitted_by"], "maintainer")
         self.assertIsNone(first["run"]["submission_url"])
         self.assertEqual(first["routing_mode"], "full_context")
@@ -811,10 +811,10 @@ class PublishTests(unittest.TestCase):
 
     def test_the_header_names_the_release_and_the_modes_of_the_task_file(self):
         benchmark = self.results["benchmark"]
-        self.assertEqual((benchmark["name"], benchmark["version"]), ("FinAudit-Benchmark", "0.9.4"))
+        self.assertEqual((benchmark["name"], benchmark["version"]), ("FinAudit-Benchmark", "0.9.5"))
         self.assertEqual((benchmark["author"], benchmark["license"]), ("Robert Tolan", "MIT"))
         self.assertEqual(benchmark["repository"], "https://github.com/robertmtolan/FinAudit-Benchmark")
-        self.assertEqual(self.traces["benchmark_version"], "0.9.4")
+        self.assertEqual(self.traces["benchmark_version"], "0.9.5")
         modes = self.results["failure_modes"]
         self.assertEqual([mode["id"] for mode in modes], list(tool.MODE_KEYS))
         self.assertEqual((sum(mode["n_tasks"] for mode in modes), sum(mode["n_expected_abstain"] for mode in modes)), (7, 1))
@@ -957,7 +957,7 @@ class WireTests(unittest.TestCase):
         self.assertEqual(len(_Host.seen), len(TASKS) + 1)
         path, headers, body = _Host.seen[0]
         self.assertEqual((path, headers["authorization"]), ("/v1/chat/completions", f"Bearer {SECRET}"))
-        self.assertEqual((headers["content-type"], headers["user-agent"]), ("application/json", "finaudit-reference-runner/0.9.4"))
+        self.assertEqual((headers["content-type"], headers["user-agent"]), ("application/json", "finaudit-reference-runner/0.9.5"))
         self.assertEqual(body["messages"][1]["content"], tool.build_prompt(TASKS[0]).user)
         record, replies = tool.load_run(self.folder / "a")
         self.assertEqual(record["model_id"], "open-model-2026-12-01")

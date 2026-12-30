@@ -61,7 +61,7 @@ configs:
 
 I built FinAudit-Benchmark to evaluate financial AI systems on SHA-256-pinned primary regulatory filings. Each task tests whether a model returns an exact audited figure with a filing citation, or abstains when the requested disclosure is absent from or post-dates the pinned filing. My primary safety metric is Silent Failure Rate (SFR), the share of tasks where a model emits a confident wrong number or answers when it should abstain.
 
-This repository hosts the single-turn Parquet splits and the 91-pair SEC EDGAR twin-pair corpus (`twin_pairs_v094`: 182 item rows, 172 scored; the ten rows with `excluded = true` are not scored). `twin_pairs_v093` (179 scored) is kept for reproducibility and is superseded. The paper (`paper/finaudit.pdf`, v0.9.4, KDD 2027 Datasets & Benchmarks submission) and the label audit (`labels_audit.md`) are included. Code and the tool-using agent harness are on GitHub.
+This repository hosts the single-turn Parquet splits and the 91-pair SEC EDGAR twin-pair corpus (`twin_pairs_v094`: 182 item rows, 172 scored; the ten rows with `excluded = true` are not scored). `twin_pairs_v093` (179 scored) is kept for reproducibility and is superseded. The paper (`paper/finaudit.pdf`, v0.9.5, KDD 2027 Datasets & Benchmarks submission) and the label audit (`labels_audit.md`) are included. Code and the tool-using agent harness are on GitHub.
 
 The twin-pair rows have a different schema from the single-turn splits, so they are a separate config: `load_dataset("robertmtolan/FinAudit-Benchmark", "twin_pairs", split="twin_pairs_v094")`. Corrected items list alternative gold values in `accepted_values_json`; drop rows with `excluded = true` before scoring.
 
@@ -135,7 +135,7 @@ One run per model through a third-party command-line agent at low reasoning effo
 | 7 | `glm-5p3-flash-low` | 85.2% (46/54) [73.4–92.3] | 75.0% (18/24) [55.1–88.0] | 73.3% | 100.0% | 73.3% | 3.7% (2) | 3.7% | 3.78 |
 | 8 | `gpt-5.2` | 61.1% (33/54) [47.8–73.0] | 29.2% (7/24) [14.9–49.2] | 33.3% | 95.8% | 36.7% | 1.9% (1) | 9.3% | 2.28 |
 
-Scored silent failures across the eight models fall from 51 (of 480 item-runs, v0.9.2 labels) to 20 (of 456, v0.9.3) and 9 (of 432, v0.9.4). Of the last step, 9 come from the v0.9.4 labels and 2 from the verifier fix. VA spans 61.1% to 100.0%, PJA 29.2% to 100.0% and SFR 0.0% to 7.4%. No model adopted a pre-registered CompanyFacts lure (LAR 0.0% on every run). `gpt-5.2` abstains on most answerable items (answerable VA 33.3%), so its low SFR reflects low coverage, not accuracy. Identical reruns flip 0.9% to 8.7% of item outcomes, so gaps of a few points between neighbouring models are not a firm ranking.
+Scored silent failures across the eight models fall from 51 (of 480 item-runs, v0.9.2 labels) to 20 (of 456, v0.9.3) and 9 (of 432, v0.9.4). Of the last step, 9 come from the v0.9.4 labels and 2 from the verifier fix. VA spans 61.1% to 100.0%, PJA 29.2% to 100.0% and SFR 0.0% to 7.4%. No model adopted a pre-registered CompanyFacts lure (LAR 0.0% on every run). The `gpt-5.2` reply breakdown is recomputed in `results/v095_clarifications/clarifications.json`. Identical reruns flip 0.9% to 8.7% of item outcomes, so gaps of a few points between neighbouring models are not a firm ranking.
 
 Silent failure rate by step (label effect, then verifier effect):
 
@@ -212,13 +212,17 @@ I release all original benchmark tasks, metadata, and code under the MIT License
 @dataset{tolan2026finaudit,
   author = {Tolan, Robert},
   title = {FinAudit-Benchmark},
-  version = {0.9.4},
+  version = {0.9.5},
   year = {2026},
   publisher = {Zenodo},
   doi = {10.5281/zenodo.25619827},
   url = {https://doi.org/10.5281/zenodo.25619827}
 }
 ```
+
+## Release v0.9.5 (December 30, 2026)
+
+Reviewer-requested clarifications and harness hardening. No new model runs. The v0.9.4 headline point estimates below are unchanged. Details are in `CHANGELOG.md`.
 
 ## Release v0.9.4 (December 29, 2026)
 

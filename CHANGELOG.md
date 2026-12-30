@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.9.5 (2026-12-30)
+
+Reviewer-requested clarifications and harness hardening. No new model runs, and no v0.9.4 headline point estimate moves.
+
+- Question-wording leakage is restated from a committed recomputation (`tools/v095_clarifications.py`): the first-reported 0.4994 / 0.4851 stay as the earlier feature pass, and the released-corpus, template-held-out and concept-only figures are generated into the paper.
+- Lure adoption is stated as a count over lure-bearing answerable trajectories. The `gpt-5.2` row is given as raw reply counts, with a footnote on trajectories that made no tool call. The claim that its SFR is low only because it abstains is withdrawn.
+- `xbrl_only` numeric-match rates on the seed-42 draw are reported beside the existing verified-accuracy floor, with the note that a null citation cannot verify.
+- Leaderboard VA and PJA now show pair-clustered bootstrap intervals beside the Wilson intervals. The intervals are produced by `issuer_cluster_bootstrap_ci`.
+- The harness caps regex match length (2,000 characters), serialized tool-response size (48,000 characters) and tool calls per step (8). Each default is configurable; 0 disables the match cap or the response cap.
+- The December 25 pilot traces are tracked under `results/pilot_step1/`. Their per-item file carries `parse_error` recomputed from the saved replies, and the paper splits that pilot's invalid-format rate by cause. The sweep and ablation dumps are not in this revision, so those IFR columns stay unsplit.
+- Rendered system prompts and tool schemas for `text_only`, `xbrl_only`, `both`, `filing_xbrl` and `empty_control` are under `docs/prompts/`.
+
 ## v0.9.4 (2026-12-29)
 
 ### Label corrections

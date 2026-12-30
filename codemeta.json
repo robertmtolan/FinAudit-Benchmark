@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "FinAudit-Benchmark",
   "identifier": "https://doi.org/10.5281/zenodo.25619827",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "description": "Deterministic financial AI benchmark on SHA-256-pinned primary regulatory filings measuring Verified Accuracy, Pair-Joint Accuracy, Silent Failure Rate, and Lure Adoption Rate across tool-using LLM conditions.",
   "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/robertmtolan/FinAudit-Benchmark",
@@ -11,7 +11,7 @@
   "url": "https://finaudit.roberttolan.com",
   "downloadUrl": "https://pypi.org/project/finaudit-benchmark/",
   "datePublished": "2026-12-24",
-  "dateModified": "2026-12-29",
+  "dateModified": "2026-12-30",
   "developmentStatus": "active",
   "programmingLanguage": [
     "Python",

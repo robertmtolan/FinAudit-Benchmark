@@ -26,8 +26,9 @@ logs/
 .DS_Store
 Thumbs.db
 
-# Live eval trajectory dumps & local caches
+# Live eval trajectory dumps & local caches.
+# The December 25 pilot traces are small and are the public exception.
 results/*.jsonl
 results/**/*.jsonl
-results/pilot_step1/
+!results/pilot_step1/*.jsonl
 .cache/

@@ -23,8 +23,8 @@ identifiers:
 repository-code: "https://github.com/robertmtolan/FinAudit-Benchmark"
 url: "https://finaudit.roberttolan.com"
 license: MIT
-version: "0.9.4"
-date-released: "2026-12-29"
+version: "0.9.5"
+date-released: "2026-12-30"
 keywords:
   - financial-ai
   - benchmark
