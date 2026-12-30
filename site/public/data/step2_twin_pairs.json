@@ -1,6 +1,36 @@
 {
   "kind": "finaudit.step2_twin_pairs",
   "schema_version": "1.0.0",
+  "benchmark_version": "0.9.2",
+  "paper": {
+    "title": "FinAudit-Benchmark: Where SEC Footnote Answers Live in XBRL, and Why Single-Run Agent Tool Ablations Mislead",
+    "version": "0.9.2",
+    "url": "https://finaudit.roberttolan.com/paper/finaudit.pdf",
+    "leaderboard_table": "Eight-model live twin-pair leaderboard (single run, seed 42)"
+  },
+  "corpus": {
+    "n_pairs": 91,
+    "n_items": 182,
+    "n_unique_ciks": 91,
+    "n_post_cutoff_2026h2": 65,
+    "by_failure_mode": {
+      "covenants_off_bs": 22,
+      "footnote_vs_face": 20,
+      "non_gaap_bridges": 21,
+      "restatements": 9,
+      "unit_segment_shifts": 19
+    },
+    "source": "tasks/twin_pairs/admitted_v1_100.json"
+  },
+  "xbrl_availability_audit": {
+    "n_answerable": 91,
+    "in_companyfacts": 0,
+    "filing_xbrl_only": 55,
+    "filing_xbrl_only_dimensional_std": 44,
+    "filing_xbrl_only_extension_tag": 11,
+    "untagged": 36,
+    "source": "results/filing_xbrl_audit/audit_91_items.json"
+  },
   "dataset_status": "live",
   "generated_utc": "2026-12-26T06:49:17Z",
   "condition": "both",
@@ -964,6 +994,7 @@
   ],
   "ablation_3cond": {
     "harness": "openai-compatible-api",
+    "note": "Single seed (42), as reported in v0.9.1. The five-seed check in \"multiseed\" supersedes its tool-effect deltas.",
     "n_pairs": 30,
     "n_items_per_condition": 60,
     "seed": 42,
@@ -1249,5 +1280,1166 @@
         ]
       }
     ]
+  },
+  "multiseed": {
+    "source": "results/multiseed/multiseed_summary.json",
+    "units": "percentage points; mean, sample std, min and max across seeds",
+    "seeds": [
+      42,
+      7,
+      123,
+      2027,
+      314
+    ],
+    "seed_semantics": "seed = stratified 30-pair draw from the 91-pair admitted corpus; temperature 0; max_steps 8",
+    "models": [
+      "deepseek-v4.1-flash",
+      "glm-5.3-flash"
+    ],
+    "conditions": [
+      "text_only",
+      "xbrl_only",
+      "both",
+      "filing_xbrl",
+      "empty_control"
+    ],
+    "trajectories_total": 3000,
+    "unique_pairs_covered": 62,
+    "metrics": [
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "condition": "text_only",
+        "va": {
+          "mean": 90.02,
+          "std": 3.1,
+          "min": 86.7,
+          "max": 93.3
+        },
+        "pja": {
+          "mean": 83.36,
+          "std": 6.23,
+          "min": 76.7,
+          "max": 90.0
+        },
+        "abstain_u": {
+          "mean": 88.66,
+          "std": 4.46,
+          "min": 83.3,
+          "max": 93.3
+        },
+        "cit_ans": {
+          "mean": 98.02,
+          "std": 1.81,
+          "min": 96.7,
+          "max": 100.0
+        },
+        "sfr": {
+          "mean": 9.98,
+          "std": 3.1,
+          "min": 6.7,
+          "max": 13.3
+        },
+        "ifr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "condition": "xbrl_only",
+        "va": {
+          "mean": 47.0,
+          "std": 1.37,
+          "min": 45.0,
+          "max": 48.3
+        },
+        "pja": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "abstain_u": {
+          "mean": 94.0,
+          "std": 2.81,
+          "min": 90.0,
+          "max": 96.7
+        },
+        "cit_ans": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "sfr": {
+          "mean": 8.34,
+          "std": 1.65,
+          "min": 6.7,
+          "max": 10.0
+        },
+        "ifr": {
+          "mean": 0.34,
+          "std": 0.76,
+          "min": 0.0,
+          "max": 1.7
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "condition": "both",
+        "va": {
+          "mean": 89.98,
+          "std": 3.1,
+          "min": 86.7,
+          "max": 93.3
+        },
+        "pja": {
+          "mean": 83.34,
+          "std": 6.23,
+          "min": 76.7,
+          "max": 90.0
+        },
+        "abstain_u": {
+          "mean": 89.34,
+          "std": 2.76,
+          "min": 86.7,
+          "max": 93.3
+        },
+        "cit_ans": {
+          "mean": 98.02,
+          "std": 1.81,
+          "min": 96.7,
+          "max": 100.0
+        },
+        "sfr": {
+          "mean": 10.02,
+          "std": 3.1,
+          "min": 6.7,
+          "max": 13.3
+        },
+        "ifr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "condition": "filing_xbrl",
+        "va": {
+          "mean": 91.66,
+          "std": 2.64,
+          "min": 88.3,
+          "max": 95.0
+        },
+        "pja": {
+          "mean": 86.0,
+          "std": 5.95,
+          "min": 80.0,
+          "max": 93.3
+        },
+        "abstain_u": {
+          "mean": 90.66,
+          "std": 2.76,
+          "min": 86.7,
+          "max": 93.3
+        },
+        "cit_ans": {
+          "mean": 99.34,
+          "std": 1.48,
+          "min": 96.7,
+          "max": 100.0
+        },
+        "sfr": {
+          "mean": 8.0,
+          "std": 2.48,
+          "min": 5.0,
+          "max": 11.7
+        },
+        "ifr": {
+          "mean": 0.34,
+          "std": 0.76,
+          "min": 0.0,
+          "max": 1.7
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "condition": "empty_control",
+        "va": {
+          "mean": 90.66,
+          "std": 1.9,
+          "min": 88.3,
+          "max": 93.3
+        },
+        "pja": {
+          "mean": 83.32,
+          "std": 2.37,
+          "min": 80.0,
+          "max": 86.7
+        },
+        "abstain_u": {
+          "mean": 90.0,
+          "std": 3.3,
+          "min": 86.7,
+          "max": 93.3
+        },
+        "cit_ans": {
+          "mean": 98.68,
+          "std": 1.81,
+          "min": 96.7,
+          "max": 100.0
+        },
+        "sfr": {
+          "mean": 8.66,
+          "std": 2.48,
+          "min": 5.0,
+          "max": 11.7
+        },
+        "ifr": {
+          "mean": 0.34,
+          "std": 0.76,
+          "min": 0.0,
+          "max": 1.7
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "condition": "text_only",
+        "va": {
+          "mean": 79.32,
+          "std": 3.25,
+          "min": 76.7,
+          "max": 85.0
+        },
+        "pja": {
+          "mean": 63.98,
+          "std": 5.94,
+          "min": 56.7,
+          "max": 73.3
+        },
+        "abstain_u": {
+          "mean": 79.34,
+          "std": 2.76,
+          "min": 76.7,
+          "max": 83.3
+        },
+        "cit_ans": {
+          "mean": 82.66,
+          "std": 6.39,
+          "min": 76.7,
+          "max": 93.3
+        },
+        "sfr": {
+          "mean": 19.0,
+          "std": 3.27,
+          "min": 13.3,
+          "max": 21.7
+        },
+        "ifr": {
+          "mean": 1.7,
+          "std": 0.0,
+          "min": 1.7,
+          "max": 1.7
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "condition": "xbrl_only",
+        "va": {
+          "mean": 43.34,
+          "std": 2.04,
+          "min": 41.7,
+          "max": 46.7
+        },
+        "pja": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "abstain_u": {
+          "mean": 86.66,
+          "std": 4.08,
+          "min": 83.3,
+          "max": 93.3
+        },
+        "cit_ans": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "sfr": {
+          "mean": 11.68,
+          "std": 1.17,
+          "min": 10.0,
+          "max": 13.3
+        },
+        "ifr": {
+          "mean": 3.68,
+          "std": 2.17,
+          "min": 1.7,
+          "max": 6.7
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "condition": "both",
+        "va": {
+          "mean": 78.98,
+          "std": 4.34,
+          "min": 73.3,
+          "max": 83.3
+        },
+        "pja": {
+          "mean": 64.66,
+          "std": 6.89,
+          "min": 56.7,
+          "max": 73.3
+        },
+        "abstain_u": {
+          "mean": 79.34,
+          "std": 3.61,
+          "min": 76.7,
+          "max": 83.3
+        },
+        "cit_ans": {
+          "mean": 86.0,
+          "std": 5.95,
+          "min": 80.0,
+          "max": 93.3
+        },
+        "sfr": {
+          "mean": 18.66,
+          "std": 3.8,
+          "min": 15.0,
+          "max": 23.3
+        },
+        "ifr": {
+          "mean": 2.34,
+          "std": 1.89,
+          "min": 0.0,
+          "max": 5.0
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "condition": "filing_xbrl",
+        "va": {
+          "mean": 76.98,
+          "std": 2.74,
+          "min": 73.3,
+          "max": 80.0
+        },
+        "pja": {
+          "mean": 60.66,
+          "std": 5.48,
+          "min": 53.3,
+          "max": 66.7
+        },
+        "abstain_u": {
+          "mean": 80.66,
+          "std": 3.61,
+          "min": 76.7,
+          "max": 83.3
+        },
+        "cit_ans": {
+          "mean": 80.0,
+          "std": 5.28,
+          "min": 73.3,
+          "max": 86.7
+        },
+        "sfr": {
+          "mean": 21.34,
+          "std": 3.8,
+          "min": 16.7,
+          "max": 26.7
+        },
+        "ifr": {
+          "mean": 1.68,
+          "std": 1.17,
+          "min": 0.0,
+          "max": 3.3
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "condition": "empty_control",
+        "va": {
+          "mean": 76.98,
+          "std": 2.74,
+          "min": 73.3,
+          "max": 80.0
+        },
+        "pja": {
+          "mean": 62.68,
+          "std": 5.95,
+          "min": 56.7,
+          "max": 70.0
+        },
+        "abstain_u": {
+          "mean": 78.68,
+          "std": 2.95,
+          "min": 76.7,
+          "max": 83.3
+        },
+        "cit_ans": {
+          "mean": 80.64,
+          "std": 4.34,
+          "min": 73.3,
+          "max": 83.3
+        },
+        "sfr": {
+          "mean": 21.66,
+          "std": 2.64,
+          "min": 18.3,
+          "max": 25.0
+        },
+        "ifr": {
+          "mean": 1.36,
+          "std": 0.76,
+          "min": 0.0,
+          "max": 1.7
+        }
+      }
+    ],
+    "paired_deltas": [
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "contrast": "both - text_only",
+        "stratum": "all",
+        "d_va": {
+          "mean": -0.04,
+          "std": 2.04,
+          "min": -3.4,
+          "max": 1.6
+        },
+        "d_pja": {
+          "mean": -0.02,
+          "std": 4.08,
+          "min": -6.7,
+          "max": 3.3
+        },
+        "d_sfr": {
+          "mean": 0.04,
+          "std": 2.04,
+          "min": -1.6,
+          "max": 3.4
+        },
+        "va_per_seed": {
+          "42": -3.4,
+          "7": 1.6,
+          "123": 0.0,
+          "2027": 0.0,
+          "314": 1.6
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "contrast": "both - text_only",
+        "stratum": "filing_xbrl_only",
+        "d_va": {
+          "mean": -0.5,
+          "std": 2.74,
+          "min": -5.0,
+          "max": 2.5
+        },
+        "d_pja": {
+          "mean": -1.0,
+          "std": 5.48,
+          "min": -10.0,
+          "max": 5.0
+        },
+        "d_sfr": {
+          "mean": 0.5,
+          "std": 2.74,
+          "min": -2.5,
+          "max": 5.0
+        },
+        "va_per_seed": {
+          "42": -5.0,
+          "7": 0.0,
+          "123": 0.0,
+          "2027": 0.0,
+          "314": 2.5
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "contrast": "both - text_only",
+        "stratum": "untagged",
+        "d_va": {
+          "mean": 1.12,
+          "std": 2.5,
+          "min": 0.0,
+          "max": 5.6
+        },
+        "d_pja": {
+          "mean": 2.22,
+          "std": 4.96,
+          "min": 0.0,
+          "max": 11.1
+        },
+        "d_sfr": {
+          "mean": -1.12,
+          "std": 2.5,
+          "min": -5.6,
+          "max": 0.0
+        },
+        "va_per_seed": {
+          "42": 0.0,
+          "7": 5.6,
+          "123": 0.0,
+          "2027": 0.0,
+          "314": 0.0
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "contrast": "filing_xbrl - both",
+        "stratum": "all",
+        "d_va": {
+          "mean": 1.68,
+          "std": 1.2,
+          "min": 0.0,
+          "max": 3.4
+        },
+        "d_pja": {
+          "mean": 2.66,
+          "std": 2.8,
+          "min": 0.0,
+          "max": 6.7
+        },
+        "d_sfr": {
+          "mean": -2.02,
+          "std": 1.43,
+          "min": -3.4,
+          "max": 0.0
+        },
+        "va_per_seed": {
+          "42": 3.4,
+          "7": 1.7,
+          "123": 1.7,
+          "2027": 1.6,
+          "314": 0.0
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "contrast": "filing_xbrl - both",
+        "stratum": "filing_xbrl_only",
+        "d_va": {
+          "mean": 2.5,
+          "std": 1.77,
+          "min": 0.0,
+          "max": 5.0
+        },
+        "d_pja": {
+          "mean": 4.06,
+          "std": 4.2,
+          "min": 0.0,
+          "max": 10.0
+        },
+        "d_sfr": {
+          "mean": -2.98,
+          "std": 2.04,
+          "min": -5.0,
+          "max": 0.0
+        },
+        "va_per_seed": {
+          "42": 5.0,
+          "7": 2.4,
+          "123": 2.5,
+          "2027": 2.6,
+          "314": 0.0
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "contrast": "filing_xbrl - both",
+        "stratum": "untagged",
+        "d_va": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "d_pja": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "d_sfr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "va_per_seed": {
+          "42": 0.0,
+          "7": 0.0,
+          "123": 0.0,
+          "2027": 0.0,
+          "314": 0.0
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "contrast": "filing_xbrl - text_only",
+        "stratum": "all",
+        "d_va": {
+          "mean": 1.64,
+          "std": 1.17,
+          "min": 0.0,
+          "max": 3.3
+        },
+        "d_pja": {
+          "mean": 2.64,
+          "std": 1.48,
+          "min": 0.0,
+          "max": 3.3
+        },
+        "d_sfr": {
+          "mean": -1.98,
+          "std": 1.83,
+          "min": -5.0,
+          "max": 0.0
+        },
+        "va_per_seed": {
+          "42": 0.0,
+          "7": 3.3,
+          "123": 1.7,
+          "2027": 1.6,
+          "314": 1.6
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "contrast": "filing_xbrl - text_only",
+        "stratum": "filing_xbrl_only",
+        "d_va": {
+          "mean": 2.0,
+          "std": 1.12,
+          "min": 0.0,
+          "max": 2.6
+        },
+        "d_pja": {
+          "mean": 3.06,
+          "std": 2.8,
+          "min": 0.0,
+          "max": 5.3
+        },
+        "d_sfr": {
+          "mean": -2.48,
+          "std": 1.7,
+          "min": -4.8,
+          "max": 0.0
+        },
+        "va_per_seed": {
+          "42": 0.0,
+          "7": 2.4,
+          "123": 2.5,
+          "2027": 2.6,
+          "314": 2.5
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "contrast": "filing_xbrl - text_only",
+        "stratum": "untagged",
+        "d_va": {
+          "mean": 1.12,
+          "std": 2.5,
+          "min": 0.0,
+          "max": 5.6
+        },
+        "d_pja": {
+          "mean": 2.22,
+          "std": 4.96,
+          "min": 0.0,
+          "max": 11.1
+        },
+        "d_sfr": {
+          "mean": -1.12,
+          "std": 2.5,
+          "min": -5.6,
+          "max": 0.0
+        },
+        "va_per_seed": {
+          "42": 0.0,
+          "7": 5.6,
+          "123": 0.0,
+          "2027": 0.0,
+          "314": 0.0
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "contrast": "empty_control - both",
+        "stratum": "all",
+        "d_va": {
+          "mean": 0.68,
+          "std": 2.53,
+          "min": -3.3,
+          "max": 3.4
+        },
+        "d_pja": {
+          "mean": -0.02,
+          "std": 4.7,
+          "min": -6.7,
+          "max": 3.3
+        },
+        "d_sfr": {
+          "mean": -1.36,
+          "std": 1.82,
+          "min": -3.4,
+          "max": 1.6
+        },
+        "va_per_seed": {
+          "42": 1.7,
+          "7": 3.4,
+          "123": 0.0,
+          "2027": 1.6,
+          "314": -3.3
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "contrast": "empty_control - both",
+        "stratum": "filing_xbrl_only",
+        "d_va": {
+          "mean": 1.48,
+          "std": 2.8,
+          "min": -2.5,
+          "max": 4.8
+        },
+        "d_pja": {
+          "mean": 1.0,
+          "std": 5.48,
+          "min": -5.0,
+          "max": 5.3
+        },
+        "d_sfr": {
+          "mean": -1.98,
+          "std": 2.69,
+          "min": -4.8,
+          "max": 2.5
+        },
+        "va_per_seed": {
+          "42": 2.5,
+          "7": 4.8,
+          "123": 0.0,
+          "2027": 2.6,
+          "314": -2.5
+        }
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "contrast": "empty_control - both",
+        "stratum": "untagged",
+        "d_va": {
+          "mean": -1.0,
+          "std": 2.24,
+          "min": -5.0,
+          "max": 0.0
+        },
+        "d_pja": {
+          "mean": -2.0,
+          "std": 4.47,
+          "min": -10.0,
+          "max": 0.0
+        },
+        "d_sfr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "va_per_seed": {
+          "42": 0.0,
+          "7": 0.0,
+          "123": 0.0,
+          "2027": 0.0,
+          "314": -5.0
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "contrast": "both - text_only",
+        "stratum": "all",
+        "d_va": {
+          "mean": -0.34,
+          "std": 3.62,
+          "min": -5.0,
+          "max": 5.0
+        },
+        "d_pja": {
+          "mean": 0.68,
+          "std": 4.93,
+          "min": -6.6,
+          "max": 6.7
+        },
+        "d_sfr": {
+          "mean": -0.34,
+          "std": 2.99,
+          "min": -5.0,
+          "max": 1.7
+        },
+        "va_per_seed": {
+          "42": -5.0,
+          "7": 0.0,
+          "123": 5.0,
+          "2027": 0.0,
+          "314": -1.7
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "contrast": "both - text_only",
+        "stratum": "filing_xbrl_only",
+        "d_va": {
+          "mean": 1.0,
+          "std": 2.24,
+          "min": -2.5,
+          "max": 2.6
+        },
+        "d_pja": {
+          "mean": 2.0,
+          "std": 4.47,
+          "min": -5.0,
+          "max": 5.2
+        },
+        "d_sfr": {
+          "mean": -0.48,
+          "std": 2.07,
+          "min": -2.5,
+          "max": 2.5
+        },
+        "va_per_seed": {
+          "42": -2.5,
+          "7": 2.4,
+          "123": 0.0,
+          "2027": 2.6,
+          "314": 2.5
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "contrast": "both - text_only",
+        "stratum": "untagged",
+        "d_va": {
+          "mean": -3.02,
+          "std": 10.38,
+          "min": -10.0,
+          "max": 15.0
+        },
+        "d_pja": {
+          "mean": -2.22,
+          "std": 13.22,
+          "min": -11.1,
+          "max": 20.0
+        },
+        "d_sfr": {
+          "mean": -0.1,
+          "std": 9.29,
+          "min": -15.0,
+          "max": 10.0
+        },
+        "va_per_seed": {
+          "42": -10.0,
+          "7": -5.6,
+          "123": 15.0,
+          "2027": -4.5,
+          "314": -10.0
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "contrast": "filing_xbrl - both",
+        "stratum": "all",
+        "d_va": {
+          "mean": -2.0,
+          "std": 2.17,
+          "min": -5.0,
+          "max": 0.0
+        },
+        "d_pja": {
+          "mean": -4.0,
+          "std": 2.78,
+          "min": -6.7,
+          "max": 0.0
+        },
+        "d_sfr": {
+          "mean": 2.68,
+          "std": 2.23,
+          "min": 0.0,
+          "max": 5.0
+        },
+        "va_per_seed": {
+          "42": 0.0,
+          "7": 0.0,
+          "123": -5.0,
+          "2027": -1.7,
+          "314": -3.3
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "contrast": "filing_xbrl - both",
+        "stratum": "filing_xbrl_only",
+        "d_va": {
+          "mean": -3.02,
+          "std": 2.73,
+          "min": -7.5,
+          "max": 0.0
+        },
+        "d_pja": {
+          "mean": -4.04,
+          "std": 4.2,
+          "min": -10.0,
+          "max": 0.0
+        },
+        "d_sfr": {
+          "mean": 3.5,
+          "std": 1.37,
+          "min": 2.4,
+          "max": 5.0
+        },
+        "va_per_seed": {
+          "42": -2.5,
+          "7": 0.0,
+          "123": -2.5,
+          "2027": -2.6,
+          "314": -7.5
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "contrast": "filing_xbrl - both",
+        "stratum": "untagged",
+        "d_va": {
+          "mean": 0.0,
+          "std": 6.12,
+          "min": -10.0,
+          "max": 5.0
+        },
+        "d_pja": {
+          "mean": -4.0,
+          "std": 8.94,
+          "min": -20.0,
+          "max": 0.0
+        },
+        "d_sfr": {
+          "mean": 1.1,
+          "std": 6.41,
+          "min": -5.0,
+          "max": 10.0
+        },
+        "va_per_seed": {
+          "42": 5.0,
+          "7": 0.0,
+          "123": -10.0,
+          "2027": 0.0,
+          "314": 5.0
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "contrast": "filing_xbrl - text_only",
+        "stratum": "all",
+        "d_va": {
+          "mean": -2.34,
+          "std": 2.53,
+          "min": -5.0,
+          "max": 0.0
+        },
+        "d_pja": {
+          "mean": -3.32,
+          "std": 4.7,
+          "min": -10.0,
+          "max": 0.0
+        },
+        "d_sfr": {
+          "mean": 2.34,
+          "std": 2.81,
+          "min": 0.0,
+          "max": 6.7
+        },
+        "va_per_seed": {
+          "42": -5.0,
+          "7": 0.0,
+          "123": 0.0,
+          "2027": -1.7,
+          "314": -5.0
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "contrast": "filing_xbrl - text_only",
+        "stratum": "filing_xbrl_only",
+        "d_va": {
+          "mean": -2.02,
+          "std": 3.23,
+          "min": -5.0,
+          "max": 2.4
+        },
+        "d_pja": {
+          "mean": -2.04,
+          "std": 5.64,
+          "min": -10.0,
+          "max": 4.8
+        },
+        "d_sfr": {
+          "mean": 3.02,
+          "std": 2.73,
+          "min": 0.0,
+          "max": 7.5
+        },
+        "va_per_seed": {
+          "42": -5.0,
+          "7": 2.4,
+          "123": -2.5,
+          "2027": 0.0,
+          "314": -5.0
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "contrast": "filing_xbrl - text_only",
+        "stratum": "untagged",
+        "d_va": {
+          "mean": -3.02,
+          "std": 4.5,
+          "min": -5.6,
+          "max": 5.0
+        },
+        "d_pja": {
+          "mean": -6.22,
+          "std": 5.7,
+          "min": -11.1,
+          "max": 0.0
+        },
+        "d_sfr": {
+          "mean": 1.0,
+          "std": 4.18,
+          "min": -5.0,
+          "max": 5.0
+        },
+        "va_per_seed": {
+          "42": -5.0,
+          "7": -5.6,
+          "123": 5.0,
+          "2027": -4.5,
+          "314": -5.0
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "contrast": "empty_control - both",
+        "stratum": "all",
+        "d_va": {
+          "mean": -2.0,
+          "std": 2.71,
+          "min": -5.0,
+          "max": 1.6
+        },
+        "d_pja": {
+          "mean": -1.98,
+          "std": 4.43,
+          "min": -6.6,
+          "max": 3.3
+        },
+        "d_sfr": {
+          "mean": 3.0,
+          "std": 3.79,
+          "min": -3.3,
+          "max": 6.7
+        },
+        "va_per_seed": {
+          "42": 0.0,
+          "7": -3.3,
+          "123": -3.3,
+          "2027": 1.6,
+          "314": -5.0
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "contrast": "empty_control - both",
+        "stratum": "filing_xbrl_only",
+        "d_va": {
+          "mean": -2.0,
+          "std": 2.09,
+          "min": -5.0,
+          "max": 0.0
+        },
+        "d_pja": {
+          "mean": -1.0,
+          "std": 2.24,
+          "min": -5.0,
+          "max": 0.0
+        },
+        "d_sfr": {
+          "mean": 1.96,
+          "std": 3.33,
+          "min": -2.7,
+          "max": 5.0
+        },
+        "va_per_seed": {
+          "42": -5.0,
+          "7": 0.0,
+          "123": -2.5,
+          "2027": 0.0,
+          "314": -2.5
+        }
+      },
+      {
+        "model_id": "glm-5.3-flash",
+        "contrast": "empty_control - both",
+        "stratum": "untagged",
+        "d_va": {
+          "mean": -2.32,
+          "std": 9.24,
+          "min": -11.1,
+          "max": 10.0
+        },
+        "d_pja": {
+          "mean": -4.62,
+          "std": 15.56,
+          "min": -22.2,
+          "max": 10.0
+        },
+        "d_sfr": {
+          "mean": 5.44,
+          "std": 8.31,
+          "min": -4.5,
+          "max": 16.7
+        },
+        "va_per_seed": {
+          "42": 10.0,
+          "7": -11.1,
+          "123": -5.0,
+          "2027": 4.5,
+          "314": -10.0
+        }
+      }
+    ],
+    "rerun_agreement_vs_seed42": {
+      "deepseek-v4.1-flash": {
+        "shared_item_runs": 620,
+        "same_correctness": 603,
+        "agreement_pct": 97.3
+      },
+      "glm-5.3-flash": {
+        "shared_item_runs": 620,
+        "same_correctness": 570,
+        "agreement_pct": 91.9
+      }
+    }
   }
 }

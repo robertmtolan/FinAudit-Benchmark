@@ -44,7 +44,7 @@ export function Reproduce() {
         <div id="cite" className="min-w-0 md:border-l md:border-rule md:pl-7">
           <h2 className="section-title">Cite this work</h2>
           <p className="my-4 font-serif text-lg leading-snug">
-            {SITE.author} (2026). <em>{SITE.name}. Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings.</em>
+            {SITE.author} (2026). <em>{SITE.name}: Where SEC Footnote Answers Live in XBRL, and Why Single-Run Agent Tool Ablations Mislead.</em>
           </p>
           <p className="mb-4 font-mono text-xs text-ink-muted">
             Version 0.9.2 · <a href={SITE.links.zenodo} className="text-pass hover:underline">DOI {SITE.doi}</a> ·{' '}

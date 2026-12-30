@@ -1,50 +1,58 @@
 # FinAudit-Benchmark
 
 <!-- finaudit:live:start -->
-- Pinned primary filing manifests: 50 (CA, DE, DK, FR, GB, JP, KR, NL, US; FY2022–FY2026)
-- Supported global registries: 8 (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, HKEXnews, Canada SEDAR+)
-- Verified model runs: 13
-- Last updated: 2026-12-24
+- Version: 0.9.2
+- Twin pairs: 91 (182 items) from 91 SEC issuers on SHA-256-pinned filings, 65 filed in 2026 H2
+- Answers in SEC CompanyFacts: 0 of 91. Tagged only in the filing's own XBRL: 55. Untagged: 36
+- Leaderboard: 8 models, one run each, 30 pairs (60 items), condition both
+- Multi-seed check: 2 models, 5 tool conditions, 5 seeds (3000 trajectories)
+- Last updated: 2026-12-28
 <!-- finaudit:live:end -->
 
-> Open evaluation framework (v0.9.2) measuring Silent Failure Rate, selective abstention, and tiered-routing cost on SHA-256-pinned global primary regulatory filings.
+> Twin-pair benchmark of 91 answerable and unanswerable footnote questions on SHA-256-pinned, unedited SEC filings. It measures whether tool-using agents answer with a verbatim numeric citation or abstain, and where the answers sit in XBRL.
 
 Sole author: [Robert Tolan](https://roberttolan.com) (tolanro@tcd.ie).
 ORCID: [0000-0002-1520-8133](https://orcid.org/0000-0002-1520-8133) | Google Scholar: [Profile](https://scholar.google.com/citations?user=eqnEKdUAAAAJ&hl=en)
-Version: 0.9.2. Dataset license: MIT. Code license: MIT.
+Version: 0.9.2 (2026-12-28). Dataset license: MIT. Code license: MIT.
+Preprint: "FinAudit-Benchmark: Where SEC Footnote Answers Live in XBRL, and Why Single-Run Agent Tool Ablations Mislead".
 Zenodo DOI: [10.5281/zenodo.25619828](https://doi.org/10.5281/zenodo.25619828) (Concept DOI: [10.5281/zenodo.25619827](https://doi.org/10.5281/zenodo.25619827))
 
 ## Canonical Links
 - [Benchmark Site](https://finaudit.roberttolan.com/)
-- [Preprint PDF](https://finaudit.roberttolan.com/paper/finaudit.pdf)
+- [Preprint PDF (v0.9.2)](https://finaudit.roberttolan.com/paper/finaudit.pdf)
 - [GitHub Repository](https://github.com/robertmtolan/FinAudit-Benchmark)
 - [Hugging Face Dataset](https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark)
 - [Full Methodology and Data Dictionary](https://finaudit.roberttolan.com/llms-full.txt)
 - [Author Site](https://roberttolan.com/research/)
 
-## Verified v0.9.0 Results
-- Track A Audited Core: 13 live model runs across 10 labs (156 graded traces) over 12 audited tasks.
-- Full-Filing Stress Pilot: 18 tasks across 276 chunks, 0 chunk errors, 93.3% mean Recall@k (14/15 answerable tasks at full recall).
-- Adversarial Forensic Slice: 20 full-filing tasks, 348 CLI calls, 0 CLI errors.
-  - Gemini 4 Argon (B2 1M full-context): 20/20 correct, 0.0% SFR, 0 false refusals, $640.24 per 1k tasks.
-  - Claude Opus 5.6 (B1 tiered routed): 19/20 correct, 0.0% SFR, 1 false refusal, $316.34 per 1k tasks.
-  - GPT-6.3 Astra (B1 tiered routed): 18/20 correct, 0.0% SFR, 2 false refusals, $227.12 per 1k tasks.
-  - Grok 4.7 (B1 tiered routed): 18/20 correct, 5.0% SFR, 1 false refusal, $422.10 per 1k tasks.
-- Stage-1 v1.2.0 Verbatim Verifier: 319/323 extracted spans verbatim (98.76% pass rate), 0 numeric mutations, 34% to 65% cost reduction versus full-context control.
-- Corpus Scale: 76-task public v1 preview spanning global jurisdictions and 4 accounting standards (US GAAP, IFRS, J-GAAP, K-IFRS), plus 24 sealed held-out targets kept offline.
+## v0.9.2 Results (from the preprint)
+- Corpus: 91 twin pairs (182 items) from 91 SEC issuers, one pair per issuer, 65 from filings made in the second half of 2026. Each pair joins an answerable footnote question with an unanswerable twin on the same filing.
+- Data-availability audit: 0 of 91 answers are in the flat SEC CompanyFacts API. 55 (60.4%) are tagged only in the filing's own XBRL instance (44 dimensional standard tags, 11 company extensions). 36 (39.6%) are not tagged at all, including 17 of 21 non-GAAP bridges.
+- Answerability cannot be predicted from question wording: cross-validated classifier accuracy 0.4994 (stratified) and 0.4851 (issuer-grouped).
+- Leaderboard: 8 models under the `both` tool condition on 30 stratified pairs (60 items each, one run, seed 42). Verified Accuracy 63.3% to 91.7%, Silent Failure Rate 3.3% to 18.3%. Lure Adoption Rate was 0.0% for every model.
+- Five-seed check: 5 tool conditions x 2 models x 5 seeds (3,000 trajectories, temperature 0). CompanyFacts alone (`xbrl_only`) scores 0% Pair-Joint Accuracy on every seed. Adding CompanyFacts to filing text tools changes Verified Accuracy by 0.0 and -0.3 points on average. Filing-level XBRL adds 1.7 points for one model and costs 2.0 for the other. Identical reruns flip 2.7% and 8.1% of item outcomes.
+- The single-seed tool effects reported in v0.9.1 (a 3.3 to 5.0 point drop from adding CompanyFacts) did not replicate and are withdrawn in v0.9.2.
 
-## Six Forensic Failure Modes
-- `restatements`: revised or recast prior-period comparatives
-- `footnote_vs_face`: mandatory footnote qualifications versus primary statement lines
-- `non_gaap_bridges`: GAAP or IFRS reconciliation to management adjusted figures
-- `covenants_off_bs`: debt covenants, commitments, guarantees, leases, and merger terms
-- `selective_abstention`: missing or post-filing disclosures requiring refusal
-- `unit_segment_shifts`: scale changes, splits, segment redraws, and fiscal calendar shifts
+## Leaderboard (v0.9.2, `both` condition, 60 items per model, single run)
+| Model | VA | PJA | SFR | IFR |
+| --- | --- | --- | --- | --- |
+| Grok 4.7 Low (`grok-4.7-low`) | 91.7% | 86.7% | 8.3% | 0.0% |
+| DeepSeek V4.1 Flash (`deepseek-v41-flash-1017-medium`) | 90.0% | 83.3% | 6.7% | 0.0% |
+| Claude Opus 5 Low (`claude-opus-5-low`) | 86.7% | 76.7% | 11.7% | 1.7% |
+| Kimi K3 Low (`kimi-k3-low`) | 86.7% | 76.7% | 13.3% | 0.0% |
+| Gemini 3.5 Flash (`gemini-3.5-flash`) | 81.7% | 66.7% | 8.3% | 10.0% |
+| Claude Sonnet 5 Low (`claude-sonnet-5-low`) | 78.3% | 63.3% | 18.3% | 1.7% |
+| GLM 5.3 Flash Low (`glm-5p3-flash-low`) | 75.0% | 56.7% | 15.0% | 3.3% |
+| GPT-5.2 (`gpt-5.2`) | 63.3% | 33.3% | 3.3% | 8.3% |
+
+## Five Failure Modes
+- `covenants_off_bs`: credit facility limits, borrowing capacity, letters of credit and covenant thresholds in debt footnotes
+- `non_gaap_bridges`: adjusted EBITDA, free cash flow and reconciliation adjustments in MD&A
+- `footnote_vs_face`: values disclosed in the notes rather than as face-statement tags
+- `unit_segment_shifts`: backlog, remaining performance obligations and segment figures whose scope differs from consolidated totals
+- `restatements`: ASC 250 or SAB 108 error corrections and prior-period restatement adjustments
 
 ## Machine-Readable Endpoints
-- [JSON Schema](https://finaudit.roberttolan.com/data/schema.json)
-- [Track A Results](https://finaudit.roberttolan.com/data/results.json)
-- [Audit Traces](https://finaudit.roberttolan.com/data/traces.json)
-- [Adversarial Forensic Slice](https://finaudit.roberttolan.com/data/adversarial_pilot.json)
-- [Public Corpus](https://finaudit.roberttolan.com/data/corpus.json)
+- [v0.9.2 leaderboard, corpus summary, XBRL audit and multi-seed check](https://finaudit.roberttolan.com/data/step2_twin_pairs.json)
 - [Errata and Withdrawal Ledger](https://finaudit.roberttolan.com/data/withdrawal.json)
+- Earlier release v0.9.0, not part of the v0.9.2 preprint: [Track A results](https://finaudit.roberttolan.com/data/results.json), [audit traces](https://finaudit.roberttolan.com/data/traces.json), [JSON Schema for those files](https://finaudit.roberttolan.com/data/schema.json), [adversarial pilot](https://finaudit.roberttolan.com/data/adversarial_pilot.json), [offline baselines](https://finaudit.roberttolan.com/data/baselines.json), [global pinned corpus](https://finaudit.roberttolan.com/data/corpus.json)

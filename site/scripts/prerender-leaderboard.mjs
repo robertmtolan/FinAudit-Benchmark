@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const siteDir = resolve(here, '..');
 const indexPath = resolve(siteDir, 'index.html');
-const resultsPath = resolve(siteDir, 'public/data/results.json');
-const advPath = resolve(siteDir, 'public/data/adversarial_pilot.json');
+const step2Path = resolve(siteDir, 'public/data/step2_twin_pairs.json');
 
 const START = '<!-- finaudit:leaderboard:start -->';
 const END = '<!-- finaudit:leaderboard:end -->';
@@ -24,101 +23,45 @@ function pct(value) {
   return `${(Number(value) * 100).toFixed(1)}%`;
 }
 
-function usd(value) {
-  return `$${Number(value).toFixed(2)}`;
+function ci(pair) {
+  return `[${(pair[0] * 100).toFixed(1)}, ${(pair[1] * 100).toFixed(1)}]`;
 }
 
-function routeLabel(mode) {
-  if (mode === 'full_context') return 'Full context';
-  if (mode === 'tiered_routed') return 'Tiered routed';
-  return String(mode ?? '');
-}
+// The v0.9.2 preprint leaderboard: one run per model under the `both` condition.
+const step2 = JSON.parse(readFileSync(step2Path, 'utf8'));
+assert.equal(step2.kind, 'finaudit.step2_twin_pairs');
+const models = (step2.models ?? []).filter((m) => !m.is_fixture).sort((a, b) => a.rank - b.rank);
+assert(models.length > 0, 'No v0.9.2 leaderboard rows in step2_twin_pairs.json');
 
-const results = JSON.parse(readFileSync(resultsPath, 'utf8'));
-const models = (results.models ?? [])
-  .filter((m) => !m.is_fixture)
-  .sort((a, b) =>
-    (a.metrics.silent_failure_rate - b.metrics.silent_failure_rate) ||
-    (b.metrics.pass_rate - a.metrics.pass_rate) ||
-    (b.metrics.abstention_f1 - a.metrics.abstention_f1) ||
-    (b.metrics.citation_precision - a.metrics.citation_precision) ||
-    (a.cost_per_1k_tasks_usd - b.cost_per_1k_tasks_usd) ||
-    a.display_name.localeCompare(b.display_name),
-  );
-
-const trackARows = models.map((m) => {
-  const passed = m.counts.correct_pass + m.counts.correct_abstention;
-  const n = m.counts.n_tasks;
-  const abstDetail = `${pct(m.metrics.abstention_f1)} (${m.counts.correct_abstention}/${m.counts.correct_abstention + m.counts.missed_abstention}, FR ${m.counts.false_refusal})`;
-  const citeDetail = `${pct(m.metrics.citation_precision)} (${m.citations.correct}/${m.citations.emitted})`;
-  return [
-    '              <tr>',
-    `<th scope="row">${esc(m.display_name)}</th>`,
-    `<td>${esc(m.organization)}</td>`,
-    `<td>${esc(routeLabel(m.routing_mode))}</td>`,
-    `<td>${esc(pct(m.metrics.pass_rate))} (${passed}/${n})</td>`,
-    `<td>${esc(pct(m.metrics.silent_failure_rate))} (${m.counts.silent_failure}/${n})</td>`,
-    `<td>${esc(abstDetail)}</td>`,
-    `<td>${esc(citeDetail)}</td>`,
-    `<td>${esc(usd(m.cost_per_1k_tasks_usd))}</td>`,
-    '</tr>',
-  ].join('');
-});
+const rows = models.map((m) => [
+  '              <tr>',
+  `<th scope="row">${esc(m.display_name)}</th>`,
+  `<td>${esc(m.organization)}</td>`,
+  `<td>${esc(pct(m.verified_accuracy))} ${esc(ci(m.verified_accuracy_wilson_95))}</td>`,
+  `<td>${esc(pct(m.pair_joint_accuracy))} ${esc(ci(m.pair_joint_accuracy_wilson_95))}</td>`,
+  `<td>${esc(pct(m.unanswerable_abstention_rate))}</td>`,
+  `<td>${esc(pct(m.silent_failure_rate))} (${m.silent_failure_count}/${m.n_items})</td>`,
+  `<td>${esc(pct(m.invalid_format_rate))}</td>`,
+  '</tr>',
+].join(''));
 
 const sections = [
   `        ${START}`,
   '        <section aria-labelledby="verified-leaderboard-heading">',
-  `          <h2 id="verified-leaderboard-heading" class="section-title">Verified model leaderboard (Track A Audited Core, ${models.length} live runs)</h2>`,
-  `          <p>Pre-rendered at build time from <code>/data/results.json</code> (schema v${esc(results.schema_version ?? '1.1.0')}, generated ${esc(results.generated_at ?? '')}). Lower Silent Failure Rate is better; Abstention F1 reports selective abstention on unanswerable filings alongside false refusals (FR).</p>`,
+  `          <h2 id="verified-leaderboard-heading" class="section-title">Model leaderboard (v${esc(step2.benchmark_version)}, ${models.length} models)</h2>`,
+  `          <p>Pre-rendered at build time from <code>/data/step2_twin_pairs.json</code>. Condition <code>${esc(step2.condition)}</code>, ${step2.n_pairs} stratified twin pairs (${step2.n_items} items per model), seed ${step2.seed}, one run per model. Brackets are 95% Wilson intervals. Identical reruns flip 3% to 8% of item outcomes, so small gaps between neighbouring models are not a firm ranking.</p>`,
   '          <div class="overflow-x-auto">',
   '            <table class="reference-table">',
-  '              <thead><tr><th scope="col">Model</th><th scope="col">Lab</th><th scope="col">Route</th><th scope="col">Pass Rate</th><th scope="col">Silent Failure Rate</th><th scope="col">Selective Abstention (F1)</th><th scope="col">Citation Precision</th><th scope="col">$/1k Tasks</th></tr></thead>',
+  '              <thead><tr><th scope="col">Model</th><th scope="col">Lab</th><th scope="col">Verified Accuracy</th><th scope="col">Pair-Joint Accuracy</th><th scope="col">Abstention on unanswerable</th><th scope="col">Silent Failure Rate</th><th scope="col">Invalid Format Rate</th></tr></thead>',
   '              <tbody>',
-  ...trackARows,
+  ...rows,
   '              </tbody>',
   '            </table>',
   '          </div>',
+  '          <p>Earlier release v0.9.0 data (Track A core, adversarial pilot, global corpus) is still published under <code>/data/</code> but is not part of the v0.9.2 preprint.</p>',
   '        </section>',
+  `        ${END}`,
 ];
-
-if (existsSync(advPath)) {
-  const adv = JSON.parse(readFileSync(advPath, 'utf8'));
-  const advModels = (adv.models ?? []).slice().sort((a, b) =>
-    (a.sfr - b.sfr) ||
-    (b.accuracy - a.accuracy) ||
-    (a.usd_per_1k_tasks - b.usd_per_1k_tasks) ||
-    a.display_name.localeCompare(b.display_name),
-  );
-  if (advModels.length > 0) {
-    const advRows = advModels.map((m) => [
-      '              <tr>',
-      `<th scope="row">${esc(m.display_name)}</th>`,
-      `<td>${esc(m.arm_label ?? m.arm ?? '')}</td>`,
-      `<td>${m.correct}/${m.n} (${esc(pct(m.accuracy))})</td>`,
-      `<td>${esc(pct(m.sfr))} (${m.silent_failures}/${m.n})</td>`,
-      `<td>${m.false_refusal}</td>`,
-      `<td>${esc(usd(m.usd_per_1k_tasks))}</td>`,
-      '</tr>',
-    ].join(''));
-
-    sections.push(
-      '        <section aria-labelledby="adversarial-slice-heading">',
-      `          <h2 id="adversarial-slice-heading" class="section-title">Adversarial Forensic Slice (${esc(adv.task_count ?? 20)} full-filing tasks)</h2>`,
-      '          <p>Pre-rendered at build time from <code>/data/adversarial_pilot.json</code> across restatement/reclassification, off-balance-sheet VIE/covenant, GAAP/IFRS reconciliation, and adversarial abstention.</p>',
-      '          <div class="overflow-x-auto">',
-      '            <table class="reference-table">',
-      '              <thead><tr><th scope="col">Model</th><th scope="col">Arm</th><th scope="col">Correct</th><th scope="col">Silent Failure Rate</th><th scope="col">False Refusals</th><th scope="col">$/1k Tasks</th></tr></thead>',
-      '              <tbody>',
-      ...advRows,
-      '              </tbody>',
-      '            </table>',
-      '          </div>',
-      '        </section>',
-    );
-  }
-}
-
-sections.push(`        ${END}`);
 
 const html = readFileSync(indexPath, 'utf8');
 const nl = html.includes('\r\n') ? '\r\n' : '\n';
@@ -139,4 +82,4 @@ const ld = JSON.parse(ldMatch[1]);
 assert(Array.isArray(ld['@graph']) && ld['@graph'].length >= 6, 'Expected at least 6 nodes in JSON-LD @graph');
 
 writeFileSync(indexPath, updated);
-console.log(`Prerendered ${models.length} Track A model rows into site/index.html (JSON-LD @graph: ${ld['@graph'].length} nodes)`);
+console.log(`Prerendered ${models.length} v${step2.benchmark_version} leaderboard rows into site/index.html (JSON-LD @graph: ${ld['@graph'].length} nodes)`);

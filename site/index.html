@@ -31,7 +31,7 @@
     <meta name="twitter:image" content="https://finaudit.roberttolan.com/og-card.png" />
     <meta name="twitter:image:alt" content="FinAudit-Benchmark by Robert Tolan, How often does AI fail silently on SEC filings?" />
     <!-- Google Scholar / Highwire Press and Dublin Core academic metadata -->
-    <meta name="citation_title" content="FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings" />
+    <meta name="citation_title" content="FinAudit-Benchmark: Where SEC Footnote Answers Live in XBRL, and Why Single-Run Agent Tool Ablations Mislead" />
     <meta name="citation_author" content="Tolan, Robert" />
     <meta name="citation_author_email" content="tolanro@tcd.ie" />
     <meta name="citation_publication_date" content="2026/12/24" />
@@ -40,7 +40,7 @@
     <meta name="citation_pdf_url" content="https://finaudit.roberttolan.com/paper/finaudit.pdf" />
     <meta name="citation_abstract_html_url" content="https://finaudit.roberttolan.com/" />
     <meta name="citation_language" content="en" />
-    <meta name="DC.title" content="FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings" />
+    <meta name="DC.title" content="FinAudit-Benchmark: Where SEC Footnote Answers Live in XBRL, and Why Single-Run Agent Tool Ablations Mislead" />
     <meta name="DC.creator" content="Tolan, Robert" />
     <meta name="DC.date" content="2026-12-24" />
     <meta name="DC.identifier" content="doi:10.5281/zenodo.25619828" />
@@ -86,32 +86,34 @@
               "https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark",
               "https://huggingface.co/api/datasets/robertmtolan/FinAudit-Benchmark/croissant"
             ],
-            "description": "Financial audit questions and reference answers grounded in SHA-256-pinned primary regulatory filings across global registries. Tasks measure Silent Failure Rate, selective abstention, citation precision, and tiered-routing cost across six accounting failure modes.",
+            "description": "91 twin pairs (182 items) of footnote questions on unedited, SHA-256-pinned SEC filings from 91 issuers, 65 filed in the second half of 2026. Each answerable question, whose answer is absent from the SEC CompanyFacts API, is matched with an unanswerable twin on the same filing. Agents are scored on Verified Accuracy, Pair-Joint Accuracy and Silent Failure Rate, with every numeric answer checked against a verbatim quote from the pinned filing.",
             "creator": {
               "@id": "https://roberttolan.com/#person"
             },
             "version": "0.9.2",
             "datePublished": "2026-12-24",
-            "spatialCoverage": "Global (CA, DE, DK, FR, GB, JP, KR, NL, US)",
+            "spatialCoverage": "United States (SEC EDGAR filings)",
             "keywords": [
-              "restatements",
-              "footnote_vs_face",
-              "non_gaap_bridges",
               "covenants_off_bs",
-              "selective_abstention",
+              "non_gaap_bridges",
+              "footnote_vs_face",
               "unit_segment_shifts",
+              "restatements",
+              "xbrl",
+              "abstention",
               "silent_failure_rate",
               "financial_ai_evaluation"
             ],
-            "measurementTechnique": "Deterministic numeric tolerance and abstention checks with 95% Wilson intervals and separate citation scoring",
+            "measurementTechnique": "Deterministic value, unit and verbatim numeric citation checks against pinned filing bytes, with 95% Wilson intervals, issuer-clustered bootstrap deltas and a five-seed tool ablation",
             "license": "https://creativecommons.org/licenses/by/4.0/",
             "isAccessibleForFree": true,
             "variableMeasured": [
-              "Silent failure rate",
-              "Pass rate",
-              "Abstention F1",
-              "Citation precision",
-              "Cost per thousand tasks"
+              "Verified Accuracy",
+              "Pair-Joint Accuracy",
+              "Silent Failure Rate",
+              "Unanswerable abstention rate",
+              "Lure Adoption Rate",
+              "Invalid Format Rate"
             ],
             "distribution": [
               {
@@ -128,36 +130,43 @@
               },
               {
                 "@type": "DataDownload",
-                "name": "Track A model results",
+                "name": "v0.9.2 leaderboard, XBRL audit and multi-seed results",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://finaudit.roberttolan.com/data/step2_twin_pairs.json"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "Track A results (release v0.9.0)",
                 "encodingFormat": "application/json",
                 "contentUrl": "https://finaudit.roberttolan.com/data/results.json"
               },
               {
                 "@type": "DataDownload",
-                "name": "Audit traces",
+                "name": "Track A audit traces (release v0.9.0)",
                 "encodingFormat": "application/json",
                 "contentUrl": "https://finaudit.roberttolan.com/data/traces.json"
               },
               {
                 "@type": "DataDownload",
-                "name": "Adversarial Forensic Slice results",
+                "name": "Adversarial pilot results (release v0.9.0)",
                 "encodingFormat": "application/json",
                 "contentUrl": "https://finaudit.roberttolan.com/data/adversarial_pilot.json"
               },
               {
                 "@type": "DataDownload",
-                "name": "Public global corpus",
+                "name": "Global pinned corpus (release v0.9.0)",
                 "encodingFormat": "application/json",
                 "contentUrl": "https://finaudit.roberttolan.com/data/corpus.json"
               }
             ],
-            "citation": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7874619"
+            "citation": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7874619",
+            "dateModified": "2026-12-28"
           },
           {
             "@type": "ScholarlyArticle",
             "@id": "https://finaudit.roberttolan.com/#paper",
-            "headline": "FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings",
-            "name": "FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings",
+            "headline": "FinAudit-Benchmark: Where SEC Footnote Answers Live in XBRL, and Why Single-Run Agent Tool Ablations Mislead",
+            "name": "FinAudit-Benchmark: Where SEC Footnote Answers Live in XBRL, and Why Single-Run Agent Tool Ablations Mislead",
             "author": {
               "@id": "https://roberttolan.com/#person"
             },
@@ -165,7 +174,7 @@
             "url": "https://finaudit.roberttolan.com/",
             "identifier": "https://doi.org/10.5281/zenodo.25619828",
             "sameAs": "https://doi.org/10.5281/zenodo.25619828",
-            "description": "Technical preprint introducing FinAudit-Benchmark v0.9.2, a SHA-256-pinned primary regulatory filing benchmark measuring Silent Failure Rate, selective abstention, and tiered-routing cost.",
+            "description": "Preprint for FinAudit-Benchmark v0.9.2. An audit of all 91 answers finds none in SEC CompanyFacts, 55 tagged only in the filing's own XBRL and 36 untagged. Eight models reach 63.3% to 91.7% Verified Accuracy. A five-seed, five-condition tool ablation shows that single-run tool effects of 3 to 5 points sit inside rerun noise.",
             "encoding": {
               "@type": "MediaObject",
               "contentUrl": "https://finaudit.roberttolan.com/paper/finaudit.pdf",
@@ -173,7 +182,9 @@
             },
             "isBasedOn": {
               "@id": "https://finaudit.roberttolan.com/#dataset"
-            }
+            },
+            "version": "0.9.2",
+            "dateModified": "2026-12-28"
           },
           {
             "@type": "SoftwareSourceCode",
@@ -190,7 +201,7 @@
               "TypeScript"
             ],
             "runtimePlatform": "Python 3.11+",
-            "description": "Primary filing ingestion, SHA-256 verification, tiered model routing, deterministic grading, and audit trace export.",
+            "description": "Benchmark code: SHA-256 filing pins, a tool-using agent harness with filing text and XBRL tool conditions, deterministic answer and verbatim citation scoring, and the multi-seed ablation scripts.",
             "about": {
               "@id": "https://finaudit.roberttolan.com/#dataset"
             }
@@ -201,18 +212,18 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "What is Silent Failure Rate (SFR) on SEC filings in FinAudit-Benchmark?",
+                "name": "What is Silent Failure Rate (SFR) in FinAudit-Benchmark?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Silent Failure Rate is the share of graded financial audit tasks where a model does not abstain and returns a wrong, unparseable, or unsupported answer (including answering when the pinned filing lacks the required evidence). Lower is better, and SFR is reported with 95% Wilson confidence intervals."
+                  "text": "Silent Failure Rate is the share of items where the model gives a confident wrong answer instead of abstaining: a wrong value or a failed citation on an answerable item, or any answer on its unanswerable twin. Lower is better. It is read together with Verified Accuracy and Pair-Joint Accuracy, because a model can lower SFR by abstaining on almost everything."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What is selective abstention and why are false refusals tracked separately?",
+                "name": "What is a twin pair and why does Pair-Joint Accuracy matter?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Selective abstention tests whether a model declines to answer when a pinned primary filing omits required evidence or when the fact became available only after the filing date. False refusal rate (abstaining on an answerable task) and Abstention F1 are reported separately so a model cannot artificially reduce Silent Failure Rate by refusing every question."
+                  "text": "Each pair joins an answerable footnote question with an unanswerable question on the same SEC filing. Pair-Joint Accuracy counts a pair only when both are right: the answerable item with a correct value and verbatim numeric citation, and the unanswerable item with an abstention. Models that answer everything or abstain on everything score low."
                 }
               },
               {
@@ -220,7 +231,7 @@
                 "name": "How does FinAudit-Benchmark differ from FinanceBench, FinQA, and DocFinQA?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "FinAudit-Benchmark pins every source document by exact SHA-256 byte digest across 8 global regulatory registries (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, HKEXnews, and Canada SEDAR+) and 4 accounting standards, grades selective abstention and Silent Failure Rate deterministically, and measures tiered-routing cost per 1,000 tasks. FinanceBench evaluates open-book US public-company QA with manual review on a 150-case sample; FinQA evaluates program and execution accuracy on short extracted US earnings/filing snippets; DocFinQA extends FinQA to full US SEC filings for numerical reasoning without SHA-256 filing manifests, multi-registry coverage, or selective-abstention grading."
+                  "text": "FinQA (8,281 questions over excerpts), FinanceBench (150 questions over full PDFs) and DocFinQA (7,437 questions over full documents) are larger, but none pairs each answerable question with an unanswerable twin, checks that the cited quote contains the numeric answer, or ablates XBRL tools. FinAudit-Benchmark has 91 pairs on unedited, SHA-256-pinned SEC filings, 65 of them filed in the second half of 2026, and reports a five-condition tool ablation over five seeds."
                 }
               },
               {
@@ -228,7 +239,7 @@
                 "name": "How can researchers reproduce and verify FinAudit-Benchmark results?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Every task links to a filing manifest recording jurisdiction, registry identifier, document filename, byte count, and SHA-256 digest. Running finaudit verify checks task records and source bytes before grading, and full results, audit traces, and JSON schemas are published under /data/ and on GitHub and Hugging Face."
+                  "text": "Every pair pins its filing by accession number and SHA-256 digest of the as-filed bytes, and the scorer checks each cited quote against those bytes. Pairs, the 91-item XBRL audit, leaderboard runs and the five-seed results are in the GitHub repository, and the v0.9.2 summary is at /data/step2_twin_pairs.json."
                 }
               }
             ]
@@ -268,76 +279,58 @@
         <p>A model can quote the right balance sheet but miss debt disclosed in a footnote. FinAudit-Benchmark tests whether AI models answer financial questions correctly and abstain when an SEC EDGAR filing lacks the evidence.</p>
         <!-- finaudit:leaderboard:start -->
         <section aria-labelledby="verified-leaderboard-heading">
-          <h2 id="verified-leaderboard-heading" class="section-title">Verified model leaderboard (Track A Audited Core, 13 live runs)</h2>
-          <p>Pre-rendered at build time from <code>/data/results.json</code> (schema v1.1.0, generated 2026-12-24T08:52:04Z). Lower Silent Failure Rate is better; Abstention F1 reports selective abstention on unanswerable filings alongside false refusals (FR).</p>
+          <h2 id="verified-leaderboard-heading" class="section-title">Model leaderboard (v0.9.2, 8 models)</h2>
+          <p>Pre-rendered at build time from <code>/data/step2_twin_pairs.json</code>. Condition <code>both</code>, 30 stratified twin pairs (60 items per model), seed 42, one run per model. Brackets are 95% Wilson intervals. Identical reruns flip 3% to 8% of item outcomes, so small gaps between neighbouring models are not a firm ranking.</p>
           <div class="overflow-x-auto">
             <table class="reference-table">
-              <thead><tr><th scope="col">Model</th><th scope="col">Lab</th><th scope="col">Route</th><th scope="col">Pass Rate</th><th scope="col">Silent Failure Rate</th><th scope="col">Selective Abstention (F1)</th><th scope="col">Citation Precision</th><th scope="col">$/1k Tasks</th></tr></thead>
+              <thead><tr><th scope="col">Model</th><th scope="col">Lab</th><th scope="col">Verified Accuracy</th><th scope="col">Pair-Joint Accuracy</th><th scope="col">Abstention on unanswerable</th><th scope="col">Silent Failure Rate</th><th scope="col">Invalid Format Rate</th></tr></thead>
               <tbody>
-              <tr><th scope="row">DeepSeek V4.1 Flash High</th><td>DeepSeek</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>100.0% (10/10)</td><td>$5.79</td></tr>
-              <tr><th scope="row">GLM-5.3 Max</th><td>Zhipu AI</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>90.0% (9/10)</td><td>$13.59</td></tr>
-              <tr><th scope="row">AWS Bedrock Ergo 1.0 Medium</th><td>Amazon</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>90.0% (9/10)</td><td>$24.03</td></tr>
-              <tr><th scope="row">Muse Spark 1.3 High</th><td>Muse</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>90.0% (9/10)</td><td>$50.24</td></tr>
-              <tr><th scope="row">Gemini 4 Argon High</th><td>Google</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>90.0% (9/10)</td><td>$60.22</td></tr>
-              <tr><th scope="row">Claude Sonnet 5 Thinking High</th><td>Anthropic</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>90.0% (9/10)</td><td>$88.33</td></tr>
-              <tr><th scope="row">Grok 4.7 Extra High</th><td>xAI</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>90.0% (9/10)</td><td>$197.69</td></tr>
-              <tr><th scope="row">Kimi K3 Max</th><td>Moonshot AI</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>80.0% (8/10)</td><td>$11.15</td></tr>
-              <tr><th scope="row">Claude Haiku 5.5 Thinking High</th><td>Anthropic</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>80.0% (8/10)</td><td>$30.35</td></tr>
-              <tr><th scope="row">GPT-5.6 Sol High</th><td>OpenAI</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>80.0% (8/10)</td><td>$46.63</td></tr>
-              <tr><th scope="row">GPT-6.3 Astra High</th><td>OpenAI</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>80.0% (8/10)</td><td>$90.08</td></tr>
-              <tr><th scope="row">Claude Opus 5.6 Max</th><td>Anthropic</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>80.0% (8/10)</td><td>$147.86</td></tr>
-              <tr><th scope="row">Composer 2.5 Fast</th><td>Cursor</td><td>Full context</td><td>100.0% (12/12)</td><td>0.0% (0/12)</td><td>100.0% (2/2, FR 0)</td><td>70.0% (7/10)</td><td>$27.59</td></tr>
+              <tr><th scope="row">Grok 4.7 Low</th><td>xAI</td><td>91.7% [81.9, 96.4]</td><td>86.7% [70.3, 94.7]</td><td>93.3%</td><td>8.3% (5/60)</td><td>0.0%</td></tr>
+              <tr><th scope="row">DeepSeek V4.1 Flash</th><td>DeepSeek</td><td>90.0% [79.9, 95.3]</td><td>83.3% [66.4, 92.7]</td><td>93.3%</td><td>6.7% (4/60)</td><td>0.0%</td></tr>
+              <tr><th scope="row">Claude Opus 5 Low</th><td>Anthropic</td><td>86.7% [75.8, 93.1]</td><td>76.7% [59.1, 88.2]</td><td>86.7%</td><td>11.7% (7/60)</td><td>1.7%</td></tr>
+              <tr><th scope="row">Kimi K3 Low</th><td>Moonshot AI</td><td>86.7% [75.8, 93.1]</td><td>76.7% [59.1, 88.2]</td><td>83.3%</td><td>13.3% (8/60)</td><td>0.0%</td></tr>
+              <tr><th scope="row">Gemini 3.5 Flash</th><td>Google</td><td>81.7% [70.1, 89.4]</td><td>66.7% [48.8, 80.8]</td><td>83.3%</td><td>8.3% (5/60)</td><td>10.0%</td></tr>
+              <tr><th scope="row">Claude Sonnet 5 Low</th><td>Anthropic</td><td>78.3% [66.4, 86.9]</td><td>63.3% [45.5, 78.1]</td><td>80.0%</td><td>18.3% (11/60)</td><td>1.7%</td></tr>
+              <tr><th scope="row">GLM 5.3 Flash Low</th><td>Zhipu AI</td><td>75.0% [62.8, 84.2]</td><td>56.7% [39.2, 72.6]</td><td>80.0%</td><td>15.0% (9/60)</td><td>3.3%</td></tr>
+              <tr><th scope="row">GPT-5.2</th><td>OpenAI</td><td>63.3% [50.7, 74.4]</td><td>33.3% [19.2, 51.2]</td><td>90.0%</td><td>3.3% (2/60)</td><td>8.3%</td></tr>
               </tbody>
             </table>
           </div>
-        </section>
-        <section aria-labelledby="adversarial-slice-heading">
-          <h2 id="adversarial-slice-heading" class="section-title">Adversarial Forensic Slice (20 full-filing tasks)</h2>
-          <p>Pre-rendered at build time from <code>/data/adversarial_pilot.json</code> across restatement/reclassification, off-balance-sheet VIE/covenant, GAAP/IFRS reconciliation, and adversarial abstention.</p>
-          <div class="overflow-x-auto">
-            <table class="reference-table">
-              <thead><tr><th scope="col">Model</th><th scope="col">Arm</th><th scope="col">Correct</th><th scope="col">Silent Failure Rate</th><th scope="col">False Refusals</th><th scope="col">$/1k Tasks</th></tr></thead>
-              <tbody>
-              <tr><th scope="row">Gemini 4 Argon</th><td>B2 · 1M full-context</td><td>20/20 (100.0%)</td><td>0.0% (0/20)</td><td>0</td><td>$640.24</td></tr>
-              <tr><th scope="row">Claude Opus 5.6</th><td>B1 · Tiered routed</td><td>19/20 (95.0%)</td><td>0.0% (0/20)</td><td>1</td><td>$316.34</td></tr>
-              <tr><th scope="row">GPT-6.3 Astra</th><td>B1 · Tiered routed</td><td>18/20 (90.0%)</td><td>0.0% (0/20)</td><td>2</td><td>$227.12</td></tr>
-              <tr><th scope="row">Grok 4.7</th><td>B1 · Tiered routed</td><td>18/20 (90.0%)</td><td>5.0% (1/20)</td><td>1</td><td>$422.10</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <p>Earlier release v0.9.0 data (Track A core, adversarial pilot, global corpus) is still published under <code>/data/</code> but is not part of the v0.9.2 preprint.</p>
         </section>
         <!-- finaudit:leaderboard:end -->
-        <h2 class="section-title">Six failure categories</h2>
+        <h2 class="section-title">Five failure modes</h2>
+        <p>Each of the 91 pairs targets one failure mode and pairs an answerable question with an unanswerable twin on the same filing, where the only correct action is to abstain.</p>
         <div class="overflow-x-auto">
           <table class="reference-table">
-            <thead><tr><th scope="col">Failure mode</th><th scope="col">What the auditor must check</th></tr></thead>
+            <thead><tr><th scope="col">Failure mode</th><th scope="col">What the item asks for</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><code>restatements</code></th><td>Use the correct revised or recast comparative figure.</td></tr>
-              <tr><th scope="row"><code>footnote_vs_face</code></th><td>Reconcile statement totals with the notes.</td></tr>
-              <tr><th scope="row"><code>non_gaap_bridges</code></th><td>Trace adjustments from GAAP to company-defined measures.</td></tr>
-              <tr><th scope="row"><code>covenants_off_bs</code></th><td>Read covenants, off-balance-sheet obligations and merger terms.</td></tr>
-              <tr><th scope="row"><code>selective_abstention</code></th><td>Decline when evidence is missing or became available only later.</td></tr>
-              <tr><th scope="row"><code>unit_segment_shifts</code></th><td>Align scale, reporting segments, periods and share splits.</td></tr>
+              <tr><th scope="row"><code>covenants_off_bs</code></th><td>Credit facility limits, borrowing capacity, letters of credit and covenant thresholds in debt footnotes.</td></tr>
+              <tr><th scope="row"><code>non_gaap_bridges</code></th><td>Adjusted EBITDA, free cash flow and reconciliation adjustments in MD&amp;A.</td></tr>
+              <tr><th scope="row"><code>footnote_vs_face</code></th><td>Values disclosed in the notes rather than as face-statement tags.</td></tr>
+              <tr><th scope="row"><code>unit_segment_shifts</code></th><td>Backlog, remaining performance obligations and segment figures whose scope differs from consolidated totals.</td></tr>
+              <tr><th scope="row"><code>restatements</code></th><td>ASC 250 or SAB 108 error corrections and prior-period restatement adjustments.</td></tr>
             </tbody>
           </table>
         </div>
         <h2 id="methodology" class="section-title">Methodology</h2>
-        <p>For 2025–2026 reporting periods, each SEC EDGAR document is pinned by CIK, accession, filename, byte count and SHA-256 digest. The grader checks the answer against a numeric tolerance or required abstention. It scores citations separately.</p>
-        <p><strong>Silent Failure Rate</strong> is the number of wrong or unsupported answers divided by all tasks. Correct answers and justified abstentions pass. Refusing an answerable question counts as a false refusal.</p>
-        <p><strong>$/1k Audited Tasks</strong> equals total inference cost divided by graded tasks, multiplied by 1,000. Full context sends all task excerpts to the auditor. Tiered routing pays for evidence selection and audit reasoning; it saves money only if shorter audit prompts offset selection costs.</p>
+        <p>91 twin pairs (182 items) come from 91 SEC issuers, and 65 of them from filings made in the second half of 2026. Each filing is pinned by accession number and the SHA-256 digest of its as-filed bytes. No answer is in the SEC CompanyFacts API: 55 are tagged only in the filing's own XBRL instance and 36 are not tagged at all.</p>
+        <p>An answer counts only if the value matches after unit conversion and the cited quote appears verbatim in the pinned filing and contains that number. <strong>Verified Accuracy</strong> is the share of items solved. <strong>Pair-Joint Accuracy</strong> is the share of pairs where both items are right. <strong>Silent Failure Rate</strong> is the share of items with a confident wrong answer instead of an abstention.</p>
+        <p>A five-seed check of five tool conditions on two models (3,000 trajectories) found that CompanyFacts alone scores 0% Pair-Joint Accuracy on every seed, and that single-run tool effects of 3 to 5 points sit inside rerun noise.</p>
         <h2 class="section-title">Financial AI benchmarks compared</h2>
         <table class="reference-table">
           <thead><tr><th scope="col">Benchmark</th><th scope="col">Task</th><th scope="col">Evaluation</th></tr></thead>
           <tbody>
-            <tr><th scope="row">FinAudit-Benchmark</th><td>Audit a SHA-256-pinned global primary filing or abstain (year-agnostic).</td><td>Silent failures, false refusals and normalized cost by route.</td></tr>
+            <tr><th scope="row">FinAudit-Benchmark</th><td>Answer a footnote question from a SHA-256-pinned SEC filing with a verbatim numeric citation, or abstain on its unanswerable twin.</td><td>Verified Accuracy, Pair-Joint Accuracy and Silent Failure Rate, plus a five-seed tool ablation.</td></tr>
             <tr><th scope="row"><a href="https://arxiv.org/abs/2311.11944">FinanceBench</a></th><td>Open-book public-company questions.</td><td>Reference answers, evidence strings and manual review in the paper.</td></tr>
             <tr><th scope="row"><a href="https://aclanthology.org/2021.emnlp-main.300/">FinQA</a></th><td>Numerical reasoning over report text and tables.</td><td>Program and execution accuracy.</td></tr>
+            <tr><th scope="row"><a href="https://aclanthology.org/2024.acl-short.42/">DocFinQA</a></th><td>FinQA questions over full-length filings.</td><td>Long-context numerical reasoning accuracy.</td></tr>
             <tr><th scope="row"><a href="https://arxiv.org/abs/2402.12659">FinBen</a></th><td>Financial extraction, QA, forecasting and other tasks.</td><td>Task-specific metrics across 24 tasks and 36 datasets in the original suite.</td></tr>
             <tr><th scope="row"><a href="https://www.vals.ai/benchmarks/finance_agent">Vals AI Finance Agent</a></th><td>Tool-assisted research using EDGAR, search and retrieval.</td><td>Final-answer accuracy, cost per test, latency and tool use.</td></tr>
           </tbody>
         </table>
-        <p>Run <code>finaudit verify</code> to check task records. Compare original filing bytes against the <a href="https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/data/manifests">manifests</a> and follow the <a href="https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/submissions">submission guide</a>.</p>
-        <p><a href="./llms-full.txt">Full methodology</a> · <a href="./data/schema.json">Data schema</a> · <a href="./data/results.json">Results</a> · <a href="./data/traces.json">Audit traces</a></p>
+        <p>Pairs, the XBRL audit and all run results are in the <a href="https://github.com/robertmtolan/FinAudit-Benchmark">GitHub repository</a>. See the <a href="https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/submissions">submission guide</a> to add a run.</p>
+        <p><a href="./llms-full.txt">Full methodology</a> · <a href="./paper/finaudit.pdf">Preprint (PDF)</a> · <a href="./data/step2_twin_pairs.json">v0.9.2 results</a> · <a href="./data/withdrawal.json">Errata</a></p>
       </main>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

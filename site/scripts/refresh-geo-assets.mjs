@@ -1,9 +1,16 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pending, publicDir, releaseData, root, site } from './release-data.mjs';
 
-const { date, pins, runs } = releaseData();
+const { date: pinDate, pins, runs } = releaseData();
+// v0.9.2 twin-pair release facts, copied into step2_twin_pairs.json from the repo artefacts.
+const step2 = JSON.parse(readFileSync(resolve(publicDir, 'data/step2_twin_pairs.json'), 'utf8'));
+const version = step2.benchmark_version;
+assert.match(version, /^\d+\.\d+\.\d+$/, 'step2_twin_pairs.json needs benchmark_version');
+const notesPath = resolve(root, `release-notes/v${version}.md`);
+const releaseDate = existsSync(notesPath) ? readFileSync(notesPath, 'utf8').match(/\((\d{4}-\d{2}-\d{2})\)/)?.[1] : undefined;
+const date = [pinDate, releaseDate].filter(Boolean).sort().at(-1);
 const guides = ['llms.txt', 'llms-full.txt'];
 const start = '<!-- finaudit:live:start -->';
 const end = '<!-- finaudit:live:end -->';
@@ -16,11 +23,14 @@ const yearSpan = reportYears.length > 1
   ? `FY${reportYears[0]}–FY${reportYears.at(-1)}`
   : (reportYears.length === 1 ? `FY${reportYears[0]}` : 'Year-agnostic');
 
+const { corpus, xbrl_availability_audit: audit, multiseed } = step2;
 const metadata = [
   start,
-  `- Pinned primary filing manifests: ${pins.length} (${jurisdictions.join(', ')}; ${yearSpan})`,
-  `- Supported global registries: 8 (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, HKEXnews, Canada SEDAR+)`,
-  `- Verified model runs: ${runs.length}${runs.length ? '' : ` (${pending})`}`,
+  `- Version: ${version}`,
+  `- Twin pairs: ${corpus.n_pairs} (${corpus.n_items} items) from ${corpus.n_unique_ciks} SEC issuers on SHA-256-pinned filings, ${corpus.n_post_cutoff_2026h2} filed in 2026 H2`,
+  `- Answers in SEC CompanyFacts: ${audit.in_companyfacts} of ${audit.n_answerable}. Tagged only in the filing's own XBRL: ${audit.filing_xbrl_only}. Untagged: ${audit.untagged}`,
+  `- Leaderboard: ${step2.models.length} models, one run each, ${step2.n_pairs} pairs (${step2.n_items} items), condition ${step2.condition}`,
+  `- Multi-seed check: ${multiseed.models.length} models, ${multiseed.conditions.length} tool conditions, ${multiseed.seeds.length} seeds (${multiseed.trajectories_total} trajectories)`,
   `- Last updated: ${date}`,
   end,
 ];

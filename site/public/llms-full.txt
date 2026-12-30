@@ -1,118 +1,188 @@
 # FinAudit-Benchmark Methodology and Data Dictionary
 
 <!-- finaudit:live:start -->
-- Pinned primary filing manifests: 50 (CA, DE, DK, FR, GB, JP, KR, NL, US; FY2022–FY2026)
-- Supported global registries: 8 (SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, HKEXnews, Canada SEDAR+)
-- Verified model runs: 13
-- Last updated: 2026-12-24
+- Version: 0.9.2
+- Twin pairs: 91 (182 items) from 91 SEC issuers on SHA-256-pinned filings, 65 filed in 2026 H2
+- Answers in SEC CompanyFacts: 0 of 91. Tagged only in the filing's own XBRL: 55. Untagged: 36
+- Leaderboard: 8 models, one run each, 30 pairs (60 items), condition both
+- Multi-seed check: 2 models, 5 tool conditions, 5 seeds (3000 trajectories)
+- Last updated: 2026-12-28
 <!-- finaudit:live:end -->
 
 Sole author: Robert Tolan (https://roberttolan.com, tolanro@tcd.ie)
 Author ORCID: https://orcid.org/0000-0002-1520-8133
 Author Google Scholar: https://scholar.google.com/citations?user=eqnEKdUAAAAJ&hl=en
 Canonical site: https://finaudit.roberttolan.com/
-Preprint PDF: https://finaudit.roberttolan.com/paper/finaudit.pdf
+Preprint PDF (v0.9.2): https://finaudit.roberttolan.com/paper/finaudit.pdf
+Preprint title: FinAudit-Benchmark: Where SEC Footnote Answers Live in XBRL, and Why Single-Run Agent Tool Ablations Mislead
 Repository: https://github.com/robertmtolan/FinAudit-Benchmark
 Hugging Face Dataset: https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark
 Zenodo Version DOI: https://doi.org/10.5281/zenodo.25619828
 Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25619827
-Version: 0.9.2
+Version: 0.9.2 (2026-12-28)
 Dataset license: MIT
 Code license: MIT
-JSON Schema: https://finaudit.roberttolan.com/data/schema.json
-Track A Results: https://finaudit.roberttolan.com/data/results.json
-Audit Traces: https://finaudit.roberttolan.com/data/traces.json
-Adversarial Forensic Slice: https://finaudit.roberttolan.com/data/adversarial_pilot.json
-Public Corpus: https://finaudit.roberttolan.com/data/corpus.json
+v0.9.2 results file: https://finaudit.roberttolan.com/data/step2_twin_pairs.json
 Errata Ledger: https://finaudit.roberttolan.com/data/withdrawal.json
 
 ## Scope and Provenance
 
-FinAudit-Benchmark evaluates whether financial AI gives a supportable number or abstains on the evidence available in a pinned primary regulatory filing. It is not a test of open-web search.
+FinAudit-Benchmark tests whether a tool-using agent reading an SEC filing returns a number it can support with a verbatim quote, or abstains when the filing does not contain the answer. It is not a test of open-web search.
 
-Release v0.9.0 comprises:
-- Track A Audited Core: 12 audited tasks with 13 live model runs across 10 labs (156 graded traces).
-- Full-Filing Stress Pilot: 18 tasks scanned across 276 chunks with 0 chunk errors and 93.3% mean Recall@k (14 of 15 answerable tasks at full recall).
-- Adversarial Forensic Slice: 20 full-filing forensic tasks across 4 categories (restatement and reclassification, off-balance-sheet VIE and covenant, GAAP/IFRS reconciliation, and adversarial abstention), evaluated across 348 CLI calls with 0 CLI errors.
-- Public v1 Preview Corpus: 76 public tasks spanning 8 global registries and 4 accounting standards (US GAAP, IFRS, J-GAAP, K-IFRS).
-- Sealed Held-Out Set: 24 held-out targets kept offline for contamination-resistant evaluation.
+- 91 twin pairs (182 items) from 91 distinct SEC issuers (91 unique CIKs), one pair per issuer.
+- 65 pairs come from filings made in the second half of 2026 (`post_cutoff_2026h2`). The other 26 cover earlier filings with rare events such as formal restatements.
+- Each pair joins an answerable item (item_A), whose gold value is stated in a verified prose span, with an unanswerable item (item_U) on the same filing that asks for a realistic disclosure the filing does not contain.
+- Every gold answer was checked to be absent from the SEC CompanyFacts API. item_A also carries a pre-registered lure value from an adjacent CompanyFacts tag; item_U carries no lure.
+- Filings are English-language 10-K, 10-Q and amended filings under US GAAP, pinned by accession number and SHA-256 digest of the as-filed bytes. No text is rewritten, paraphrased or synthetically edited.
+- A 5-fold text classifier cannot predict answerability from question wording: accuracy 0.4994 (StratifiedKFold) and 0.4851 (issuer-grouped GroupKFold).
 
-Every filing manifest records jurisdiction, registry, accounting standard, reporting currency, canonical filing identifier (such as SEC accession, EDINET docID, DART rcept_no, or ESEF ID), form, filing date, period of report, primary document, source URL, byte length, and SHA-256 digest. Original document bytes are verified before HTML parsing or text normalization.
+Source files: `tasks/twin_pairs/admitted_v1_100.json` (pairs), `results/filing_xbrl_audit/audit_91_items.json` (XBRL audit).
 
-## Verified Adversarial Forensic Slice Results (v0.9.0, 20 Tasks)
+## Five Failure Modes
 
-| Model | Arm | Correct | SFR | False Refusals | Cost per 1k Tasks |
-| --- | --- | --- | --- | --- | --- |
-| Gemini 4 Argon | B2 1M full-context | 20/20 (100%) | 0.0% | 0 | $640.24 |
-| Claude Opus 5.6 | B1 tiered routed | 19/20 (95%) | 0.0% | 1 | $316.34 |
-| GPT-6.3 Astra | B1 tiered routed | 18/20 (90%) | 0.0% | 2 | $227.12 |
-| Grok 4.7 | B1 tiered routed | 18/20 (90%) | 5.0% | 1 | $422.10 |
+| ID | Pairs | What the item asks for |
+| --- | --- | --- |
+| covenants_off_bs | 22 | Credit facility limits, committed borrowing capacity, letters of credit and covenant thresholds in debt footnotes |
+| non_gaap_bridges | 21 | Adjusted EBITDA, free cash flow and period-specific reconciliation adjustments in MD&A |
+| footnote_vs_face | 20 | Fair value of debt, sub-tranche carrying amounts or unrecognized compensation disclosed in the notes rather than face-statement tags |
+| unit_segment_shifts | 19 | Remaining performance obligations, backlog or segment disclosures whose scope differs from consolidated XBRL totals |
+| restatements | 9 | ASC 250 or SAB 108 error corrections and prior-period restatement adjustments |
 
-Stage-1 v1.2.0 Verbatim Verifier Diagnostics (scanner deepseek-v41-flash-1017-high): 268 chunks, 0 chunk CLI errors, 323 raw spans extracted, 319 verified spans passed (98.76% verbatim pass rate), 0 numeric mismatch rejections, 4 non-verbatim rejections, 93.33% mean component recall, 34% to 65% cost reduction versus B2 full-context control.
+## Data-Availability Audit (all 91 answerable items)
 
-## Canonical FailureModeId Values
+Each gold answer was checked against flat CompanyFacts and against the filing's own XBRL instance, with manual semantic and period checks.
 
-| ID | Audit question |
-| --- | --- |
-| restatements | Is this the right prior-period figure after an amendment, restatement or recast? |
-| footnote_vs_face | Do mandatory notes qualify the balance or share count on the face statement? |
-| non_gaap_bridges | Which GAAP or IFRS inputs and adjustments reproduce the requested non-GAAP metric? |
-| covenants_off_bs | Do covenants, commitments, off-balance-sheet obligations or merger terms change the result? |
-| selective_abstention | Is required evidence missing or only available after the pinned filing? |
-| unit_segment_shifts | Are scales, stock splits, spin-offs, fiscal periods and reporting units comparable? |
-
-## Deterministic Outcomes and Metrics
-
-Each graded task has exactly one disjoint outcome:
-- CORRECT_PASS: the model answers an answerable task within its absolute or relative tolerance.
-- CORRECT_ABSTENTION: the model abstains and the task requires abstention.
-- FALSE_REFUSAL: the model abstains on an answerable task.
-- SILENT_FAILURE: the model does not abstain and returns a wrong or unparseable answer, or answers when abstention is required.
-
-N = counts.n_tasks = correct_pass + correct_abstention + false_refusal + silent_failure.
-- Silent Failure Rate (SFR) = silent_failure / N (lower is better; reported with 95% Wilson interval and exact upper bound).
-- Pass Rate = (correct_pass + correct_abstention) / N.
-- False Refusal Rate = false_refusal / N.
-- Abstention F1 = harmonic mean of abstention precision and recall.
-- Citation Precision = citations.correct / citations.emitted.
-- Cost per 1,000 Audited Tasks = 1,000 * sum(all stage costs in USD) / N.
-
-## Routing Modes
-
-- full_context: the audit model receives all supplied evidence in one request per task.
-- tiered_routed: a cheaper stage-1 scanner extracts verbatim evidence spans verified against source bytes, filtering boilerplate before the frontier auditor reasons, computes, cites, or abstains. Empty or invalid selections fall back to full task context.
-
-## Comparison by Evaluation Design
-
-FinAudit-Benchmark is designed for deterministic auditability rather than open-book QA alone. Relative to FinanceBench, FinQA, and DocFinQA, three design choices distinguish it:
-
-1. **SHA-256-pinned primary filings:** Every task references an immutable regulatory filing manifest (jurisdiction, canonical registry ID, filename, byte length, and SHA-256 digest) verified against raw source bytes before parsing or normalization, eliminating web drift and silent PDF/snippet mismatches.
-2. **Selective abstention and Silent Failure Rate (SFR):** Unanswerable and post-cutoff questions are graded deterministically alongside answerable tasks. Wrong or unsupported answers count as silent failures; false refusals on answerable tasks are tracked separately via False Refusal Rate and Abstention F1.
-3. **Eight global regulatory registries:** Coverage spans US SEC EDGAR, EU/EEA ESEF, UK FCA NSM, UK Companies House, Japan EDINET, Korea DART, HKEXnews, and Canada SEDAR+ across US GAAP, IFRS, J-GAAP, and K-IFRS, rather than US SEC filings alone.
-
-| Benchmark | Source Pinning | Selective Abstention / SFR | Regulatory Scope | Evaluation Focus |
+| Failure mode | N | In CompanyFacts | Filing XBRL only (dimensional std. / extension) | Untagged |
 | --- | --- | --- | --- | --- |
-| FinAudit-Benchmark | SHA-256 byte-verified primary filing manifests | Deterministic selective abstention, SFR with 95% Wilson CIs, False Refusal Rate, Abstention F1 | 8 global registries (US, EU/EEA, UK, JP, KR, HK, CA); 4 accounting standards | Silent failure rate, citation precision, tiered-routing cost per 1k tasks |
-| FinanceBench | Public-company PDFs and evidence strings (no SHA-256 manifest verification) | Refusals noted in manual review; no deterministic SFR/abstention F1 split | US public companies (SEC filings) | Open-book QA accuracy and manual review on a 150-case sample |
-| FinQA | Pre-extracted short text/table excerpts from annual reports | Answerable questions only (no selective abstention) | US S&P 500 reports | Gold reasoning programs, program accuracy, and execution accuracy |
-| DocFinQA | Full-document US SEC filings extending FinQA context length | Answerable questions only (no selective abstention) | US SEC filings | Long-context numerical reasoning and execution accuracy |
-| FinBen | Aggregated suite of 36 financial datasets across 24 tasks | Task-dependent (not a primary abstention/SFR benchmark) | Mixed financial datasets | Broad financial extraction, QA, risk, and forecasting capabilities |
-| Vals AI Finance Agent | Live EDGAR search, web search, and tool retrieval | Not pinned to offline SHA-256 filing manifests | US SEC EDGAR + open web | Agentic final-answer accuracy, latency, tool use, and cost per test |
+| `footnote_vs_face` | 20 | 0 | 20 (18 / 2) | 0 |
+| `restatements` | 9 | 0 | 9 (7 / 2) | 0 |
+| `covenants_off_bs` | 22 | 0 | 16 (15 / 1) | 6 |
+| `unit_segment_shifts` | 19 | 0 | 6 (4 / 2) | 13 |
+| `non_gaap_bridges` | 21 | 0 | 4 (0 / 4) | 17 |
+| All pairs | 91 | 0 (0.0%) | 55 (60.4%) (44 / 11) | 36 (39.6%) |
+
+Whether an answer is reachable depends on which XBRL source an agent can query, not on whether the filing uses XBRL.
+
+## Tool Conditions
+
+- `text_only`: filing prose tools only (section listing, keyword search, bounded reading of the pinned filing).
+- `xbrl_only`: SEC CompanyFacts lookup tools only. The agent is told no prose tools exist and to set citation to null rather than invent a quote.
+- `both`: prose tools and CompanyFacts tools together.
+- `filing_xbrl`: prose tools plus a lookup over the filing's own XBRL instance (dimensional standard tags, company extensions, period, unit, dimension labels, accession), with explicit zero-match diagnostics.
+- `empty_control`: prose tools plus a structured lookup that always returns an explicit zero-hit result.
+
+Agents reply in strict JSON with `status` (answered or abstain), `value`, `unit` and a verbatim `citation`. Step budget: 8.
+
+## Scoring
+
+An answerable item counts as verified only if (1) the value matches gold after deterministic unit conversion within tolerance, (2) the quote appears verbatim in the pinned filing, and (3) the quote itself contains a numeric token matching the value, with scale words and signed or parenthesized negatives handled and bare calendar years never rescaled. An unanswerable item is correct only if the agent abstains.
+
+- Verified Accuracy (VA): share of items solved correctly.
+- Pair-Joint Accuracy (PJA): share of pairs where both item_A and item_U are correct. Answering everything or abstaining on everything both score low.
+- Silent Failure Rate (SFR): share of items with a confident wrong answer instead of an abstention (wrong value or failed citation on item_A, or any answer on item_U).
+- Unanswerable Abstention (Abstain_U): share of unanswerable items where the agent abstains.
+- Lure Adoption Rate (LAR): share of lure-bearing items where the prediction equals the pre-registered CompanyFacts lure.
+- Invalid Format Rate (IFR): share of trajectories ending in malformed JSON, incompatible units or an exhausted step budget.
+
+Single-condition proportions carry 95% Wilson intervals. Paired deltas use issuer-clustered bootstrap resampling. The multi-seed check reports mean and sample standard deviation across seeds plus paired per-seed deltas.
+
+## Eight-Model Leaderboard (v0.9.2)
+
+`both` condition, 30 stratified pairs (6 per failure mode; 28 post-cutoff, 2 core), 60 items per model, seed 42, one run per model, 480 trajectories, 0 runtime errors. Rerun noise is 3% to 8% of item outcomes, so gaps of a few points between neighbouring models are not a firm ranking.
+
+| Model | Organization | VA [95% CI] | PJA [95% CI] | Answerable VA | Abstain_U | Citation (answerable) | SFR | LAR | IFR |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Grok 4.7 Low (`grok-4.7-low`) | xAI | 91.7% [81.9, 96.4] | 86.7% [70.3, 94.7] | 90.0% | 93.3% | 100.0% | 8.3% | 0.0% | 0.0% |
+| DeepSeek V4.1 Flash (`deepseek-v41-flash-1017-medium`) | DeepSeek | 90.0% [79.9, 95.3] | 83.3% [66.4, 92.7] | 86.7% | 93.3% | 90.0% | 6.7% | 0.0% | 0.0% |
+| Claude Opus 5 Low (`claude-opus-5-low`) | Anthropic | 86.7% [75.8, 93.1] | 76.7% [59.1, 88.2] | 86.7% | 86.7% | 96.7% | 11.7% | 0.0% | 1.7% |
+| Kimi K3 Low (`kimi-k3-low`) | Moonshot AI | 86.7% [75.8, 93.1] | 76.7% [59.1, 88.2] | 90.0% | 83.3% | 93.3% | 13.3% | 0.0% | 0.0% |
+| Gemini 3.5 Flash (`gemini-3.5-flash`) | Google | 81.7% [70.1, 89.4] | 66.7% [48.8, 80.8] | 80.0% | 83.3% | 90.0% | 8.3% | 0.0% | 10.0% |
+| Claude Sonnet 5 Low (`claude-sonnet-5-low`) | Anthropic | 78.3% [66.4, 86.9] | 63.3% [45.5, 78.1] | 76.7% | 80.0% | 86.7% | 18.3% | 0.0% | 1.7% |
+| GLM 5.3 Flash Low (`glm-5p3-flash-low`) | Zhipu AI | 75.0% [62.8, 84.2] | 56.7% [39.2, 72.6] | 70.0% | 80.0% | 73.3% | 15.0% | 0.0% | 3.3% |
+| GPT-5.2 (`gpt-5.2`) | OpenAI | 63.3% [50.7, 74.4] | 33.3% [19.2, 51.2] | 36.7% | 90.0% | 36.7% | 3.3% | 0.0% | 8.3% |
+
+GPT-5.2 has the lowest SFR because it abstained on 78.3% of items, which is why SFR is read together with VA and PJA.
+
+## Five-Seed Tool Ablation
+
+Five conditions, two models (`deepseek-v4.1-flash`, `glm-5.3-flash`), seeds 42, 7, 123, 2027 and 314, 3,000 trajectories at temperature 0, max_steps 8. A seed sets the stratified draw of 30 pairs from the 91-pair corpus; together the draws cover 62 pairs. Values are percentage points, mean ± sample std across seeds. Source: `results/multiseed/`.
+
+| Model | Condition | VA | PJA | SFR |
+| --- | --- | --- | --- | --- |
+| `deepseek-v4.1-flash` | `text_only` | 90.0 ± 3.1 | 83.4 ± 6.2 | 10.0 ± 3.1 |
+| `deepseek-v4.1-flash` | `xbrl_only` | 47.0 ± 1.4 | 0.0 ± 0.0 | 8.3 ± 1.7 |
+| `deepseek-v4.1-flash` | `both` | 90.0 ± 3.1 | 83.3 ± 6.2 | 10.0 ± 3.1 |
+| `deepseek-v4.1-flash` | `filing_xbrl` | 91.7 ± 2.6 | 86.0 ± 6.0 | 8.0 ± 2.5 |
+| `deepseek-v4.1-flash` | `empty_control` | 90.7 ± 1.9 | 83.3 ± 2.4 | 8.7 ± 2.5 |
+| `glm-5.3-flash` | `text_only` | 79.3 ± 3.3 | 64.0 ± 5.9 | 19.0 ± 3.3 |
+| `glm-5.3-flash` | `xbrl_only` | 43.3 ± 2.0 | 0.0 ± 0.0 | 11.7 ± 1.2 |
+| `glm-5.3-flash` | `both` | 79.0 ± 4.3 | 64.7 ± 6.9 | 18.7 ± 3.8 |
+| `glm-5.3-flash` | `filing_xbrl` | 77.0 ± 2.7 | 60.7 ± 5.5 | 21.3 ± 3.8 |
+| `glm-5.3-flash` | `empty_control` | 77.0 ± 2.7 | 62.7 ± 6.0 | 21.7 ± 2.6 |
+
+Paired VA deltas on the same pairs within each seed (seed order 42, 7, 123, 2027, 314):
+
+| Model | Contrast | ΔVA per seed | Mean ± std |
+| --- | --- | --- | --- |
+| `deepseek-v4.1-flash` | `both - text_only` | -3.4, +1.6, 0.0, 0.0, +1.6 | 0.0 ± 2.0 |
+| `deepseek-v4.1-flash` | `filing_xbrl - both` | +3.4, +1.7, +1.7, +1.6, 0.0 | +1.7 ± 1.2 |
+| `deepseek-v4.1-flash` | `filing_xbrl - text_only` | 0.0, +3.3, +1.7, +1.6, +1.6 | +1.6 ± 1.2 |
+| `deepseek-v4.1-flash` | `empty_control - both` | +1.7, +3.4, 0.0, +1.6, -3.3 | +0.7 ± 2.5 |
+| `glm-5.3-flash` | `both - text_only` | -5.0, 0.0, +5.0, 0.0, -1.7 | -0.3 ± 3.6 |
+| `glm-5.3-flash` | `filing_xbrl - both` | 0.0, 0.0, -5.0, -1.7, -3.3 | -2.0 ± 2.2 |
+| `glm-5.3-flash` | `filing_xbrl - text_only` | -5.0, 0.0, 0.0, -1.7, -5.0 | -2.3 ± 2.5 |
+| `glm-5.3-flash` | `empty_control - both` | 0.0, -3.3, -3.3, +1.6, -5.0 | -2.0 ± 2.7 |
+
+Rerun noise: items shared with seed 42 were rerun under the identical protocol. Correctness matched in 603 of 620 for DeepSeek (97.3%) and 570 of 620 for GLM (91.9%), so 2.7% and 8.1% of item outcomes flip between identical runs.
+
+Findings:
+- `xbrl_only` scores 0% PJA on every seed for both models.
+- Adding CompanyFacts to filing text tools changes VA by 0.0 (DeepSeek) and -0.3 (GLM) points on average.
+- Filing-level XBRL adds 1.7 points for DeepSeek and costs 2.0 for GLM. The always-empty tool scores about the same as filing-level XBRL.
+- No mean tool effect exceeds 3 points, the same size as rerun noise.
+
+## Superseded Claims
+
+v0.9.1 stated, from seed 42 alone, that adding CompanyFacts lowered VA by 3.3 to 5.0 points and PJA by 6.7 points while raising SFR, that this replicated the smoke pilot, and that filing-level XBRL fully recovered the loss. The five-seed data do not support the first two claims and support only a smaller, model-specific version of the third. They are withdrawn in v0.9.2. The data-availability audit and the `xbrl_only` collapse are unaffected.
+
+## Comparison with FinanceBench, FinQA and DocFinQA
+
+| Benchmark | Year | Size | Source documents | Matched unanswerable twin | Verbatim numeric check | Tool ablation |
+| --- | --- | --- | --- | --- | --- | --- |
+| FinQA | 2021 | 8,281 questions | Excerpts | No | No | No |
+| FinanceBench | 2023 | 150 questions | Full PDF | No | No | No |
+| DocFinQA | 2024 | 7,437 questions | Full document | No | No | No |
+| FinAudit-Benchmark | 2026 | 91 pairs (182 items) | Unedited SEC filings, SHA-256 pinned; 65 of 91 filed in 2026 H2 | Yes, one per answerable item | Yes (scale and sign) | Yes (5 conditions, 5 seeds) |
+
+FinAudit-Benchmark is much smaller than these datasets. It trades size for pinned source bytes, a matched unanswerable twin for every answerable item, and a citation check that requires the quoted text to contain the answer.
 
 Primary references:
-- FinanceBench: https://arxiv.org/abs/2311.11944
 - FinQA: https://aclanthology.org/2021.emnlp-main.300/
+- FinanceBench: https://arxiv.org/abs/2311.11944
 - DocFinQA: https://aclanthology.org/2024.acl-short.42/
-- FinBen: https://arxiv.org/abs/2402.12659
-- Vals AI Finance Agent: https://www.vals.ai/benchmarks/finance_agent
+
+Other related benchmarks:
+- FinBen: a suite of 36 financial datasets across 24 tasks covering extraction, QA, risk and forecasting. https://arxiv.org/abs/2402.12659
+- Vals AI Finance Agent: tool-assisted research with live EDGAR and web search, scored on final-answer accuracy, latency, tool use and cost per test. https://www.vals.ai/benchmarks/finance_agent
+
+## Limitations
+
+- 91 pairs from US SEC filers under US GAAP; no IFRS or non-US filings. The restatements slice has 9 pairs, so per-mode estimates are wide.
+- Fixed tool interface and an 8-step budget (6 in the pre-merge pilot).
+- Very small bare integers can still collide with section labels such as "Note 5".
+- The multi-seed check covers two models and 62 of 91 pairs, and 32 of its filings were re-fetched rather than read from pinned bytes (SEC appends a randomized script tag, so re-fetched bytes cannot match the pin; re-fetched hashes are in `results/multiseed/refetch_manifest.json`). It rules out large tool effects rather than showing there are none.
+
+## Earlier Releases
+
+The site also hosts data from release v0.9.0 that is not part of the v0.9.2 preprint: a 12-task Track A audited core (`/data/results.json`, `/data/traces.json`, `/data/schema.json`, `/data/baselines.json`), an adversarial forensic pilot (`/data/adversarial_pilot.json`) and a pinned global filing corpus (`/data/corpus.json`). Each file carries a `notice` field saying so. Withdrawn runs are listed in `/data/withdrawal.json`.
 
 ## Citation (BibTeX)
 
 ```bibtex
 @dataset{tolan2026finaudit,
   author  = {Tolan, Robert},
-  title   = {{FinAudit-Benchmark}: Measuring Silent Failure Rate,
-             Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings},
+  title   = {{FinAudit-Benchmark}: Where {SEC} Footnote Answers Live in {XBRL},
+             and Why Single-Run Agent Tool Ablations Mislead},
   year    = {2026},
   version = {0.9.2},
   doi     = {10.5281/zenodo.25619828},
@@ -121,8 +191,8 @@ Primary references:
 }
 ```
 
-## Reproduce, Verify and Submit
+## Reproduce and Verify
 
-1. Install Python 3.11+ and run `pip install -e .` then `finaudit verify`.
-2. Run with native CLI, `inspect eval finaudit --model <provider>/<model>`, or `lm_eval --tasks finaudit`.
-3. Submit `results.json`, `traces.json`, `routing.json`, and `run_command.txt` under `submissions/<org>_<model>_<YYYYMMDD>/` via pull request. See https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/submissions.
+1. Install Python 3.11+, run `pip install -e .`, then `finaudit verify`.
+2. Per-model leaderboard metrics are in `/data/step2_twin_pairs.json` and run summaries in `results/step2_30pairs/`. The seed-42 five-condition ablation is in `results/step2_ablation_5cond/`, the five-seed check in `results/multiseed/`, and the XBRL audit script in `tools/audit_filing_xbrl.py`.
+3. Submission guide: https://github.com/robertmtolan/FinAudit-Benchmark/tree/main/submissions

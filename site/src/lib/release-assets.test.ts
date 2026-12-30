@@ -20,6 +20,8 @@ beforeEach(() => {
     cpSync(`public/${path}`, output(path));
     writeFileSync(output(path), JSON.stringify({ ...JSON.parse(read(path)), [key]: [] }));
   }
+  cpSync('public/data/step2_twin_pairs.json', output('data/step2_twin_pairs.json'));
+  cpSync('../release-notes', join(root, 'release-notes'), { recursive: true });
   for (const guide of ['llms.txt', 'llms-full.txt']) {
     writeFileSync(output(guide), '# FinAudit-Benchmark\r\n\r\nKeep this prose.\r\n');
   }
@@ -34,7 +36,9 @@ test('an empty live bundle gives repeatable previews but never passes the deploy
   run('refresh-geo-assets.mjs');
   expect(read('llms.txt')).toBe(original);
   expect(read('llms-full.txt')).toBe(original);
-  expect(original).toContain('Verified model runs: 0');
+  expect(original).toContain('- Version: 0.9.2');
+  expect(original).toContain('Leaderboard: 8 models');
+  expect(original).toContain('Answers in SEC CompanyFacts: 0 of 91');
   expect(original.endsWith('\r\n\r\nKeep this prose.\r\n')).toBe(true);
   expect(read('sitemap.xml').match(/<lastmod>/g)).toHaveLength(4);
   const brief = readFileSync(join(root, 'release-notes/latest-social-brief.md'), 'utf8');
