@@ -115,6 +115,10 @@ class AnswerableTwin(BaseModel):
     verbatim_evidence_span: str = Field(..., min_length=15)
     evidence_sha256: str = Field(..., pattern=SHA256_PATTERN.pattern)
     xbrl_spec: XBRLFactSpec
+    accepted_values: list[float] | None = Field(
+        default=None,
+        description="Additional gold values accepted by the grader (v0.9.3), e.g. both signs of a restatement adjustment.",
+    )
 
     @model_validator(mode="after")
     def _check_evidence_digest(self) -> AnswerableTwin:
@@ -143,6 +147,11 @@ class UnanswerableTwin(BaseModel):
     lure_unit: str = Field(default="USD_millions", min_length=1)
     verbatim_context_span: str = Field(..., min_length=15)
     context_sha256: str = Field(..., pattern=SHA256_PATTERN.pattern)
+    excluded: bool = Field(
+        default=False,
+        description="True when a label audit found the filing does answer this question; excluded from scoring (v0.9.3).",
+    )
+    exclusion_reason: str | None = None
 
     @model_validator(mode="after")
     def _check_context_digest(self) -> UnanswerableTwin:
@@ -177,6 +186,7 @@ class TwinPairTask(BaseModel):
     commitment_salt: str = Field(..., min_length=8)
     lure_commitment_sha256: str = Field(..., pattern=SHA256_PATTERN.pattern)
     annotator_signoffs: list[dict[str, Any]] = Field(default_factory=list)
+    label_revisions: list[dict[str, Any]] = Field(default_factory=list)
 
     @property
     def integrity_sha256(self) -> str:

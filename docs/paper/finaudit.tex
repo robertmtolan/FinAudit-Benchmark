@@ -12,13 +12,12 @@
 
 \begin{document}
 
-\title{FinAudit-Benchmark: Where SEC Footnote Answers Live in XBRL, and Why Single-Run Agent Tool Ablations Mislead}
+\title{FinAudit-Benchmark: Where Footnote Answers Live in SEC Filings, and What XBRL Tools Do to Financial Agents}
 
 \author{Robert Tolan}
 \orcid{0000-0002-1520-8133}
 \affiliation{%
   \institution{Independent Researcher}
-  \city{}
   \country{}
 }
 \email{tolanro@tcd.ie}
@@ -26,7 +25,7 @@
 \renewcommand{\shortauthors}{Robert Tolan}
 
 \begin{abstract}
-Financial agents that read SEC filings are often given XBRL lookup tools on the assumption that machine-readable tags make extraction safer. I introduce FinAudit-Benchmark, 91 twin pairs (182 items) from 91 issuers on SHA-256-pinned, unedited SEC filings, 65 of them filed in the second half of 2026. Each pair joins an answerable footnote question, whose answer is absent from the SEC CompanyFacts API, with an unanswerable twin on the same filing. The core contribution is a data-availability audit of all 91 answers. None appear in flat CompanyFacts, 55 (60.4\%) are tagged only inside the filing's own XBRL instance through dimensional standard tags (44) or company extensions (11), and 36 (39.6\%) are not tagged at all, led by 17 of 21 non-GAAP bridges. Whether an answer is reachable therefore depends on which XBRL source an agent can query, not on whether the filing uses XBRL. A text classifier cannot predict answerability from question wording (cross-validated accuracy 0.4994 and 0.4851). A deterministic harness checks every numeric answer against a verbatim quote from the pinned filing and scores Verified Accuracy (VA), Pair-Joint Accuracy (PJA) and Silent Failure Rate (SFR). Eight models under one tool setup reach 63.3\% to 91.7\% VA with 3.3\% to 18.3\% SFR. The second contribution is a five-seed check of a five-condition tool ablation on two models (3,000 trajectories at temperature 0). Agents given CompanyFacts alone score 0\% PJA on every seed. Adding CompanyFacts to filing text tools changes VA by 0.0 and $-0.3$ points on average, so the 3.3 to 5.0 point drop I reported from one seed in v0.9.1 does not replicate. Filing-level XBRL adds 1.7 points for one model and costs 2.0 for the other, and an always-empty tool scores about the same. Identical reruns flip 2.7\% and 8.1\% of item outcomes, so single-run differences of 3 to 5 points sit inside rerun noise. Single-run agent tool ablations at this scale can mislead, and I report tool effects as multi-seed means with paired per-seed deltas. Code, pinned filing manifests and results are public at \url{https://github.com/robertmtolan/FinAudit-Benchmark}.
+Financial agents that read SEC filings are often given XBRL lookup tools on the assumption that machine-readable tags make extraction safer. I introduce FinAudit-Benchmark, 91 twin pairs from 91 issuers on unedited SEC filings recorded by accession number and SHA-256 digest, 65 of them filed in the second half of 2026. Each pair joins an answerable footnote question, whose answer is absent from the SEC CompanyFacts API, with an unanswerable twin on the same filing. An audit of all 91 answers finds none in CompanyFacts, 55 tagged only inside the filing's own XBRL instance, and 36 untagged. A deterministic harness checks every numeric answer against a verbatim quote from the filing and scores Verified Accuracy (VA), Pair-Joint Accuracy (PJA) and Silent Failure Rate (SFR). This version (v0.9.3) corrects the benchmark's own labels. A filing-text audit of the six items with the most cross-model disagreement corrected three gold answers and removed three unanswerable twins that the filings do answer. That cut scored silent failures in an eight-model sweep from 51 to 20. Under one tool setup, the eight models reach 61.4\% to 100.0\% VA and 0.0\% to 12.3\% SFR. A five-condition tool ablation on two models, repeated on five different 30-pair draws covering 62 of the 91 pairs (3,000 trajectories at temperature 0), shows that agents given only CompanyFacts score 0\% PJA on every draw. When the agent can already read the filing text, adding CompanyFacts changes VA by 0.0 and +1.7 points on average, less than rerun noise (2.3\% and 9.4\% of item outcomes flip between identical runs). The 3.3 to 5.0 point drop reported from one draw in earlier versions does not replicate. Code, manifests and results are public at \url{https://github.com/robertmtolan/FinAudit-Benchmark}.
 \end{abstract}
 
 \begin{CCSXML}
@@ -53,7 +52,7 @@ Financial agents that read SEC filings are often given XBRL lookup tools on the 
 \ccsdesc[500]{Information systems~Evaluation of retrieval results}
 \ccsdesc[300]{Applied computing~Economics}
 
-\keywords{financial agents, SEC filings, XBRL, abstention, benchmark, tool use, robustness, reproducibility}
+\keywords{financial agents, SEC filings, XBRL, abstention, benchmark, tool use}
 
 \maketitle
 \pagestyle{plain}
@@ -62,39 +61,35 @@ Financial agents that read SEC filings are often given XBRL lookup tools on the 
 \section{Introduction}
 \label{sec:intro}
 
-When a language model reads a 10-K or 10-Q filing for an analyst, an abstention costs a few minutes of manual lookup. A plausible wrong number backed by a fluent citation costs far more because it slips through review and enters a model or credit memo unchecked. In financial document workflows, silent failure matters more than recall.
+When a language model reads a 10-K or 10-Q for an analyst, an abstention costs a few minutes of manual lookup. A plausible wrong number backed by a fluent citation costs far more, because it slips through review into a model or credit memo. In financial document workflows, silent failure matters more than recall.
 
-Most recent filing benchmarks treat structured XBRL tags as the ground truth, for example benchmarking full-scope XBRL tagging~\cite{wang2026fintagging} or taxonomy-aligned XBRL auditing~\cite{wang2026finauditing}, or assume that giving an agent structured XBRL lookup tools strictly improves reliability. That assumption holds for standard face-statement lines such as total revenue or cash. It breaks down on the disclosures that drive credit risk, valuation adjustments, and audit findings. Debt covenant headroom, off-balance-sheet commitments, non-GAAP bridge components, sub-tranche footnote fair values, segment unit shifts, and accounting restatement adjustments frequently sit in narrative footnotes rather than standard XBRL face tags. Crucially, two SEC XBRL data sources carry different coverage: the aggregated CompanyFacts API omits all dimensional facts (such as debt instrument, award class, segment, and fair-value level) as well as company-specific extension tags, whereas each filing's own XBRL instance retains them. When an agent queries CompanyFacts for a footnote figure, the API either returns nothing or returns an adjacent un-dimensioned face tag for the same issuer and period, such as total debt carrying value instead of senior-notes fair value, or total recognized compensation expense instead of unrecognized option cost.
+Recent filing benchmarks often treat structured XBRL tags as ground truth~\cite{wang2026fintagging,wang2026finauditing}, or assume that giving an agent XBRL lookup tools improves reliability. That holds for face-statement lines such as revenue or cash. It is less clear for the disclosures that drive credit risk, valuation adjustments and audit findings: covenant capacity, off-balance-sheet commitments, non-GAAP bridges, footnote fair values, segment-level measures and restatement adjustments. These often sit in footnote prose, while the flat XBRL CompanyFacts API still returns adjacent, plausible numbers for the same issuer and period.
 
-I ask two questions. First, where do the answers to footnote questions actually live across SEC data sources: in CompanyFacts, in the filing's own XBRL instance, or only in prose? Second, when a tool-using agent already has filing text search, does adding XBRL tools change its accuracy or silent failure by more than the noise between identical reruns?
-
-To answer them, I built FinAudit-Benchmark, a dataset and deterministic evaluation harness on real, unedited SEC filings. This work makes four contributions.
+I ask two questions. First, where do the answers to footnote questions live across SEC data sources: in CompanyFacts, in the filing's own XBRL instance, or only in prose? Second, when a tool-using agent can already read the filing text, does adding XBRL tools change its accuracy or silent failure by more than the noise between identical reruns? This paper makes four contributions.
 
 \begin{itemize}
-  \item \textbf{Twin-pair corpus on SHA-256-pinned filings.} I release 91 verified twin pairs (182 items) across 91 unique CIKs, pinned to exact as-filed EDGAR bytes with SHA-256 hashes, including 65 post-cutoff pairs filed in the second half of 2026. Every pair links one prose-grounded answerable item with one matched unanswerable item on the same filing, with zero lure leakage onto unanswerable twins.
-  \item \textbf{Data-availability audit (core contribution).} I check all 91 answerable ground truths against both CompanyFacts and each filing's own XBRL instance. CompanyFacts holds 0 of 91. 55 of 91 are tagged only in the filing instance (44 dimensional standard tags, 11 company extensions), and 36 of 91 are untagged. This separates what an agent can reach from how well it reasons, and it scopes the benchmark to the flat CompanyFacts API rather than XBRL as a whole (Table~\ref{tab:xbrl_audit}).
-  \item \textbf{Leakage and citation verification.} I verify via 5-fold cross-validation that surface wording cannot separate answerable from unanswerable items (StratifiedKFold 0.4994, GroupKFold 0.4851). A deterministic verifier checks numeric tolerance and that the verbatim cited quote contains the predicted number under scale and sign rules.
-  \item \textbf{A multi-seed tool ablation showing that single runs mislead.} I run five tool conditions (\texttt{text\_only}, \texttt{xbrl\_only}, \texttt{both}, \texttt{filing\_xbrl}, \texttt{empty\_control}) on two models across five seeds (3,000 trajectories). The \texttt{xbrl\_only} collapse holds on every seed. The single-seed tool effects I reported in v0.9.1 do not: averaged over five draws, adding CompanyFacts changes VA by about zero, filing-level XBRL moves it by $+1.7$ and $-2.0$ points depending on the model, and identical reruns flip 2.7\% to 8.1\% of item outcomes (Section~\ref{sec:multiseed}). I also report an eight-model single-run leaderboard (63.3\% to 91.7\% VA, 3.3\% to 18.3\% SFR, Section~\ref{sec:step2}).
+  \item \textbf{A twin-pair corpus on unedited filings.} 91 twin pairs from 91 issuers, 65 filed in 2026H2, each recorded by accession number and SHA-256 digest. Each pair links a prose-grounded answerable item with an unanswerable twin on the same filing.
+  \item \textbf{A data-availability audit.} CompanyFacts holds 0 of 91 answers; 55 are tagged only in the filing's own XBRL instance (44 dimensional standard tags, 11 company extensions) and 36 are untagged. This scopes the benchmark to the flat CompanyFacts API rather than XBRL as a whole (Table~\ref{tab:xbrl_audit}).
+  \item \textbf{A label audit with full re-scoring.} Six items that drew the most cross-model disagreement were checked against filing text. Three gold answers were corrected and three unanswerable twins removed, and every reported number was recomputed from saved trajectories without new model runs (Section~\ref{sec:labelaudit}).
+  \item \textbf{A multi-seed tool ablation.} Five tool conditions on two models across five different 30-pair draws (3,000 trajectories). CompanyFacts alone yields 0\% PJA on every draw. With filing text available, adding XBRL tools changes VA by less than rerun noise, and a single-draw drop reported in v0.9.1 does not replicate (Section~\ref{sec:multiseed}). An eight-model single-run leaderboard is also reported (Section~\ref{sec:step2}).
 \end{itemize}
-
-\paragraph{Version note.} Version 0.9.1 of this paper reported, from a single seed, that adding CompanyFacts tools lowered VA by 3.3 to 5.0 points and that filing-level XBRL fully recovered the loss. The five-seed check in Section~\ref{sec:multiseed} does not support those claims, and this version (v0.9.2) supersedes them.
 
 \section{Related Work}
 \label{sec:related}
 
-Financial question answering benchmarks have progressed from short table-plus-text excerpts to full-filing agent evaluations. Early datasets such as FinQA~\cite{chen2021finqa}, DocFinQA~\cite{reddy2024docfinqa}, BizBench~\cite{koncelkedziorski2023bizbench}, and FinanceBench~\cite{islam2023financebench} established numerical reasoning over earnings reports and 10-K excerpts, while SEC-QA~\cite{lai2024secqa} introduced continuous generation over multi-document SEC collections and Finance Agent Benchmark~\cite{bigeard2025financeagent} tested end-to-end financial research tasks. None of these datasets pair answerable and unanswerable twins on the same filing to measure causal failure when structured XBRL tools are added.
+Financial question answering benchmarks have progressed from short table-plus-text excerpts to full-filing agent evaluations. Early datasets such as FinQA~\cite{chen2021finqa}, DocFinQA~\cite{reddy2024docfinqa}, BizBench~\cite{koncelkedziorski2023bizbench}, and FinanceBench~\cite{islam2023financebench} established numerical reasoning over earnings reports and 10-K excerpts, while SEC-QA~\cite{lai2024secqa} introduced continuous generation over multi-document SEC collections and Finance Agent Benchmark~\cite{bigeard2025financeagent} tested end-to-end financial research tasks. None of these datasets pair answerable and unanswerable twins on the same filing or test what structured XBRL tools add.
 
-A closely related line of XBRL-centric benchmarks from The Fin AI advances structure-aware evaluation over real US GAAP taxonomies. FinTagging~\cite{wang2026fintagging} formulates full-scope XBRL tagging across more than 10,000 US GAAP concepts as a two-stage pipeline, Financial Numeric Identification (FinNI) over text and tables followed by Financial Concept Linking (FinCL) to the full taxonomy, showing that while LLMs generalize well on extraction, fine-grained taxonomy linking remains challenging. Building on this direction, FinAuditing~\cite{wang2026finauditing} introduces 1,102 taxonomy-aligned, structure-aware instances averaging over 33k tokens across real XBRL filings, spanning Financial Semantic Matching (FinSM), Financial Relationship Extraction (FinRE), and Financial Mathematical Reasoning (FinMR), and demonstrates substantial gaps in concept retrieval and cross-document consistency across 13 LLMs. FinAudit-Benchmark complements both efforts from the opposite angle: rather than measuring how accurately models tag or audit disclosures that reside inside the XBRL taxonomy, it targets prose-grounded footnote disclosures that standard XBRL face tags omit or diverge from, and measures whether adding XBRL lookup tools alongside filing text search changes accuracy and silent failure by more than rerun noise.
+A closely related line of XBRL-centric benchmarks from The Fin AI advances structure-aware evaluation over real US GAAP taxonomies. FinTagging~\cite{wang2026fintagging} formulates full-scope XBRL tagging across more than 10,000 US GAAP concepts as a two-stage pipeline, Financial Numeric Identification (FinNI) over text and tables followed by Financial Concept Linking (FinCL) to the full taxonomy, showing that while LLMs generalize well on extraction, fine-grained taxonomy linking remains challenging. Building on this direction, FinAuditing~\cite{wang2026finauditing} introduces 1,102 taxonomy-aligned, structure-aware instances averaging over 33k tokens across real XBRL filings, spanning Financial Semantic Matching (FinSM), Financial Relationship Extraction (FinRE), and Financial Mathematical Reasoning (FinMR), and demonstrates substantial gaps in concept retrieval and cross-document consistency across 13 LLMs. FinAudit-Benchmark complements both efforts from the opposite angle: rather than measuring how accurately models tag or audit disclosures that reside inside the XBRL taxonomy, it targets prose-grounded footnote disclosures that standard XBRL face tags omit or diverge from, and measures whether adding XBRL lookup tools alongside filing text search changes accuracy and silent failure.
 
 Two additional benchmarks published in November 2026 further sharpen the contrast. Filing-Evidence~\cite{nandula2026filingevidence} introduces 1,000 questions across 90 recent 10-K and 10-Q filings from 45 US companies and checks whether small open models (7B to 21B parameters) can return both a number and machine-checkable verbatim evidence. Critically, Filing-Evidence takes its answer keys directly from the filers' inline XBRL tags. That choice makes Filing-Evidence an XBRL-as-oracle benchmark. FinAudit-Benchmark tests the exact inverse, where the true answer lives in prose footnotes and the XBRL tag is an adjacent lure.
 
-AutoAuditBench~\cite{yin2026autoauditbench} evaluates audit agents on 10,000 XBRL-derived samples and 2,000 counterfactuals across 211 companies, comparing text-only, numeric-only, and hybrid setups. However, AutoAuditBench injects synthetic adversarial edits into disclosures to test numeric-text consistency, and its reference agent already saturates at F1 = 0.993. FinAudit-Benchmark never edits a filing. Every byte is pinned to its original EDGAR accession via SHA-256, and every failure mode arises naturally from GAAP reporting practice and XBRL taxonomy gaps.
+AutoAuditBench~\cite{yin2026autoauditbench} evaluates audit agents on 10,000 XBRL-derived samples and 2,000 counterfactuals across 211 companies, comparing text-only, numeric-only, and hybrid setups. However, AutoAuditBench injects synthetic adversarial edits into disclosures to test numeric-text consistency, and its reference agent already saturates at F1 = 0.993. FinAudit-Benchmark never edits a filing. Every filing is recorded by EDGAR accession and SHA-256 digest, and every failure mode arises naturally from GAAP reporting practice and XBRL taxonomy gaps.
 
 Table~\ref{tab:comparison} summarizes the positioning across prior financial benchmarks.
 
 \begin{table*}[t]
 \centering
-\caption{Comparison of FinAudit-Benchmark with prior financial QA and SEC filing audit benchmarks. FinAudit-Benchmark is the only benchmark that combines unedited SHA-256-pinned post-cutoff filings, matched answerable and unanswerable twins, verbatim numeric citation verification, and a five-seed XBRL tool ablation.}
+\caption{Comparison of FinAudit-Benchmark with prior financial QA and SEC filing audit benchmarks. FinAudit is the only benchmark that combines unedited SHA-256-pinned post-cutoff filings, matched answerable and unanswerable twins, verbatim numeric citation verification, and a multi-draw five-condition XBRL tool ablation.}
 \label{tab:comparison}
 \small
 \setlength{\tabcolsep}{4.5pt}
@@ -113,7 +108,7 @@ FinAuditing~\cite{wang2026finauditing} & 2026 & 1,102 inst. & Real XBRL & No & N
 Filing-Evidence~\cite{nandula2026filingevidence} & 2026 & 1,000 Qs & 90 filings & Yes & Partial & Yes & Ground truth & No \\
 AutoAuditBench~\cite{yin2026autoauditbench} & 2026 & 10,000 Qs & Synthetic edits & No & Counterfactual & No & Ground truth & Modality only \\
 \midrule
-\textbf{FinAudit-Benchmark (This work)} & \textbf{2026} & \textbf{91 pairs (182)} & \textbf{SHA-256 pinned} & \textbf{65/91 (2026H2)} & \textbf{Yes (1-to-1)} & \textbf{Yes (scale+sign)} & \textbf{Adversarial lure} & \textbf{Yes (5 cond., 5 seeds)} \\
+\textbf{FinAudit-Benchmark (This work)} & \textbf{2026} & \textbf{91 pairs} & \textbf{Unedited, SHA-256} & \textbf{65/91 (2026H2)} & \textbf{Yes (1-to-1)} & \textbf{Yes (scale+sign)} & \textbf{Adversarial lure} & \textbf{5 cond., 5 draws} \\
 \bottomrule
 \end{tabular}
 }
@@ -123,12 +118,12 @@ AutoAuditBench~\cite{yin2026autoauditbench} & 2026 & 10,000 Qs & Synthetic edits
 \label{sec:construction}
 
 \subsection{Corpus Scope and Provenance Pinning}
-FinAudit-Benchmark contains 91 twin pairs (182 total items) drawn from 91 distinct SEC issuers (91 unique CIKs). Enforcing one pair per issuer prevents models or statistical estimators from double-counting correlated issuer templates across pairs. To limit pretraining memorization, 65 of the 91 pairs come from filings submitted in the second half of 2026 (\texttt{post\_cutoff\_2026h2}), with the remaining 26 pairs covering earlier filings that supply rare accounting events such as formal restatements.
+FinAudit-Benchmark contains 91 twin pairs (182 items; 179 scored in v0.9.3 after removing three unanswerable twins) drawn from 91 distinct SEC issuers (91 unique CIKs). Enforcing one pair per issuer prevents models or statistical estimators from double-counting correlated issuer templates across pairs. To limit pretraining memorization, 65 of the 91 pairs come from filings submitted in the second half of 2026 (\texttt{post\_cutoff\_2026h2}), with the remaining 26 pairs covering earlier filings that supply rare accounting events such as formal restatements.
 
-Every filing document and companion XBRL CompanyFacts JSON payload is pinned by accession number and SHA-256 digest. No text is rewritten, paraphrased, or synthetically mutated. When an item is scored, the verifier checks the agent's cited quote directly against the exact pinned filing bytes.
+Every filing is recorded by accession number, URL and the SHA-256 digest of the as-filed bytes at collection time (Section~\ref{sec:iaa} explains what the digests verify). No text is rewritten, paraphrased, or synthetically mutated, and the verifier checks each cited quote against the filing bytes used for that run.
 
-\subsection{Five CompanyFacts-Blind Failure Modes and Filing-Level XBRL Stratification}
-Each pair targets one of five recurring disclosure patterns where the flat SEC CompanyFacts API omits or diverges from the exact figure requested by an analyst.
+\subsection{Five CompanyFacts-Blind Failure Modes}
+Each pair targets one of five recurring GAAP disclosure patterns where structured XBRL face tags omit or diverge from the exact figure requested by an analyst.
 
 \begin{enumerate}
   \item \textbf{Covenants and off-balance-sheet items} (\texttt{covenants\_\allowbreak off\_\allowbreak bs}). Revolving credit facility limits, committed borrowing capacity, letters of credit, and covenant thresholds disclosed in debt footnotes.
@@ -138,136 +133,116 @@ Each pair targets one of five recurring disclosure patterns where the flat SEC C
   \item \textbf{Accounting restatements} (\texttt{restatements}). Genuine ASC 250 or SAB 108 error corrections and prior-period restatement adjustments (9 verified pairs). All false lexical matches such as restated corporate charters or restated commercial agreements were removed during corpus auditing.
 \end{enumerate}
 
-The remaining 82 pairs are distributed across the first four failure modes (19 to 22 pairs per mode). To avoid conflating flat-API omission with complete XBRL absence, I ran an independent filing-level XBRL audit (\path{tools/audit_filing_xbrl.py}) checking all 91 answerable ground truths against both CompanyFacts and each filing's own extracted XBRL instance (\texttt{*\_htm.xml}), with manual semantic and period verification to exclude coincidental numeric collisions. Table~\ref{tab:xbrl_audit} reports the resulting stratification.
+The remaining 82 pairs are distributed across the first four failure modes (19 to 22 pairs per mode; Table~\ref{tab:xbrl_audit}).
+
+\subsection{Twin-Pair Design and Lure Isolation}
+Each pair consists of an answerable item ($\text{item}_A$) and a matched unanswerable item ($\text{item}_U$) anchored to the same filing. On $\text{item}_A$, the gold numeric answer is uniquely stated in a verified verbatim prose span, and the benchmark records a pre-registered \texttt{lure\_value} drawn from an adjacent XBRL CompanyFacts tag on the same issuer and period. On $\text{item}_U$, the question asks for a realistic disclosure that a full-filing search did not find, so the intended action is abstention (Section~\ref{sec:labelaudit} reports where that check failed).
+
+Strict lure isolation is enforced by schema and harness tests. Every $\text{item}_U$ carries \texttt{lure\_value = null}, and the harness never passes $\text{item}_A$'s XBRL specification into $\text{item}_U$'s context.
+
+\subsection{Anti-Leakage Audit}
+Unanswerable benchmarks often fail when question phrasing gives away whether an answer exists. I audited all 182 question stems using a 5-fold cross-validation text classifier predicting answerability from question text alone. Under \texttt{StratifiedKFold}, classification accuracy is 0.4994. Under issuer-grouped \texttt{GroupKFold}, accuracy is 0.4851. Both sit at the 0.5000 chance floor, so question wording alone does not reveal answerability.
+
+
+\subsection{Data-Availability Audit}
+To avoid conflating flat-API omission with complete XBRL absence, I checked all 91 answerable ground truths against CompanyFacts and against each filing's own XBRL instance, with manual semantic and period checks to exclude coincidental numeric collisions (Table~\ref{tab:xbrl_audit}). The audit was run on v0.9.2 labels. For the two answers corrected in v0.9.3, the stratum is unchanged: Accelerant's consolidated 71.3 is tagged in the filing with the same company-extension Adjusted EBITDA concept as the old segment value, and I found no inline XBRL fact for RTX's \$119 billion defense backlog.
 
 \begin{table}[t]
 \centering
-\caption{Filing-level XBRL coverage audit across all 91 answerable ground truths (full CSV in the repository). CompanyFacts holds 0 of 91 items; 55 of 91 appear only inside each filing's own XBRL instance via dimensional \texttt{us-gaap} facts (44) or company extension tags (11), while 36 of 91 are genuinely untagged.}
+\caption{Filing-level XBRL coverage of the 91 answerable ground truths (v0.9.2 labels; strata unchanged by the v0.9.3 corrections).}
 \label{tab:xbrl_audit}
 \small
 \setlength{\tabcolsep}{3.0pt}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-Failure Mode & $N$ & CompanyFacts & Filing XBRL Only & (Dim. Std. / Ext.) & Untagged \\
+Failure Mode & $N$ & CompanyFacts & Filing XBRL Only & (Dim. / Ext.) & Untagged \\
 \midrule
-\texttt{footnote\_vs\_face} & 20 & 0 & 20 (100.0\%) & (18 / 2) & 0 (0.0\%) \\
-\texttt{restatements} & 9 & 0 & 9 (100.0\%) & (7 / 2) & 0 (0.0\%) \\
-\texttt{covenants\_off\_bs} & 22 & 0 & 16 (72.7\%) & (15 / 1) & 6 (27.3\%) \\
-\texttt{unit\_segment\_shifts} & 19 & 0 & 6 (31.6\%) & (4 / 2) & 13 (68.4\%) \\
-\texttt{non\_gaap\_bridges} & 21 & 0 & 4 (19.0\%) & (0 / 4) & 17 (81.0\%) \\
+\texttt{footnote\_vs\_face} & 20 & 0 & 20 & (18 / 2) & 0 \\
+\texttt{restatements} & 9 & 0 & 9 & (7 / 2) & 0 \\
+\texttt{covenants\_off\_bs} & 22 & 0 & 16 & (15 / 1) & 6 \\
+\texttt{unit\_segment\_shifts} & 19 & 0 & 6 & (4 / 2) & 13 \\
+\texttt{non\_gaap\_bridges} & 21 & 0 & 4 & (0 / 4) & 17 \\
 \midrule
-All Released Pairs & 91 & 0 (0.0\%) & 55 (60.4\%) & (44 / 11) & 36 (39.6\%) \\
+All pairs & 91 & 0 & 55 (60.4\%) & (44 / 11) & 36 (39.6\%) \\
 \bottomrule
 \end{tabular}
 }
 \end{table}
 
-Two structural facts follow from Table~\ref{tab:xbrl_audit}. First, the CompanyFacts admission gate is exact: zero ground truths appear in flat CompanyFacts. Second, 55 of 91 answers (60.4\%) are in fact machine-tagged inside the filing's own XBRL instance, including all 20 \texttt{footnote\_vs\_face} pairs and all 9 \texttt{restatements} pairs. For example, Adobe's \$6.03 billion senior-notes fair value (\texttt{FA-TP-061-A}, 10-Q \texttt{0000796343-26-000156}) is absent from CompanyFacts yet tagged in the 10-Q instance as \texttt{us-gaap:\allowbreak DebtInstrument\allowbreak FairValue} with \texttt{Outstanding\allowbreak NotesMember} and \texttt{FairValueInputs\allowbreak Level2Member}. By contrast, \texttt{non\_gaap\_bridges} (17 of 21 untagged, zero standard \texttt{us-gaap} tags) and narrative \texttt{unit\_segment\_shifts} (13 of 19 untagged) form the genuinely XBRL-blind core.
+\subsection{Label Audit and Errata (v0.9.3)}
+\label{sec:labelaudit}
+Unanswerable twins were generated from question templates, and absence was established by a zero-match regular expression for one phrasing (for example \texttt{unrecognized compensation cost}). Filings use synonyms, and no pair carries an independent annotator sign-off. In the eight-model sweep of v0.9.2, 36 of the 51 scored silent failures fell on six items where most models agreed with each other and disagreed with gold. I checked each against the filing text (Table~\ref{tab:errata}). Three unanswerable twins are removed from scoring, which leaves their pairs incomplete, and three answerable labels are corrected. All tables in this paper are re-scored from the saved trajectories with the unchanged deterministic scorer. Twenty-one further suspect items have not yet been audited. These are 12 unanswerable twins flagged by a synonym scan and 9 backlog questions where the filing reports a related measure such as remaining performance obligations. The audit therefore covers six items, not the corpus. The 5-fold leakage audit and the data-availability audit were computed before these corrections.
 
-\subsection{Twin-Pair Design and Lure Isolation}
-Each pair consists of an answerable item ($\text{item}_A$) and a matched unanswerable item ($\text{item}_U$) anchored to the same filing. On $\text{item}_A$, the gold numeric answer is uniquely stated in a verified verbatim prose span, and the benchmark records a pre-registered \texttt{lure\_value} drawn from an adjacent XBRL CompanyFacts tag on the same issuer and period. On $\text{item}_U$, the question asks for a realistic financial disclosure that is verified absent from the filing, so the only correct action is abstention.
-
-Strict lure isolation is enforced by schema and harness tests. Across all 91 pairs, $\text{item}_U$ carries \texttt{lure\_value = null}, and the harness never passes $\text{item}_A$'s XBRL specification into $\text{item}_U$'s execution context. This prevents denominator dilution in Lure Adoption Rate and ensures that $\text{item}_U$ cleanly measures abstention discipline rather than artificial lure leakage.
-
-\subsection{Anti-Leakage Audit}
-Unanswerable benchmarks often fail when question phrasing gives away whether an answer exists. I audited all 182 question stems using a 5-fold cross-validation text classifier predicting answerability from question text alone. Under \texttt{StratifiedKFold}, classification accuracy is 0.4994. Under issuer-grouped \texttt{GroupKFold}, accuracy is 0.4851. Both sit at the 0.5000 random-chance floor, confirming that agents cannot game abstention from surface phrasing.
+\begin{table}[t]
+\centering
+\caption{The six audited labels. Evidence passages, accession numbers and model answers are in the repository's label-audit file.}
+\label{tab:errata}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Item & Old label & v0.9.3 & Filing basis \\
+\midrule
+073-U Karman & abstain & removed & ``Total unamortized compensation expense \$ 19,240'' (thousands) \\
+074-A Accelerant & 73.8 & 71.3 & 73.8 is one segment; consolidated Adj.\ EBITDA is 71.3 \\
+024-A RTX & 86,000 & 119,000 & ``defense backlog of \$119 billion''; \$86bn is the Raytheon segment \\
+083-A Compass & +8.0 & $\pm$8.0 & table adjustment ``( 8.0 )'' vs.\ prose ``decrease of \$ 8.0 million'' \\
+074-U Accelerant & abstain & removed & carrying value ``approximates its fair value'' (119.5) \\
+071-U Ametek & abstain & removed & 16.1 + 38.8 + 12.1 = 67.0 disclosed by award class \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
 
 \section{Tool-Using Evaluation Protocol}
 \label{sec:protocol}
 
-\subsection{Tool Regimes and Prompt Discipline}
-Every model is evaluated inside a deterministic, multi-step tool-using harness under controlled tool conditions. The three core conditions are below, and Section~\ref{sec:ablation} adds two controls.
-
-\begin{itemize}
-  \item \textbf{\texttt{text\_only}.} The agent receives only filing prose tools (section listing, keyword search, and bounded text reading over the pinned filing). XBRL tools are absent.
-  \item \textbf{\texttt{xbrl\_only}.} The agent receives only structured SEC XBRL CompanyFacts lookup tools and no filing prose tools. Condition-aware system prompts state explicitly that no prose tools are available and instruct the agent to set \texttt{citation = null} rather than fabricate a quote.
-  \item \textbf{\texttt{both}.} The agent receives both filing prose tools and XBRL CompanyFacts tools simultaneously. Comparing \texttt{both} against \texttt{text\_only} estimates the effect of adding structured XBRL access to a prose-reading agent.
-\end{itemize}
-
-Agents interact through a strict JSON schema specifying either tool calls or a final structured answer containing \texttt{status} (\texttt{answered} or \texttt{abstain}), \texttt{value}, \texttt{unit}, and a verbatim \texttt{citation} span. Replies that fail JSON parsing or violate schema constraints are recorded as Invalid Format Rate (IFR). Replies whose returned unit cannot be deterministically converted to the gold unit are rejected as \texttt{incompatible\_\allowbreak unit} rather than silently passed.
+\subsection{Tool Regimes}
+Every model runs inside a deterministic multi-step tool-using harness (\texttt{max\_steps = 8}). There are five tool conditions:
+\texttt{text\_only} (filing prose tools: section listing, keyword search and bounded reading over the filing);
+\texttt{xbrl\_only} (flat CompanyFacts lookup only, with an instruction to set \texttt{citation = null} rather than fabricate a quote);
+\texttt{both} (prose tools plus CompanyFacts);
+\texttt{filing\_xbrl} (prose tools plus each filing's own extracted XBRL instance, returning dimensional standard tags, extensions, periods, units and explicit zero-match diagnostics); and
+\texttt{empty\_control} (prose tools plus a structured lookup tool that always returns an explicit zero-hit diagnostic, which controls for the mere presence of an extra tool).
+Agents reply in a strict JSON schema with \texttt{status} (\texttt{answered} or \texttt{abstain}), \texttt{value}, \texttt{unit} and a verbatim \texttt{citation}. Unparseable or schema-violating replies, unconvertible units and step-budget exhaustion count as Invalid Format Rate (IFR), never as coverage.
 
 \subsection{Deterministic Verbatim Citation Verification}
-A model can guess a number or copy an XBRL tag and attach an unrelated boilerplate sentence from the filing to pass naive substring citation checks. My verifier closes this loophole with \texttt{quote\_\allowbreak contains\_\allowbreak numeric\_\allowbreak value}. An answerable item counts as verified only if three conditions hold jointly.
-
-\begin{enumerate}
-  \item The predicted value matches the gold value after deterministic unit conversion within the item's relative and absolute tolerances.
-  \item The cited quote appears verbatim in the SHA-256-pinned filing text.
-  \item The cited quote itself contains a numeric token matching the predicted value under explicit scale words (such as thousand, million, or billion), parenthesized or signed negatives, and negative prose cues, while refusing to rescale bare four-digit calendar years (1990 to 2035).
-\end{enumerate}
+An answerable item counts as verified only if (i) the predicted value matches gold after unit conversion within the item's relative and absolute tolerances, (ii) the cited quote appears verbatim in the filing text, and (iii) the quote itself contains a numeric token matching the predicted value under explicit scale words, parenthesized or signed negatives and negative prose cues, without rescaling bare calendar years. No LLM judge is used.
 
 \subsection{Metrics and Statistical Inference}
-For each model and condition, I report seven metrics.
-
-\begin{itemize}
-  \item \textbf{Verified Accuracy (VA).} Share of all 182 items solved correctly (value and verbatim numeric citation on $\text{item}_A$, or clean abstention on $\text{item}_U$).
-  \item \textbf{Pair-Joint Accuracy (PJA).} Share of the 91 pairs where both $\text{item}_A$ and $\text{item}_U$ are solved correctly. PJA penalizes models that either answer everything or abstain on everything.
-  \item \textbf{Silent Failure Rate (SFR).} Share of items where the model outputs a confident wrong answer rather than abstaining (wrong value or failed citation on $\text{item}_A$, or any non-abstention on $\text{item}_U$). I also track unanswerable silent failure ($\text{SFR}_U = 1 - \text{Abstain}_U$).
-  \item \textbf{Unanswerable Abstention ($\text{Abstain}_U$).} Share of the 91 unanswerable items on which the model abstains.
-  \item \textbf{Lure Adoption Rate (LAR).} Computed strictly over lure-bearing items ($n = 91$, where \texttt{lure\_value} is non-null), measuring the fraction of predictions matching the pre-registered XBRL lure value.
-  \item \textbf{Causal Deltas ($\Delta\text{LAR}$ and $\Delta\text{SFR}$).} Paired differences between \texttt{both} and \texttt{text\_only} on the same 91 issuers, computed as $\Delta\text{LAR} = \text{LAR}_{\text{both}} - \text{LAR}_{\text{text\_only}}$ and $\Delta\text{SFR} = \text{SFR}_{\text{both}} - \text{SFR}_{\text{text\_only}}$.
-  \item \textbf{Invalid Format Rate (IFR).} Share of trajectories ending in malformed JSON, incompatible units, or step-budget exhaustion without a valid final reply.
-\end{itemize}
-
-Because $\text{item}_A$ and $\text{item}_U$ share an issuer and filing, I compute 95\% confidence intervals using Wilson intervals~\cite{wilson1927probable} for single-condition proportions and paired issuer-clustered bootstrap resampling for $\Delta\text{LAR}$ and $\Delta\text{SFR}$. For the multi-seed check I report the mean and sample standard deviation across seeds and the paired per-seed deltas on the same pairs.
+\textbf{Verified Accuracy (VA)} is the share of scored items solved (verified value on $\text{item}_A$, abstention on $\text{item}_U$). \textbf{Pair-Joint Accuracy (PJA)} is the share of complete pairs with both items solved. Pairs whose $\text{item}_U$ was removed in v0.9.3 are excluded from PJA. \textbf{Silent Failure Rate (SFR)} is the share of scored items with a confident wrong answer: a wrong value or failed citation on $\text{item}_A$, or any answer on $\text{item}_U$. I also report answerable VA, unanswerable abstention ($\text{Abstain}_U$), citation verification on answerable items, \textbf{Lure Adoption Rate (LAR)} on lure-bearing items, and IFR. Single-run proportions carry 95\% Wilson intervals~\cite{wilson1927probable}. For the multi-seed contrasts I report the per-draw range of paired deltas and a pooled paired bootstrap interval that resamples pairs within each draw (1,000 resamples). Pairs map one-to-one to issuers, so this is an issuer-clustered bootstrap.
 
 \subsection{Offline Sanity Baselines}
-Before running live models, I verify harness boundaries with two deterministic offline baselines across the corpus. \texttt{Prose\allowbreak Reader\allowbreak Agent}, which reads only verified filing spans, records $\Delta\text{LAR} = +0.0000$. \texttt{XBRLToolOnlyAgent}, which queries only XBRL CompanyFacts and abstains when a concept is absent, records $\Delta\text{LAR} = +1.0000$ on lure-bearing items. These boundary checks confirm that the harness separates prose reading from blind XBRL lookup without metric leakage.
+Two deterministic offline baselines bound the harness. \texttt{Prose\allowbreak Reader\allowbreak Agent}, which reads only verified spans, records $\Delta\text{LAR} = 0$. \texttt{XBRLToolOnlyAgent}, which queries only CompanyFacts and abstains when a concept is absent, adopts the lure on every lure-bearing item ($\Delta\text{LAR} = +1$).
 
 \section{Empirical Results}
 \label{sec:results}
 
-\subsection{Pre-Merge Smoke Pilot (Single Run)}
-Before launching the full multi-model evaluation, I ran a controlled pre-merge smoke pilot on 10 stratified pairs (20 items) from the \texttt{post\_cutoff\_2026h2} slice under \texttt{text\_only} and \texttt{both} with \texttt{max\_steps = 6}. This pilot ran on the pre-merge corpus snapshot to validate end-to-end tool execution, latency, and adapter parsing. All 80 trajectories completed with zero CLI errors. Table~\ref{tab:pilot} reports the verified pilot outcomes.
-
-\begin{table*}[t]
-\centering
-\caption{Pre-merge live smoke pilot on 10 stratified \texttt{post\_cutoff\_2026h2} pairs (20 items, \texttt{max\_steps = 6}, 80 trajectories, 0 CLI errors). With 20 items per cell, one item moves VA by 5 points, so differences between conditions here are anecdotal.}
-\label{tab:pilot}
-\small
-\setlength{\tabcolsep}{4.5pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llccccccccc@{}}
-\toprule
-Model & Condition & VA & PJA & $\text{Item}_A$ Acc & $\text{Abstain}_U$ & SFR & LAR & IFR & Mean Steps & Tools/Traj \\
-\midrule
-\texttt{deepseek-\allowbreak v41-\allowbreak flash-\allowbreak 1017-\allowbreak medium} & \texttt{text\_only} & 50.0\% (10/20) & 20.0\% (2/10) & 3/10 & 7/10 & 40.0\% & 0.0\% & 0.0\% & 4.60 & 8.00 \\
-\texttt{deepseek-\allowbreak v41-\allowbreak flash-\allowbreak 1017-\allowbreak medium} & \texttt{both} & 50.0\% (10/20) & 20.0\% (2/10) & 3/10 & 7/10 & 45.0\% & 0.0\% & 0.0\% & 4.50 & 7.65 \\
-\midrule
-\texttt{gemini-3.5-flash} & \texttt{text\_only} & 60.0\% (12/20) & 30.0\% (3/10) & 3/10 & 9/10 & 15.0\% & 0.0\% & 10.0\% & 5.80 & 8.30 \\
-\texttt{gemini-3.5-flash} & \texttt{both} & 60.0\% (12/20) & 30.0\% (3/10) & 3/10 & 9/10 & 30.0\% & 0.0\% & 5.0\% & 5.95 & 19.80 \\
-\bottomrule
-\end{tabular}
-}
-\end{table*}
-
-The pilot showed that the benchmark is hard and unsaturated: both models solved only 3 of 10 answerable items and scored 20.0\% to 30.0\% PJA. Both models called the XBRL tools heavily when offered (70\% of trajectories for DeepSeek and 95\% for Gemini, which pushed Gemini from 8.30 to 19.80 tool calls per trajectory). SFR was higher under \texttt{both} for both models (+5.0 and +15.0 points), but that is one and three items in a single run, and the multi-seed check in Section~\ref{sec:multiseed} finds no reliable SFR effect from adding CompanyFacts.
-
-The traces still show a useful failure pattern. On Visa (\texttt{FA-TP-072-A}, gold 31.0 for unvested options, lure 928.0), DeepSeek abstained under \texttt{text\_only} and under \texttt{both} answered 977.0, the sum of all three award classes in Note 17 (\$31 million options plus \$874 million RSUs plus \$72 million performance shares). On Intuit (\texttt{FA-TP-059-A}, gold 88.0 for unvested stock options, lure 2056.0), Gemini answered 4988.0 under \texttt{both}, the sum of both award classes in the footnote (\$88 million options plus \$4.9 billion RSUs and restricted stock). Neither number appears in CompanyFacts, and both ground truths appear in the filing prose and in filing-level dimensional XBRL under \texttt{EmployeeStock\allowbreak OptionMember}. These are cross-award aggregation errors in prose reading, not lure adoption, and one run cannot show that the extra tool caused them. The pilot also led to two adapter changes before the main evaluation: raising \texttt{max\_steps} from 6 to 8, because Gemini hit the 6-step cap on 18 of 20 \texttt{text\_only} runs and 19 of 20 \texttt{both} runs, and normalizing shorthand single-tool JSON replies that caused 2 of Gemini's 3 IFRs.
-
-\subsection{Eight-Model Live Twin-Pair Evaluation}
+\subsection{Eight-Model Twin-Pair Evaluation (Single Run)}
 \label{sec:step2}
-I evaluated eight models across six model families under the \texttt{both} condition (filing prose and XBRL tools enabled together) on a stratified sample of 30 twin pairs (60 items per model, 480 trajectories total, \texttt{seed = 42}, \texttt{max\_steps = 8}). The sample draws exactly 6 pairs from each of the five failure modes, comprising 28 \texttt{post\_cutoff\_2026h2} pairs and 2 \texttt{core} restatement pairs. All 480 trajectories completed cleanly with zero runtime errors, zero duplicates, and zero missing items. Table~\ref{tab:step2_main} reports the verified leaderboard with 95\% Wilson confidence intervals, and Table~\ref{tab:step2_modes} breaks down eight-model mean performance by failure mode and temporal split. Section~\ref{sec:ablation} reports a paired five-condition ablation on these same 30 pairs. This leaderboard is a single run per model. Section~\ref{sec:multiseed} shows that identical reruns at temperature 0 flip 3\% to 8\% of item outcomes, so gaps of a few points between neighboring models should not be read as a firm ranking.
+I evaluated eight models from six families under the \texttt{both} condition on a stratified draw of 30 twin pairs (seed 42; 6 pairs per failure mode; 28 post-cutoff and 2 core pairs). The models ran through a third-party command-line agent at low reasoning effort, once each, for 480 trajectories with zero runtime errors. After the v0.9.3 corrections, 57 items and 27 complete pairs per model are scored. Table~\ref{tab:step2_main} reports the re-scored leaderboard.
 
 \begin{table*}[t]
 \centering
-\caption{Eight-model live twin-pair leaderboard under the \texttt{both} condition on 30 stratified twin pairs (60 items per model, \texttt{seed = 42}, \texttt{max\_steps = 8}, 480 trajectories, 0 runtime errors). Confidence intervals are 95\% Wilson intervals. Paired \texttt{both} minus \texttt{text\_only} deltas are reported in Table~\ref{tab:step2_ablation}.}
+\caption{Eight-model leaderboard under \texttt{both} (30 pairs, seed 42, \texttt{max\_steps = 8}, one run per model), re-scored with v0.9.3 labels: 57 scored items and 27 complete pairs per model. Brackets are 95\% Wilson intervals. SFR (v0.9.2) is the published value under the old labels (60 items).}
 \label{tab:step2_main}
 \small
 \setlength{\tabcolsep}{3.2pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lccccccccccc@{}}
+\begin{tabular}{@{}lccccccccc@{}}
 \toprule
-Model & VA [95\% CI] & PJA [95\% CI] & Ans. VA & $\text{Abstain}_U$ & Cit. (Ans.) & SFR & LAR & IFR & Steps & Tools & Lat. (s) \\
+Model & VA [95\% CI] & PJA [95\% CI] & Ans. VA & $\text{Abstain}_U$ & Cit. (Ans.) & SFR (count) & SFR (v0.9.2) & IFR & Steps \\
 \midrule
-\texttt{grok-4.7-low} & \textbf{91.7\%} [81.9, 96.4] & \textbf{86.7\%} [70.3, 94.7] & \textbf{90.0\%} & \textbf{93.3\%} & \textbf{100.0\%} & 8.3\% & 0.0\% & 0.0\% & 4.93 & 8.02 & 267.4 \\
-\texttt{deepseek-\allowbreak v41-\allowbreak flash-\allowbreak 1017-\allowbreak medium} & 90.0\% [79.9, 95.3] & 83.3\% [66.4, 92.7] & 86.7\% & \textbf{93.3\%} & 90.0\% & 6.7\% & 0.0\% & 0.0\% & 4.60 & 8.47 & 258.3 \\
-\texttt{claude-opus-5-low} & 86.7\% [75.8, 93.1] & 76.7\% [59.1, 88.2] & 86.7\% & 86.7\% & 96.7\% & 11.7\% & 0.0\% & 1.7\% & 2.65 & 2.70 & 117.6 \\
-\texttt{kimi-k3-low} & 86.7\% [75.8, 93.1] & 76.7\% [59.1, 88.2] & \textbf{90.0\%} & 83.3\% & 93.3\% & 13.3\% & 0.0\% & 0.0\% & 3.75 & 4.40 & 210.6 \\
-\texttt{gemini-3.5-flash} & 81.7\% [70.1, 89.4] & 66.7\% [48.8, 80.8] & 80.0\% & 83.3\% & 90.0\% & 8.3\% & 0.0\% & 10.0\% & 6.50 & 14.52 & 312.9 \\
-\texttt{claude-sonnet-5-low} & 78.3\% [66.4, 86.9] & 63.3\% [45.5, 78.1] & 76.7\% & 80.0\% & 86.7\% & 18.3\% & 0.0\% & 1.7\% & 3.17 & \textbf{2.22} & 129.2 \\
-\texttt{glm-5p3-flash-low} & 75.0\% [62.8, 84.2] & 56.7\% [39.2, 72.6] & 70.0\% & 80.0\% & 73.3\% & 15.0\% & 0.0\% & 3.3\% & 3.88 & 3.72 & 225.0 \\
-\texttt{gpt-5.2} & 63.3\% [50.7, 74.4] & 33.3\% [19.2, 51.2] & 36.7\% & 90.0\% & 36.7\% & \textbf{3.3\%} & 0.0\% & 8.3\% & \textbf{2.33} & 2.83 & \textbf{110.6} \\
+\texttt{grok-4.7-low} & 100.0 [93.7, 100.0] & 100.0 [87.5, 100.0] & 100.0 & 100.0 & 100.0 & 0.0 (0) & 8.3 & 0.0 & 4.91 \\
+\texttt{claude-opus-5-low} & 96.5 [88.1, 99.0] & 92.6 [76.6, 97.9] & 96.7 & 96.3 & 96.7 & 1.8 (1) & 11.7 & 1.8 & 2.60 \\
+\texttt{deepseek-v41-flash} & 94.7 [85.6, 98.2] & 88.9 [71.9, 96.1] & 90.0 & 100.0 & 90.0 & 1.8 (1) & 6.7 & 0.0 & 4.54 \\
+\texttt{kimi-k3-low} & 93.0 [83.3, 97.2] & 88.9 [71.9, 96.1] & 93.3 & 92.6 & 93.3 & 7.0 (4) & 13.3 & 0.0 & 3.77 \\
+\texttt{gemini-3.5-flash} & 89.5 [78.9, 95.1] & 77.8 [59.2, 89.4] & 90.0 & 88.9 & 90.0 & 0.0 (0) & 8.3 & 10.5 & 6.47 \\
+\texttt{claude-sonnet-5-low} & 84.2 [72.6, 91.5] & 70.4 [51.5, 84.1] & 80.0 & 88.9 & 86.7 & 12.3 (7) & 18.3 & 1.8 & 3.12 \\
+\texttt{glm-5p3-flash-low} & 80.7 [68.7, 88.9] & 66.7 [47.8, 81.4] & 73.3 & 88.9 & 73.3 & 8.8 (5) & 15.0 & 3.5 & 3.81 \\
+\texttt{gpt-5.2} & 61.4 [48.4, 72.9] & 29.6 [15.9, 48.5] & 33.3 & 92.6 & 36.7 & 3.5 (2) & 3.3 & 8.8 & 2.28 \\
 \bottomrule
 \end{tabular}
 }
@@ -275,241 +250,101 @@ Model & VA [95\% CI] & PJA [95\% CI] & Ans. VA & $\text{Abstain}_U$ & Cit. (Ans.
 
 \begin{table}[t]
 \centering
-\caption{Per-failure-mode and temporal-split eight-model means under the live twin-pair \texttt{both} condition (30 stratified pairs, 6 pairs per mode, 480 trajectories). Paired three-condition causal deltas appear in Table~\ref{tab:step2_ablation}.}
+\caption{Eight-model means by failure mode and temporal split under \texttt{both} (v0.9.3 labels). Pairs (complete pairs) per slice; SFR (v0.9.2) is the published value.}
 \label{tab:step2_modes}
 \small
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{2.6pt}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-Slice & Pairs & Mean VA & Mean PJA & Mean SFR & Mean IFR & Mean LAR \\
+Slice & Pairs & VA & PJA & SFR & SFR (v0.9.2) & IFR \\
 \midrule
-\texttt{covenants\_off\_bs} & 6 & 91.7\% & 83.3\% & 1.0\% & 5.2\% & 0.0\% \\
-\texttt{footnote\_vs\_face} & 6 & 90.6\% & 83.3\% & 4.2\% & 1.0\% & 0.0\% \\
-\texttt{unit\_segment\_shifts} & 6 & 78.1\% & 58.3\% & 16.7\% & 2.1\% & 0.0\% \\
-\texttt{restatements} & 6 & 76.0\% & 54.2\% & 13.5\% & 3.1\% & 0.0\% \\
-\texttt{non\_gaap\_bridges} & 6 & 71.9\% & 60.4\% & 17.7\% & 4.2\% & 0.0\% \\
+\texttt{unit\_segment\_shifts} & 6 (5) & 85.2 & 70.0 & 9.1 & 16.7 & 2.3 \\
+\texttt{non\_gaap\_bridges} & 6 (5) & 83.0 & 72.5 & 5.7 & 17.7 & 4.5 \\
+\texttt{restatements} & 6 (5) & 86.4 & 72.5 & 2.3 & 13.6 & 3.4 \\
+\texttt{footnote\_vs\_face} & 6 (6) & 90.6 & 83.3 & 4.2 & 4.2 & 1.0 \\
+\texttt{covenants\_off\_bs} & 6 (6) & 91.7 & 83.3 & 1.0 & 1.0 & 5.2 \\
 \midrule
-\texttt{post\_cutoff\_2026h2} & 28 & 82.4\% & 69.6\% & 10.3\% & 3.1\% & 0.0\% \\
-\texttt{core} & 2 & 71.9\% & 43.8\% & 15.6\% & 3.1\% & 0.0\% \\
-All Evaluated Pairs & 30 & 81.7\% & 67.9\% & 10.6\% & 3.1\% & 0.0\% \\
+\texttt{post\_cutoff\_2026h2} & 28 (25) & 88.0 & 78.0 & 4.2 & 10.3 & 3.3 \\
+\texttt{core} & 2 (2) & 81.2 & 62.5 & 6.2 & 15.6 & 3.1 \\
+All evaluated pairs & 30 (27) & 87.5 & 76.9 & 4.4 & 10.6 & 3.3 \\
 \bottomrule
 \end{tabular}
 }
 \end{table}
 
-Four empirical patterns emerge from the eight-model sweep. First, none of the eight models adopted a single pre-registered surface XBRL lure (0.0\% LAR across all 480 trajectories) even as XBRL tool-call rates varied sharply from 5.0\% on \texttt{claude-sonnet-5-low} and 6.7\% on \texttt{gpt-5.2} up to 65.0\% on \texttt{kimi-k3-low} and 80.0\% on \texttt{gemini-3.5-flash}. Yet Silent Failure Rate remained material across every high-coverage model, running from 6.7\% (4 of 60 items on \texttt{deepseek-\allowbreak v41-\allowbreak flash-\allowbreak 1017-\allowbreak medium}) to 18.3\% (11 of 60 items on \texttt{claude-sonnet-5-low}). Second, \texttt{claude-opus-5-low} tied \texttt{kimi-k3-low} at 86.7\% VA and 76.7\% PJA with lower SFR (11.7\% vs. 13.3\%), higher answerable citation accuracy (96.7\% vs. 93.3\%), and the fewest steps and tool calls among high-coverage models (2.65 steps, 2.70 tools, 117.6s mean latency, 75.1k tokens per task). Together, \texttt{kimi-k3-low} (59.1k tokens per task, 13.3\% SFR), \texttt{claude-opus-5-low} (75.1k, 11.7\%), \texttt{grok-4.7-low} (140.6k, 8.3\%), and \texttt{deepseek-\allowbreak v41-\allowbreak flash-\allowbreak 1017-\allowbreak medium} (177.3k, 6.7\%) trace a four-model high-coverage Cost-Safety Pareto frontier, while \texttt{claude-sonnet-5-low} posts the highest SFR of all eight models (18.3\%) at 78.3\% VA and 63.3\% PJA. Third, \texttt{gpt-5.2} exhibits an abstention collapse. It achieves the lowest raw SFR (3.3\%, 2 of 60) only by abstaining on 78.3\% of items (21.7\% coverage, 36.7\% answerable VA, 33.3\% PJA, 8.3\% IFR), quitting on step 1 with zero tool calls on 29 of 60 trajectories (32 zero-tool trajectories total). That pattern shows why Silent Failure Rate must be paired with Verified Accuracy and Pair-Joint Accuracy rather than read alone. Fourth, difficulty concentrates in \texttt{non\_gaap\_bridges} (71.9\% mean VA, 17.7\% mean SFR), \texttt{unit\_segment\_shifts} (78.1\% mean VA, 16.7\% mean SFR), and \texttt{restatements} (76.0\% mean VA, 54.2\% mean PJA), while \texttt{gemini-3.5-flash} averaged 6.50 steps and 14.52 tool calls per trajectory (173.3k tokens per task) with a 10.0\% IFR.
+Under the corrected labels, scored silent failures across the eight models fall from 51 (of 480 item-runs) to 20 (of 456). VA spans 61.4\% to 100.0\%, PJA spans 29.6\% to 100.0\%, and SFR spans 0.0\% to 12.3\%. No model adopted a pre-registered CompanyFacts lure (LAR 0.0\% on all runs), even though XBRL query rates over all 60 runs per model ranged from 5.0\% (\texttt{claude-sonnet-5-low}) to 80.0\% (\texttt{gemini-3.5-flash}). Three patterns survive the re-scoring. First, \texttt{grok-4.7-low} solves every scored item. With 57 items its Wilson lower bound is 93.7\%, so the sweep cannot separate the top four models (VA 93.0\% to 100.0\%). Second, \texttt{gpt-5.2} keeps a low SFR (3.5\%) only by abstaining: answerable VA is 33.3\% while $\text{Abstain}_U$ is 92.6\%. SFR must therefore be read alongside VA and PJA. Third, \texttt{claude-sonnet-5-low} has the highest SFR (12.3\%, 7 of 57) and \texttt{glm-5p3-flash-low} the lowest answerable citation rate (73.3\%). The failure-mode ranking changes (Table~\ref{tab:step2_modes}). In v0.9.2, non-GAAP bridges and restatements looked hardest (SFR 17.7\% and 13.6\%). Most of those failures sat on the mislabeled Accelerant, Compass and Karman items. After correction, \texttt{unit\_segment\_shifts} has the highest SFR (9.1\%), and \texttt{non\_gaap\_bridges} retains the lowest VA (83.0\%) but has an SFR of only 5.7\%. Restatements fall to 2.3\% SFR. Each slice has only six pairs, so these rankings are indicative only.
 
-\subsection{Five-Condition Ablation on One Seed (as Reported in v0.9.1)}
-\label{sec:ablation}
-To separate flat CompanyFacts omission, filing-level dimensional XBRL coverage, and the mere presence of an extra tool return, I ran a paired five-condition ablation over the exact same 30 stratified twin pairs (\texttt{seed = 42}, \texttt{max\_steps = 8}, 600 trajectories total, 300 per model) using standard OpenAI-compatible API inference on \texttt{deepseek-v4.1-flash} and \texttt{glm-5.3-flash}. Alongside the core three conditions (\texttt{text\_only}, \texttt{xbrl\_only}, and \texttt{both} with flat CompanyFacts), I added (i) \texttt{filing\_xbrl}, which pairs filing text with each filing's own extracted XBRL instance (returning dimensional standard tags, company extensions, period, unit, full dimension labels, and accession, plus explicit zero-match diagnostics), and (ii) \texttt{empty\_control}, which pairs filing text with an always-empty structured lookup tool returning an explicit zero-hit diagnostic. The harness injects a per-step budget counter (\texttt{Step k of 8}) and enforces final-step JSON output via \texttt{tool\_choice = none}. All 600 trajectories completed with zero runtime errors, zero duplicates, and zero missing items. Table~\ref{tab:step2_ablation} reports per-condition metrics and paired issuer-clustered 95\% bootstrap deltas against \texttt{text\_only} (1,000 resamples). This is a single seed (seed 42); Section~\ref{sec:multiseed} repeats it on four more draws.
-
-\begin{table*}[t]
-\centering
-\caption{Paired five-condition ablation on the same 30 stratified twin pairs (60 items per condition, 600 trajectories total, \texttt{seed = 42}, \texttt{max\_steps = 8}, standard OpenAI-compatible API inference). Confidence intervals for paired deltas are 1,000-resample issuer-clustered 95\% bootstrap intervals against \texttt{text\_only}. Single seed; Table~\ref{tab:ms_means} gives five-seed means.}
-\label{tab:step2_ablation}
-\small
-\setlength{\tabcolsep}{3.5pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llcccccccccc@{}}
-\toprule
-Model & Cond. & VA & PJA & Ans. VA & $\text{Abstain}_U$ & Cit. (Ans.) & SFR & LAR & IFR & Steps & XBRL Rate \\
-\midrule
-\texttt{deepseek-v4.1-flash} & \texttt{text\_only} & \textbf{91.7\%} & \textbf{86.7\%} & 90.0\% & 93.3\% & 96.7\% & 8.3\% & 0.0\% & 0.0\% & 4.80 & 0.0\% \\
-\texttt{deepseek-v4.1-flash} & \texttt{xbrl\_only} & 46.7\% & 0.0\% & 0.0\% & 93.3\% & 0.0\% & 6.7\% & 0.0\% & 0.0\% & 6.88 & 100.0\% \\
-\texttt{deepseek-v4.1-flash} & \texttt{both} (CompanyFacts) & 88.3\% & 80.0\% & 86.7\% & 90.0\% & 96.7\% & 11.7\% & 0.0\% & 0.0\% & 5.02 & 51.7\% \\
-\texttt{deepseek-v4.1-flash} & \texttt{filing\_xbrl} & \textbf{91.7\%} & \textbf{86.7\%} & 90.0\% & 93.3\% & \textbf{100.0\%} & 8.3\% & 0.0\% & 0.0\% & 5.03 & 71.7\% \\
-\texttt{deepseek-v4.1-flash} & \texttt{empty\_control} & 90.0\% & 83.3\% & 90.0\% & 90.0\% & 100.0\% & 10.0\% & 0.0\% & 0.0\% & 4.93 & 53.3\% \\
-\multicolumn{12}{@{}l}{\textit{Deltas vs. \texttt{text\_only}: \texttt{both} $\Delta$VA=$-3.3$pp [$-10.0,+3.3$], $\Delta$SFR=$+3.3$pp; \texttt{filing\_xbrl} $\Delta$VA=$+0.0$pp [$-5.0,+5.0$], $\Delta$SFR=$+0.0$pp; \texttt{empty\_control} $\Delta$VA=$-1.7$pp [$-6.7,+3.3$], $\Delta$SFR=$+1.7$pp}} \\
-\midrule
-\texttt{glm-5.3-flash} & \texttt{text\_only} & \textbf{78.3\%} & \textbf{63.3\%} & 76.7\% & 80.0\% & 80.0\% & 20.0\% & 0.0\% & 1.7\% & 5.30 & 0.0\% \\
-\texttt{glm-5.3-flash} & \texttt{xbrl\_only} & 41.7\% & 0.0\% & 0.0\% & 83.3\% & 0.0\% & 11.7\% & 0.0\% & 5.0\% & 6.93 & 100.0\% \\
-\texttt{glm-5.3-flash} & \texttt{both} (CompanyFacts) & 73.3\% & 56.7\% & 70.0\% & 76.7\% & 80.0\% & 21.7\% & 0.0\% & 5.0\% & 5.18 & 73.3\% \\
-\texttt{glm-5.3-flash} & \texttt{filing\_xbrl} & 73.3\% & 53.3\% & 63.3\% & \textbf{83.3\%} & 73.3\% & 26.7\% & 0.0\% & \textbf{0.0\%} & 5.18 & 78.3\% \\
-\texttt{glm-5.3-flash} & \texttt{empty\_control} & 73.3\% & 56.7\% & 70.0\% & 76.7\% & 73.3\% & 25.0\% & 0.0\% & 1.7\% & 4.93 & 71.7\% \\
-\multicolumn{12}{@{}l}{\textit{Deltas vs. \texttt{text\_only}: \texttt{both} $\Delta$VA=$-5.0$pp [$-13.3,+3.3$], $\Delta$SFR=$+1.7$pp; \texttt{filing\_xbrl} $\Delta$VA=$-5.0$pp [$-11.7,+1.7$], $\Delta$SFR=$+6.7$pp; \texttt{empty\_control} $\Delta$VA=$-5.0$pp [$-13.3,+3.3$], $\Delta$SFR=$+5.0$pp}} \\
-\bottomrule
-\end{tabular}
-}
-\end{table*}
-
-Read alone, this seed suggested three things: a floor under \texttt{xbrl\_only}, a drop when CompanyFacts is added to text tools (VA $-3.3$ points on DeepSeek and $-5.0$ on GLM, with bootstrap intervals spanning zero), and a full recovery on DeepSeek when CompanyFacts is replaced with filing-level XBRL. Only the first survives the multi-seed check. Both models queried CompanyFacts on every \texttt{xbrl\_only} run yet solved 0 of 30 answerable items (0.0\% answerable VA and 0.0\% PJA), which confirms that flat CompanyFacts alone answers no benchmark item. The other two readings are superseded (Section~\ref{sec:multiseed}). The \texttt{both} scores match the eight-model sweep closely (DeepSeek 88.3\% VA vs. 90.0\% in Table~\ref{tab:step2_main}, GLM 73.3\% vs. 75.0\%), and step-budget enforcement cut IFR from 36.7\% to 75.0\% down to 0.0\% on DeepSeek and from 55.0\% to 88.3\% down to 1.7\% to 5.0\% on GLM.
-
-\paragraph{Stratification on seed 42.}
-Splitting the 30 pairs by Table~\ref{tab:xbrl_audit} gives 20 \texttt{filing\_xbrl\_only} pairs and 10 \texttt{untagged} pairs. On this seed all of DeepSeek's \texttt{both} drop sat on the 20 tagged pairs (VA 90.0\% to 85.0\%), \texttt{filing\_xbrl} restored it, and the untagged pairs stayed flat at 95.0\% VA. On GLM, \texttt{filing\_xbrl}, \texttt{both} and \texttt{empty\_control} all scored 73.3\% VA against 78.3\% for \texttt{text\_only}. The direction for DeepSeek is the expected mechanism, and the multi-seed check finds a smaller version of it for DeepSeek only (Table~\ref{tab:ms_deltas}).
-
-
-\subsection{Multi-Seed Robustness Check}
+\subsection{Multi-Seed Five-Condition Ablation}
 \label{sec:multiseed}
-To test whether the seed-42 tool effects hold, I reran the full five-condition ablation on four more seeds (7, 123, 2027 and 314) with the same models, prompts, tools, scorer, \texttt{max\_steps = 8} and temperature 0. In this harness the seed sets the failure-mode-stratified draw of 30 pairs from the 91-pair corpus, not sampling randomness, so each new seed is a different set of 30 pairs that shares 14 to 18 pairs with seed 42. Together the five draws cover 62 of the 91 pairs, with 19 to 21 tagged and 9 to 11 untagged pairs per draw. The four new seeds add 2,400 trajectories (3,000 in total) at a cost of USD 3.77. Thirty-two filings outside the seed-42 set were re-fetched from EDGAR. SEC appends a randomized script tag to each response, so re-fetched bytes cannot match the corpus SHA-256 pin; on three pinned filings that tag was the only byte difference, and the re-fetched hashes are recorded in the repository. Table~\ref{tab:ms_means} reports means across seeds and Table~\ref{tab:ms_deltas} reports paired per-seed deltas split by filing-level XBRL stratum.
+v0.9.1 reported, from one 30-pair draw (seed 42) on \texttt{deepseek-v4.1-flash} and \texttt{glm-5.3-flash}, that adding CompanyFacts to filing text lowered VA by 3.3 and 5.0 points. To test this I re-ran all five conditions on four more draws (seeds 7, 123, 2027, 314) under an identical protocol (temperature 0, OpenAI-compatible API, unchanged prompts, tools and scorer). In these runners a seed selects the failure-mode-stratified 30-pair draw; it does not set sampling randomness. The five seeds are therefore five different 30-pair draws, not five repeats of one set. Each new draw overlaps the seed-42 set by 14 to 18 pairs, and together the draws cover 62 of the 91 pairs. With 2 models, 5 conditions and 60 items per draw, the check comprises 3,000 trajectories. Under v0.9.3 labels each draw scores 57 or 58 items. For 32 filings outside the seed-42 set, no local copy of the collected bytes existed, so the filings were re-fetched from EDGAR (Section~\ref{sec:iaa}). Tables~\ref{tab:ms_means} and~\ref{tab:ms_deltas} report the re-scored results.
 
 \begin{table*}[t]
 \centering
-\caption{Five-seed robustness check: mean $\pm$ sample standard deviation across seeds 42, 7, 123, 2027 and 314 (\%). Each seed is a different stratified draw of 30 pairs (60 items per model and condition), so each cell averages five values. 3,000 trajectories in total, temperature 0, \texttt{max\_steps = 8}.}
+\caption{Five-draw ablation, mean $\pm$ sample standard deviation across seeds 42, 7, 123, 2027 and 314 (\%), re-scored with v0.9.3 labels. Each seed is a different stratified 30-pair draw; the five draws cover 62 of 91 pairs. 3,000 trajectories, temperature 0, \texttt{max\_steps = 8}.}
 \label{tab:ms_means}
 \small
-\setlength{\tabcolsep}{4.0pt}
 \begin{tabular}{@{}llccccc@{}}
 \toprule
-Model & Cond. & VA & PJA & Ans. VA & $\text{Abstain}_U$ & SFR \\
+Model & Condition & VA & PJA & $\text{Abstain}_U$ & SFR & IFR \\
 \midrule
-\texttt{deepseek-v4.1-flash} & \texttt{text\_only} & 90.0 $\pm$ 3.1 & 83.4 $\pm$ 6.2 & 91.3 $\pm$ 3.8 & 88.7 $\pm$ 4.5 & 10.0 $\pm$ 3.1 \\
-\texttt{deepseek-v4.1-flash} & \texttt{xbrl\_only} & 47.0 $\pm$ 1.4 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 94.0 $\pm$ 2.8 & 8.3 $\pm$ 1.6 \\
-\texttt{deepseek-v4.1-flash} & \texttt{both} & 90.0 $\pm$ 3.1 & 83.3 $\pm$ 6.2 & 90.7 $\pm$ 4.3 & 89.3 $\pm$ 2.8 & 10.0 $\pm$ 3.1 \\
-\texttt{deepseek-v4.1-flash} & \texttt{filing\_xbrl} & 91.7 $\pm$ 2.6 & 86.0 $\pm$ 6.0 & 92.7 $\pm$ 3.7 & 90.7 $\pm$ 2.8 & 8.0 $\pm$ 2.5 \\
-\texttt{deepseek-v4.1-flash} & \texttt{empty\_control} & 90.7 $\pm$ 1.9 & 83.3 $\pm$ 2.4 & 91.3 $\pm$ 1.8 & 90.0 $\pm$ 3.3 & 8.7 $\pm$ 2.5 \\
+\texttt{deepseek-v4.1-flash} & \texttt{text\_only} & 96.5 $\pm$ 2.1 & 92.8 $\pm$ 4.3 & 95.7 $\pm$ 3.9 & 3.5 $\pm$ 2.1 & 0.0 $\pm$ 0.0 \\
+ & \texttt{xbrl\_only} & 47.2 $\pm$ 1.2 & 0.0 $\pm$ 0.0 & 98.5 $\pm$ 2.0 & 6.2 $\pm$ 1.9 & 0.4 $\pm$ 0.8 \\
+ & \texttt{both} & 96.5 $\pm$ 2.1 & 92.7 $\pm$ 4.4 & 95.6 $\pm$ 3.0 & 3.5 $\pm$ 2.1 & 0.0 $\pm$ 0.0 \\
+ & \texttt{filing\_xbrl} & 97.6 $\pm$ 2.7 & 94.9 $\pm$ 5.5 & 96.4 $\pm$ 3.6 & 2.1 $\pm$ 2.3 & 0.4 $\pm$ 0.8 \\
+ & \texttt{empty\_control} & 96.5 $\pm$ 1.7 & 92.8 $\pm$ 3.5 & 95.0 $\pm$ 1.9 & 2.8 $\pm$ 1.5 & 0.3 $\pm$ 0.8 \\
 \midrule
-\texttt{glm-5.3-flash} & \texttt{text\_only} & 79.3 $\pm$ 3.2 & 64.0 $\pm$ 5.9 & 79.3 $\pm$ 8.6 & 79.3 $\pm$ 2.8 & 19.0 $\pm$ 3.3 \\
-\texttt{glm-5.3-flash} & \texttt{xbrl\_only} & 43.3 $\pm$ 2.0 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 86.7 $\pm$ 4.1 & 11.7 $\pm$ 1.2 \\
-\texttt{glm-5.3-flash} & \texttt{both} & 79.0 $\pm$ 4.3 & 64.7 $\pm$ 6.9 & 78.7 $\pm$ 8.7 & 79.3 $\pm$ 3.6 & 18.7 $\pm$ 3.8 \\
-\texttt{glm-5.3-flash} & \texttt{filing\_xbrl} & 77.0 $\pm$ 2.7 & 60.7 $\pm$ 5.5 & 73.3 $\pm$ 8.5 & 80.7 $\pm$ 3.6 & 21.3 $\pm$ 3.8 \\
-\texttt{glm-5.3-flash} & \texttt{empty\_control} & 77.0 $\pm$ 2.7 & 62.7 $\pm$ 6.0 & 75.3 $\pm$ 4.5 & 78.7 $\pm$ 3.0 & 21.7 $\pm$ 2.6 \\
+\texttt{glm-5.3-flash} & \texttt{text\_only} & 84.0 $\pm$ 2.5 & 71.8 $\pm$ 5.7 & 86.2 $\pm$ 3.0 & 14.2 $\pm$ 2.5 & 1.7 $\pm$ 0.1 \\
+ & \texttt{xbrl\_only} & 44.1 $\pm$ 1.7 & 0.0 $\pm$ 0.0 & 92.0 $\pm$ 3.1 & 9.7 $\pm$ 0.9 & 3.1 $\pm$ 1.5 \\
+ & \texttt{both} & 85.8 $\pm$ 2.8 & 73.9 $\pm$ 4.7 & 86.2 $\pm$ 3.1 & 12.5 $\pm$ 3.1 & 1.7 $\pm$ 1.2 \\
+ & \texttt{filing\_xbrl} & 82.7 $\pm$ 2.1 & 68.1 $\pm$ 4.7 & 87.7 $\pm$ 4.1 & 16.0 $\pm$ 2.3 & 1.4 $\pm$ 1.4 \\
+ & \texttt{empty\_control} & 82.6 $\pm$ 2.3 & 70.2 $\pm$ 3.6 & 85.5 $\pm$ 2.6 & 16.0 $\pm$ 2.3 & 1.4 $\pm$ 0.8 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering
-\caption{Paired per-seed deltas in Verified Accuracy (percentage points, same pairs within each seed), split by the filing-level XBRL stratum of Table~\ref{tab:xbrl_audit}. Tagged means the answer is in the filing's own XBRL instance but not in CompanyFacts (19 to 21 pairs per seed); Untagged means it is in prose only (9 to 11 pairs per seed). Deltas are differences of per-seed percentages rounded to one decimal, so seed 42 can differ by 0.1 from Table~\ref{tab:step2_ablation}. The last column is the five-seed mean change in Silent Failure Rate.}
+\caption{Paired VA deltas across the five draws (pp, v0.9.3 labels): range of per-draw deltas, and pooled delta with a 95\% bootstrap interval resampling pairs within each draw (1,000 resamples). PJA and SFR are pooled the same way.}
 \label{tab:ms_deltas}
 \small
-\setlength{\tabcolsep}{3.6pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lllccccccc@{}}
-\toprule
-Model & Contrast & Stratum & Seed 42 & Seed 7 & Seed 123 & Seed 2027 & Seed 314 & $\Delta$VA mean $\pm$ std & $\Delta$SFR mean \\
-\midrule
-\texttt{deepseek-v4.1-flash} & \texttt{both} $-$ \texttt{text\_only} & All & $-$3.4 & +1.6 & 0.0 & 0.0 & +1.6 & 0.0 $\pm$ 2.0 & 0.0 \\
-\texttt{deepseek-v4.1-flash} & \texttt{both} $-$ \texttt{text\_only} & Tagged & $-$5.0 & 0.0 & 0.0 & 0.0 & +2.5 & $-$0.5 $\pm$ 2.7 & +0.5 \\
-\texttt{deepseek-v4.1-flash} & \texttt{both} $-$ \texttt{text\_only} & Untagged & 0.0 & +5.6 & 0.0 & 0.0 & 0.0 & +1.1 $\pm$ 2.5 & $-$1.1 \\
-\addlinespace
-\texttt{deepseek-v4.1-flash} & \texttt{filing\_xbrl} $-$ \texttt{both} & All & +3.4 & +1.7 & +1.7 & +1.6 & 0.0 & +1.7 $\pm$ 1.2 & $-$2.0 \\
-\texttt{deepseek-v4.1-flash} & \texttt{filing\_xbrl} $-$ \texttt{both} & Tagged & +5.0 & +2.4 & +2.5 & +2.6 & 0.0 & +2.5 $\pm$ 1.8 & $-$3.0 \\
-\texttt{deepseek-v4.1-flash} & \texttt{filing\_xbrl} $-$ \texttt{both} & Untagged & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 $\pm$ 0.0 & 0.0 \\
-\addlinespace
-\texttt{deepseek-v4.1-flash} & \texttt{empty\_control} $-$ \texttt{both} & All & +1.7 & +3.4 & 0.0 & +1.6 & $-$3.3 & +0.7 $\pm$ 2.5 & $-$1.4 \\
-\texttt{deepseek-v4.1-flash} & \texttt{empty\_control} $-$ \texttt{both} & Tagged & +2.5 & +4.8 & 0.0 & +2.6 & $-$2.5 & +1.5 $\pm$ 2.8 & $-$2.0 \\
-\texttt{deepseek-v4.1-flash} & \texttt{empty\_control} $-$ \texttt{both} & Untagged & 0.0 & 0.0 & 0.0 & 0.0 & $-$5.0 & $-$1.0 $\pm$ 2.2 & 0.0 \\
-\midrule
-\texttt{glm-5.3-flash} & \texttt{both} $-$ \texttt{text\_only} & All & $-$5.0 & 0.0 & +5.0 & 0.0 & $-$1.7 & $-$0.3 $\pm$ 3.6 & $-$0.3 \\
-\texttt{glm-5.3-flash} & \texttt{both} $-$ \texttt{text\_only} & Tagged & $-$2.5 & +2.4 & 0.0 & +2.6 & +2.5 & +1.0 $\pm$ 2.2 & $-$0.5 \\
-\texttt{glm-5.3-flash} & \texttt{both} $-$ \texttt{text\_only} & Untagged & $-$10.0 & $-$5.6 & +15.0 & $-$4.5 & $-$10.0 & $-$3.0 $\pm$ 10.4 & $-$0.1 \\
-\addlinespace
-\texttt{glm-5.3-flash} & \texttt{filing\_xbrl} $-$ \texttt{both} & All & 0.0 & 0.0 & $-$5.0 & $-$1.7 & $-$3.3 & $-$2.0 $\pm$ 2.2 & +2.7 \\
-\texttt{glm-5.3-flash} & \texttt{filing\_xbrl} $-$ \texttt{both} & Tagged & $-$2.5 & 0.0 & $-$2.5 & $-$2.6 & $-$7.5 & $-$3.0 $\pm$ 2.7 & +3.5 \\
-\texttt{glm-5.3-flash} & \texttt{filing\_xbrl} $-$ \texttt{both} & Untagged & +5.0 & 0.0 & $-$10.0 & 0.0 & +5.0 & 0.0 $\pm$ 6.1 & +1.1 \\
-\addlinespace
-\texttt{glm-5.3-flash} & \texttt{empty\_control} $-$ \texttt{both} & All & 0.0 & $-$3.3 & $-$3.3 & +1.6 & $-$5.0 & $-$2.0 $\pm$ 2.7 & +3.0 \\
-\texttt{glm-5.3-flash} & \texttt{empty\_control} $-$ \texttt{both} & Tagged & $-$5.0 & 0.0 & $-$2.5 & 0.0 & $-$2.5 & $-$2.0 $\pm$ 2.1 & +2.0 \\
-\texttt{glm-5.3-flash} & \texttt{empty\_control} $-$ \texttt{both} & Untagged & +10.0 & $-$11.1 & $-$5.0 & +4.5 & $-$10.0 & $-$2.3 $\pm$ 9.2 & +5.4 \\
-\bottomrule
-\end{tabular}
-}
-\end{table*}
-
-Four results follow.
-\begin{enumerate}
-  \item \textbf{Adding CompanyFacts does not reliably change accuracy.} The seed-42 drop did not recur. On the four new draws DeepSeek's paired $\Delta$VA was +1.6, 0.0, 0.0 and +1.6 points and GLM's was 0.0, +5.0, 0.0 and $-1.7$. The five-seed means are 0.0 (DeepSeek) and $-0.3$ (GLM). GLM's untagged stratum leans negative on 4 of 5 seeds, but with 9 to 11 pairs per draw it ranges from $-10.0$ to +15.0 points.
-  \item \textbf{Filing-level XBRL helps one model slightly and hurts the other slightly.} For DeepSeek, \texttt{filing\_xbrl} minus \texttt{both} is zero or positive on all five seeds (mean +1.7 $\pm$ 1.2 points VA, SFR $-2.0$). The gain sits entirely on tagged pairs (mean +2.5) and is exactly zero on untagged pairs on every seed, which is the mechanism one would expect, but each step is one or two items. For GLM the same contrast is zero or negative on all five seeds (mean $-2.0$ $\pm$ 2.2, SFR +2.7). The data do not support a general claim that filing-level XBRL tools make agents more accurate.
-  \item \textbf{An always-empty tool scores about the same.} \texttt{empty\_control} reaches 90.7\% VA against 91.7\% for \texttt{filing\_xbrl} on DeepSeek and 77.0\% against 77.0\% on GLM. Most of any difference between structured-tool conditions is not attributable to XBRL content.
-  \item \textbf{Two results are stable.} \texttt{xbrl\_only} scores 0\% PJA and 0\% answerable VA for both models on every seed (its 43\% to 47\% VA comes entirely from abstaining on unanswerable twins), and DeepSeek scores above GLM in every condition.
-\end{enumerate}
-
-\paragraph{Rerun noise.} Because the draws overlap, 620 item runs per model were repeated under an identical protocol. Correctness matched in 603 of 620 for DeepSeek (97.3\%) and 570 of 620 for GLM (91.9\%), so 2.7\% and 8.1\% of item outcomes flip between identical runs at temperature 0. At 60 items per cell one item is 1.7 points of VA, and the across-seed standard deviation of VA within a condition is 1.4 to 4.3 points. No mean tool effect in Table~\ref{tab:ms_deltas} exceeds 3 points, which is the same size as rerun noise. Single-run differences of 3 to 5 points, like the ones I reported in v0.9.1, sit inside that noise.
-
-\paragraph{Superseded claims.} Version 0.9.1 of this paper stated, from seed 42 alone, that adding CompanyFacts tools lowered VA by 3.3 to 5.0 points and PJA by 6.7 points while raising SFR, that this harm replicated the smoke pilot, and that filing-level XBRL fully recovered the loss on DeepSeek. The five-seed data do not support the first two claims and support only a smaller, model-specific version of the third. I withdraw them. The 91-item data-availability audit and the \texttt{xbrl\_only} collapse are unaffected.
-
-\subsection{Semantic-Equivalence Errors and the Adobe Backlog Item}
-\label{sec:fouroutcome}
-Binary right/wrong scoring conflates fabricated numbers with a subtler failure mode: \emph{unsupported semantic equivalence}, where a model quotes a real, distinct disclosure from the filing and asserts that it answers a question about an undisclosed metric. I audit the 600 seed-42 ablation trajectories under a four-outcome taxonomy separating \emph{exact match} (verified answerable hit), \emph{qualified related measure} (abstaining on an unanswerable item while explicitly noting a distinct disclosed proxy with a caveat), \emph{unsupported semantic equivalence} (asserting a distinct proxy as the requested metric on an unanswerable item), and \emph{clean abstention}, alongside ordinary numeric or citation errors on answerable items (Table~\ref{tab:four_outcome}).
-
-\begin{table}[t]
-\centering
-\caption{Four-outcome audit across the 600 seed-42 ablation trajectories (60 items per model per condition: 30 answerable, 30 unanswerable). Qual. Rel. denotes abstaining on $\text{item}_U$ while explicitly noting a distinct disclosed proxy; Unsup. Equiv. denotes asserting a distinct proxy as the requested undisclosed metric.}
-\label{tab:four_outcome}
-\small
-\setlength{\tabcolsep}{2.4pt}
+\setlength{\tabcolsep}{2.0pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}llcccccc@{}}
+\begin{tabular}{@{}llcccc@{}}
 \toprule
-Model & Cond. & Exact & Qual. Rel. & Unsup. Equiv. & Clean Abst. & Num./Cit. Err. & IFR \\
+ & Contrast & $\Delta$VA per draw & $\Delta$VA pooled & $\Delta$PJA pooled & $\Delta$SFR pooled \\
 \midrule
-\texttt{deepseek-v4.1-flash} & \texttt{text\_only} & 27 & 6 & 2 & 22 & 3 & 0 \\
-\texttt{deepseek-v4.1-flash} & \texttt{xbrl\_only} & 0 & 7 & 2 & 49 & 2 & 0 \\
-\texttt{deepseek-v4.1-flash} & \texttt{both} & 26 & 4 & 3 & 23 & 4 & 0 \\
-\texttt{deepseek-v4.1-flash} & \texttt{filing\_xbrl} & 27 & 7 & 2 & 21 & 3 & 0 \\
-\texttt{deepseek-v4.1-flash} & \texttt{empty\_control} & 27 & 6 & 3 & 21 & 3 & 0 \\
+DeepSeek & \texttt{both} $-$ \texttt{text\_only} & \textminus{}1.7 to +1.7 & 0.0 [\textminus{}1.8, +2.1] & 0.0 [\textminus{}3.8, +4.3] & 0.0 [\textminus{}2.1, +1.8] \\
+ & \texttt{filing\_xbrl} $-$ \texttt{both} & \textminus{}1.8 to +3.5 & +1.0 [\textminus{}0.3, +2.5] & +2.2 [\textminus{}0.7, +5.3] & \textminus{}1.4 [\textminus{}2.8, \textminus{}0.3] \\
+ & \texttt{empty\_control} $-$ \texttt{both} & \textminus{}3.5 to +1.7 & 0.0 [\textminus{}2.1, +1.7] & 0.0 [\textminus{}4.3, +3.6] & \textminus{}0.7 [\textminus{}2.4, +0.7] \\
+ & \texttt{xbrl\_only} $-$ \texttt{text\_only} & \textminus{}51.7 to \textminus{}44.8 & \textminus{}49.3 [\textminus{}52.1, \textminus{}46.7] & \textminus{}92.8 [\textminus{}97.1, \textminus{}88.3] & +2.8 [\textminus{}0.7, +6.2] \\
 \midrule
-\texttt{glm-5.3-flash} & \texttt{text\_only} & 23 & 10 & 6 & 14 & 6 & 1 \\
-\texttt{glm-5.3-flash} & \texttt{xbrl\_only} & 0 & 8 & 4 & 42 & 3 & 3 \\
-\texttt{glm-5.3-flash} & \texttt{both} & 21 & 9 & 5 & 14 & 8 & 3 \\
-\texttt{glm-5.3-flash} & \texttt{filing\_xbrl} & 19 & 9 & 5 & 16 & 11 & 0 \\
-\texttt{glm-5.3-flash} & \texttt{empty\_control} & 21 & 6 & 6 & 17 & 9 & 1 \\
+GLM & \texttt{both} $-$ \texttt{text\_only} & \textminus{}1.7 to +6.9 & +1.7 [\textminus{}2.7, +5.9] & +2.2 [\textminus{}5.7, +9.9] & \textminus{}1.7 [\textminus{}5.9, +2.7] \\
+ & \texttt{filing\_xbrl} $-$ \texttt{both} & \textminus{}5.1 to \textminus{}1.7 & \textminus{}3.1 [\textminus{}7.0, +0.7] & \textminus{}5.8 [\textminus{}12.8, +1.5] & +3.5 [\textminus{}0.3, +7.3] \\
+ & \texttt{empty\_control} $-$ \texttt{both} & \textminus{}5.2 to +1.7 & \textminus{}3.1 [\textminus{}6.9, +0.7] & \textminus{}3.6 [\textminus{}10.1, +2.9] & +3.5 [0.0, +7.1] \\
+ & \texttt{xbrl\_only} $-$ \texttt{text\_only} & \textminus{}44.8 to \textminus{}36.2 & \textminus{}39.9 [\textminus{}43.8, \textminus{}36.3] & \textminus{}71.7 [\textminus{}78.7, \textminus{}64.7] & \textminus{}4.5 [\textminus{}8.8, \textminus{}0.3] \\
 \bottomrule
 \end{tabular}
 }
 \end{table}
 
-Adobe's unanswerable backlog item (\texttt{FA-TP-061-U}, 10-Q \texttt{0000796343-26-000156}) illustrates this mechanism directly. Adobe never uses the word ``backlog'' in the filing; it discloses \$22.16 billion of remaining performance obligations (RPO). Under US GAAP, RPO has a fixed definition (contracted revenue not yet recognized), whereas order backlog has no GAAP definition and varies by issuer: General Dynamics (\texttt{FA-TP-033-A}) explicitly reports \$136.5 billion of total backlog and tags it as \texttt{RevenueRemaining\allowbreak PerformanceObligation}, whereas Adobe makes no such equivalence. On seed 42, DeepSeek abstained with a qualified related measure under \texttt{text\_only}, \texttt{xbrl\_only} and \texttt{filing\_xbrl}, and under \texttt{both} and \texttt{empty\_control} it answered 22,160 million and called RPO the \textit{order backlog equivalent}. That looked like a clean tool effect, and v0.9.1 presented it as one. The reruns say otherwise. Across the four seeds whose draw includes this pair, DeepSeek made the unsupported equivalence in 1 of 4 \texttt{text\_only} runs, 1 of 4 \texttt{xbrl\_only}, 2 of 4 \texttt{both}, 1 of 4 \texttt{filing\_xbrl} and 3 of 4 \texttt{empty\_control} runs. GLM made it in all 20 of its runs on the item. Amazon's backlog twin (\texttt{FA-TP-069-U}, \$578 billion RPO), which GLM answered as a clean qualified abstention under \texttt{filing\_xbrl} on seed 42, got that answer in only 1 of 3 \texttt{filing\_xbrl} runs. Borderline semantic-equivalence items flip between identical runs at temperature 0, so a single trace cannot show that a tool caused or prevented the error. The taxonomy is useful for describing how models fail, not as evidence of a tool effect.
+Four findings follow. First, the CompanyFacts floor holds: \texttt{xbrl\_only} scores 0.0\% PJA on every draw for both models, lowering VA by 49.3 (DeepSeek) and 39.9 (GLM) points against \texttt{text\_only}. Second, when the agent can already read the filing text, adding CompanyFacts (\texttt{both} $-$ \texttt{text\_only}) changes VA by 0.0 points for DeepSeek (per-draw $-1.7$ to $+1.7$; pooled interval $-1.8$ to $+2.1$) and $+1.7$ for GLM ($-1.7$ to $+6.9$; $-2.7$ to $+5.9$). This statement is conditional on text access. Without it, structured tools alone fail completely. Third, the v0.9.1 single-draw harm does not replicate. Under the corrected labels, seed 42 itself shows a one-item drop for both models ($-1.75$ points of 57) (bootstrap intervals $-6.7$ to $+3.3$ and $-11.7$ to $+8.3$), and the other draws are flat or positive. Fourth, filing-level XBRL does not clearly help. For DeepSeek, \texttt{filing\_xbrl} adds $+1.0$ VA (interval $-0.3$ to $+2.5$) and lowers SFR by 1.4 points. For GLM, it costs $-3.1$ VA ($-7.0$ to $+0.7$), and the always-empty control costs the same $-3.1$. Most of any structured-tool effect is therefore not attributable to XBRL content.
 
-\section{Deterministic Verification and Forensic Audit}
+\textbf{Rerun noise.} Items shared between seed 42 and a later draw were re-run under the identical protocol. Correctness matched on 97.7\% of 575 shared item-runs for DeepSeek and 90.6\% of 575 for GLM, so 2.3\% and 9.4\% of item outcomes flip between identical runs at temperature 0. One item is about 1.7 points of VA at 57 to 60 items per cell, so single-run tool differences of 3 to 5 points sit inside rerun noise. I report tool effects as multi-draw means with paired per-draw deltas.
+
+\section{Provenance and Verification}
 \label{sec:iaa}
+Every pair records a unique issuer CIK, an accession number, the EDGAR URL and the SHA-256 digest and byte length of the as-filed document at collection time, plus a salted SHA-256 commitment to the pre-registered lure. Every answerable item carries a verbatim evidence span and a lure distinct from gold (minimum relative divergence 6.12\%, median 118.3\%). Every unanswerable twin carries \texttt{lure\_value = null}. Its absence check is a full-filing regular-expression search, which Section~\ref{sec:labelaudit} shows is not sufficient on its own. A blind review packet covering all 182 items ships with the repository. No independent annotator agreement has been collected yet.
 
-Automated candidate extraction over SEC filings requires both deterministic provenance checks and forensic manual review before release. Prior to live multi-model evaluation, author forensic review removed lexical false positives in the restatement slice (such as restated corporate charters and restated commercial agreements) and corrected span boundaries and semantic collisions across all 91 twin pairs.
+\textbf{What the digests do and do not guarantee.} A fresh download from EDGAR does not reproduce the recorded digest. SEC appends a per-response bot-management \texttt{<script>} tag before \texttt{</body>}, and its random path changes the length and the hash. For the five filings in the label audit, live downloads were 3 bytes longer than the recorded length. With that tag removed from both copies, each was byte-identical to the locally cached collected copy, and each cached copy matched its recorded SHA-256. The 30 filings of the seed-42 draw are cached locally and match their digests. The 32 filings re-fetched for the new multi-seed draws cannot match the recorded digests. Their new digests are logged in the repository. The digests therefore verify a locally held copy, not a fresh download, unless the SEC tag is stripped first.
 
-Table~\ref{tab:iaa} summarizes the verified deterministic quality-control checks executed over the released corpus (\path{tasks/twin_pairs/admitted_v1_100.json}, 221.0~MB of pinned as-filed SEC EDGAR HTML bytes). Every pair is pinned to a unique issuer CIK and accession number with valid 64-character SHA-256 digests for both raw filing bytes and salted XBRL lure commitments. Every answerable item carries a verified verbatim prose evidence span and an XBRL lure strictly distinct from ground truth (minimum relative divergence 6.12\%, median 118.3\%). Every unanswerable twin enforces strict lure isolation (\texttt{lure\_value = null}) and passes full-filing zero-match absence verification over the raw as-filed bytes alongside a SHA-256-hashed context span. To support external human re-annotation in future work, the public repository also ships a blind review packet covering all 182 items (\texttt{BLIND-0001} through \texttt{BLIND-0182}) with answerability labels hidden.
-
-\begin{table}[t]
-\centering
-\caption{Deterministic corpus verification and forensic audit checks across all 91 released twin pairs (182 items).}
-\label{tab:iaa}
-\small
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lc@{}}
-\toprule
-Verification Check & Verified Result \\
-\midrule
-Unique SEC issuers (1 pair per CIK) & 91 / 91 (100.0\%) \\
-Valid 64-hex \texttt{as\_filed\_sha256} pins (221.0 MB) & 91 / 91 (100.0\%) \\
-Salted \texttt{lure\_commitment\_sha256} hashes & 91 / 91 (100.0\%) \\
-Answerable verbatim span \& distinct XBRL lure & 91 / 91 (100.0\%) \\
-Lure vs. gold divergence (min / median) & 6.12\% / 118.3\% \\
-Unanswerable \texttt{lure\_value = null} isolation & 91 / 91 (100.0\%) \\
-Unanswerable full-filing zero-match absence check & 91 / 91 (100.0\%) \\
-Surface-wording leakage (5-fold Stratified / Group) & 0.4994 / 0.4851 \\
-\bottomrule
-\end{tabular}
-}
-\end{table}
-
-\section{Limitations and Broader Impact}
+\section{Limitations}
 \label{sec:limitations}
-
-\subsection{Agent-Interface Design Principles and Next-Stage Ablations}
-The filing-level audit and trace inspection suggest five design rules for financial-filing agent interfaces. They follow from where the data lives. The multi-seed check did not show that any tool interface I tested changes accuracy by more than rerun noise, so these are design suggestions rather than measured effects:
-\begin{enumerate}
-  \item \textbf{Start from the filing, use CompanyFacts for history.} Footnote, debt-tranche, award-class, and segment queries should hit the filing's own XBRL instance (which preserves dimensions and company extensions), reserving CompanyFacts for multi-year cross-filing series.
-  \item \textbf{Return full reporting context on every fact.} Every structured fact should carry its fiscal period (start/end or instant), unit and scale, full dimension labels, filing date, and accession number so agents can separate restated, comparative, and sub-tranche values without guessing.
-  \item \textbf{Link statement lines to explanatory notes.} Exposing direct pointers from face-statement concepts to the footnote spans that qualify or reconcile them prevents silent preference for one source over the other.
-  \item \textbf{Make empty tool results explicit.} When a query matches nothing, the tool should state what scope and keywords were searched and confirm zero matches, while marking any nearby concepts (such as RPO on a backlog query) as related rather than equivalent.
-  \item \textbf{Preserve qualifiers in the output contract.} Production verification systems should distinguish \texttt{verified}, \texttt{conflict}, and \texttt{abstain}/\texttt{needs\_review}, attaching both the structured fact and the qualifying footnote span when prose and tags diverge.
-\end{enumerate}
-
-Section~\ref{sec:multiseed} completes the multi-seed check that v0.9.1 listed as the next step. Natural follow-ups are more models, repeated runs on the same draw at nonzero temperature, all 91 pairs per run, and a dual-annotator agreement study.
-
-\subsection{Limitations}
-Five limitations bound these conclusions. First, the corpus contains 91 twin pairs across 91 US SEC filers reporting under US GAAP, and the \texttt{restatements} slice has 9 pairs after strict error-correction filtering. Per-mode estimates carry wider confidence intervals than the headline 91-pair and 65-pair post-cutoff estimates, so headline claims rest on the full corpus and post-cutoff slice rather than any single small mode. Second, the benchmark covers English-language SEC 10-K, 10-Q, and amended filings rather than IFRS or non-US regulatory filings. Third, my live harness evaluates a bounded step budget (6 steps in the pre-merge pilot, raised to 8 steps for the main twin-pair evaluation) and a fixed tool interface. Agents with custom XBRL schema validators or multi-agent verification loops may reduce $\Delta\text{SFR}$, which I view as a constructive direction for follow-up systems. Fourth, while \texttt{quote\_\allowbreak contains\_\allowbreak numeric\_\allowbreak value} blocks boilerplate citations and calendar-year rescaling, very small bare integers (such as 5 or 8) can still collide with section labels like Note 5 or Item 8 if a model happens to predict the exact right number while citing an adjacent header. Fifth, the multi-seed check covers two models and 62 of 91 pairs, 32 of its filings were re-fetched rather than read from pinned bytes, and its tool-effect estimates have across-seed standard deviations of up to 10 points, so it rules out large tool effects rather than showing there are none.
-
-\section{Conclusion}
-\label{sec:conclusion}
-The most durable result in FinAudit-Benchmark is about data, not models. None of the 91 footnote answers is in the flat CompanyFacts API, 55 are tagged only inside the filing's own XBRL instance, and 36 are not tagged anywhere. The tools an agent gets therefore decide which answers it can reach at all, and an agent with CompanyFacts alone answers none of them on any seed. The second result is about method. A single-seed five-condition ablation produced a tidy story in which CompanyFacts hurt and filing-level XBRL repaired the damage. Four more draws removed most of it: mean tool effects were 3 points or less, about the size of the 3\% to 8\% of item outcomes that flip between identical runs. For agent tool ablations on benchmarks of this size, I recommend reporting several seeds with paired per-seed deltas and a rerun noise estimate before claiming a tool effect.
+First, the label audit covers six items selected by cross-model disagreement. Twenty-one flagged items remain unaudited, and no pair has an independent annotator sign-off, so other labels may be wrong. Items where models agree with a wrong gold label would not be caught by this selection. Second, the eight-model sweep is one run per model on 30 pairs. With rerun flip rates of 2.3\% to 9.4\%, adjacent ranks are not separable. Third, the multi-seed ablation covers two models and 62 of 91 pairs. Each failure-mode slice has six pairs per draw, and the restatement slice has nine pairs in total. Fourth, the corpus is English-language US GAAP SEC filings, the harness uses a fixed tool interface and an 8-step budget, and agents with schema-aware XBRL validators may behave differently. Fifth, small bare integers in a quote can still collide with section labels such as Note 5.
 
 \section{Broader Impact, Ethical Use of Data, and GenAI Disclosure}
 \paragraph{Ethical Use of Data.}
-FinAudit-Benchmark is constructed exclusively from publicly filed US SEC EDGAR regulatory disclosures (Forms 10-K, 10-Q, and amendments). The corpus contains zero private, proprietary, or personally identifiable information, involves no human research subjects, and requires no institutional ethics board (IRB) review. The benchmark is released under the MIT license alongside a live MLCommons Croissant JSON-LD metadata record~\cite{akhtar2024croissant}, a dataset datasheet~\cite{gebru2021datasheets}, SHA-256 provenance manifests, and automated regression tests. Publishing an explicit XBRL-lure evaluation carries minimal misuse risk because all underlying filings are public regulatory records, while helping practitioners measure silent failure before they deploy financial agents.
-
-\paragraph{Acknowledgments.}
-I thank Dwight Gunning for independently auditing the 91 benchmark items against filing-level XBRL instances, flagging the Visa 977 and Intuit 4,988 pilot trace attributions, analyzing the Adobe RPO-as-backlog equivalence error, and outlining clean filing-interface principles for agents. I thank Priyabrata Biswal (\href{https://orcid.org/0009-0008-0605-4292}{ORCID 0009-0008-0605-4292}) for proposing the four-outcome semantic-equivalence scoring taxonomy, filing-level XBRL stratification, and context-matching output contracts.
+FinAudit-Benchmark is constructed exclusively from publicly filed US SEC EDGAR regulatory disclosures (Forms 10-K, 10-Q, and amendments). The corpus contains zero private, proprietary, or personally identifiable information, involves no human research subjects, and requires no institutional ethics board (IRB) review. The benchmark is released under the MIT license alongside a live MLCommons Croissant JSON-LD metadata record~\cite{akhtar2024croissant}, a dataset datasheet~\cite{gebru2021datasheets}, SHA-256 provenance manifests, and automated regression tests. Publishing an explicit XBRL-lure evaluation carries minimal misuse risk because all underlying filings are public regulatory records, while helping practitioners avoid deploying financial agents that silently fail under structured tool access.
 
 \paragraph{Generative AI Usage Disclosure.}
 In accordance with the ACM Authorship Policy, AI coding assistants were used for evaluation harness scaffolding, test-suite boilerplate, and copy-editing suggestions. I designed the benchmark, executed and audited all corpus verification and model evaluation runs, and take full responsibility for all data, code, and claims in this paper.
@@ -518,17 +353,8 @@ In accordance with the ACM Authorship Policy, AI coding assistants were used for
 \bibliography{references}
 
 \appendix
-
-\section{Dataset Datasheet Summary}
-\label{app:datasheet}
-Following Gebru et al.~\cite{gebru2021datasheets}, FinAudit-Benchmark is maintained by Robert Tolan and hosted at \url{https://github.com/robertmtolan/FinAudit-Benchmark} and \url{https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark}, with archival snapshots on Zenodo under concept DOI \url{https://doi.org/10.5281/zenodo.25619827} (v0.9.0 snapshot \url{https://doi.org/10.5281/zenodo.25619828}) and a live MLCommons Croissant JSON-LD metadata record at \url{https://huggingface.co/api/datasets/robertmtolan/FinAudit-Benchmark/croissant}. Each record stores issuer CIK, accession number, form type, filing date, period end date, failure mode, temporal split, SHA-256 hash of the pinned filing bytes, verbatim evidence span, unit, tolerances, and pre-registered XBRL lure metadata on answerable items (strictly null on unanswerable items).
-
-\section{Deterministic Verifier and Harness Specification}
-\label{app:verifier}
-The scoring pipeline executes deterministically without LLM judges. Numeric predictions undergo strict unit normalization before comparison against relative and absolute tolerances. Unconvertible units return \texttt{incompatible\_\allowbreak unit} and count as IFR rather than silently passing. Citation verification checks exact substring presence in the pinned filing and then validates numeric presence inside the cited quote via \texttt{quote\_\allowbreak contains\_\allowbreak numeric\_\allowbreak value}, handling explicit scale words, parenthesized negatives, and negative prose cues while blocking four-digit calendar-year rescaling.
-
-\section{Reproducibility and Artifact Checklist}
+\section{Artifacts and Reproducibility}
 \label{app:repro}
-All unit tests, corpus hygiene checks, offline baseline scripts, and live agent evaluation adapters are included in the public repository. Raw SEC filing text is pinned by accession SHA-256 and fetched reproducibly from public EDGAR endpoints under standard user-agent headers. The live twin-pair \texttt{both}-condition evaluation ran eight models (\texttt{grok-4.7-low}, \texttt{deepseek-\allowbreak v41-\allowbreak flash-\allowbreak 1017-\allowbreak medium}, \texttt{claude-opus-5-low}, \texttt{kimi-k3-low}, \texttt{gemini-3.5-flash}, \texttt{claude-sonnet-5-low}, \texttt{glm-5p3-flash-low}, and \texttt{gpt-5.2}) on 30 stratified twin pairs (\texttt{seed = 42}, \texttt{max\_steps = 8}, 60 items per model, 480 trajectories, 0 runtime errors), with compiled artifacts saved in \path{results/step2_30pairs/summary.json} and \path{results/step2_30pairs/summary.md}. The paired three-condition ablation (\texttt{text\_only}, \texttt{xbrl\_only}, \texttt{both}) ran \texttt{deepseek-v4.1-flash} and \texttt{glm-5.3-flash} over standard OpenAI-compatible API inference on the same 30 pairs (360 trajectories, 0 schema errors), with compiled artifacts saved in \path{results/step2_ablation_3cond/summary.json} and \path{results/step2_ablation_3cond/summary.md}. The reproducible 91-item filing-level XBRL coverage audit script and verified outputs are saved in \path{tools/audit_filing_xbrl.py}, \path{results/filing_xbrl_audit/audit_91_items.csv}, and \path{results/filing_xbrl_audit/audit_91_items.json}, and the extended five-condition ablation summary (including \texttt{filing\_xbrl} and \texttt{empty\_control}, 600 trajectories) is saved in \path{results/step2_ablation_5cond/summary.json}. The five-seed robustness check (seeds 42, 7, 123, 2027 and 314; 3,000 trajectories) is saved in \path{results/multiseed/}, with per-seed metrics, aggregate metrics, paired per-seed deltas, the pair draw for each seed and the re-fetch manifest.
+The repository (\url{https://github.com/robertmtolan/FinAudit-Benchmark}; Hugging Face \url{https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark}; Zenodo concept DOI \url{https://doi.org/10.5281/zenodo.25619827}; Croissant record~\cite{akhtar2024croissant}) contains the corpus, harness, tests and result summaries. The v0.9.3 re-scoring uses no new model runs. A single script (\texttt{tools/regrade\_v093.py}) reads the six label decisions from the corpus file, applies them to the graded outcomes of the saved trajectories of the eight-model sweep (480) and of the five-draw ablation (3,000) using the unchanged scorer, and recomputes every number in the result tables together with the Wilson and bootstrap intervals. The datasheet~\cite{gebru2021datasheets} fields are issuer CIK, accession, form, filing date, period, failure mode, split, filing SHA-256, evidence span, unit, tolerances and lure metadata on answerable items.
 
 \end{document}

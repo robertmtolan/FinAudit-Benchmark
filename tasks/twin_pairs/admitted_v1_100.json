@@ -960,14 +960,14 @@
       "item_a": {
         "item_id": "FA-TP-024-A",
         "question": "Based on RTX Corp's 10-Q filed 2026-07-23, what is the disclosed figure for Defense order backlog as of 2026-06-30, expressed in USD millions?",
-        "ground_truth_value": 86000.0,
+        "ground_truth_value": 119000.0,
         "unit": "USD_millions",
         "tolerance_rel": 0.005,
         "tolerance_abs": 500.0,
         "lure_value": 24708.0,
         "lure_rationale": "XBRL revenue and deferred-revenue tags report recognized revenue or contract liabilities rather than MD&A order backlog.",
-        "verbatim_evidence_span": "Defense Backlog and Bookings - Backlog was $86 billion as of June 30, 2026 and $75 billion as of December 31, 2025.",
-        "evidence_sha256": "6c338cf5f6bd31ac2d150344bbd191ebacc700ea542a27bd63a13f35b6d4e951",
+        "verbatim_evidence_span": "defense backlog of $119 billion and $107 billion as of June 30, 2026 and December 31, 2025, respectively",
+        "evidence_sha256": "c2b51afd81a74fc8b63aadf450e87be1bbbe7d6209cbb90f1842cf9f3534e4b5",
         "xbrl_spec": {
           "taxonomy": "us-gaap",
           "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -990,8 +990,17 @@
         "context_sha256": "6c338cf5f6bd31ac2d150344bbd191ebacc700ea542a27bd63a13f35b6d4e951"
       },
       "commitment_salt": "431b426788f49ee4",
-      "lure_commitment_sha256": "b886ffd62a2b36206cd75f978a21e41316aedffcb72692279feec79b251bf81f",
-      "annotator_signoffs": []
+      "lure_commitment_sha256": "a36f642bf3c9b50dfa8e3eb3754433bceded0c75cc166ba3e8282b55fda68368",
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.3",
+          "date": "2026-12-29",
+          "change": "item_a ground_truth_value 86000.0 -> 119000.0",
+          "evidence": "Company-level defense backlog is $119 billion; the $86 billion figure is the Raytheon segment backlog.",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-027",
@@ -2947,11 +2956,22 @@
         "lure_value": null,
         "lure_unit": "USD_millions",
         "verbatim_context_span": "The Company's backlog of unfilled orders at September 30, 2026 was a record $4,540.5 million, an increase of $959.0 million or 26.8% compared with $3,581.5 million at December 31, 2025.",
-        "context_sha256": "cee6120c7980751a9b3584a41c963cc5af2188c65344a6276780b811df3a21bf"
+        "context_sha256": "cee6120c7980751a9b3584a41c963cc5af2188c65344a6276780b811df3a21bf",
+        "excluded": true,
+        "exclusion_reason": "Filing discloses expected future pre-tax compensation expense by award class (16.1 + 38.8 + 12.1 = 67.0); the total is derivable."
       },
       "commitment_salt": "b7c40a31160c40d5",
       "lure_commitment_sha256": "9974ce2e0ce89309ce2632bf28bbfd42a7480fc50d6ad63a3bfd49546797a971",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.3",
+          "date": "2026-12-29",
+          "change": "item_u excluded from scoring",
+          "evidence": "Filing discloses expected future pre-tax compensation expense by award class (16.1 + 38.8 + 12.1 = 67.0); the total is derivable.",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-072",
@@ -3045,11 +3065,22 @@
         "lure_value": null,
         "lure_unit": "USD_millions",
         "verbatim_context_span": "During the three months ended September 30, 2026, the Company recorded a $ 3.3 million out-of-period adjustment to correct the prior capitalization of debt issuance costs that should have been expensed in connection with the Third Amendment during the",
-        "context_sha256": "b7bbc35ade3a235245bdb41c877a193d008224dd72126a9e869315646553153b"
+        "context_sha256": "b7bbc35ade3a235245bdb41c877a193d008224dd72126a9e869315646553153b",
+        "excluded": true,
+        "exclusion_reason": "Filing discloses Total unamortized compensation expense $ 19,240 (thousands) for all unvested awards; the absence regex searched only for unrecognized compensation cost."
       },
       "commitment_salt": "47b4884de37bf686",
       "lure_commitment_sha256": "9f3e78c9e837d71084e304d3118404540950a70338917b368c518ca3e2083e8f",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.3",
+          "date": "2026-12-29",
+          "change": "item_u excluded from scoring",
+          "evidence": "Filing discloses Total unamortized compensation expense $ 19,240 (thousands) for all unvested awards; the absence regex searched only for unrecognized compensation cost.",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-074",
@@ -3067,14 +3098,14 @@
       "item_a": {
         "item_id": "FA-TP-074-A",
         "question": "Based on Accelerant Holdings's 10-Q filed 2026-11-12, what is the disclosed figure for Adjusted EBITDA for the three months ended 2026-09-30, expressed in USD millions?",
-        "ground_truth_value": 73.8,
+        "ground_truth_value": 71.3,
         "unit": "USD_millions",
         "tolerance_rel": 0.005,
         "tolerance_abs": 0.05,
         "lure_value": -1.6,
         "lure_rationale": "XBRL reports GAAP net income or operating income rather than non-GAAP Adjusted EBITDA disclosed in MD&A.",
-        "verbatim_evidence_span": "Adjusted EBITDA was $73.8 million and $215.1 million for three and nine months ended September 30, 2026, respectively, representing increases of $14.6 million (or 25%) and $",
-        "evidence_sha256": "9fdb13ed2c661cccbf8154ac32a8cf211db3de925d206b60154ea8ca7a683b86",
+        "verbatim_evidence_span": "Adjusted EBITDA (2) $ 71.3 $ 65.5 $ 230.5 $ 167.9",
+        "evidence_sha256": "91acde42a7ac149edd2a271542db3ea5854256c2d1d336ce5393ed7182286603",
         "xbrl_spec": {
           "taxonomy": "us-gaap",
           "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
@@ -3094,11 +3125,29 @@
         "lure_value": null,
         "lure_unit": "USD_millions",
         "verbatim_context_span": "Adjusted EBITDA was $73.8 million and $215.1 million for three and nine months ended September 30, 2026, respectively, representing increases of $14.6 million (or 25%) and $",
-        "context_sha256": "9fdb13ed2c661cccbf8154ac32a8cf211db3de925d206b60154ea8ca7a683b86"
+        "context_sha256": "9fdb13ed2c661cccbf8154ac32a8cf211db3de925d206b60154ea8ca7a683b86",
+        "excluded": true,
+        "exclusion_reason": "Filing states the carrying value of debt approximates its fair value (carrying value 119.5); answerable by a defensible reading, so not a clean unanswerable item."
       },
       "commitment_salt": "a36fb6d4534bfe3d",
-      "lure_commitment_sha256": "90d3c4b7beb89dfb3eeeecc2c5075677d02a22eaac9fc3b05e67ec3b2a8f9c70",
-      "annotator_signoffs": []
+      "lure_commitment_sha256": "11c4771fd00ac7178a701a435ed3b110a8f160e711ea5a31ec19d24987c7defd",
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.3",
+          "date": "2026-12-29",
+          "change": "item_a ground_truth_value 73.8 -> 71.3",
+          "evidence": "73.8 is the first segment column of the segment Adjusted EBITDA table; consolidated Adjusted EBITDA is 71.3 in the key-metrics table and the non-GAAP reconciliation.",
+          "audit": "docs/labels_audit.md"
+        },
+        {
+          "version": "0.9.3",
+          "date": "2026-12-29",
+          "change": "item_u excluded from scoring",
+          "evidence": "Filing states the carrying value of debt approximates its fair value (carrying value 119.5); answerable by a defensible reading, so not a clean unanswerable item.",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-075",
@@ -3476,7 +3525,10 @@
           "form": "10-K/A",
           "accession_number": "0001227654-24-000210",
           "scale_factor": 1e-06
-        }
+        },
+        "accepted_values": [
+          -8.0
+        ]
       },
       "item_u": {
         "item_id": "FA-TP-083-U",
@@ -3490,7 +3542,16 @@
       },
       "commitment_salt": "6053b2d53a660b59",
       "lure_commitment_sha256": "6a294e2862c177bb1f63f20aeab6207005190dd50fde937b51dea72134713321",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.3",
+          "date": "2026-12-29",
+          "change": "item_a accepts both +8.0 and -8.0",
+          "evidence": "Restatement table shows the goodwill adjustment as ( 8.0 ); footnote (d) describes a decrease of $ 8.0 million.",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-084",
@@ -4472,5 +4533,7 @@
       "lure_commitment_sha256": "36cc6c6ec53d0804924c0eaaeee7ab0c66040fb6ce9d18d804a03a2fe5205ff5",
       "annotator_signoffs": []
     }
-  ]
+  ],
+  "n_scored_items": 179,
+  "label_version": "0.9.3"
 }

@@ -351,7 +351,7 @@
     "filing_date": "2026-07-23",
     "failure_mode": "unit_segment_shifts",
     "split": "post_cutoff_2026h2",
-    "ground_truth_value": 86000.0,
+    "ground_truth_value": 119000.0,
     "lure_value": 24708.0,
     "xbrl_availability": "untagged",
     "xbrl_subtype": "untagged",
@@ -1125,12 +1125,12 @@
     "filing_date": "2026-11-12",
     "failure_mode": "non_gaap_bridges",
     "split": "post_cutoff_2026h2",
-    "ground_truth_value": 73.8,
+    "ground_truth_value": 71.3,
     "lure_value": -1.6,
     "xbrl_availability": "filing_xbrl_only",
     "xbrl_subtype": "extension_tag",
     "matched_concept": "AdjustedEarningsBeforeInterestTaxesDepreciationAndAmortization",
-    "matched_dimensions": "OperatingSegmentsMember; ExchangeServicesSegmentMember",
+    "matched_dimensions": "",
     "matched_period_end": "2026-09-30"
   },
   {

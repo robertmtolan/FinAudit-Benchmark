@@ -1,3 +1,5 @@
+> **Superseded (v0.9.3, 2026-12-29).** These numbers were scored with the v0.9.2 labels. Six labels were corrected in v0.9.3 (`docs/labels_audit.md`); current numbers are in `results/v093_regrade/` and `docs/paper/finaudit.pdf`.
+
 # Five-Condition Paired Ablation Summary (30 Stratified Pairs, 600 Trajectories)
 
 Seed: `42` | Max steps: `8` | Models: `deepseek-v4.1-flash`, `glm-5.3-flash`

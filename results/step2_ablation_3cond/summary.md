@@ -1,3 +1,5 @@
+> **Superseded (v0.9.3, 2026-12-29).** These numbers were scored with the v0.9.2 labels. Six labels were corrected in v0.9.3 (`docs/labels_audit.md`); current numbers are in `results/v093_regrade/` and `docs/paper/finaudit.pdf`.
+
 # FinAudit-Benchmark 3-Condition Delta-LAR Ablation Summary (v2 — Step-Budget Enforced)
 
 - **Dataset:** 30 stratified `post_cutoff_2026h2` twin pairs (60 items per condition, `seed=42`, `max_steps=8`)

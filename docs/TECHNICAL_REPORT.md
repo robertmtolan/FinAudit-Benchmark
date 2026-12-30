@@ -1,3 +1,5 @@
+> **Superseded historical report.** The 6-task pilot in Section 7 used tasks `FA-001`–`FA-006`, which were later withdrawn (`withdrawal.json`). Current results: `docs/paper/finaudit.pdf` (v0.9.3).
+
 # FinAudit-Benchmark: Measuring Silent Failure, Selective Abstention, and Routing Efficiency on Pinned Global Corporate Filings
 
 **Author:** Robert Tolan

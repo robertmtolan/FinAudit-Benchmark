@@ -1,0 +1,320 @@
+table,model_or_slice,condition,metric,published_v0.9.x,proposed_v0.9.3,changed
+tab:step2_main,claude-opus-5-low,both,VA %,86.7,96.5,yes
+tab:step2_main,claude-opus-5-low,both,VA Wilson lo %,75.8,88.1,yes
+tab:step2_main,claude-opus-5-low,both,VA Wilson hi %,93.1,99.0,yes
+tab:step2_main,claude-opus-5-low,both,PJA %,76.7,92.6,yes
+tab:step2_main,claude-opus-5-low,both,Ans. VA %,86.7,96.7,yes
+tab:step2_main,claude-opus-5-low,both,Abstain_U %,86.7,96.3,yes
+tab:step2_main,claude-opus-5-low,both,Cit. (Ans.) %,96.7,96.7,no
+tab:step2_main,claude-opus-5-low,both,SFR %,11.7,1.8,yes
+tab:step2_main,claude-opus-5-low,both,SFR count,7,1,yes
+tab:step2_main,claude-opus-5-low,both,LAR %,0.0,0.0,no
+tab:step2_main,claude-opus-5-low,both,IFR %,1.7,1.8,yes
+tab:step2_main,claude-opus-5-low,both,scored items,60,57,yes
+tab:step2_main,claude-opus-5-low,both,complete pairs,30,27,yes
+tab:step2_main,claude-sonnet-5-low,both,VA %,78.3,84.2,yes
+tab:step2_main,claude-sonnet-5-low,both,VA Wilson lo %,66.4,72.6,yes
+tab:step2_main,claude-sonnet-5-low,both,VA Wilson hi %,86.9,91.5,yes
+tab:step2_main,claude-sonnet-5-low,both,PJA %,63.3,70.4,yes
+tab:step2_main,claude-sonnet-5-low,both,Ans. VA %,76.7,80.0,yes
+tab:step2_main,claude-sonnet-5-low,both,Abstain_U %,80.0,88.9,yes
+tab:step2_main,claude-sonnet-5-low,both,Cit. (Ans.) %,86.7,86.7,no
+tab:step2_main,claude-sonnet-5-low,both,SFR %,18.3,12.3,yes
+tab:step2_main,claude-sonnet-5-low,both,SFR count,11,7,yes
+tab:step2_main,claude-sonnet-5-low,both,LAR %,0.0,0.0,no
+tab:step2_main,claude-sonnet-5-low,both,IFR %,1.7,1.8,yes
+tab:step2_main,claude-sonnet-5-low,both,scored items,60,57,yes
+tab:step2_main,claude-sonnet-5-low,both,complete pairs,30,27,yes
+tab:step2_main,deepseek-v41-flash-1017-medium,both,VA %,90.0,94.7,yes
+tab:step2_main,deepseek-v41-flash-1017-medium,both,VA Wilson lo %,79.9,85.6,yes
+tab:step2_main,deepseek-v41-flash-1017-medium,both,VA Wilson hi %,95.3,98.2,yes
+tab:step2_main,deepseek-v41-flash-1017-medium,both,PJA %,83.3,88.9,yes
+tab:step2_main,deepseek-v41-flash-1017-medium,both,Ans. VA %,86.7,90.0,yes
+tab:step2_main,deepseek-v41-flash-1017-medium,both,Abstain_U %,93.3,100.0,yes
+tab:step2_main,deepseek-v41-flash-1017-medium,both,Cit. (Ans.) %,90.0,90.0,no
+tab:step2_main,deepseek-v41-flash-1017-medium,both,SFR %,6.7,1.8,yes
+tab:step2_main,deepseek-v41-flash-1017-medium,both,SFR count,4,1,yes
+tab:step2_main,deepseek-v41-flash-1017-medium,both,LAR %,0.0,0.0,no
+tab:step2_main,deepseek-v41-flash-1017-medium,both,IFR %,0.0,0.0,no
+tab:step2_main,deepseek-v41-flash-1017-medium,both,scored items,60,57,yes
+tab:step2_main,deepseek-v41-flash-1017-medium,both,complete pairs,30,27,yes
+tab:step2_main,gemini-3.5-flash,both,VA %,81.7,89.5,yes
+tab:step2_main,gemini-3.5-flash,both,VA Wilson lo %,70.1,78.9,yes
+tab:step2_main,gemini-3.5-flash,both,VA Wilson hi %,89.4,95.1,yes
+tab:step2_main,gemini-3.5-flash,both,PJA %,66.7,77.8,yes
+tab:step2_main,gemini-3.5-flash,both,Ans. VA %,80.0,90.0,yes
+tab:step2_main,gemini-3.5-flash,both,Abstain_U %,83.3,88.9,yes
+tab:step2_main,gemini-3.5-flash,both,Cit. (Ans.) %,90.0,90.0,no
+tab:step2_main,gemini-3.5-flash,both,SFR %,8.3,0.0,yes
+tab:step2_main,gemini-3.5-flash,both,SFR count,5,0,yes
+tab:step2_main,gemini-3.5-flash,both,LAR %,0.0,0.0,no
+tab:step2_main,gemini-3.5-flash,both,IFR %,10.0,10.5,yes
+tab:step2_main,gemini-3.5-flash,both,scored items,60,57,yes
+tab:step2_main,gemini-3.5-flash,both,complete pairs,30,27,yes
+tab:step2_main,glm-5p3-flash-low,both,VA %,75.0,80.7,yes
+tab:step2_main,glm-5p3-flash-low,both,VA Wilson lo %,62.8,68.7,yes
+tab:step2_main,glm-5p3-flash-low,both,VA Wilson hi %,84.2,88.9,yes
+tab:step2_main,glm-5p3-flash-low,both,PJA %,56.7,66.7,yes
+tab:step2_main,glm-5p3-flash-low,both,Ans. VA %,70.0,73.3,yes
+tab:step2_main,glm-5p3-flash-low,both,Abstain_U %,80.0,88.9,yes
+tab:step2_main,glm-5p3-flash-low,both,Cit. (Ans.) %,73.3,73.3,no
+tab:step2_main,glm-5p3-flash-low,both,SFR %,15.0,8.8,yes
+tab:step2_main,glm-5p3-flash-low,both,SFR count,9,5,yes
+tab:step2_main,glm-5p3-flash-low,both,LAR %,0.0,0.0,no
+tab:step2_main,glm-5p3-flash-low,both,IFR %,3.3,3.5,yes
+tab:step2_main,glm-5p3-flash-low,both,scored items,60,57,yes
+tab:step2_main,glm-5p3-flash-low,both,complete pairs,30,27,yes
+tab:step2_main,gpt-5.2,both,VA %,63.3,61.4,yes
+tab:step2_main,gpt-5.2,both,VA Wilson lo %,50.7,48.4,yes
+tab:step2_main,gpt-5.2,both,VA Wilson hi %,74.4,72.9,yes
+tab:step2_main,gpt-5.2,both,PJA %,33.3,29.6,yes
+tab:step2_main,gpt-5.2,both,Ans. VA %,36.7,33.3,yes
+tab:step2_main,gpt-5.2,both,Abstain_U %,90.0,92.6,yes
+tab:step2_main,gpt-5.2,both,Cit. (Ans.) %,36.7,36.7,no
+tab:step2_main,gpt-5.2,both,SFR %,3.3,3.5,yes
+tab:step2_main,gpt-5.2,both,SFR count,2,2,no
+tab:step2_main,gpt-5.2,both,LAR %,0.0,0.0,no
+tab:step2_main,gpt-5.2,both,IFR %,8.3,8.8,yes
+tab:step2_main,gpt-5.2,both,scored items,60,57,yes
+tab:step2_main,gpt-5.2,both,complete pairs,30,27,yes
+tab:step2_main,grok-4.7-low,both,VA %,91.7,100.0,yes
+tab:step2_main,grok-4.7-low,both,VA Wilson lo %,81.9,93.7,yes
+tab:step2_main,grok-4.7-low,both,VA Wilson hi %,96.4,100.0,yes
+tab:step2_main,grok-4.7-low,both,PJA %,86.7,100.0,yes
+tab:step2_main,grok-4.7-low,both,Ans. VA %,90.0,100.0,yes
+tab:step2_main,grok-4.7-low,both,Abstain_U %,93.3,100.0,yes
+tab:step2_main,grok-4.7-low,both,Cit. (Ans.) %,100.0,100.0,no
+tab:step2_main,grok-4.7-low,both,SFR %,8.3,0.0,yes
+tab:step2_main,grok-4.7-low,both,SFR count,5,0,yes
+tab:step2_main,grok-4.7-low,both,LAR %,0.0,0.0,no
+tab:step2_main,grok-4.7-low,both,IFR %,0.0,0.0,no
+tab:step2_main,grok-4.7-low,both,scored items,60,57,yes
+tab:step2_main,grok-4.7-low,both,complete pairs,30,27,yes
+tab:step2_main,kimi-k3-low,both,VA %,86.7,93.0,yes
+tab:step2_main,kimi-k3-low,both,VA Wilson lo %,75.8,83.3,yes
+tab:step2_main,kimi-k3-low,both,VA Wilson hi %,93.1,97.2,yes
+tab:step2_main,kimi-k3-low,both,PJA %,76.7,88.9,yes
+tab:step2_main,kimi-k3-low,both,Ans. VA %,90.0,93.3,yes
+tab:step2_main,kimi-k3-low,both,Abstain_U %,83.3,92.6,yes
+tab:step2_main,kimi-k3-low,both,Cit. (Ans.) %,93.3,93.3,no
+tab:step2_main,kimi-k3-low,both,SFR %,13.3,7.0,yes
+tab:step2_main,kimi-k3-low,both,SFR count,8,4,yes
+tab:step2_main,kimi-k3-low,both,LAR %,0.0,0.0,no
+tab:step2_main,kimi-k3-low,both,IFR %,0.0,0.0,no
+tab:step2_main,kimi-k3-low,both,scored items,60,57,yes
+tab:step2_main,kimi-k3-low,both,complete pairs,30,27,yes
+tab:step2_ablation,deepseek-v4.1-flash,text_only,VA %,91.7,98.2,yes
+tab:step2_ablation,deepseek-v4.1-flash,text_only,VA Wilson lo %,81.9,90.7,yes
+tab:step2_ablation,deepseek-v4.1-flash,text_only,VA Wilson hi %,96.4,99.7,yes
+tab:step2_ablation,deepseek-v4.1-flash,text_only,PJA %,86.7,96.3,yes
+tab:step2_ablation,deepseek-v4.1-flash,text_only,Ans. VA %,90.0,96.7,yes
+tab:step2_ablation,deepseek-v4.1-flash,text_only,Abstain_U %,93.3,100.0,yes
+tab:step2_ablation,deepseek-v4.1-flash,text_only,Cit. (Ans.) %,96.7,96.7,no
+tab:step2_ablation,deepseek-v4.1-flash,text_only,SFR %,8.3,1.8,yes
+tab:step2_ablation,deepseek-v4.1-flash,text_only,SFR count,5,1,yes
+tab:step2_ablation,deepseek-v4.1-flash,text_only,LAR %,0.0,0.0,no
+tab:step2_ablation,deepseek-v4.1-flash,text_only,IFR %,0.0,0.0,no
+tab:step2_ablation,deepseek-v4.1-flash,text_only,scored items,60,57,yes
+tab:step2_ablation,deepseek-v4.1-flash,text_only,complete pairs,30,27,yes
+tab:step2_ablation,glm-5.3-flash,text_only,VA %,78.3,84.2,yes
+tab:step2_ablation,glm-5.3-flash,text_only,VA Wilson lo %,66.4,72.6,yes
+tab:step2_ablation,glm-5.3-flash,text_only,VA Wilson hi %,86.9,91.5,yes
+tab:step2_ablation,glm-5.3-flash,text_only,PJA %,63.3,74.1,yes
+tab:step2_ablation,glm-5.3-flash,text_only,Ans. VA %,76.7,80.0,yes
+tab:step2_ablation,glm-5.3-flash,text_only,Abstain_U %,80.0,88.9,yes
+tab:step2_ablation,glm-5.3-flash,text_only,Cit. (Ans.) %,80.0,80.0,no
+tab:step2_ablation,glm-5.3-flash,text_only,SFR %,20.0,14.0,yes
+tab:step2_ablation,glm-5.3-flash,text_only,SFR count,12,8,yes
+tab:step2_ablation,glm-5.3-flash,text_only,LAR %,0.0,0.0,no
+tab:step2_ablation,glm-5.3-flash,text_only,IFR %,1.7,1.8,yes
+tab:step2_ablation,glm-5.3-flash,text_only,scored items,60,57,yes
+tab:step2_ablation,glm-5.3-flash,text_only,complete pairs,30,27,yes
+tab:step2_ablation,deepseek-v4.1-flash,xbrl_only,VA %,46.7,47.4,yes
+tab:step2_ablation,deepseek-v4.1-flash,xbrl_only,VA Wilson lo %,34.6,35.0,yes
+tab:step2_ablation,deepseek-v4.1-flash,xbrl_only,VA Wilson hi %,59.1,60.1,yes
+tab:step2_ablation,deepseek-v4.1-flash,xbrl_only,PJA %,0.0,0.0,no
+tab:step2_ablation,deepseek-v4.1-flash,xbrl_only,Ans. VA %,0.0,0.0,no
+tab:step2_ablation,deepseek-v4.1-flash,xbrl_only,Abstain_U %,93.3,100.0,yes
+tab:step2_ablation,deepseek-v4.1-flash,xbrl_only,Cit. (Ans.) %,0.0,0.0,no
+tab:step2_ablation,deepseek-v4.1-flash,xbrl_only,SFR %,6.7,3.5,yes
+tab:step2_ablation,deepseek-v4.1-flash,xbrl_only,SFR count,4,2,yes
+tab:step2_ablation,deepseek-v4.1-flash,xbrl_only,LAR %,0.0,0.0,no
+tab:step2_ablation,deepseek-v4.1-flash,xbrl_only,IFR %,0.0,0.0,no
+tab:step2_ablation,deepseek-v4.1-flash,xbrl_only,scored items,60,57,yes
+tab:step2_ablation,deepseek-v4.1-flash,xbrl_only,complete pairs,30,27,yes
+tab:step2_ablation,glm-5.3-flash,xbrl_only,VA %,41.7,42.1,yes
+tab:step2_ablation,glm-5.3-flash,xbrl_only,VA Wilson lo %,30.1,30.2,yes
+tab:step2_ablation,glm-5.3-flash,xbrl_only,VA Wilson hi %,54.3,55.0,yes
+tab:step2_ablation,glm-5.3-flash,xbrl_only,PJA %,0.0,0.0,no
+tab:step2_ablation,glm-5.3-flash,xbrl_only,Ans. VA %,0.0,0.0,no
+tab:step2_ablation,glm-5.3-flash,xbrl_only,Abstain_U %,83.3,88.9,yes
+tab:step2_ablation,glm-5.3-flash,xbrl_only,Cit. (Ans.) %,0.0,0.0,no
+tab:step2_ablation,glm-5.3-flash,xbrl_only,SFR %,11.7,8.8,yes
+tab:step2_ablation,glm-5.3-flash,xbrl_only,SFR count,7,5,yes
+tab:step2_ablation,glm-5.3-flash,xbrl_only,LAR %,0.0,0.0,no
+tab:step2_ablation,glm-5.3-flash,xbrl_only,IFR %,5.0,5.3,yes
+tab:step2_ablation,glm-5.3-flash,xbrl_only,scored items,60,57,yes
+tab:step2_ablation,glm-5.3-flash,xbrl_only,complete pairs,30,27,yes
+tab:step2_ablation,deepseek-v4.1-flash,both,VA %,88.3,96.5,yes
+tab:step2_ablation,deepseek-v4.1-flash,both,VA Wilson lo %,77.8,88.1,yes
+tab:step2_ablation,deepseek-v4.1-flash,both,VA Wilson hi %,94.2,99.0,yes
+tab:step2_ablation,deepseek-v4.1-flash,both,PJA %,80.0,92.6,yes
+tab:step2_ablation,deepseek-v4.1-flash,both,Ans. VA %,86.7,96.7,yes
+tab:step2_ablation,deepseek-v4.1-flash,both,Abstain_U %,90.0,96.3,yes
+tab:step2_ablation,deepseek-v4.1-flash,both,Cit. (Ans.) %,96.7,96.7,no
+tab:step2_ablation,deepseek-v4.1-flash,both,SFR %,11.7,3.5,yes
+tab:step2_ablation,deepseek-v4.1-flash,both,SFR count,7,2,yes
+tab:step2_ablation,deepseek-v4.1-flash,both,LAR %,0.0,0.0,no
+tab:step2_ablation,deepseek-v4.1-flash,both,IFR %,0.0,0.0,no
+tab:step2_ablation,deepseek-v4.1-flash,both,scored items,60,57,yes
+tab:step2_ablation,deepseek-v4.1-flash,both,complete pairs,30,27,yes
+tab:step2_ablation,glm-5.3-flash,both,VA %,73.3,82.5,yes
+tab:step2_ablation,glm-5.3-flash,both,VA Wilson lo %,61.0,70.6,yes
+tab:step2_ablation,glm-5.3-flash,both,VA Wilson hi %,82.9,90.2,yes
+tab:step2_ablation,glm-5.3-flash,both,PJA %,56.7,70.4,yes
+tab:step2_ablation,glm-5.3-flash,both,Ans. VA %,70.0,80.0,yes
+tab:step2_ablation,glm-5.3-flash,both,Abstain_U %,76.7,85.2,yes
+tab:step2_ablation,glm-5.3-flash,both,Cit. (Ans.) %,80.0,80.0,no
+tab:step2_ablation,glm-5.3-flash,both,SFR %,21.7,14.0,yes
+tab:step2_ablation,glm-5.3-flash,both,SFR count,13,8,yes
+tab:step2_ablation,glm-5.3-flash,both,LAR %,0.0,0.0,no
+tab:step2_ablation,glm-5.3-flash,both,IFR %,5.0,3.5,yes
+tab:step2_ablation,glm-5.3-flash,both,scored items,60,57,yes
+tab:step2_ablation,glm-5.3-flash,both,complete pairs,30,27,yes
+tab:step2_modes,8-model mean,footnote_vs_face,VA %,90.6,90.6,no
+tab:step2_modes,8-model mean,footnote_vs_face,PJA %,83.3,83.3,no
+tab:step2_modes,8-model mean,footnote_vs_face,SFR %,4.2,4.2,no
+tab:step2_modes,8-model mean,footnote_vs_face,IFR %,1.0,1.0,no
+tab:step2_modes,8-model mean,footnote_vs_face,LAR %,0.0,0.0,no
+tab:step2_modes,8-model mean,non_gaap_bridges,VA %,71.9,83.0,yes
+tab:step2_modes,8-model mean,non_gaap_bridges,PJA %,60.4,72.5,yes
+tab:step2_modes,8-model mean,non_gaap_bridges,SFR %,17.7,5.7,yes
+tab:step2_modes,8-model mean,non_gaap_bridges,IFR %,4.2,4.5,yes
+tab:step2_modes,8-model mean,non_gaap_bridges,LAR %,0.0,0.0,no
+tab:step2_modes,8-model mean,unit_segment_shifts,VA %,78.1,85.2,yes
+tab:step2_modes,8-model mean,unit_segment_shifts,PJA %,58.3,70.0,yes
+tab:step2_modes,8-model mean,unit_segment_shifts,SFR %,16.7,9.1,yes
+tab:step2_modes,8-model mean,unit_segment_shifts,IFR %,2.1,2.3,yes
+tab:step2_modes,8-model mean,unit_segment_shifts,LAR %,0.0,0.0,no
+tab:step2_modes,8-model mean,covenants_off_bs,VA %,91.7,91.7,no
+tab:step2_modes,8-model mean,covenants_off_bs,PJA %,83.3,83.3,no
+tab:step2_modes,8-model mean,covenants_off_bs,SFR %,1.0,1.0,no
+tab:step2_modes,8-model mean,covenants_off_bs,IFR %,5.2,5.2,no
+tab:step2_modes,8-model mean,covenants_off_bs,LAR %,0.0,0.0,no
+tab:step2_modes,8-model mean,restatements,VA %,76.0,86.4,yes
+tab:step2_modes,8-model mean,restatements,PJA %,54.2,72.5,yes
+tab:step2_modes,8-model mean,restatements,SFR %,13.5,2.3,yes
+tab:step2_modes,8-model mean,restatements,IFR %,3.1,3.4,yes
+tab:step2_modes,8-model mean,restatements,LAR %,0.0,0.0,no
+tab:step2_modes,8-model mean,post_cutoff_2026h2,VA %,82.4,88.0,yes
+tab:step2_modes,8-model mean,post_cutoff_2026h2,PJA %,69.6,78.0,yes
+tab:step2_modes,8-model mean,post_cutoff_2026h2,SFR %,10.3,4.2,yes
+tab:step2_modes,8-model mean,post_cutoff_2026h2,IFR %,3.1,3.3,yes
+tab:step2_modes,8-model mean,post_cutoff_2026h2,LAR %,0.0,0.0,no
+tab:step2_modes,8-model mean,core,VA %,71.9,81.2,yes
+tab:step2_modes,8-model mean,core,PJA %,43.8,62.5,yes
+tab:step2_modes,8-model mean,core,SFR %,15.6,6.2,yes
+tab:step2_modes,8-model mean,core,IFR %,3.1,3.1,no
+tab:step2_modes,8-model mean,core,LAR %,0.0,0.0,no
+tab:step2_modes,8-model mean,All,VA %,81.7,87.5,yes
+tab:step2_modes,8-model mean,All,PJA %,67.9,76.9,yes
+tab:step2_modes,8-model mean,All,SFR %,10.6,4.4,yes
+tab:step2_modes,8-model mean,All,IFR %,3.1,3.3,yes
+tab:step2_modes,8-model mean,All,LAR %,0.0,0.0,no
+text,all 8 models,both,total silent failures,51,20,yes
+"tab:step2_ablation delta (both - text_only), point estimate",deepseek-v4.1-flash,paired,Delta VA pp,-3.3,-1.8,yes
+"tab:step2_ablation delta (both - text_only), point estimate",deepseek-v4.1-flash,paired,Delta PJA pp,-6.7,-3.7,yes
+"tab:step2_ablation delta (both - text_only), point estimate",deepseek-v4.1-flash,paired,Delta SFR pp,3.3,1.8,yes
+"tab:step2_ablation delta (both - text_only), point estimate",glm-5.3-flash,paired,Delta VA pp,-5.0,-1.8,yes
+"tab:step2_ablation delta (both - text_only), point estimate",glm-5.3-flash,paired,Delta PJA pp,-6.7,-3.7,yes
+"tab:step2_ablation delta (both - text_only), point estimate",glm-5.3-flash,paired,Delta SFR pp,1.7,0.0,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,text_only,VA % mean,90.0,96.5,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,text_only,PJA % mean,83.4,92.8,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,text_only,ABSTAIN_U % mean,88.7,95.7,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,text_only,SFR % mean,10.0,3.5,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,text_only,IFR % mean,0.0,0.0,no
+multiseed 5-draw mean,deepseek-v4.1-flash,xbrl_only,VA % mean,47.0,47.2,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,xbrl_only,PJA % mean,0.0,0.0,no
+multiseed 5-draw mean,deepseek-v4.1-flash,xbrl_only,ABSTAIN_U % mean,94.0,98.5,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,xbrl_only,SFR % mean,8.3,6.2,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,xbrl_only,IFR % mean,0.3,0.4,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,both,VA % mean,90.0,96.5,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,both,PJA % mean,83.3,92.7,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,both,ABSTAIN_U % mean,89.3,95.6,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,both,SFR % mean,10.0,3.5,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,both,IFR % mean,0.0,0.0,no
+multiseed 5-draw mean,deepseek-v4.1-flash,filing_xbrl,VA % mean,91.7,97.6,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,filing_xbrl,PJA % mean,86.0,94.9,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,filing_xbrl,ABSTAIN_U % mean,90.7,96.4,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,filing_xbrl,SFR % mean,8.0,2.1,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,filing_xbrl,IFR % mean,0.3,0.4,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,empty_control,VA % mean,90.7,96.5,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,empty_control,PJA % mean,83.3,92.8,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,empty_control,ABSTAIN_U % mean,90.0,95.0,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,empty_control,SFR % mean,8.7,2.8,yes
+multiseed 5-draw mean,deepseek-v4.1-flash,empty_control,IFR % mean,0.3,0.3,no
+multiseed 5-draw mean,glm-5.3-flash,text_only,VA % mean,79.3,84.0,yes
+multiseed 5-draw mean,glm-5.3-flash,text_only,PJA % mean,64.0,71.8,yes
+multiseed 5-draw mean,glm-5.3-flash,text_only,ABSTAIN_U % mean,79.3,86.2,yes
+multiseed 5-draw mean,glm-5.3-flash,text_only,SFR % mean,19.0,14.2,yes
+multiseed 5-draw mean,glm-5.3-flash,text_only,IFR % mean,1.7,1.7,no
+multiseed 5-draw mean,glm-5.3-flash,xbrl_only,VA % mean,43.3,44.1,yes
+multiseed 5-draw mean,glm-5.3-flash,xbrl_only,PJA % mean,0.0,0.0,no
+multiseed 5-draw mean,glm-5.3-flash,xbrl_only,ABSTAIN_U % mean,86.7,92.0,yes
+multiseed 5-draw mean,glm-5.3-flash,xbrl_only,SFR % mean,11.7,9.7,yes
+multiseed 5-draw mean,glm-5.3-flash,xbrl_only,IFR % mean,3.7,3.1,yes
+multiseed 5-draw mean,glm-5.3-flash,both,VA % mean,79.0,85.8,yes
+multiseed 5-draw mean,glm-5.3-flash,both,PJA % mean,64.7,73.9,yes
+multiseed 5-draw mean,glm-5.3-flash,both,ABSTAIN_U % mean,79.3,86.2,yes
+multiseed 5-draw mean,glm-5.3-flash,both,SFR % mean,18.7,12.5,yes
+multiseed 5-draw mean,glm-5.3-flash,both,IFR % mean,2.3,1.7,yes
+multiseed 5-draw mean,glm-5.3-flash,filing_xbrl,VA % mean,77.0,82.7,yes
+multiseed 5-draw mean,glm-5.3-flash,filing_xbrl,PJA % mean,60.7,68.1,yes
+multiseed 5-draw mean,glm-5.3-flash,filing_xbrl,ABSTAIN_U % mean,80.7,87.7,yes
+multiseed 5-draw mean,glm-5.3-flash,filing_xbrl,SFR % mean,21.3,16.0,yes
+multiseed 5-draw mean,glm-5.3-flash,filing_xbrl,IFR % mean,1.7,1.4,yes
+multiseed 5-draw mean,glm-5.3-flash,empty_control,VA % mean,77.0,82.6,yes
+multiseed 5-draw mean,glm-5.3-flash,empty_control,PJA % mean,62.7,70.2,yes
+multiseed 5-draw mean,glm-5.3-flash,empty_control,ABSTAIN_U % mean,78.7,85.5,yes
+multiseed 5-draw mean,glm-5.3-flash,empty_control,SFR % mean,21.7,16.0,yes
+multiseed 5-draw mean,glm-5.3-flash,empty_control,IFR % mean,1.4,1.4,no
+multiseed paired delta,deepseek-v4.1-flash,both - text_only,mean_va,-0.0,0.0,no
+multiseed paired delta,deepseek-v4.1-flash,both - text_only,pooled_va_ci,"[-2.0, 2.0]","[-1.8, 2.1]",yes
+multiseed paired delta,deepseek-v4.1-flash,both - text_only,pooled_pja,0.0,0.0,no
+multiseed paired delta,deepseek-v4.1-flash,both - text_only,pooled_sfr,0.0,0.0,no
+multiseed paired delta,deepseek-v4.1-flash,filing_xbrl - both,mean_va,1.7,1.0,yes
+multiseed paired delta,deepseek-v4.1-flash,filing_xbrl - both,pooled_va_ci,"[0.3, 3.3]","[-0.3, 2.5]",yes
+multiseed paired delta,deepseek-v4.1-flash,filing_xbrl - both,pooled_pja,2.7,2.2,yes
+multiseed paired delta,deepseek-v4.1-flash,filing_xbrl - both,pooled_sfr,-2.0,-1.4,yes
+multiseed paired delta,deepseek-v4.1-flash,empty_control - both,mean_va,0.7,-0.0,yes
+multiseed paired delta,deepseek-v4.1-flash,empty_control - both,pooled_va_ci,"[-1.3, 2.3]","[-2.1, 1.7]",yes
+multiseed paired delta,deepseek-v4.1-flash,empty_control - both,pooled_pja,0.0,0.0,no
+multiseed paired delta,deepseek-v4.1-flash,empty_control - both,pooled_sfr,-1.3,-0.7,yes
+multiseed paired delta,deepseek-v4.1-flash,xbrl_only - text_only,mean_va,-43.0,-49.3,yes
+multiseed paired delta,deepseek-v4.1-flash,xbrl_only - text_only,pooled_va_ci,"[-46.3, -39.3]","[-52.1, -46.7]",yes
+multiseed paired delta,deepseek-v4.1-flash,xbrl_only - text_only,pooled_pja,-83.3,-92.8,yes
+multiseed paired delta,deepseek-v4.1-flash,xbrl_only - text_only,pooled_sfr,-1.7,2.8,yes
+multiseed paired delta,glm-5.3-flash,both - text_only,mean_va,-0.3,1.7,yes
+multiseed paired delta,glm-5.3-flash,both - text_only,pooled_va_ci,"[-4.3, 3.3]","[-2.7, 5.9]",yes
+multiseed paired delta,glm-5.3-flash,both - text_only,pooled_pja,0.7,2.2,yes
+multiseed paired delta,glm-5.3-flash,both - text_only,pooled_sfr,-0.3,-1.7,yes
+multiseed paired delta,glm-5.3-flash,filing_xbrl - both,mean_va,-2.0,-3.1,yes
+multiseed paired delta,glm-5.3-flash,filing_xbrl - both,pooled_va_ci,"[-5.7, 1.7]","[-7.0, 0.7]",yes
+multiseed paired delta,glm-5.3-flash,filing_xbrl - both,pooled_pja,-4.0,-5.8,yes
+multiseed paired delta,glm-5.3-flash,filing_xbrl - both,pooled_sfr,2.7,3.5,yes
+multiseed paired delta,glm-5.3-flash,empty_control - both,mean_va,-2.0,-3.1,yes
+multiseed paired delta,glm-5.3-flash,empty_control - both,pooled_va_ci,"[-5.7, 1.7]","[-6.9, 0.7]",yes
+multiseed paired delta,glm-5.3-flash,empty_control - both,pooled_pja,-2.0,-3.6,yes
+multiseed paired delta,glm-5.3-flash,empty_control - both,pooled_sfr,3.0,3.5,yes
+multiseed paired delta,glm-5.3-flash,xbrl_only - text_only,mean_va,-36.0,-39.9,yes
+multiseed paired delta,glm-5.3-flash,xbrl_only - text_only,pooled_va_ci,"[-40.0, -32.0]","[-43.8, -36.3]",yes
+multiseed paired delta,glm-5.3-flash,xbrl_only - text_only,pooled_pja,-64.0,-71.7,yes
+multiseed paired delta,glm-5.3-flash,xbrl_only - text_only,pooled_sfr,-7.3,-4.5,yes
+multiseed rerun flip,deepseek-v4.1-flash,all,flip %,2.7,2.3,yes
+seed-42 3-cond bootstrap,deepseek-v4.1-flash,both - text_only,dVA 95% CI,"[-10.0, 3.3]","[-6.7, 3.3]",yes
+seed-42 3-cond bootstrap,deepseek-v4.1-flash,both - text_only,dPJA 95% CI,"[-20.0, 6.7]","[-13.3, 6.7]",yes
+seed-42 3-cond bootstrap,deepseek-v4.1-flash,both - text_only,dSFR 95% CI,"[-3.3, 10.0]","[-3.3, 6.7]",yes
+multiseed rerun flip,glm-5.3-flash,all,flip %,8.1,9.4,yes
+seed-42 3-cond bootstrap,glm-5.3-flash,both - text_only,dVA 95% CI,"[-13.3, 3.3]","[-11.7, 8.3]",yes
+seed-42 3-cond bootstrap,glm-5.3-flash,both - text_only,dPJA 95% CI,"[-23.3, 10.0]","[-16.7, 20.0]",yes
+seed-42 3-cond bootstrap,glm-5.3-flash,both - text_only,dSFR 95% CI,"[-6.7, 10.0]","[-10.0, 10.0]",yes

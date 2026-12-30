@@ -1,9 +1,9 @@
 {
-  "title": "FinAudit-Benchmark v0.9.2",
+  "title": "FinAudit-Benchmark v0.9.3",
   "upload_type": "dataset",
-  "publication_date": "2026-12-24",
-  "version": "0.9.2",
-  "description": "FinAudit-Benchmark is an open, deterministic benchmark built on SHA-256-pinned primary regulatory filings. It measures verified accuracy, Silent Failure Rate (SFR), coverage, selective abstention, and lure adoption across six accounting failure modes (restatements, footnote vs. face disclosures, non-GAAP bridges, covenants and off-balance-sheet obligations, selective abstention, and unit or segment shifts). Release 0.9.0 (schema 1.1.0, MIT license) ships the 12-task US SEC EDGAR submission-pinned verified core (156 published traces across 13 models), three deterministic $0 baselines (always-abstain, always-face-value, and XBRL-facts-only), a public withdrawal ledger (6 withdrawn pilot tasks), and an ungated 93-task global expansion preview across 9 jurisdictions.",
+  "publication_date": "2026-12-29",
+  "version": "0.9.3",
+  "description": "FinAudit-Benchmark is an open, deterministic benchmark built on SHA-256-pinned primary regulatory filings. It measures verified accuracy, Silent Failure Rate (SFR), coverage, selective abstention, and lure adoption across six accounting failure modes (restatements, footnote vs. face disclosures, non-GAAP bridges, covenants and off-balance-sheet obligations, selective abstention, and unit or segment shifts). Release 0.9.0 (schema 1.1.0, MIT license) ships the 12-task US SEC EDGAR submission-pinned verified core (156 published traces across 13 models), three deterministic $0 baselines (always-abstain, always-face-value, and XBRL-facts-only), a public withdrawal ledger (6 withdrawn pilot tasks), and an ungated 93-task global expansion preview across 9 jurisdictions. Release 0.9.3 adds the label-audited 91-pair SEC EDGAR twin-pair corpus (179 scored items after three exclusions and two ground-truth corrections documented in docs/labels_audit.md) and regrades the saved eight-model and five-seed agent runs under the corrected labels.",
   "creators": [
     {
       "name": "Tolan, Robert",

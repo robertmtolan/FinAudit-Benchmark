@@ -727,11 +727,13 @@ def run_model_eval(
     for cond in conditions:
         for pair in pairs:
             for twin_type in ("answerable", "unanswerable"):
+                if twin_type == "unanswerable" and pair.item_u.excluded:
+                    continue
                 item_id = pair.item_a.item_id if twin_type == "answerable" else pair.item_u.item_id
                 if (item_id, cond) not in completed:
                     jobs.append((pair, twin_type, cond))
 
-    total_expected = len(pairs) * 2 * len(conditions)
+    total_expected = sum(1 if p.item_u.excluded else 2 for p in pairs) * len(conditions)
     already_done = total_expected - len(jobs)
     print(
         f"[{model_id}] total={total_expected} resumed={already_done} pending={len(jobs)} workers={workers}",
@@ -798,6 +800,8 @@ def run_model_eval(
     for cond in conditions:
         for pair in pairs:
             for twin_type in ("answerable", "unanswerable"):
+                if twin_type == "unanswerable" and pair.item_u.excluded:
+                    continue
                 item_id = pair.item_a.item_id if twin_type == "answerable" else pair.item_u.item_id
                 if (item_id, cond) in completed:
                     ordered_trajs.append(completed[(item_id, cond)])

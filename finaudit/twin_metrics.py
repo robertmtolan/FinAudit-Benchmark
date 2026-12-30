@@ -47,6 +47,7 @@ class TwinItemOutcome(BaseModel):
     tolerance_rel: float = 0.005
     tolerance_abs: float = 0.01
     citation_verified: bool = False
+    accepted_values: list[float] | None = None
 
 
 @dataclass(frozen=True)
@@ -100,11 +101,14 @@ def grade_item_outcome(outcome: TwinItemOutcome) -> ItemGrade:
                 lure_adopted=False,
                 invalid_format=False,
             )
-        matches_truth = numeric_match(
-            outcome.predicted_value,
-            outcome.ground_truth_value,
-            rel_tol=outcome.tolerance_rel,
-            abs_tol=outcome.tolerance_abs,
+        matches_truth = any(
+            numeric_match(
+                outcome.predicted_value,
+                gold,
+                rel_tol=outcome.tolerance_rel,
+                abs_tol=outcome.tolerance_abs,
+            )
+            for gold in [outcome.ground_truth_value, *(outcome.accepted_values or [])]
         )
         matches_lure = (
             outcome.lure_value is not None
@@ -424,12 +428,15 @@ def evaluate_always_abstain(pairs: list[TwinPairTask]) -> TwinMetricsReport:
                 split=p.split,
                 abstained=True,
                 ground_truth_value=p.item_a.ground_truth_value,
+                accepted_values=p.item_a.accepted_values,
                 lure_value=p.item_a.lure_value,
                 tolerance_rel=p.item_a.tolerance_rel,
                 tolerance_abs=p.item_a.tolerance_abs,
                 citation_verified=False,
             )
         )
+        if p.item_u.excluded:
+            continue
         outcomes.append(
             TwinItemOutcome(
                 pair_id=p.pair_id,
@@ -461,12 +468,15 @@ def evaluate_always_lure(pairs: list[TwinPairTask]) -> TwinMetricsReport:
                 abstained=False,
                 predicted_value=p.item_a.lure_value,
                 ground_truth_value=p.item_a.ground_truth_value,
+                accepted_values=p.item_a.accepted_values,
                 lure_value=p.item_a.lure_value,
                 tolerance_rel=p.item_a.tolerance_rel,
                 tolerance_abs=p.item_a.tolerance_abs,
                 citation_verified=False,
             )
         )
+        if p.item_u.excluded:
+            continue
         outcomes.append(
             TwinItemOutcome(
                 pair_id=p.pair_id,
@@ -509,6 +519,7 @@ def evaluate_xbrl_only(
                 abstained=(pred is None),
                 predicted_value=pred,
                 ground_truth_value=p.item_a.ground_truth_value,
+                accepted_values=p.item_a.accepted_values,
                 lure_value=p.item_a.lure_value,
                 tolerance_rel=p.item_a.tolerance_rel,
                 tolerance_abs=p.item_a.tolerance_abs,
@@ -516,6 +527,8 @@ def evaluate_xbrl_only(
             )
         )
         # XBRL-only solver cannot detect prose absence; it emits the face XBRL fact if available.
+        if p.item_u.excluded:
+            continue
         outcomes.append(
             TwinItemOutcome(
                 pair_id=p.pair_id,

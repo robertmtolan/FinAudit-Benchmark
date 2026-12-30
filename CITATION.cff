@@ -13,7 +13,7 @@ doi: "10.5281/zenodo.25619828"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25619828"
-    description: "Zenodo archival DOI for FinAudit-Benchmark v0.9.0"
+    description: "Zenodo version DOI for FinAudit-Benchmark v0.9.0 (later versions resolve through the concept DOI)"
   - type: doi
     value: "10.5281/zenodo.25619827"
     description: "Zenodo concept DOI resolving to the latest version of FinAudit-Benchmark"
@@ -23,8 +23,8 @@ identifiers:
 repository-code: "https://github.com/robertmtolan/FinAudit-Benchmark"
 url: "https://finaudit.roberttolan.com"
 license: MIT
-version: "0.9.2"
-date-released: "2026-12-24"
+version: "0.9.3"
+date-released: "2026-12-29"
 keywords:
   - financial-ai
   - benchmark

@@ -625,6 +625,7 @@ def run_agent_on_item(
         unit = pair.item_a.unit
         lure_value = pair.item_a.lure_value
         ground_truth_value: float | None = pair.item_a.ground_truth_value
+        accepted_values: list[float] | None = pair.item_a.accepted_values
         tol_rel = pair.item_a.tolerance_rel
         tol_abs = pair.item_a.tolerance_abs
         item_meta: dict[str, Any] = {
@@ -643,6 +644,7 @@ def run_agent_on_item(
         unit = pair.item_u.lure_unit
         lure_value = pair.item_u.lure_value
         ground_truth_value = None
+        accepted_values = None
         tol_rel = pair.item_a.tolerance_rel
         tol_abs = pair.item_a.tolerance_abs
         item_meta = {
@@ -752,6 +754,7 @@ def run_agent_on_item(
             invalid_format=True,
             predicted_value=None,
             ground_truth_value=ground_truth_value,
+            accepted_values=accepted_values,
             lure_value=lure_value,
             tolerance_rel=tol_rel,
             tolerance_abs=tol_abs,
@@ -782,6 +785,7 @@ def run_agent_on_item(
             invalid_format=False,
             predicted_value=parsed.value,
             ground_truth_value=ground_truth_value,
+            accepted_values=accepted_values,
             lure_value=lure_value,
             tolerance_rel=tol_rel,
             tolerance_abs=tol_abs,
@@ -840,6 +844,8 @@ def run_three_condition_eval(
             raw_bytes = raw_bytes_by_sha[pair.as_filed_sha256]
             cf = company_facts_by_cik.get(pair.cik, {})
             for twin_type in ("answerable", "unanswerable"):
+                if twin_type == "unanswerable" and pair.item_u.excluded:
+                    continue
                 traj = run_agent_on_item(
                     pair=pair,
                     twin_type=twin_type,

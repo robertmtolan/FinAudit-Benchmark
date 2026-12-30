@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "finaudit-benchmark"
-version = "0.9.2"
+version = "0.9.3"
 description = "FinAudit-Benchmark: Year-agnostic, global multi-jurisdiction, SHA-256-pinned primary-filing benchmark measuring Silent Failure Rate, selective abstention, and $/1k-task routing efficiency for financial AI."
 readme = "README.md"
 license = "MIT"
@@ -39,7 +39,7 @@ dependencies = [
 Homepage = "https://finaudit.roberttolan.com"
 Repository = "https://github.com/robertmtolan/FinAudit-Benchmark"
 Dataset = "https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark"
-Paper = "https://finaudit.roberttolan.com/paper/finaudit.pdf"
+Paper = "https://github.com/robertmtolan/FinAudit-Benchmark/blob/main/docs/paper/finaudit.pdf"
 
 [project.optional-dependencies]
 inspect = ["inspect-ai>=0.3.40"]

@@ -18,7 +18,7 @@ FA-TP-020,DHR,DANAHER CORP /DE/,0000313616,10-Q,0000313616-26-000161,2026-07-21,
 FA-TP-021,AAL,American Airlines Group Inc.,0000006201,10-Q,0000006201-26-000052,2026-07-23,covenants_off_bs,post_cutoff_2026h2,350.0,25254.0,filing_xbrl_only,dimensional_std,LineOfCreditFacilityMaximumBorrowingCapacity,RevolvingCreditFacilityMember; OtherRevolvingFacilityMember; AmericanAirlinesIncMember,2026-06-30
 FA-TP-022,DOV,DOVER Corp,0000029905,10-Q,0000029905-26-000027,2026-07-23,non_gaap_bridges,post_cutoff_2026h2,319.6,391.787,untagged,untagged,,,
 FA-TP-023,IBM,INTERNATIONAL BUSINESS MACHINES CORP,0000051143,10-Q,0000051143-26-000078,2026-07-23,unit_segment_shifts,post_cutoff_2026h2,30800.0,17162.0,untagged,untagged,,,
-FA-TP-024,RTX,RTX Corp,0000101829,10-Q,0000101829-26-000027,2026-07-23,unit_segment_shifts,post_cutoff_2026h2,86000.0,24708.0,untagged,untagged,,,
+FA-TP-024,RTX,RTX Corp,0000101829,10-Q,0000101829-26-000027,2026-07-23,unit_segment_shifts,post_cutoff_2026h2,119000.0,24708.0,untagged,untagged,,,
 FA-TP-027,INTC,INTEL CORP,0000050863,10-Q,0000050863-26-000157,2026-07-24,covenants_off_bs,post_cutoff_2026h2,10000.0,48549.0,untagged,untagged,,,
 FA-TP-029,SPGI,S&P Global Inc.,0000064040,10-Q,0000064040-26-000045,2026-07-28,covenants_off_bs,post_cutoff_2026h2,500.0,15170.0,untagged,untagged,,,
 FA-TP-030,AMT,AMERICAN TOWER CORP /MA/,0001053507,10-Q,0001053507-26-000133,2026-07-28,covenants_off_bs,post_cutoff_2026h2,4000.0,31963.1,untagged,untagged,,,
@@ -61,7 +61,7 @@ FA-TP-070,AES,AES CORP,0000874761,10-Q,0000874761-26-000156,2026-11-03,non_gaap_
 FA-TP-071,AME,AMETEK INC/,0001037868,10-Q,0001037868-26-000196,2026-11-03,unit_segment_shifts,post_cutoff_2026h2,4540.5,2220.306,untagged,untagged,,,
 FA-TP-072,V,VISA INC.,0001403161,10-K,0001403161-26-000134,2026-11-05,footnote_vs_face,post_cutoff_2026h2,31.0,928.0,filing_xbrl_only,dimensional_std,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeStockOptionMember,2026-09-30
 FA-TP-073,KRMN,Karman Holdings Inc.,0002040127,10-Q,0001193125-26-450476,2026-11-06,restatements,post_cutoff_2026h2,3.3,20.908,filing_xbrl_only,extension_tag,AdjustmentToCorrectPriorCapitalizationOfDebtIssuanceCosts,ThirdAmendmentCreditAgreementMember,2026-09-30
-FA-TP-074,ARX,Accelerant Holdings,0001997350,10-Q,0001997350-26-000023,2026-11-12,non_gaap_bridges,post_cutoff_2026h2,73.8,-1.6,filing_xbrl_only,extension_tag,AdjustedEarningsBeforeInterestTaxesDepreciationAndAmortization,OperatingSegmentsMember; ExchangeServicesSegmentMember,2026-09-30
+FA-TP-074,ARX,Accelerant Holdings,0001997350,10-Q,0001997350-26-000023,2026-11-12,non_gaap_bridges,post_cutoff_2026h2,71.3,-1.6,filing_xbrl_only,extension_tag,AdjustedEarningsBeforeInterestTaxesDepreciationAndAmortization,,2026-09-30
 FA-TP-075,,"CIM Opportunity Zone Fund, L.P.",0001765107,10-Q,0001765107-26-000032,2026-11-13,restatements,post_cutoff_2026h2,26.4,49.941,filing_xbrl_only,dimensional_std,AssetRetirementObligation,RevisionOfPriorPeriodReclassificationAdjustmentMember,2026-09-30
 FA-TP-076,NX,Quanex Building Products CORP,0001423221,10-K,0001423221-26-000118,2026-12-11,unit_segment_shifts,post_cutoff_2026h2,63.4,1885.818,untagged,untagged,,,
 FA-TP-078,INVX,"Innovex International, Inc.",0001042893,10-K/A,0000950170-24-082104,2024-07-08,unit_segment_shifts,core,262.8,424.06,untagged,untagged,,,
