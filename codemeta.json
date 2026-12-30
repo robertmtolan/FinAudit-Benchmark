@@ -43,9 +43,9 @@
   "referencePublication": {
     "@type": "ScholarlyArticle",
     "name": "FinAudit-Benchmark: Measuring Silent Failure Rate, Selective Abstention, and Routing Efficiency on Pinned Global Primary Filings",
-    "description": "Earlier preprint (SSRN); the current paper is docs/paper/finaudit.pdf (v0.9.4).",
-    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7863640",
-    "identifier": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7863640",
+    "description": "Earlier preprint (SSRN 7874619) whose content is superseded by the v0.9.4 paper, docs/paper/finaudit.pdf.",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7874619",
+    "identifier": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7874619",
     "author": {
       "@id": "https://orcid.org/0000-0002-1520-8133"
     }
