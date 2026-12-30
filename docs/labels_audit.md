@@ -1,6 +1,6 @@
 # FinAudit-Benchmark v0.9.3 label audit
 
-This audit checked six gold labels in the SEC EDGAR twin-pair corpus against the text of the pinned filings. The decisions below were approved and applied in v0.9.3 on Dec 29, 2026: corrected items carry `accepted_values`, and dropped items are marked `excluded = true` and removed from scoring (179 scored items in `twin_pairs_v093`).
+This audit checked six gold labels in the SEC EDGAR twin-pair corpus against the text of the pinned filings. The decisions below were approved and applied in v0.9.3 on Dec 29, 2026: `FA-TP-074-A` (Accelerant) and `FA-TP-024-A` (RTX) have a new `ground_truth_value`, `FA-TP-083-A` (Compass) carries `accepted_values: [-8.0]`, and the three dropped items are marked `excluded = true` and removed from scoring (179 scored items in `twin_pairs_v093`).
 
 **Method.** Each filing was downloaded from SEC EDGAR at the `as_filed_url` pinned in `tasks/twin_pairs/admitted_v1_100.json` (GitHub main @ 543d72c), the HTML was stripped to text, and the text was searched. The passages below are verbatim from that text, with whitespace collapsed. Model answers are the final `both`-condition outcomes in the saved 8-model sweep (`results/step2_30pairs/*/*.jsonl`).
 

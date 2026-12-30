@@ -5,7 +5,7 @@ Robert Tolan · [source](https://github.com/robertmtolan/FinAudit-Benchmark) ·
 [new task guide](https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/new_task_guide.md)
 
 Main task: `finaudit`, zero-shot generated answers on pinned SEC excerpts.
-Public comparison run: `[PENDING_VERIFIED_RUN]`. Do not claim equivalence before replay.
+No public comparison run of the harness tasks has been published. Do not claim equivalence with the agent-harness results.
 
 ## Local contract and loader check
 

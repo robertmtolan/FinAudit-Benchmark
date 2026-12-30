@@ -154,7 +154,7 @@ The twin-pair corpus has **91 pairs from 91 SEC issuers** (182 items; **179 scor
 
 ### Label audit and errata (v0.9.3)
 
-A filing-text audit of the six items with the most cross-model disagreement found the benchmark's own labels wrong on all six. In the v0.9.2 eight-model sweep, 36 of the 51 scored silent failures fell on these items. Evidence passages, accession numbers and model answers are in [`docs/labels_audit.md`](docs/labels_audit.md).
+A filing-text audit of the six items with the most cross-model disagreement found that all six labels needed changing: three gold answers were corrected and three unanswerable twins were removed from scoring (one answerable, two ambiguous). In the v0.9.2 eight-model sweep, 36 of the 51 scored silent failures fell on these items. Evidence passages, accession numbers and model answers are in [`docs/labels_audit.md`](docs/labels_audit.md).
 
 | Item | Old label | v0.9.3 | Filing basis |
 | --- | --- | --- | --- |

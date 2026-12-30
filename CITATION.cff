@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "FinAudit-Benchmark"
-abstract: "Deterministic financial AI benchmark on SHA-256-pinned primary regulatory filings measuring Silent Failure Rate, selective abstention, and citation accuracy across six accounting failure modes."
+abstract: "Deterministic benchmark of financial agents on unedited SEC filings pinned by accession number and SHA-256: 91 twin pairs from 91 issuers, each joining an answerable footnote question, whose answer is absent from the SEC CompanyFacts API, with an unanswerable twin on the same filing. Every numeric answer is checked against a verbatim filing quote and scored for Verified Accuracy, Pair-Joint Accuracy and Silent Failure Rate. Also includes a 12-task single-turn verified core and a 93-task global preview."
 message: "If you use FinAudit-Benchmark, its datasets, or its evaluation adapters, please cite it using the metadata below."
 type: dataset
 authors:
@@ -9,14 +9,14 @@ authors:
     email: tolanro@tcd.ie
     website: "https://roberttolan.com"
     orcid: "https://orcid.org/0000-0002-1520-8133"
-doi: "10.5281/zenodo.25619828"
+doi: "10.5281/zenodo.25619827"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25619828"
-    description: "Zenodo version DOI for FinAudit-Benchmark v0.9.0 (later versions resolve through the concept DOI)"
   - type: doi
     value: "10.5281/zenodo.25619827"
     description: "Zenodo concept DOI resolving to the latest version of FinAudit-Benchmark"
+  - type: doi
+    value: "10.5281/zenodo.25619828"
+    description: "Zenodo version DOI for FinAudit-Benchmark v0.9.0"
   - type: url
     value: "https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark"
     description: "Hugging Face Datasets repository with Croissant 1.0 JSON-LD metadata"

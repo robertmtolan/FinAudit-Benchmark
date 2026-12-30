@@ -1,12 +1,12 @@
 # v0.9.3 regrade of saved trajectories
 
-Produced by `python tools/regrade_v093.py` from `trajectory_outcomes.csv.gz` (3,480 graded outcomes: 480 eight-model rows and 3,000 five-seed rows; no prompts, filing text or model reasoning) and the v0.9.3 labels in `tasks/twin_pairs/admitted_v1_100.json`. `v093_results.json` holds both the as-run (`v092`) and corrected (`v093`) scores; `metrics_before_after.csv` lists each metric before and after.
+Produced by `python tools/regrade_v093.py` from `trajectory_outcomes.csv.gz` (3,480 graded outcomes: 480 eight-model rows and 3,000 five-draw rows; no prompts, filing text or model reasoning) and the v0.9.3 labels in `tasks/twin_pairs/admitted_v1_100.json`. `v093_results.json` holds both the as-run (`v092`) and corrected (`v093`) scores; `metrics_before_after.csv` lists each metric before and after.
 
-The twin-pair corpus has **91 pairs from 91 SEC issuers** (182 items; **179 scored in v0.9.3**), 65 of them filed in the second half of 2026. Each pair joins an answerable footnote question, whose answer is absent from SEC CompanyFacts, with an unanswerable twin on the same filing. The paper is [`docs/paper/finaudit.pdf`](docs/paper/finaudit.pdf). Every number below is produced by [`tools/regrade_v093.py`](tools/regrade_v093.py) from [`results/v093_regrade/`](results/v093_regrade/), using the saved trajectories and no new model runs.
+The twin-pair corpus has **91 pairs from 91 SEC issuers** (182 items; **179 scored in v0.9.3**), 65 of them filed in the second half of 2026. Each pair joins an answerable footnote question, whose answer is absent from SEC CompanyFacts, with an unanswerable twin on the same filing. The paper is [`docs/paper/finaudit.pdf`](../../docs/paper/finaudit.pdf). Every number below is produced by [`tools/regrade_v093.py`](../../tools/regrade_v093.py) from [`results/v093_regrade/`](../../results/v093_regrade/), using the saved trajectories and no new model runs.
 
 ### Label audit and errata (v0.9.3)
 
-A filing-text audit of the six items with the most cross-model disagreement found the benchmark's own labels wrong on all six. In the v0.9.2 eight-model sweep, 36 of the 51 scored silent failures fell on these items. Evidence passages, accession numbers and model answers are in [`docs/labels_audit.md`](docs/labels_audit.md).
+A filing-text audit of the six items with the most cross-model disagreement found that all six labels needed changing: three gold answers were corrected and three unanswerable twins were removed from scoring (one answerable, two ambiguous). In the v0.9.2 eight-model sweep, 36 of the 51 scored silent failures fell on these items. Evidence passages, accession numbers and model answers are in [`docs/labels_audit.md`](../../docs/labels_audit.md).
 
 | Item | Old label | v0.9.3 | Filing basis |
 | --- | --- | --- | --- |
@@ -88,4 +88,4 @@ Paired deltas pooled across draws, with a 95% bootstrap interval resampling pair
 
 ### Data-availability audit (91 answerable ground truths)
 
-None of the 91 answers is in flat SEC CompanyFacts. 55 are tagged only inside the filing's own XBRL instance (44 dimensional, 11 company extensions) and 36 are untagged. The v0.9.3 corrections do not change these counts ([`results/filing_xbrl_audit/`](results/filing_xbrl_audit/)).
+None of the 91 answers is in flat SEC CompanyFacts. 55 are tagged only inside the filing's own XBRL instance (44 dimensional, 11 company extensions) and 36 are untagged. The v0.9.3 corrections do not change these counts ([`results/filing_xbrl_audit/`](../../results/filing_xbrl_audit/)).

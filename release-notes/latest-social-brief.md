@@ -1,7 +1,5 @@
 # FinAudit-Benchmark | 2026-12-29
 
-Drafts by Robert Tolan for human review. Nothing has been posted.
-
 ## X thread
 
 1/ When a number is missing from a corporate filing, will AI say so? I built FinAudit-Benchmark — a year-agnostic, global primary-filing eval — to test when models answer, abstain, or fail silently.

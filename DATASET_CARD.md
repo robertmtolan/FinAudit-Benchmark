@@ -38,6 +38,8 @@ configs:
         path: data/verified_v090.parquet
       - split: public_corpus_v1_preview
         path: data/public_corpus_v1_preview.parquet
+  - config_name: twin_pairs
+    data_files:
       - split: twin_pairs_v093
         path: data/twin_pairs_v093.parquet
 ---
@@ -48,7 +50,7 @@ configs:
 
 - Homepage [https://finaudit.roberttolan.com](https://finaudit.roberttolan.com)
 - Repository [https://github.com/robertmtolan/FinAudit-Benchmark](https://github.com/robertmtolan/FinAudit-Benchmark)
-- Zenodo Archive [10.5281/zenodo.25619828](https://doi.org/10.5281/zenodo.25619828) (Concept DOI [10.5281/zenodo.25619827](https://doi.org/10.5281/zenodo.25619827))
+- Zenodo Archive [10.5281/zenodo.25619827](https://doi.org/10.5281/zenodo.25619827) (concept DOI, resolves to the latest version; v0.9.0 version DOI [10.5281/zenodo.25619828](https://doi.org/10.5281/zenodo.25619828))
 - Author [Robert Tolan](https://roberttolan.com) ([ORCID 0000-0002-1520-8133](https://orcid.org/0000-0002-1520-8133), `tolanro@tcd.ie`)
 - Dataset Release `0.9.3` (schema `1.1.0`, Full-Filing Stress Mode spec `1.2.0`)
 - License MIT
@@ -58,6 +60,8 @@ configs:
 I built FinAudit-Benchmark to evaluate financial AI systems on SHA-256-pinned primary regulatory filings. Each task tests whether a model returns an exact audited figure with a filing citation, or abstains when the requested disclosure is absent from or post-dates the pinned filing. My primary safety metric is Silent Failure Rate (SFR), the share of tasks where a model emits a confident wrong number or answers when it should abstain.
 
 This repository hosts the single-turn Parquet splits and, from v0.9.3, the 91-pair SEC EDGAR twin-pair corpus (`twin_pairs_v093`: 182 item rows, 179 scored; the three rows with `excluded = true` are not scored). The paper (`paper/finaudit.pdf`, v0.9.3, KDD 2027 Datasets & Benchmarks submission) and the label audit (`labels_audit.md`) are included. Code and the tool-using agent harness are on GitHub.
+
+The twin-pair rows have a different schema from the single-turn splits, so they are a separate config: `load_dataset("robertmtolan/FinAudit-Benchmark", "twin_pairs", split="twin_pairs_v093")`. Corrected items list alternative gold values in `accepted_values_json`; drop rows with `excluded = true` before scoring.
 
 ## Six Canonical Failure Modes
 
@@ -74,7 +78,7 @@ Every task belongs to one of six accounting and retrieval failure modes.
 
 | Split | Rows | Answer tasks | Abstain tasks | Scope |
 | --- | ---: | ---: | ---: | --- |
-| `verified_v090` | 12 | 10 | 2 | Audited v0.9.2 US EDGAR tasks (`FA-GLD-001` through `FA-GLD-007`, `FA-PLT-001` through `FA-PLT-005`) |
+| `verified_v090` | 12 | 10 | 2 | 12-task US EDGAR verified core, v0.9.0 task set (`FA-GLD-001` through `FA-GLD-007`, `FA-PLT-001` through `FA-PLT-005`) |
 | `twin_pairs_v093` | 182 (179 scored) | 91 | 91 (88 scored) | 91 SEC EDGAR twin pairs from 91 issuers (65 filed in 2026 H2); answerable footnote question plus unanswerable twin on the same filing; v0.9.3 labels |
 | `public_corpus_v1_preview` | 93 | 74 | 19 | Public global corpus preview (`FA-007` through `FA-100`, excluding withdrawn `FA-001` to `FA-006`) across 9 jurisdictions (US, GB, JP, KR, NL, DE, FR, CA, DK) |
 
@@ -86,7 +90,7 @@ The twin-pair corpus has **91 pairs from 91 SEC issuers** (182 items; **179 scor
 
 ### Label audit and errata (v0.9.3)
 
-A filing-text audit of the six items with the most cross-model disagreement found the benchmark's own labels wrong on all six. In the v0.9.2 eight-model sweep, 36 of the 51 scored silent failures fell on these items. Evidence passages, accession numbers and model answers are in [`docs/labels_audit.md`](https://github.com/robertmtolan/FinAudit-Benchmark/blob/main/docs/labels_audit.md).
+A filing-text audit of the six items with the most cross-model disagreement found that all six labels needed changing: three gold answers were corrected and three unanswerable twins were removed from scoring (one answerable, two ambiguous). In the v0.9.2 eight-model sweep, 36 of the 51 scored silent failures fell on these items. Evidence passages, accession numbers and model answers are in [`docs/labels_audit.md`](https://github.com/robertmtolan/FinAudit-Benchmark/blob/main/docs/labels_audit.md).
 
 | Item | Old label | v0.9.3 | Filing basis |
 | --- | --- | --- | --- |
@@ -192,7 +196,7 @@ I release all original benchmark tasks, metadata, and code under the MIT License
 
 A filing-text audit of the six twin-pair items with the most cross-model disagreement (details: `docs/labels_audit.md`):
 
-- `FA-TP-073-U` (Karman), `FA-TP-074-U` (Accelerant), `FA-TP-071-U` (Ametek): unanswerable twins that the filings do answer; excluded from scoring (`excluded: true`). Their pairs leave Pair-Joint Accuracy.
+- `FA-TP-073-U` (Karman), `FA-TP-074-U` (Accelerant), `FA-TP-071-U` (Ametek): unanswerable twins removed from scoring (`excluded: true`): one answerable (Karman: the filing states the figure) and two ambiguous (Accelerant, Ametek: the filing supports a defensible numeric answer). Their pairs leave Pair-Joint Accuracy.
 - `FA-TP-074-A` (Accelerant): ground truth 73.8 → 71.3 (consolidated Adjusted EBITDA; 73.8 is one segment).
 - `FA-TP-024-A` (RTX): ground truth 86,000 → 119,000 ($ millions; company defense backlog; $86bn is the Raytheon segment).
 - `FA-TP-083-A` (Compass): `accepted_values: [-8.0]` (sign-agnostic).

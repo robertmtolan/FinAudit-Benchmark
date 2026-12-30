@@ -3,7 +3,7 @@
 
 Inputs
   results/v093_regrade/trajectory_outcomes.csv.gz  compact graded outcomes, one row per trajectory
-                                                   (480 eight-model 'both' rows + 3,000 five-seed rows)
+                                                   (480 eight-model 'both' rows + 3,000 five-draw rows)
   tasks/twin_pairs/admitted_v1_100.json            v0.9.3 labels: ground_truth_value, accepted_values, excluded
 
 Output

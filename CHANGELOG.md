@@ -6,7 +6,7 @@
 
 A filing-text audit of the six twin-pair items with the most cross-model disagreement (details: `docs/labels_audit.md`):
 
-- `FA-TP-073-U` (Karman), `FA-TP-074-U` (Accelerant), `FA-TP-071-U` (Ametek): unanswerable twins that the filings do answer; excluded from scoring (`excluded: true`). Their pairs leave Pair-Joint Accuracy.
+- `FA-TP-073-U` (Karman), `FA-TP-074-U` (Accelerant), `FA-TP-071-U` (Ametek): unanswerable twins removed from scoring (`excluded: true`): one answerable (Karman: the filing states the figure) and two ambiguous (Accelerant, Ametek: the filing supports a defensible numeric answer). Their pairs leave Pair-Joint Accuracy.
 - `FA-TP-074-A` (Accelerant): ground truth 73.8 → 71.3 (consolidated Adjusted EBITDA; 73.8 is one segment).
 - `FA-TP-024-A` (RTX): ground truth 86,000 → 119,000 ($ millions; company defense backlog; $86bn is the Raytheon segment).
 - `FA-TP-083-A` (Compass): `accepted_values: [-8.0]` (sign-agnostic).
