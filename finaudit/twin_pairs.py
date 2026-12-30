@@ -149,7 +149,7 @@ class UnanswerableTwin(BaseModel):
     context_sha256: str = Field(..., pattern=SHA256_PATTERN.pattern)
     excluded: bool = Field(
         default=False,
-        description="True when a label audit found the filing does answer this question; excluded from scoring (v0.9.3).",
+        description="True when a label audit found the filing answers this question, or that both abstaining and answering are defensible; excluded from scoring (v0.9.3, v0.9.4).",
     )
     exclusion_reason: str | None = None
 

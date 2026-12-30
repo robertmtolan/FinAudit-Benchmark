@@ -46,6 +46,13 @@ MIN_SEC_INTERVAL_S = 0.22  # <= 4.5 req/s to stay safely under SEC 10 req/s cap
 
 _LAST_SEC_REQUEST_TS = 0.0
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
+# Inline (phrasing) elements do not create a word break when rendered, so "a</span><span>s" reads "as".
+# Used only by the verify_verbatim_span fallback (v0.9.4); block-level tags, <br> and <td> still become spaces.
+_INLINE_TAG_RE = re.compile(
+    r"</?(?:a|abbr|b|bdi|bdo|big|cite|code|dfn|em|font|i|kbd|mark|q|s|samp|small|span|strike|strong|sub|sup|tt|u|var"
+    r"|ix:nonfraction|ix:nonnumeric)\b[^>]*>",
+    re.IGNORECASE,
+)
 _WS_RE = re.compile(r"\s+")
 _NUM_TOKEN_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _TRANSLATE_PUNCT = str.maketrans(
@@ -137,13 +144,19 @@ def _normalize_text(text: str) -> str:
     return _WS_RE.sub(" ", cleaned).strip()
 
 
-def strip_html_to_text(raw_bytes: bytes) -> str:
-    """Decode raw filing bytes and strip HTML markup while preserving all digits verbatim."""
+def strip_html_to_text(raw_bytes: bytes, *, join_inline_tags: bool = False) -> str:
+    """Decode raw filing bytes and strip HTML markup while preserving all digits verbatim.
+
+    With join_inline_tags=True, inline tags (span, font, b, i, a, ix:nonFraction, ...) are removed without
+    inserting a space, matching how the filing renders; all other tags still become whitespace.
+    """
     try:
         decoded = raw_bytes.decode("utf-8")
     except UnicodeDecodeError:
         decoded = raw_bytes.decode("latin-1", errors="replace")
     no_scripts = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", decoded)
+    if join_inline_tags:
+        no_scripts = _INLINE_TAG_RE.sub("", no_scripts)
     plain = _HTML_TAG_RE.sub(" ", no_scripts)
     return _normalize_text(plain)
 
@@ -166,6 +179,12 @@ def verify_verbatim_span(raw_bytes: bytes, span: str) -> tuple[bool, str]:
     norm_span = _normalize_text(span)
     plain_text = strip_html_to_text(raw_bytes)
     idx = plain_text.find(norm_span)
+    how = "normalized_html_match"
+    if idx == -1:
+        # v0.9.4: a word split across inline tags ("a</span><span>s") must not break a verbatim quote.
+        plain_text = strip_html_to_text(raw_bytes, join_inline_tags=True)
+        idx = plain_text.find(norm_span)
+        how = "normalized_html_inline_join_match"
     if idx == -1:
         return False, "span_not_found_in_pinned_bytes"
 
@@ -174,7 +193,7 @@ def verify_verbatim_span(raw_bytes: bytes, span: str) -> tuple[bool, str]:
     window_nums = _NUM_TOKEN_RE.findall(matched_window)
     if span_nums != window_nums:
         return False, f"digit_mutation_detected: expected {span_nums}, got {window_nums}"
-    return True, "normalized_html_match"
+    return True, how
 
 
 _QUOTE_NUM_RE = re.compile(

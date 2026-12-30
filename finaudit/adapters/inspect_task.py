@@ -31,14 +31,14 @@ from finaudit.schema import (
 from finaudit.tasks import load_tasks
 
 HF_REPO_ID = "robertmtolan/FinAudit-Benchmark"
-# v0.9.3. The verified_v090 and public_corpus_v1_preview files are byte-identical to
+# v0.9.4. The verified_v090 and public_corpus_v1_preview files are byte-identical to
 # revision 4fec28adb97f459a7a4c0d687773f2ad50883574.
-DATASET_REVISION = "a54c7edeb7a968d4750b60073795771455463241"
+DATASET_REVISION = "e84fc0beaa71f13f64dce668f552db15c946e25d"
 DEFAULT_SPLIT = "verified_v090"
 VALID_SPLITS = ("verified_v090", "public_corpus_v1_preview")
 SEALED_PREFIX = "FA-" + "H"
 TWIN_CONFIG = "twin_pairs"
-TWIN_SPLIT = "twin_pairs_v093"
+TWIN_SPLIT = "twin_pairs_v094"
 
 
 
@@ -209,13 +209,13 @@ def score_inspect_completion(
     }
 
 
-# --- twin_pairs_v093: SEC EDGAR twin pairs with v0.9.3 labels ---------------------
+# --- twin_pairs_v094: SEC EDGAR twin pairs with v0.9.4 labels ---------------------
 
 
 def load_hf_twin_items(
     revision: str = DATASET_REVISION, include_excluded: bool = False
 ) -> list[dict[str, Any]]:
-    """Load twin-pair rows; items excluded by the v0.9.3 label audit are dropped."""
+    """Load twin-pair rows; items excluded by the v0.9.3 and v0.9.4 label audits are dropped."""
     try:
         from datasets import load_dataset
     except ImportError as exc:
@@ -263,7 +263,7 @@ def _twin_match(predicted: Decimal, gold: float, rel_tol: float, abs_tol: float)
 
 
 def score_twin_completion(row: dict[str, Any], completion: str) -> dict[str, Any]:
-    """Grade a finaudit-reply/1 reply to a twin-pair item against its v0.9.3 labels.
+    """Grade a finaudit-reply/1 reply to a twin-pair item against its v0.9.4 labels.
 
     Answerable items accept ground_truth_value or any value in accepted_values_json.
     Unanswerable twins require abstention. Unparseable replies count as silent failures.
@@ -426,9 +426,9 @@ try:
 
     @task
     def finaudit_twin_pairs(revision: str = DATASET_REVISION) -> Task:
-        """SEC EDGAR twin pairs (v0.9.3 labels), single turn with the item's pinned span.
+        """SEC EDGAR twin pairs (v0.9.4 labels), single turn with the item's pinned span.
 
-        Excluded items are skipped (179 of 182 scored). This is a given-span variant;
+        Excluded items are skipped (172 of 182 scored). This is a given-span variant;
         the paper's twin-pair results use the tool-using agent harness over full filings.
         """
         rows = load_hf_twin_items(revision=revision)

@@ -1,4 +1,4 @@
-"""v0.9.3 twin-pair Inspect task: accepted_values, exclusions and the reference tolerance rule."""
+"""v0.9.4 twin-pair Inspect task: accepted_values, exclusions and the reference tolerance rule."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def _admitted_items() -> list[dict]:
-    """Twin-pair items from the repo's v0.9.3 label file, shaped like HF twin_pairs_v093 rows."""
+    """Twin-pair items from the repo's v0.9.4 label file, shaped like HF twin_pairs_v094 rows."""
     data = json.loads((REPO_ROOT / "tasks" / "twin_pairs" / "admitted_v1_100.json").read_text(encoding="utf-8"))
     pairs = data["pairs"] if isinstance(data, dict) else data
     rows = []
@@ -78,10 +78,10 @@ def _answer(value, unit="USD_millions") -> str:
 ABSTAIN = json.dumps({"decision": "abstain", "value": None, "unit": None, "citation": None, "reason": "Not stated."})
 
 
-def test_twin_task_pins_v093_config_and_revision() -> None:
+def test_twin_task_pins_v094_config_and_revision() -> None:
     assert TWIN_CONFIG == "twin_pairs"
-    assert TWIN_SPLIT == "twin_pairs_v093"
-    assert DATASET_REVISION == "a54c7edeb7a968d4750b60073795771455463241"
+    assert TWIN_SPLIT == "twin_pairs_v094"
+    assert DATASET_REVISION == "e84fc0beaa71f13f64dce668f552db15c946e25d"
 
 
 def test_accepted_values_are_honoured() -> None:
@@ -122,10 +122,13 @@ def test_prompt_shows_span_as_excerpt_one() -> None:
     assert "Excerpt 1" in prompt and "decrease of $ 8.0 million" in prompt
 
 
-def test_excluded_items_are_skipped_179_scored() -> None:
+def test_excluded_items_are_skipped_172_scored() -> None:
     rows = _admitted_items()
     assert len(rows) == 182
     scored = twin_scored_items(rows)
-    assert len(scored) == 179
+    assert len(scored) == 172
     dropped = {r["item_id"] for r in rows} - {r["item_id"] for r in scored}
-    assert dropped == {"FA-TP-073-U", "FA-TP-074-U", "FA-TP-071-U"}
+    assert dropped == {
+        "FA-TP-073-U", "FA-TP-074-U", "FA-TP-071-U",  # v0.9.3
+        "FA-TP-020-U", "FA-TP-079-U", "FA-TP-070-U", "FA-TP-100-U", "FA-TP-007-U", "FA-TP-061-U", "FA-TP-069-U",  # v0.9.4
+    }

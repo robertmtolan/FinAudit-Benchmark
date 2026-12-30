@@ -11,14 +11,15 @@ PAIRS = {p["pair_id"]: p for p in CORPUS["pairs"]}
 
 
 def test_corpus_header_counts():
-    assert CORPUS["label_version"] == "0.9.3"
-    excluded = sorted(p["item_u"]["item_id"] for p in CORPUS["pairs"] if p["item_u"].get("excluded"))
-    assert excluded == ["FA-TP-071-U", "FA-TP-073-U", "FA-TP-074-U"]
-    assert CORPUS["n_scored_items"] == 2 * len(CORPUS["pairs"]) - len(excluded) == 179
+    # The corpus file now carries v0.9.4 labels; the three v0.9.3 exclusions are identified by their revision log.
+    excluded93 = sorted(p["item_u"]["item_id"] for p in CORPUS["pairs"]
+                        if any(r["version"] == "0.9.3" and "excluded" in r["change"] for r in p.get("label_revisions", [])))
+    assert excluded93 == ["FA-TP-071-U", "FA-TP-073-U", "FA-TP-074-U"]
+    assert 2 * len(CORPUS["pairs"]) - len(excluded93) == 179
     for p in CORPUS["pairs"]:
         if p["item_u"].get("excluded"):
             assert p["item_u"]["exclusion_reason"]
-            assert any(r["version"] == "0.9.3" and "excluded" in r["change"] for r in p.get("label_revisions", []))
+            assert any(r["version"] in ("0.9.3", "0.9.4") and "excluded" in r["change"] for r in p.get("label_revisions", []))
 
 
 def test_corrected_ground_truths():

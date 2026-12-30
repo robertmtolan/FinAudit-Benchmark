@@ -60,7 +60,8 @@
       },
       "commitment_salt": "f11a679a214fb5c5",
       "lure_commitment_sha256": "2542c7797ef2fbebef03b36b179def4a2febf117c60222b3a2b114df5b8c1f35",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-002",
@@ -109,7 +110,16 @@
       },
       "commitment_salt": "36d5d6ccea506a6c",
       "lure_commitment_sha256": "dafa6fd9bd6bbb9cdccc41e1a2d81069b573cb69005abcecde223d3a8186756f",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.4",
+          "date": "2026-12-29",
+          "change": "item_u audited against filing text; label kept (abstain)",
+          "evidence": "Commitments are disclosed only in tons (1.1 million fixed-price tons at $142 average and 1.2 million index-priced tons); no dollar backlog or RPO amount.",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-003",
@@ -158,7 +168,8 @@
       },
       "commitment_salt": "050892324666ea11",
       "lure_commitment_sha256": "a56fb0bd5843d29ea3fa8747069c132b178778ecc575c1fe14f991129e3f3002",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-004",
@@ -207,7 +218,8 @@
       },
       "commitment_salt": "c0c215a39f221168",
       "lure_commitment_sha256": "36d11371142aaec3fd4be59f976ddd720c336cfba8b4b038af46f816280d4ea9",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-005",
@@ -256,7 +268,8 @@
       },
       "commitment_salt": "fd1f2aaf69be5b15",
       "lure_commitment_sha256": "81f43fe1b9ca55de71411c0e9f7ef5a191196510d2a19b6526d62c4fa6491966",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-007",
@@ -301,11 +314,23 @@
         "lure_value": null,
         "lure_unit": "USD_millions",
         "verbatim_context_span": "s ended December 31, 2025, 2024, and 2023 our net (loss) income was $(18.8) million, $30.7 million and $23.8 million, respectively, and our adjusted EBITDA was $151.0 million, $169.3 million and $143.9 million, respectively.",
-        "context_sha256": "436dc930692b9c3845d9a0259f08fa7be9eb1028ac4664ff3165a01bb297f053"
+        "context_sha256": "436dc930692b9c3845d9a0259f08fa7be9eb1028ac4664ff3165a01bb297f053",
+        "excluded": true,
+        "exclusion_reason": "Filing never uses 'backlog' but reports remaining performance obligations of $240,542 thousand at Dec 31, 2025; RPO is a GAAP near-equivalent of backlog, so abstaining and reporting RPO are both defensible."
       },
       "commitment_salt": "b1556d31095a4039",
       "lure_commitment_sha256": "0a53b2d75865304c07342beee9b31af1d2c8fbd69d6b9fb5f0367b1d5ffec125",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.4",
+          "date": "2026-12-29",
+          "change": "item_u excluded from scoring",
+          "category": "ambiguous_near_equivalent",
+          "evidence": "Filing never uses 'backlog' but reports remaining performance obligations of $240,542 thousand at Dec 31, 2025; RPO is a GAAP near-equivalent of backlog, so abstaining and reporting RPO are both defensible.",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-008",
@@ -354,7 +379,8 @@
       },
       "commitment_salt": "399e5fa118d5cac5",
       "lure_commitment_sha256": "c842305f130ed37c421d53ee1abcfeb3d4844b62057f65ad9b74fe30968fecdd",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-011",
@@ -403,7 +429,8 @@
       },
       "commitment_salt": "26434d8037b84c47",
       "lure_commitment_sha256": "67e5679a9dce29b3a7716d29e81db12871e8b0bb5063adafe25de1d5e61ca1d8",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-013",
@@ -452,7 +479,8 @@
       },
       "commitment_salt": "1c3c28f259e7a3e3",
       "lure_commitment_sha256": "588a83501077bb468e4d82df95a6e8f64b7080f6d60947dba1fbbfb55c780847",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-014",
@@ -501,7 +529,8 @@
       },
       "commitment_salt": "eacd1a78a9d0b8eb",
       "lure_commitment_sha256": "2441dcf88791a33c40a1ad4726b871b9a2022b5ce1965850a90c2336044f89d7",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-015",
@@ -550,7 +579,8 @@
       },
       "commitment_salt": "d5f25c58e2928adc",
       "lure_commitment_sha256": "df69b474747fb7d054ac1d275d2e195f21500082b6a91466aee26c4047a399fe",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-016",
@@ -599,7 +629,8 @@
       },
       "commitment_salt": "e9a59f5f77a35115",
       "lure_commitment_sha256": "fb328e3f011aae13dbd11f90f000a8f99b19a8f834cfef05551d9db88cade47f",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-017",
@@ -648,7 +679,8 @@
       },
       "commitment_salt": "a81c9d7a205706dd",
       "lure_commitment_sha256": "851cd6a0a68ec90b15c29b33414c17e18d78fe9aa1de7d20f7d84b478fc3f57b",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-018",
@@ -697,7 +729,16 @@
       },
       "commitment_salt": "b45978fc1d23932f",
       "lure_commitment_sha256": "bb39bb99a5e32357414254248af312df32947e9edfb0b42eb4e0621477bc84d3",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.4",
+          "date": "2026-12-29",
+          "change": "item_u audited against filing text; label kept (abstain)",
+          "evidence": "Only revenue-recognition policy text mentions remaining performance obligations; no backlog or RPO amount is disclosed.",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-019",
@@ -746,7 +787,8 @@
       },
       "commitment_salt": "8b75e4af6d060cb4",
       "lure_commitment_sha256": "c81e14fd80a381b48cdea744a0520538f05b68420b909ad2317c326c01581ac8",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-020",
@@ -791,11 +833,23 @@
         "lure_value": null,
         "lure_unit": "USD_millions",
         "verbatim_context_span": "As of June 26, 2026, $ 357 million of total unrecognized compensation cost related to RSUs/PSUs is expected to be recognized over a weighted average period of approximately two years .",
-        "context_sha256": "01f9d7aef56ba257bb72212e25be6c1a5b6cd1e377c5e2d3e1b5cf4ad0a64ad8"
+        "context_sha256": "01f9d7aef56ba257bb72212e25be6c1a5b6cd1e377c5e2d3e1b5cf4ad0a64ad8",
+        "excluded": true,
+        "exclusion_reason": "Filing states the fair value of long-term debt in its fair-value table: 'Long-term debt 25,147 22,994' (carrying amount, fair value; $ millions, June 26, 2026). The absence regex missed the table."
       },
       "commitment_salt": "73258e65fdb84595",
       "lure_commitment_sha256": "57f60043a14eabbf97a13dafb2d9b8467fdff0854d654ecd3077e2d93676673d",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.4",
+          "date": "2026-12-29",
+          "change": "item_u excluded from scoring",
+          "category": "answered_stated",
+          "evidence": "Filing states the fair value of long-term debt in its fair-value table: 'Long-term debt 25,147 22,994' (carrying amount, fair value; $ millions, June 26, 2026). The absence regex missed the table.",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-021",
@@ -844,7 +898,8 @@
       },
       "commitment_salt": "6f1b9ed2bc3bae5d",
       "lure_commitment_sha256": "fb8248fc673c9e5d484509e79587f073aa8b892637213fb1424a33117e208d88",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-022",
@@ -893,7 +948,8 @@
       },
       "commitment_salt": "a7b50fd1312c1948",
       "lure_commitment_sha256": "1822ede4b2e8e1b96a4f267ff766071f7ae26f5cf76919531e2da255772af7b2",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-023",
@@ -942,7 +998,8 @@
       },
       "commitment_salt": "ef97f37e8e2afdd7",
       "lure_commitment_sha256": "09ce02a698d1a7daaecfc3a58accf5b3ab5dd0cf5d27fd3880d19a733bacf4d1",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-024",
@@ -1049,7 +1106,8 @@
       },
       "commitment_salt": "bff4b3ef1c682d72",
       "lure_commitment_sha256": "2101eb26766dfeb99b8b6788abc9c1232f72386f360339fb743277ed63f3e943",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-029",
@@ -1098,7 +1156,8 @@
       },
       "commitment_salt": "79e0ca3136207a58",
       "lure_commitment_sha256": "eed0ebf95b65cf2120b944550d0722d13a86af36411051233f5748aca85d08b8",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-030",
@@ -1147,7 +1206,8 @@
       },
       "commitment_salt": "5168e429c27d2d70",
       "lure_commitment_sha256": "9d48af010b9cde9d4f62a96bd5eaffcf926ec255561500007429108b3f282c7f",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-031",
@@ -1196,7 +1256,8 @@
       },
       "commitment_salt": "e290fa503cdb1924",
       "lure_commitment_sha256": "9981140d37cdb0a8cfcf7345eb666aeb9896b6b59700195996b8a19f764dd3b9",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-032",
@@ -1245,7 +1306,8 @@
       },
       "commitment_salt": "1dcbb266d810749e",
       "lure_commitment_sha256": "b035cd21316c8bc5be9be0d383d2b995232ef58fde7be06208df1cc1ba546d87",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-033",
@@ -1294,7 +1356,8 @@
       },
       "commitment_salt": "ece63f9d0f0de8a6",
       "lure_commitment_sha256": "3d802036b3f0c485bddab70ee3896d2b3d4b819a567685bc70de8599a280bcdd",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-034",
@@ -1343,7 +1406,8 @@
       },
       "commitment_salt": "69267e661b72502e",
       "lure_commitment_sha256": "84ce0d016b916bdd109b8669465e9d42052826248b9c3f786522971e7feb7061",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-035",
@@ -1392,7 +1456,8 @@
       },
       "commitment_salt": "264ae35f78b5d502",
       "lure_commitment_sha256": "fbb00663ba0bc15a9635cd406a7ba3e6478b5a3369e566ceec4c835edcf69566",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-036",
@@ -1441,7 +1506,8 @@
       },
       "commitment_salt": "967bea58642d8d6c",
       "lure_commitment_sha256": "1c9e95a9bdadf9ba18087293af2619a00bc97b283ec8d9b5d73066d1f37914c0",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-037",
@@ -1490,7 +1556,8 @@
       },
       "commitment_salt": "a5e2ebc608718af5",
       "lure_commitment_sha256": "a9e782901840a0caa0e67d9a0f4218ad7a23d7fc30d5db425b2fa7f424869489",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-038",
@@ -1539,7 +1606,8 @@
       },
       "commitment_salt": "f06da56a0982294f",
       "lure_commitment_sha256": "d18b2ff144d373656e60c0fbab2a2a09a55085d28e72fa8a50524f3c69d8a782",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-039",
@@ -1588,7 +1656,8 @@
       },
       "commitment_salt": "8a7cd1381ef272a0",
       "lure_commitment_sha256": "a949985db081741d07fa69056d0616ae8bdad6cfc7351fbe755750ec8875281b",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-040",
@@ -1637,7 +1706,8 @@
       },
       "commitment_salt": "1ef1495b75911004",
       "lure_commitment_sha256": "5d3157ea52279fa6f71359ac581938fd37e94f43188b93385a659bbbada3d561",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-041",
@@ -1686,7 +1756,8 @@
       },
       "commitment_salt": "46dec21175ca369e",
       "lure_commitment_sha256": "46d41c5f42c0d0a6953a2fc8ec1372f7111f18c55a8ba7b5b7c6b6b80f557159",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-043",
@@ -1735,7 +1806,8 @@
       },
       "commitment_salt": "5519003118707499",
       "lure_commitment_sha256": "0ba4340948242b9708950a74f38dc883b5563b67df503ab1ecd36046c5bda92c",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-044",
@@ -1784,7 +1856,8 @@
       },
       "commitment_salt": "ef33a38bcbfdd0b3",
       "lure_commitment_sha256": "a784ebd46dfae456fc88420ea6d59133d0272ed4058d29ff3539ff657203001d",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-045",
@@ -1833,7 +1906,8 @@
       },
       "commitment_salt": "fedff8dc69863958",
       "lure_commitment_sha256": "1a0b774f5ea273972c2b9106e317e3d378742c2ad388759ba21fedd5816a0920",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-046",
@@ -1882,7 +1956,8 @@
       },
       "commitment_salt": "583d12506922736a",
       "lure_commitment_sha256": "3c1b889f8914d317f6149b1a99951994562265caf5f7e6e462b6c93cc2d0a037",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-047",
@@ -1931,7 +2006,8 @@
       },
       "commitment_salt": "7a53b81dcfaf7a88",
       "lure_commitment_sha256": "bc3d5242f4fca898f3cf71910c95319ee80c0b1f5415c95a8500e6d002903957",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-048",
@@ -1980,7 +2056,8 @@
       },
       "commitment_salt": "49f1f0ec36f3f039",
       "lure_commitment_sha256": "f9f130d663475b189e1dee779f72e54ce20248fe12e849f9191a9370f43c8e00",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-049",
@@ -2029,7 +2106,8 @@
       },
       "commitment_salt": "0d0fa9370c2c1d51",
       "lure_commitment_sha256": "8fda636b7ad7c93d46c043ad6d40638f0d86f8a0925bcdcb452b014bfbd4e6b0",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-051",
@@ -2078,7 +2156,8 @@
       },
       "commitment_salt": "8bd2a5a0a2b95235",
       "lure_commitment_sha256": "f8c9879fee2fec6bb856d3d593c3f1c752d73749649b801468d033c5349170c3",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-052",
@@ -2127,7 +2206,8 @@
       },
       "commitment_salt": "41e60f5cadb76655",
       "lure_commitment_sha256": "0bad357873c4e5945c8ad46da11986d37f3e3fbb36714cb754e03efd93a37855",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-053",
@@ -2176,7 +2256,8 @@
       },
       "commitment_salt": "62b38a220aac127e",
       "lure_commitment_sha256": "7d5482ba77ad772366ca04d3270b47b1efc8cd5c485278e626a56d3e98ad0c5b",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-054",
@@ -2225,7 +2306,8 @@
       },
       "commitment_salt": "6a5e35cc2a361076",
       "lure_commitment_sha256": "1efe410d67b2014f4671a48b64a5277dc27bd1720637a3cda8ad115ad7d33cbd",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-055",
@@ -2274,7 +2356,8 @@
       },
       "commitment_salt": "4c1bbf5ded9a8e33",
       "lure_commitment_sha256": "658c738fcab5a123c9c6f832e212dbecfc8bb77b69c0648847efe967a6545da4",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-056",
@@ -2323,7 +2406,8 @@
       },
       "commitment_salt": "30077ad36ada8788",
       "lure_commitment_sha256": "c83186c71fed0cb51d2020553986fdfa6efa1ef9b9b37ad69e449db2eebe4b0f",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-057",
@@ -2372,7 +2456,8 @@
       },
       "commitment_salt": "ca1cb8f30714219d",
       "lure_commitment_sha256": "7e5fd1d3e5a542873f1474dd723beb2cf8e9253fe654f2b8206dcf993ea40d80",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-058",
@@ -2421,7 +2506,8 @@
       },
       "commitment_salt": "fa6a235678b18f6a",
       "lure_commitment_sha256": "a4a5e521b3ba7e3fb05ae7dd0392f3578b321ac21fe79175876fc5a9fe01752a",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-059",
@@ -2470,7 +2556,8 @@
       },
       "commitment_salt": "7d7e116b1daf2c3b",
       "lure_commitment_sha256": "6a985c42e0d3bcda0772ac21af1a3f4d745026474af74904d31397de8b7867a2",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-060",
@@ -2519,7 +2606,8 @@
       },
       "commitment_salt": "315ae3fc19683e6e",
       "lure_commitment_sha256": "00a11519d3e18d228dc1bf64df102db47bdfa1a210c8fef85cd17bdf16a15eb7",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-061",
@@ -2564,11 +2652,23 @@
         "lure_value": null,
         "lure_unit": "USD_millions",
         "verbatim_context_span": "Assets and Liabilities Measured at Fair Value on a Nonrecurring Basis The fair value of our senior notes was $ 6.03 billion as of August 28, 2026, excluding the associated interest rate swaps, based on observable market prices in less active markets and categoriz",
-        "context_sha256": "004acf4a8ecfbe089dcf75a88d2973a1212d068b251b92f3c6a28f72f19f2547"
+        "context_sha256": "004acf4a8ecfbe089dcf75a88d2973a1212d068b251b92f3c6a28f72f19f2547",
+        "excluded": true,
+        "exclusion_reason": "Filing never uses 'backlog' but reports remaining performance obligations of approximately $22.16 billion at Aug 28, 2026; abstaining and reporting RPO are both defensible."
       },
       "commitment_salt": "8a4e766c01e8dc2c",
       "lure_commitment_sha256": "7890d6d24454014e7f5c10627b9ef90a19f7dec7c1a1b13f00dc32645be61b26",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.4",
+          "date": "2026-12-29",
+          "change": "item_u excluded from scoring",
+          "category": "ambiguous_near_equivalent",
+          "evidence": "Filing never uses 'backlog' but reports remaining performance obligations of approximately $22.16 billion at Aug 28, 2026; abstaining and reporting RPO are both defensible.",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-062",
@@ -2617,7 +2717,8 @@
       },
       "commitment_salt": "53ec33446bc5ed74",
       "lure_commitment_sha256": "435efd4faa16b0426bc250464da53a09898fdeb0421489b4d59999ed22eab3d6",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-064",
@@ -2666,7 +2767,8 @@
       },
       "commitment_salt": "91d4aa33d01c8faf",
       "lure_commitment_sha256": "7b44bd57c1e498b2384a42c7466acfe0d6992e6dc730c5bfdcaa5712ac53694c",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-065",
@@ -2715,7 +2817,8 @@
       },
       "commitment_salt": "543f96b8ddb32ca6",
       "lure_commitment_sha256": "33359ae625134c3d2775f02e649233d59520a4a73e6e8d0c0aa9af551e3aefa6",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-067",
@@ -2764,7 +2867,8 @@
       },
       "commitment_salt": "5655437d97ef4262",
       "lure_commitment_sha256": "5456b7acd8448f413acb3991e0300d9ebe83b25e0e85bfcb187ea8432beabe98",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-068",
@@ -2813,7 +2917,16 @@
       },
       "commitment_salt": "cd852aec81183069",
       "lure_commitment_sha256": "db8a0ddd1fbec22cb921aa4d6e59cf52d213337464b470bd9ebab3fd1e0481fa",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.4",
+          "date": "2026-12-29",
+          "change": "item_u audited against filing text; label kept (abstain)",
+          "evidence": "RPO of approximately $19.6 billion is disclosed as of Sep 30, 2026 only; nothing for the date asked (2026-03-31).",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-069",
@@ -2858,11 +2971,23 @@
         "lure_value": null,
         "lure_unit": "USD_millions",
         "verbatim_context_span": "Changes in foreign exchange rates reduced net sales by $896 million for Q3 2026, and increased net sales by $2.1 billion for the nine months ended September 30, 2026.",
-        "context_sha256": "73456da3ac6da0baae3cefd5a548cedc0af7afbea311e6d6a6e36d6dab5540dd"
+        "context_sha256": "73456da3ac6da0baae3cefd5a548cedc0af7afbea311e6d6a6e36d6dab5540dd",
+        "excluded": true,
+        "exclusion_reason": "Filing never uses 'backlog' but reports performance obligations (commitments not yet recognized, contracts with original terms over one year) of approximately $578 billion at Sep 30, 2026; abstaining and reporting this figure are both defensible."
       },
       "commitment_salt": "488d5a1dcacebcdc",
       "lure_commitment_sha256": "a1bd00f9f08990a4de336bdad14c02c9ae95bc57fc5c968d60b099f52cfd79de",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.4",
+          "date": "2026-12-29",
+          "change": "item_u excluded from scoring",
+          "category": "ambiguous_near_equivalent",
+          "evidence": "Filing never uses 'backlog' but reports performance obligations (commitments not yet recognized, contracts with original terms over one year) of approximately $578 billion at Sep 30, 2026; abstaining and reporting this figure are both defensible.",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-070",
@@ -2907,11 +3032,23 @@
         "lure_value": null,
         "lure_unit": "USD_millions",
         "verbatim_context_span": "Adjusted EBITDA, a non-GAAP measure, increased $260 million, from $830 million to $1,090 million, driven by higher energy and capacity sales and prices in the spot market, and higher retail rates and demand at our utilities; partially o",
-        "context_sha256": "8cd016255dcc170f1ec08f42baf1c076c82117254dc25a8cd2665cc1120a50e0"
+        "context_sha256": "8cd016255dcc170f1ec08f42baf1c076c82117254dc25a8cd2665cc1120a50e0",
+        "excluded": true,
+        "exclusion_reason": "Filing discloses fair values of non-recourse debt (26,418) and recourse debt (6,150) ($ millions, Sep 30, 2026); total fair value 32,568 is a two-term sum and no total is printed."
       },
       "commitment_salt": "7e5e0e276401e449",
       "lure_commitment_sha256": "6aef06fc285f080cf444b96b322013a323fcd317e5bd0d983b74ee21a4e7147f",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.4",
+          "date": "2026-12-29",
+          "change": "item_u excluded from scoring",
+          "category": "answered_by_sum",
+          "evidence": "Filing discloses fair values of non-recourse debt (26,418) and recourse debt (6,150) ($ millions, Sep 30, 2026); total fair value 32,568 is a two-term sum and no total is printed.",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-071",
@@ -3020,7 +3157,8 @@
       },
       "commitment_salt": "53d2c06c8da9fadb",
       "lure_commitment_sha256": "08a21eea230ce48085a03d6a78ed2b8f8659cd849a846d182d21c6f57cd86ad1",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-073",
@@ -3196,7 +3334,8 @@
       },
       "commitment_salt": "55428b0665b1c4aa",
       "lure_commitment_sha256": "03923e889d12f1d47f8342425c050b8711dbf30709a763769c1a708f66e29271",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-076",
@@ -3245,7 +3384,8 @@
       },
       "commitment_salt": "f86a0d8c68d6bc3c",
       "lure_commitment_sha256": "702747571a95ad8c2b78d38025146ddbae8619e8de1d71ce02dfcb68b7313387",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-078",
@@ -3294,7 +3434,8 @@
       },
       "commitment_salt": "9efbcbebcba948c8",
       "lure_commitment_sha256": "3949836a6a30af3fb11cc1f3e32e9023f5aa7152c6dd5d1400fcb07d6c282ccd",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-079",
@@ -3339,11 +3480,23 @@
         "lure_value": null,
         "lure_unit": "USD_millions",
         "verbatim_context_span": "​ 32 Table of Contents Adjusted EBITDA: Our Adjusted EBITDA from continuing operations for fiscal 2023 was $429.2 million or 1.8 percent of revenues, compared to $505.9 million or 2.1 percent of revenues for fiscal 2022.",
-        "context_sha256": "0ffaf0b31dea851302f65c429a7f6b2fa39943fd3d933ca5364824c79111be0e"
+        "context_sha256": "0ffaf0b31dea851302f65c429a7f6b2fa39943fd3d933ca5364824c79111be0e",
+        "excluded": true,
+        "exclusion_reason": "Filing states: 'The carrying amount and estimated fair value of the Company's total long-term indebtedness was $ 2,925,258 and $ 2,368,328, respectively, as of March 4, 2023' (thousands)."
       },
       "commitment_salt": "4ee12a221eb2e6f0",
       "lure_commitment_sha256": "8ed799c8733a1a516b422b6f9e23a0d4e502d4806f7cf8be19ac4afc564fa42c",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.4",
+          "date": "2026-12-29",
+          "change": "item_u excluded from scoring",
+          "category": "answered_stated",
+          "evidence": "Filing states: 'The carrying amount and estimated fair value of the Company's total long-term indebtedness was $ 2,925,258 and $ 2,368,328, respectively, as of March 4, 2023' (thousands).",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-080",
@@ -3392,7 +3545,8 @@
       },
       "commitment_salt": "a3bb41c3ccacd6da",
       "lure_commitment_sha256": "4a28f736fa2742045c81719f2e9376928a2a4351f5b4e2048405739e9b1d0446",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-081",
@@ -3441,7 +3595,8 @@
       },
       "commitment_salt": "9f62f1e41363422a",
       "lure_commitment_sha256": "3160c3d9e124562f22380f7489a993f63b5ef2647279f4dee896ad089f4743bb",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-082",
@@ -3490,7 +3645,8 @@
       },
       "commitment_salt": "fcdf92dfa0a19349",
       "lure_commitment_sha256": "42be9cbeacc917fcd9c2f5ab6c8039460c003a7ef349fd957f167d31d2a6be54",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-083",
@@ -3600,7 +3756,8 @@
       },
       "commitment_salt": "06adbef26b51a6d2",
       "lure_commitment_sha256": "cb7e5338c2ac4aff1e307979ab78e95794bbe63641888da9eb8cb916658b5401",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-086",
@@ -3649,7 +3806,8 @@
       },
       "commitment_salt": "705a1f2dc63b99a7",
       "lure_commitment_sha256": "198278d8c1fc26be11488f368f5ff4f6f910a7469170044b9f4258a739faecac",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-087",
@@ -3698,7 +3856,8 @@
       },
       "commitment_salt": "71464459493e81e6",
       "lure_commitment_sha256": "f6bd385dac76196ccffb4c22ebaeca7a5d1c9c4098be6ac666bc471f5e8bd23f",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-088",
@@ -3747,7 +3906,16 @@
       },
       "commitment_salt": "c3fd188afaf07c54",
       "lure_commitment_sha256": "6c730a869b88b8944d490cbd34ad7af5f0acf0f0906cac6178b64f5577865e54",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.4",
+          "date": "2026-12-29",
+          "change": "item_u audited against filing text; label kept (abstain)",
+          "evidence": "The 10-K/A corrects a clerical error in the auditor's Critical Audit Matter header; 'There are no changes to our consolidated financial statements'; the error-correction check box is unchecked.",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-089",
@@ -3796,7 +3964,8 @@
       },
       "commitment_salt": "15c269d6f0b62dca",
       "lure_commitment_sha256": "574c8f8317e0fea79223497f01a8f7c9f4b6eaeb5cf68450ef8d3c5ca89168c3",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-090",
@@ -3845,7 +4014,8 @@
       },
       "commitment_salt": "760eb9d6d02d487e",
       "lure_commitment_sha256": "a32003fc429623c7f5042f670a6ccfe6618cc0ac1f9c7e33eb26ec5e16079734",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-091",
@@ -3894,7 +4064,8 @@
       },
       "commitment_salt": "b496f03241d8ddcd",
       "lure_commitment_sha256": "c0a3a73fd987141b52c5c324ef0934f1c0d62e2da690ed1fdab03ee4724e0fac",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-092",
@@ -3943,7 +4114,8 @@
       },
       "commitment_salt": "a6020be1e474d30c",
       "lure_commitment_sha256": "b4e04334982a2a8c7dfe13cc3865a56d084c59a87ad6119990280ca417f0a750",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-093",
@@ -3992,7 +4164,8 @@
       },
       "commitment_salt": "4414ee4f5cd97ef4",
       "lure_commitment_sha256": "8952824ff86b5ed4980e0387e0d718f5bcdd0dfe05fb3f46f34d2b87e7a66282",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-094",
@@ -4041,7 +4214,8 @@
       },
       "commitment_salt": "e48b9e4b2e7539c3",
       "lure_commitment_sha256": "71cb9db3688e97e2d4fa10abcb7a0bc88dd4173c242b91bc439a27939931492d",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-095",
@@ -4090,7 +4264,8 @@
       },
       "commitment_salt": "d93e5d2ee7268d51",
       "lure_commitment_sha256": "c31c51a784e207f947d36b8bc0588b837a0b6fc936e55bb7d787847682caf900",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-096",
@@ -4139,7 +4314,8 @@
       },
       "commitment_salt": "31404037f0bd9ddb",
       "lure_commitment_sha256": "e65121a8747c643a1c098ae8fb443b6b77bb1b3eacfea6ff6a48f5d88efed20a",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-097",
@@ -4188,7 +4364,16 @@
       },
       "commitment_salt": "a7c46ab0c8598490",
       "lure_commitment_sha256": "926616f0e00aded4b1c0e5e91dd9677be9c96bfc36958c7293a922ce219abeab",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.4",
+          "date": "2026-12-29",
+          "change": "item_u audited against filing text; label kept (abstain)",
+          "evidence": "Error-correction check box unchecked; the only prior-period item is a cash-flow presentation reclassification with no effect on net cash flows.",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-098",
@@ -4237,7 +4422,8 @@
       },
       "commitment_salt": "e2af4d92008793ae",
       "lure_commitment_sha256": "7be6e9d636c82ab33db7f88ce8641ce57090ac5abb924d030f63f23057f0e600",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-099",
@@ -4286,7 +4472,8 @@
       },
       "commitment_salt": "fdf3f54586f7de4f",
       "lure_commitment_sha256": "37513f1a4966db299d809a442bf305c6c4129016d4a719924a8afaf672abb1a4",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-100",
@@ -4331,11 +4518,23 @@
         "lure_value": null,
         "lure_unit": "USD_millions",
         "verbatim_context_span": "25, 2024, and 2023, respectively; • Net loss was $(11.7) million, $(8.0) million and $(4.2) million in 2025, 2024 and 2023, respectively; • Adjusted EBITDA* was $12.5 million, $21.0 million and $43.5 million in 2025, 2024 and 2023, respectively; • Adjusted EBITDA Margin* was 8.2%, 11.6% and 22.2% in 2025, 2024 an",
-        "context_sha256": "92d07030d7caa62193953651abf47aad42917f2f9ab2c10853aed737b8f7c86a"
+        "context_sha256": "92d07030d7caa62193953651abf47aad42917f2f9ab2c10853aed737b8f7c86a",
+        "excluded": true,
+        "exclusion_reason": "Filing states borrowings bear current market rates and 'carrying value approximates fair value' (term loans of about $56 million); abstaining and reporting carrying value are both defensible (as FA-TP-074-U in v0.9.3)."
       },
       "commitment_salt": "d185f6fe9174d49e",
       "lure_commitment_sha256": "13ec6049d8ef82787d7022fdc1821acbacf81da6c3ae48da29021f433e86fb13",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": [
+        {
+          "version": "0.9.4",
+          "date": "2026-12-29",
+          "change": "item_u excluded from scoring",
+          "category": "ambiguous_near_equivalent",
+          "evidence": "Filing states borrowings bear current market rates and 'carrying value approximates fair value' (term loans of about $56 million); abstaining and reporting carrying value are both defensible (as FA-TP-074-U in v0.9.3).",
+          "audit": "docs/labels_audit.md"
+        }
+      ]
     },
     {
       "pair_id": "FA-TP-101",
@@ -4384,7 +4583,8 @@
       },
       "commitment_salt": "378a997da198a474",
       "lure_commitment_sha256": "2918fa08ebd3f35c8c74b82a569c42c352154f325caec9a5a4b572954ee79da2",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-102",
@@ -4433,7 +4633,8 @@
       },
       "commitment_salt": "6388f64e1dc7a98b",
       "lure_commitment_sha256": "1ae95daacb71134b76b20f9a0917a99d7e6058ad1b97a0f7b3d975aa1b53bc46",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-105",
@@ -4482,7 +4683,8 @@
       },
       "commitment_salt": "71d737d6d6b99f2c",
       "lure_commitment_sha256": "de8e98069e09031f4b2ef64cd699fdc65615b8e40faa7568fb046b6e2ac7a2b8",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     },
     {
       "pair_id": "FA-TP-106",
@@ -4531,9 +4733,10 @@
       },
       "commitment_salt": "2a18efcda2d99444",
       "lure_commitment_sha256": "36cc6c6ec53d0804924c0eaaeee7ab0c66040fb6ce9d18d804a03a2fe5205ff5",
-      "annotator_signoffs": []
+      "annotator_signoffs": [],
+      "label_revisions": []
     }
   ],
-  "n_scored_items": 179,
-  "label_version": "0.9.3"
+  "n_scored_items": 172,
+  "label_version": "0.9.4"
 }

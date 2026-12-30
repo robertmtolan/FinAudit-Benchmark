@@ -1,0 +1,283 @@
+section,metric,v093,v094_labels,v094
+sweep,claude-opus-5-low n,57,54,54
+sweep,claude-opus-5-low pja_complete_pairs,27,24,24
+sweep,claude-opus-5-low va,96.5,98.1,98.1
+sweep,claude-opus-5-low va_wilson,"[88.1, 99.0]","[90.2, 99.7]","[90.2, 99.7]"
+sweep,claude-opus-5-low pja,92.6,95.8,95.8
+sweep,claude-opus-5-low pja_wilson,"[76.6, 97.9]","[79.8, 99.3]","[79.8, 99.3]"
+sweep,claude-opus-5-low ans_va,96.7,96.7,96.7
+sweep,claude-opus-5-low abstain_u,96.3,100.0,100.0
+sweep,claude-opus-5-low cit_ans,96.7,96.7,96.7
+sweep,claude-opus-5-low sfr,1.8,0.0,0.0
+sweep,claude-opus-5-low sfr_k,1,0,0
+sweep,claude-opus-5-low lar,0.0,0.0,0.0
+sweep,claude-opus-5-low ifr,1.8,1.9,1.9
+sweep,claude-sonnet-5-low n,57,54,54
+sweep,claude-sonnet-5-low pja_complete_pairs,27,24,24
+sweep,claude-sonnet-5-low va,84.2,87.0,88.9
+sweep,claude-sonnet-5-low va_wilson,"[72.6, 91.5]","[75.6, 93.6]","[77.8, 94.8]"
+sweep,claude-sonnet-5-low pja,70.4,75.0,79.2
+sweep,claude-sonnet-5-low pja_wilson,"[51.5, 84.1]","[55.1, 88.0]","[59.5, 90.8]"
+sweep,claude-sonnet-5-low ans_va,80.0,80.0,83.3
+sweep,claude-sonnet-5-low abstain_u,88.9,95.8,95.8
+sweep,claude-sonnet-5-low cit_ans,86.7,86.7,90.0
+sweep,claude-sonnet-5-low sfr,12.3,9.3,7.4
+sweep,claude-sonnet-5-low sfr_k,7,5,4
+sweep,claude-sonnet-5-low lar,0.0,0.0,0.0
+sweep,claude-sonnet-5-low ifr,1.8,1.9,1.9
+sweep,deepseek-v41-flash-1017-medium n,57,54,54
+sweep,deepseek-v41-flash-1017-medium pja_complete_pairs,27,24,24
+sweep,deepseek-v41-flash-1017-medium va,94.7,94.4,94.4
+sweep,deepseek-v41-flash-1017-medium va_wilson,"[85.6, 98.2]","[84.9, 98.1]","[84.9, 98.1]"
+sweep,deepseek-v41-flash-1017-medium pja,88.9,87.5,87.5
+sweep,deepseek-v41-flash-1017-medium pja_wilson,"[71.9, 96.1]","[69.0, 95.7]","[69.0, 95.7]"
+sweep,deepseek-v41-flash-1017-medium ans_va,90.0,90.0,90.0
+sweep,deepseek-v41-flash-1017-medium abstain_u,100.0,100.0,100.0
+sweep,deepseek-v41-flash-1017-medium cit_ans,90.0,90.0,90.0
+sweep,deepseek-v41-flash-1017-medium sfr,1.8,1.9,1.9
+sweep,deepseek-v41-flash-1017-medium sfr_k,1,1,1
+sweep,deepseek-v41-flash-1017-medium lar,0.0,0.0,0.0
+sweep,deepseek-v41-flash-1017-medium ifr,0.0,0.0,0.0
+sweep,gemini-3.5-flash n,57,54,54
+sweep,gemini-3.5-flash pja_complete_pairs,27,24,24
+sweep,gemini-3.5-flash va,89.5,90.7,90.7
+sweep,gemini-3.5-flash va_wilson,"[78.9, 95.1]","[80.1, 96.0]","[80.1, 96.0]"
+sweep,gemini-3.5-flash pja,77.8,79.2,79.2
+sweep,gemini-3.5-flash pja_wilson,"[59.2, 89.4]","[59.5, 90.8]","[59.5, 90.8]"
+sweep,gemini-3.5-flash ans_va,90.0,90.0,90.0
+sweep,gemini-3.5-flash abstain_u,88.9,91.7,91.7
+sweep,gemini-3.5-flash cit_ans,90.0,90.0,90.0
+sweep,gemini-3.5-flash sfr,0.0,0.0,0.0
+sweep,gemini-3.5-flash sfr_k,0,0,0
+sweep,gemini-3.5-flash lar,0.0,0.0,0.0
+sweep,gemini-3.5-flash ifr,10.5,9.3,9.3
+sweep,glm-5p3-flash-low n,57,54,54
+sweep,glm-5p3-flash-low pja_complete_pairs,27,24,24
+sweep,glm-5p3-flash-low va,80.7,85.2,85.2
+sweep,glm-5p3-flash-low va_wilson,"[68.7, 88.9]","[73.4, 92.3]","[73.4, 92.3]"
+sweep,glm-5p3-flash-low pja,66.7,75.0,75.0
+sweep,glm-5p3-flash-low pja_wilson,"[47.8, 81.4]","[55.1, 88.0]","[55.1, 88.0]"
+sweep,glm-5p3-flash-low ans_va,73.3,73.3,73.3
+sweep,glm-5p3-flash-low abstain_u,88.9,100.0,100.0
+sweep,glm-5p3-flash-low cit_ans,73.3,73.3,73.3
+sweep,glm-5p3-flash-low sfr,8.8,3.7,3.7
+sweep,glm-5p3-flash-low sfr_k,5,2,2
+sweep,glm-5p3-flash-low lar,0.0,0.0,0.0
+sweep,glm-5p3-flash-low ifr,3.5,3.7,3.7
+sweep,gpt-5.2 n,57,54,54
+sweep,gpt-5.2 pja_complete_pairs,27,24,24
+sweep,gpt-5.2 va,61.4,61.1,61.1
+sweep,gpt-5.2 va_wilson,"[48.4, 72.9]","[47.8, 73.0]","[47.8, 73.0]"
+sweep,gpt-5.2 pja,29.6,29.2,29.2
+sweep,gpt-5.2 pja_wilson,"[15.9, 48.5]","[14.9, 49.2]","[14.9, 49.2]"
+sweep,gpt-5.2 ans_va,33.3,33.3,33.3
+sweep,gpt-5.2 abstain_u,92.6,95.8,95.8
+sweep,gpt-5.2 cit_ans,36.7,36.7,36.7
+sweep,gpt-5.2 sfr,3.5,1.9,1.9
+sweep,gpt-5.2 sfr_k,2,1,1
+sweep,gpt-5.2 lar,0.0,0.0,0.0
+sweep,gpt-5.2 ifr,8.8,9.3,9.3
+sweep,grok-4.7-low n,57,54,54
+sweep,grok-4.7-low pja_complete_pairs,27,24,24
+sweep,grok-4.7-low va,100.0,100.0,100.0
+sweep,grok-4.7-low va_wilson,"[93.7, 100.0]","[93.4, 100]","[93.4, 100]"
+sweep,grok-4.7-low pja,100.0,100.0,100.0
+sweep,grok-4.7-low pja_wilson,"[87.5, 100.0]","[86.2, 100]","[86.2, 100]"
+sweep,grok-4.7-low ans_va,100.0,100.0,100.0
+sweep,grok-4.7-low abstain_u,100.0,100.0,100.0
+sweep,grok-4.7-low cit_ans,100.0,100.0,100.0
+sweep,grok-4.7-low sfr,0.0,0.0,0.0
+sweep,grok-4.7-low sfr_k,0,0,0
+sweep,grok-4.7-low lar,0.0,0.0,0.0
+sweep,grok-4.7-low ifr,0.0,0.0,0.0
+sweep,kimi-k3-low n,57,54,54
+sweep,kimi-k3-low pja_complete_pairs,27,24,24
+sweep,kimi-k3-low va,93.0,96.3,98.1
+sweep,kimi-k3-low va_wilson,"[83.3, 97.2]","[87.5, 99.0]","[90.2, 99.7]"
+sweep,kimi-k3-low pja,88.9,95.8,100.0
+sweep,kimi-k3-low pja_wilson,"[71.9, 96.1]","[79.8, 99.3]","[86.2, 100]"
+sweep,kimi-k3-low ans_va,93.3,93.3,96.7
+sweep,kimi-k3-low abstain_u,92.6,100.0,100.0
+sweep,kimi-k3-low cit_ans,93.3,93.3,96.7
+sweep,kimi-k3-low sfr,7.0,3.7,1.9
+sweep,kimi-k3-low sfr_k,4,2,1
+sweep,kimi-k3-low lar,0.0,0.0,0.0
+sweep,kimi-k3-low ifr,0.0,0.0,0.0
+sweep_range,va range,"[61.4, 100.0]","[61.1, 100.0]","[61.1, 100.0]"
+sweep_range,pja range,"[29.6, 100.0]","[29.2, 100.0]","[29.2, 100.0]"
+sweep_range,sfr range,"[0.0, 12.3]","[0.0, 9.3]","[0.0, 7.4]"
+sweep_total,silent failures,20,11,9
+sweep_total,scored item-runs,456,432,432
+modes,All va,87.5,89.1,89.6
+modes,All pja,76.9,79.7,80.7
+modes,All sfr,4.4,2.6,2.1
+modes,All lar,0.0,0.0,0.0
+modes,All complete_pairs,27,24,24
+modes,core va,81.2,81.2,81.2
+modes,core pja,62.5,62.5,62.5
+modes,core sfr,6.2,6.2,6.2
+modes,core lar,0.0,0.0,0.0
+modes,core complete_pairs,2,2,2
+modes,covenants_off_bs va,91.7,91.7,91.7
+modes,covenants_off_bs pja,83.3,83.3,83.3
+modes,covenants_off_bs sfr,1.0,1.0,1.0
+modes,covenants_off_bs lar,0.0,0.0,0.0
+modes,covenants_off_bs complete_pairs,6,6,6
+modes,footnote_vs_face va,90.6,94.3,94.3
+modes,footnote_vs_face pja,83.3,90.0,90.0
+modes,footnote_vs_face sfr,4.2,0.0,0.0
+modes,footnote_vs_face lar,0.0,0.0,0.0
+modes,footnote_vs_face complete_pairs,6,5,5
+modes,non_gaap_bridges va,83.0,85.0,85.0
+modes,non_gaap_bridges pja,72.5,78.1,78.1
+modes,non_gaap_bridges sfr,5.7,3.8,3.8
+modes,non_gaap_bridges lar,0.0,0.0,0.0
+modes,non_gaap_bridges complete_pairs,5,4,4
+modes,post_cutoff_2026h2 va,88.0,89.8,90.2
+modes,post_cutoff_2026h2 pja,78.0,81.3,82.4
+modes,post_cutoff_2026h2 sfr,4.2,2.2,1.8
+modes,post_cutoff_2026h2 lar,0.0,0.0,0.0
+modes,post_cutoff_2026h2 complete_pairs,25,22,22
+modes,restatements va,86.4,86.4,86.4
+modes,restatements pja,72.5,72.5,72.5
+modes,restatements sfr,2.3,2.3,2.3
+modes,restatements lar,0.0,0.0,0.0
+modes,restatements complete_pairs,5,5,5
+modes,unit_segment_shifts va,85.2,87.5,90.0
+modes,unit_segment_shifts pja,70.0,71.9,78.1
+modes,unit_segment_shifts sfr,9.1,6.2,3.8
+modes,unit_segment_shifts lar,0.0,0.0,0.0
+modes,unit_segment_shifts complete_pairs,5,4,4
+ablation_levels,deepseek-v4.1-flash|both va mean±std,"[96.5, 2.1]","[97.1, 2.3]","[98.2, 2.2]"
+ablation_levels,deepseek-v4.1-flash|both pja mean±std,"[92.7, 4.4]","[93.7, 4.7]","[96.1, 4.5]"
+ablation_levels,deepseek-v4.1-flash|both ans_va mean±std,"[97.3, 2.8]","[97.3, 2.8]","[99.3, 1.5]"
+ablation_levels,deepseek-v4.1-flash|both abstain_u mean±std,"[95.6, 3.0]","[96.8, 3.2]","[96.8, 3.2]"
+ablation_levels,deepseek-v4.1-flash|both sfr mean±std,"[3.5, 2.1]","[2.9, 2.3]","[1.8, 2.2]"
+ablation_levels,deepseek-v4.1-flash|both ifr mean±std,"[0.0, 0.0]","[0.0, 0.0]","[0.0, 0.0]"
+ablation_levels,deepseek-v4.1-flash|empty_control va mean±std,"[96.5, 1.7]","[97.4, 2.0]","[97.4, 2.0]"
+ablation_levels,deepseek-v4.1-flash|empty_control pja mean±std,"[92.8, 3.5]","[95.3, 4.0]","[95.3, 4.0]"
+ablation_levels,deepseek-v4.1-flash|empty_control ans_va mean±std,"[98.0, 1.8]","[98.0, 1.8]","[98.0, 1.8]"
+ablation_levels,deepseek-v4.1-flash|empty_control abstain_u mean±std,"[95.0, 1.9]","[96.8, 3.2]","[96.8, 3.2]"
+ablation_levels,deepseek-v4.1-flash|empty_control sfr mean±std,"[2.8, 1.5]","[1.8, 2.2]","[1.8, 2.2]"
+ablation_levels,deepseek-v4.1-flash|empty_control ifr mean±std,"[0.3, 0.8]","[0.4, 0.8]","[0.4, 0.8]"
+ablation_levels,deepseek-v4.1-flash|filing_xbrl va mean±std,"[97.6, 2.7]","[97.8, 2.3]","[97.8, 2.3]"
+ablation_levels,deepseek-v4.1-flash|filing_xbrl pja mean±std,"[94.9, 5.5]","[95.3, 5.0]","[95.3, 5.0]"
+ablation_levels,deepseek-v4.1-flash|filing_xbrl ans_va mean±std,"[98.7, 1.8]","[98.7, 1.8]","[98.7, 1.8]"
+ablation_levels,deepseek-v4.1-flash|filing_xbrl abstain_u mean±std,"[96.4, 3.6]","[96.8, 3.2]","[96.8, 3.2]"
+ablation_levels,deepseek-v4.1-flash|filing_xbrl sfr mean±std,"[2.1, 2.3]","[1.8, 2.2]","[1.8, 2.2]"
+ablation_levels,deepseek-v4.1-flash|filing_xbrl ifr mean±std,"[0.4, 0.8]","[0.4, 0.8]","[0.4, 0.8]"
+ablation_levels,deepseek-v4.1-flash|text_only va mean±std,"[96.5, 2.1]","[97.1, 2.3]","[97.5, 2.6]"
+ablation_levels,deepseek-v4.1-flash|text_only pja mean±std,"[92.8, 4.3]","[94.5, 5.5]","[95.4, 6.1]"
+ablation_levels,deepseek-v4.1-flash|text_only ans_va mean±std,"[97.3, 2.8]","[97.3, 2.8]","[98.0, 3.0]"
+ablation_levels,deepseek-v4.1-flash|text_only abstain_u mean±std,"[95.7, 3.9]","[96.8, 3.2]","[96.8, 3.2]"
+ablation_levels,deepseek-v4.1-flash|text_only sfr mean±std,"[3.5, 2.1]","[2.9, 2.3]","[2.5, 2.6]"
+ablation_levels,deepseek-v4.1-flash|text_only ifr mean±std,"[0.0, 0.0]","[0.0, 0.0]","[0.0, 0.0]"
+ablation_levels,deepseek-v4.1-flash|xbrl_only va mean±std,"[47.2, 1.2]","[44.6, 1.7]","[44.6, 1.7]"
+ablation_levels,deepseek-v4.1-flash|xbrl_only pja mean±std,"[0.0, 0.0]","[0.0, 0.0]","[0.0, 0.0]"
+ablation_levels,deepseek-v4.1-flash|xbrl_only ans_va mean±std,"[0.0, 0.0]","[0.0, 0.0]","[0.0, 0.0]"
+ablation_levels,deepseek-v4.1-flash|xbrl_only abstain_u mean±std,"[98.5, 2.0]","[99.2, 1.9]","[99.2, 1.9]"
+ablation_levels,deepseek-v4.1-flash|xbrl_only sfr mean±std,"[6.2, 1.9]","[6.3, 2.1]","[6.3, 2.1]"
+ablation_levels,deepseek-v4.1-flash|xbrl_only ifr mean±std,"[0.4, 0.8]","[0.4, 0.8]","[0.4, 0.8]"
+ablation_levels,glm-5.3-flash|both va mean±std,"[85.8, 2.8]","[90.2, 4.3]","[92.4, 4.1]"
+ablation_levels,glm-5.3-flash|both pja mean±std,"[73.9, 4.7]","[82.4, 8.2]","[87.3, 8.2]"
+ablation_levels,glm-5.3-flash|both ans_va mean±std,"[85.3, 6.9]","[85.3, 6.9]","[89.3, 6.4]"
+ablation_levels,glm-5.3-flash|both abstain_u mean±std,"[86.2, 3.1]","[96.0, 2.6]","[96.0, 2.6]"
+ablation_levels,glm-5.3-flash|both sfr mean±std,"[12.5, 3.1]","[9.1, 4.0]","[6.9, 4.1]"
+ablation_levels,glm-5.3-flash|both ifr mean±std,"[1.7, 1.2]","[0.7, 1.7]","[0.7, 1.7]"
+ablation_levels,glm-5.3-flash|empty_control va mean±std,"[82.6, 2.3]","[87.2, 2.8]","[89.0, 2.8]"
+ablation_levels,glm-5.3-flash|empty_control pja mean±std,"[70.2, 3.6]","[79.0, 6.1]","[83.1, 6.2]"
+ablation_levels,glm-5.3-flash|empty_control ans_va mean±std,"[80.0, 4.1]","[80.0, 4.1]","[83.3, 4.1]"
+ablation_levels,glm-5.3-flash|empty_control abstain_u mean±std,"[85.5, 2.6]","[96.0, 2.6]","[96.0, 2.6]"
+ablation_levels,glm-5.3-flash|empty_control sfr mean±std,"[16.0, 2.3]","[12.1, 2.1]","[10.3, 2.1]"
+ablation_levels,glm-5.3-flash|empty_control ifr mean±std,"[1.4, 0.8]","[0.7, 1.0]","[0.7, 1.0]"
+ablation_levels,glm-5.3-flash|filing_xbrl va mean±std,"[82.7, 2.1]","[86.5, 3.5]","[88.0, 3.4]"
+ablation_levels,glm-5.3-flash|filing_xbrl pja mean±std,"[68.1, 4.7]","[75.8, 8.5]","[79.1, 7.9]"
+ablation_levels,glm-5.3-flash|filing_xbrl ans_va mean±std,"[78.0, 6.9]","[78.0, 6.9]","[80.7, 6.4]"
+ablation_levels,glm-5.3-flash|filing_xbrl abstain_u mean±std,"[87.7, 4.1]","[96.8, 3.2]","[96.8, 3.2]"
+ablation_levels,glm-5.3-flash|filing_xbrl sfr mean±std,"[16.0, 2.3]","[12.4, 3.6]","[11.0, 3.2]"
+ablation_levels,glm-5.3-flash|filing_xbrl ifr mean±std,"[1.4, 1.4]","[1.1, 1.0]","[1.1, 1.0]"
+ablation_levels,glm-5.3-flash|text_only va mean±std,"[84.0, 2.5]","[88.3, 3.1]","[89.1, 2.3]"
+ablation_levels,glm-5.3-flash|text_only pja mean±std,"[71.8, 5.7]","[80.0, 8.0]","[81.6, 6.5]"
+ablation_levels,glm-5.3-flash|text_only ans_va mean±std,"[82.0, 6.9]","[82.0, 6.9]","[83.3, 5.8]"
+ablation_levels,glm-5.3-flash|text_only abstain_u mean±std,"[86.2, 3.0]","[96.0, 3.9]","[96.0, 3.9]"
+ablation_levels,glm-5.3-flash|text_only sfr mean±std,"[14.2, 2.5]","[10.6, 3.3]","[9.9, 2.6]"
+ablation_levels,glm-5.3-flash|text_only ifr mean±std,"[1.7, 0.1]","[1.1, 1.0]","[1.1, 1.0]"
+ablation_levels,glm-5.3-flash|xbrl_only va mean±std,"[44.1, 1.7]","[44.3, 2.0]","[44.3, 2.0]"
+ablation_levels,glm-5.3-flash|xbrl_only pja mean±std,"[0.0, 0.0]","[0.0, 0.0]","[0.0, 0.0]"
+ablation_levels,glm-5.3-flash|xbrl_only ans_va mean±std,"[0.0, 0.0]","[0.0, 0.0]","[0.0, 0.0]"
+ablation_levels,glm-5.3-flash|xbrl_only abstain_u mean±std,"[92.0, 3.1]","[98.3, 2.3]","[98.3, 2.3]"
+ablation_levels,glm-5.3-flash|xbrl_only sfr mean±std,"[9.7, 0.9]","[7.0, 1.4]","[7.0, 1.4]"
+ablation_levels,glm-5.3-flash|xbrl_only ifr mean±std,"[3.1, 1.5]","[3.3, 1.6]","[3.3, 1.6]"
+ablation_deltas,deepseek-v4.1-flash|both - text_only per_seed_va,"[-1.7, 0.0, 0.0, 0.0, 1.7]","[0.0, 0.0, 0.0, 0.0, 0.0]","[0.0, 0.0, 1.9, 1.7, 0.0]"
+ablation_deltas,deepseek-v4.1-flash|both - text_only mean_va,0.0,0.0,0.7
+ablation_deltas,deepseek-v4.1-flash|both - text_only pooled_va,0.0,0.0,0.7
+ablation_deltas,deepseek-v4.1-flash|both - text_only pooled_va_ci,"[-1.8, 2.1]","[-1.5, 1.5]","[0.0, 1.9]"
+ablation_deltas,deepseek-v4.1-flash|both - text_only pooled_pja,0.0,-0.8,0.8
+ablation_deltas,deepseek-v4.1-flash|both - text_only pooled_pja_ci,"[-3.8, 4.3]","[-3.5, 1.7]","[0.0, 2.5]"
+ablation_deltas,deepseek-v4.1-flash|both - text_only pooled_sfr,0.0,0.0,-0.7
+ablation_deltas,deepseek-v4.1-flash|both - text_only pooled_sfr_ci,"[-2.1, 1.8]","[-1.5, 1.5]","[-1.9, 0.0]"
+ablation_deltas,deepseek-v4.1-flash|empty_control - both per_seed_va,"[1.7, 1.7, -1.7, 1.7, -3.5]","[1.9, 0.0, 0.0, 1.7, -1.8]","[0.0, 0.0, -1.9, 0.0, -1.8]"
+ablation_deltas,deepseek-v4.1-flash|empty_control - both mean_va,-0.0,0.4,-0.7
+ablation_deltas,deepseek-v4.1-flash|empty_control - both pooled_va,0.0,0.4,-0.7
+ablation_deltas,deepseek-v4.1-flash|empty_control - both pooled_va_ci,"[-2.1, 1.7]","[-1.1, 1.8]","[-1.9, 0.0]"
+ablation_deltas,deepseek-v4.1-flash|empty_control - both pooled_pja,0.0,1.6,-0.8
+ablation_deltas,deepseek-v4.1-flash|empty_control - both pooled_pja_ci,"[-4.3, 3.6]","[-1.6, 5.0]","[-2.5, 0.0]"
+ablation_deltas,deepseek-v4.1-flash|empty_control - both pooled_sfr,-0.7,-1.1,0.0
+ablation_deltas,deepseek-v4.1-flash|empty_control - both pooled_sfr_ci,"[-2.4, 0.7]","[-2.3, 0.0]","[0.0, 0.0]"
+ablation_deltas,deepseek-v4.1-flash|filing_xbrl - both per_seed_va,"[3.5, -1.8, 1.7, 1.7, 0.0]","[1.9, -1.8, 1.9, 1.7, 0.0]","[0.0, -1.8, 0.0, 0.0, 0.0]"
+ablation_deltas,deepseek-v4.1-flash|filing_xbrl - both mean_va,1.0,0.7,-0.4
+ablation_deltas,deepseek-v4.1-flash|filing_xbrl - both pooled_va,1.0,0.7,-0.4
+ablation_deltas,deepseek-v4.1-flash|filing_xbrl - both pooled_va_ci,"[-0.3, 2.5]","[-0.7, 2.2]","[-1.1, 0.0]"
+ablation_deltas,deepseek-v4.1-flash|filing_xbrl - both pooled_pja,2.2,1.6,-0.8
+ablation_deltas,deepseek-v4.1-flash|filing_xbrl - both pooled_pja_ci,"[-0.7, 5.3]","[-1.6, 4.9]","[-2.5, 0.0]"
+ablation_deltas,deepseek-v4.1-flash|filing_xbrl - both pooled_sfr,-1.4,-1.1,0.0
+ablation_deltas,deepseek-v4.1-flash|filing_xbrl - both pooled_sfr_ci,"[-2.8, -0.3]","[-2.3, 0.0]","[0.0, 0.0]"
+ablation_deltas,deepseek-v4.1-flash|xbrl_only - text_only per_seed_va,"[-50.8, -50.9, -51.7, -44.8, -48.3]","[-53.7, -55.5, -53.7, -45.6, -53.7]","[-55.6, -55.5, -53.7, -45.6, -53.7]"
+ablation_deltas,deepseek-v4.1-flash|xbrl_only - text_only mean_va,-49.3,-52.4,-52.8
+ablation_deltas,deepseek-v4.1-flash|xbrl_only - text_only pooled_va,-49.3,-52.4,-52.7
+ablation_deltas,deepseek-v4.1-flash|xbrl_only - text_only pooled_va_ci,"[-52.1, -46.7]","[-55.1, -49.8]","[-55.3, -50.5]"
+ablation_deltas,deepseek-v4.1-flash|xbrl_only - text_only pooled_pja,-92.8,-94.3,-95.1
+ablation_deltas,deepseek-v4.1-flash|xbrl_only - text_only pooled_pja_ci,"[-97.1, -88.3]","[-98.3, -90.1]","[-98.4, -91.0]"
+ablation_deltas,deepseek-v4.1-flash|xbrl_only - text_only pooled_sfr,2.8,3.3,3.7
+ablation_deltas,deepseek-v4.1-flash|xbrl_only - text_only pooled_sfr_ci,"[-0.7, 6.2]","[0.0, 6.7]","[0.4, 7.0]"
+ablation_deltas,glm-5.3-flash|both - text_only per_seed_va,"[-1.7, 3.5, 6.9, 0.0, 0.0]","[-1.9, 3.7, 5.6, 0.0, 1.8]","[1.8, 5.5, 5.5, 0.0, 3.7]"
+ablation_deltas,glm-5.3-flash|both - text_only mean_va,1.7,1.8,3.3
+ablation_deltas,glm-5.3-flash|both - text_only pooled_va,1.7,1.8,3.3
+ablation_deltas,glm-5.3-flash|both - text_only pooled_va_ci,"[-2.7, 5.9]","[-2.5, 5.9]","[-0.8, 7.1]"
+ablation_deltas,glm-5.3-flash|both - text_only pooled_pja,2.2,2.4,5.7
+ablation_deltas,glm-5.3-flash|both - text_only pooled_pja_ci,"[-5.7, 9.9]","[-5.9, 10.8]","[-2.4, 13.5]"
+ablation_deltas,glm-5.3-flash|both - text_only pooled_sfr,-1.7,-1.5,-2.9
+ablation_deltas,glm-5.3-flash|both - text_only pooled_sfr_ci,"[-5.9, 2.7]","[-5.5, 2.9]","[-6.7, 0.7]"
+ablation_deltas,glm-5.3-flash|empty_control - both per_seed_va,"[-3.6, -5.2, -3.4, 1.7, -5.1]","[-3.7, -5.6, -1.9, 1.8, -5.5]","[-5.5, -5.5, -1.8, 1.7, -5.6]"
+ablation_deltas,glm-5.3-flash|empty_control - both mean_va,-3.1,-3.0,-3.3
+ablation_deltas,glm-5.3-flash|empty_control - both pooled_va,-3.1,-2.9,-3.3
+ablation_deltas,glm-5.3-flash|empty_control - both pooled_va_ci,"[-6.9, 0.7]","[-6.9, 0.7]","[-7.1, 0.4]"
+ablation_deltas,glm-5.3-flash|empty_control - both pooled_pja,-3.6,-3.3,-4.1
+ablation_deltas,glm-5.3-flash|empty_control - both pooled_pja_ci,"[-10.1, 2.9]","[-10.4, 4.0]","[-10.8, 3.1]"
+ablation_deltas,glm-5.3-flash|empty_control - both pooled_sfr,3.5,2.9,3.3
+ablation_deltas,glm-5.3-flash|empty_control - both pooled_sfr_ci,"[0.0, 7.1]","[-0.4, 6.4]","[0.0, 6.7]"
+ablation_deltas,glm-5.3-flash|filing_xbrl - both per_seed_va,"[-1.8, -1.7, -5.1, -1.8, -5.1]","[-3.7, -1.9, -5.6, -1.7, -5.5]","[-5.5, -1.8, -5.5, -1.8, -7.4]"
+ablation_deltas,glm-5.3-flash|filing_xbrl - both mean_va,-3.1,-3.7,-4.4
+ablation_deltas,glm-5.3-flash|filing_xbrl - both pooled_va,-3.1,-3.7,-4.4
+ablation_deltas,glm-5.3-flash|filing_xbrl - both pooled_va_ci,"[-7.0, 0.7]","[-7.4, 0.4]","[-8.1, -0.7]"
+ablation_deltas,glm-5.3-flash|filing_xbrl - both pooled_pja,-5.8,-6.5,-8.1
+ablation_deltas,glm-5.3-flash|filing_xbrl - both pooled_pja_ci,"[-12.8, 1.5]","[-14.3, 1.5]","[-15.8, -0.8]"
+ablation_deltas,glm-5.3-flash|filing_xbrl - both pooled_sfr,3.5,3.3,4.0
+ablation_deltas,glm-5.3-flash|filing_xbrl - both pooled_sfr_ci,"[-0.3, 7.3]","[-0.4, 7.0]","[0.4, 7.6]"
+ablation_deltas,glm-5.3-flash|xbrl_only - text_only per_seed_va,"[-42.1, -40.3, -36.2, -36.2, -44.8]","[-46.3, -44.5, -42.6, -36.8, -50.0]","[-46.3, -44.5, -44.5, -38.6, -50.0]"
+ablation_deltas,glm-5.3-flash|xbrl_only - text_only mean_va,-39.9,-44.0,-44.8
+ablation_deltas,glm-5.3-flash|xbrl_only - text_only pooled_va,-39.9,-44.0,-44.7
+ablation_deltas,glm-5.3-flash|xbrl_only - text_only pooled_va_ci,"[-43.8, -36.3]","[-48.0, -40.1]","[-48.7, -41.1]"
+ablation_deltas,glm-5.3-flash|xbrl_only - text_only pooled_pja,-71.7,-79.7,-81.3
+ablation_deltas,glm-5.3-flash|xbrl_only - text_only pooled_pja_ci,"[-78.7, -64.7]","[-86.4, -72.7]","[-87.9, -74.4]"
+ablation_deltas,glm-5.3-flash|xbrl_only - text_only pooled_sfr,-4.5,-3.7,-2.9
+ablation_deltas,glm-5.3-flash|xbrl_only - text_only pooled_sfr_ci,"[-8.8, -0.3]","[-8.0, 0.7]","[-7.1, 1.4]"
+seed42,deepseek-v4.1-flash both-text_only va,-1.7,0.0,0.0
+seed42,deepseek-v4.1-flash both-text_only ci,"[-6.7, 3.3]","[-5.0, 5.0]","[0.0, 0.0]"
+seed42,deepseek-v4.1-flash n,57,54,54
+seed42,glm-5.3-flash both-text_only va,-1.7,-1.9,1.8
+seed42,glm-5.3-flash both-text_only ci,"[-11.7, 8.3]","[-11.7, 8.3]","[-6.7, 10.0]"
+seed42,glm-5.3-flash n,57,54,54
+rerun,deepseek-v4.1-flash agreement,"[97.7, 575]","[98.7, 530]","[99.1, 530]"
+rerun,glm-5.3-flash agreement,"[90.6, 575]","[90.8, 530]","[91.3, 530]"
+ablation,items per draw,"{'7': 57, '42': 57, '123': 58, '314': 58, '2027': 58}","{'7': 54, '42': 54, '123': 54, '314': 54, '2027': 57}","{'7': 54, '42': 54, '123': 54, '314': 54, '2027': 57}"

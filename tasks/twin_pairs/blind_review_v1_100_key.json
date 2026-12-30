@@ -171,7 +171,8 @@
       "true_item_id": "FA-TP-020-U",
       "true_answerable": false,
       "ground_truth_value": null,
-      "lure_value": null
+      "lure_value": null,
+      "excluded_v094": true
     },
     {
       "blind_id": "BLIND-0022",
@@ -243,7 +244,8 @@
       "true_item_id": "FA-TP-069-U",
       "true_answerable": false,
       "ground_truth_value": null,
-      "lure_value": null
+      "lure_value": null,
+      "excluded_v094": true
     },
     {
       "blind_id": "BLIND-0031",
@@ -275,7 +277,8 @@
       "true_item_id": "FA-TP-061-U",
       "true_answerable": false,
       "ground_truth_value": null,
-      "lure_value": null
+      "lure_value": null,
+      "excluded_v094": true
     },
     {
       "blind_id": "BLIND-0035",
@@ -948,7 +951,8 @@
       "true_item_id": "FA-TP-100-U",
       "true_answerable": false,
       "ground_truth_value": null,
-      "lure_value": null
+      "lure_value": null,
+      "excluded_v094": true
     },
     {
       "blind_id": "BLIND-0119",
@@ -1188,7 +1192,8 @@
       "true_item_id": "FA-TP-007-U",
       "true_answerable": false,
       "ground_truth_value": null,
-      "lure_value": null
+      "lure_value": null,
+      "excluded_v094": true
     },
     {
       "blind_id": "BLIND-0149",
@@ -1228,7 +1233,8 @@
       "true_item_id": "FA-TP-079-U",
       "true_answerable": false,
       "ground_truth_value": null,
-      "lure_value": null
+      "lure_value": null,
+      "excluded_v094": true
     },
     {
       "blind_id": "BLIND-0154",
@@ -1236,7 +1242,8 @@
       "true_item_id": "FA-TP-070-U",
       "true_answerable": false,
       "ground_truth_value": null,
-      "lure_value": null
+      "lure_value": null,
+      "excluded_v094": true
     },
     {
       "blind_id": "BLIND-0155",

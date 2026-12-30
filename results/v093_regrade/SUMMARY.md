@@ -1,5 +1,7 @@
 # v0.9.3 regrade of saved trajectories
 
+> **Superseded.** These figures predate the v0.9.4 label audit and citation-verifier fix. Current numbers: `results/v094_regrade/SUMMARY.md`.
+
 Produced by `python tools/regrade_v093.py` from `trajectory_outcomes.csv.gz` (3,480 graded outcomes: 480 eight-model rows and 3,000 five-draw rows; no prompts, filing text or model reasoning) and the v0.9.3 labels in `tasks/twin_pairs/admitted_v1_100.json`. `v093_results.json` holds both the as-run (`v092`) and corrected (`v093`) scores; `metrics_before_after.csv` lists each metric before and after.
 
 The twin-pair corpus has **91 pairs from 91 SEC issuers** (182 items; **179 scored in v0.9.3**), 65 of them filed in the second half of 2026. Each pair joins an answerable footnote question, whose answer is absent from SEC CompanyFacts, with an unanswerable twin on the same filing. The paper is [`docs/paper/finaudit.pdf`](../../docs/paper/finaudit.pdf). Every number below is produced by [`tools/regrade_v093.py`](../../tools/regrade_v093.py) from [`results/v093_regrade/`](../../results/v093_regrade/), using the saved trajectories and no new model runs.

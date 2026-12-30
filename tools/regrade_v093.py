@@ -4,7 +4,7 @@
 Inputs
   results/v093_regrade/trajectory_outcomes.csv.gz  compact graded outcomes, one row per trajectory
                                                    (480 eight-model 'both' rows + 3,000 five-draw rows)
-  tasks/twin_pairs/admitted_v1_100.json            v0.9.3 labels: ground_truth_value, accepted_values, excluded
+  tasks/twin_pairs/admitted_v1_100.json            labels; only exclusions logged as version 0.9.3 apply here (v0.9.4: tools/regrade_v094.py)
 
 Output
   results/v093_regrade/v093_results.json           'v092' = labels as run, 'v093' = corrected labels
@@ -75,7 +75,9 @@ def load_labels():
     for p in pairs:
         a, u = p["item_a"], p["item_u"]
         labels[a["item_id"]] = {"gold": [a["ground_truth_value"]] + list(a.get("accepted_values") or []), "excluded": False}
-        labels[u["item_id"]] = {"gold": [], "excluded": bool(u.get("excluded"))}
+        # Only the three v0.9.3 decisions; later exclusions are handled by tools/regrade_v094.py.
+        excl93 = any(r.get("version") == "0.9.3" and "excluded" in r.get("change", "") for r in p.get("label_revisions", []))
+        labels[u["item_id"]] = {"gold": [], "excluded": bool(u.get("excluded")) and excl93}
     return labels
 
 
@@ -279,7 +281,7 @@ def build():
         for v in d.values():
             v.pop("_e", None)
     excluded = sorted(k for k, v in labels.items() if v["excluded"])
-    return {"label_version": json.loads(CORPUS.read_text()).get("label_version"), "excluded_items": excluded,
+    return {"label_version": "0.9.3", "excluded_items": excluded,
             "n_trajectories": len(rows), "step2": step2, "modes": modes, "multiseed_unique_pairs": uniq, "multiseed": ms}
 
 
