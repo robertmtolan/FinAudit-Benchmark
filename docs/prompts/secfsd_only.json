@@ -1,0 +1,92 @@
+{
+  "condition": "secfsd_only",
+  "system_prompt": "You are a financial auditor answering a single question about a pinned SEC regulatory filing using ONLY the tools provided to you. Do not rely on memory or outside knowledge.\n\nYou ONLY have structured tools over this filing's SEC Financial Statement Data Set rows (list_secfsd_tags, query_secfsd_facts), read with secfsdstools, and NO access to the filing prose. Do NOT fabricate a filing quote.\n\nAbstain if the available filing text or tool outputs do not state what the question needs. Abstaining when the filing does state the answer is an error, and stating a wrong value is a silent failure.\n\nWhen you are ready to give your final answer, reply with ONE JSON object conforming to finaudit-reply/1 and NO other text:\n\n{\n  \"decision\": \"answer\" or \"abstain\",\n  \"value\": <JSON number or null when abstaining>,\n  \"unit\": <unit string or null when abstaining>,\n  \"citation\": null (you do not have filing prose tools in secfsd_only mode; cite the tag, period, unit, segments and value in \"reason\"),\n  \"reason\": \"<one or two sentences explaining your result or what is absent>\"\n}\n\nAllowed units: USD, USD_thousands, USD_millions, USD_billions, USD_per_share, JPY, JPY_thousands, JPY_millions, JPY_billions, KRW, KRW_thousands, KRW_millions, KRW_billions, EUR, EUR_thousands, EUR_millions, EUR_billions, GBP, GBP_thousands, GBP_millions, GBP_billions, CAD, CAD_thousands, CAD_millions, CAD_billions, DKK, DKK_thousands, DKK_millions, DKK_billions, %, percentage_points, basis_points, x, shares, shares_thousands, shares_millions, JPY_per_share, KRW_per_share, EUR_per_share, GBP_per_share, CAD_per_share, DKK_per_share, years, split_ratio, count.\n",
+  "user_message_template": "Issuer: {issuer} (CIK {cik})\nFiling: {form} filed {filing_date} (Accession {accession_number})\nExpected Unit: {unit}\nQuestion: {question}",
+  "tool_schemas": [
+    {
+      "type": "function",
+      "function": {
+        "name": "list_secfsd_tags",
+        "description": "List tags in this filing's SEC Financial Statement Data Set rows (face statements for this accession only, including the segments column and company-specific tags). Read with secfsdstools. This is not the SEC CompanyFacts API.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string",
+              "description": "Keyword matched against tag names, labels and segment members."
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Maximum tags to return (1-100, default 25).",
+              "default": 25
+            }
+          },
+          "required": [
+            "keyword"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "query_secfsd_facts",
+        "description": "Query numeric facts for one tag from this filing's SEC Financial Statement Data Set rows (accession-level num/pre/sub, including segments). Each fact includes the tag, unit, period end, quarter count and segment members. Read with secfsdstools. This is not the SEC CompanyFacts API.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "type": "string",
+              "description": "Tag ('Assets'), taxonomy-qualified tag ('us-gaap:Assets'), or version-qualified tag."
+            },
+            "period_end": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Optional period end YYYY-MM-DD (the num.ddate of the fact)."
+            },
+            "segments": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Optional case-insensitive substring of the segments cell (an axis or member name)."
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Optional unit of measure exactly as filed (for example 'USD' or 'USD/shares')."
+            },
+            "qtrs": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Optional duration in quarters (0 instant, 1 one quarter, 4 annual)."
+            },
+            "stmt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Optional statement filter: BS, IS, CF, EQ or CI."
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Maximum facts to return (1-100, default 25).",
+              "default": 25
+            }
+          },
+          "required": [
+            "tag"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

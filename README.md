@@ -141,6 +141,7 @@ For `finaudit export`, provide measured `cost_usd` on every prediction, or a `us
    - **93-task Global Expansion Preview** (`finaudit/tasks/live_tasks.json`, 9 jurisdictions, ungated preview after purging 6 withdrawn pilot tasks logged in `withdrawal.json`).
 2. **Three-Condition Tool-Using Agent Protocol (New in `finaudit/agent_harness.py`):**
    - Evaluates tool-using agents over SHA-256-pinned SEC filings and SEC EDGAR CompanyFacts JSON across three isolated conditions (`text_only`, `xbrl_only`, `both`) using `FilingSearchTool` and `XBRLFactsTool`.
+   - Two further conditions, `text_plus_secfsd` and `secfsd_only`, are implemented and not yet evaluated. They look up the accession under test in the SEC Financial Statement Data Sets with [secfsdstools](https://github.com/HansjoergW/sec-fincancial-statement-data-set) by Hansjoerg Wingeier (Apache-2.0; PyPI `secfsdstools` 2.4.3). The pinned subset, quarter digests and fetch dates are in [`data/secfsd/`](data/secfsd/). These tools are not the CompanyFacts API, and the data sets are face statements rather than the notes data set. No model has been run under either condition.
    - Primary metric: **Lure-Adoption Delta ($\Delta\text{LAR} = \text{LAR}_{\text{both}} - \text{LAR}_{\text{text\_only}}$)** with paired issuer-clustered 1,000-resample bootstrap 95% CI, alongside **Pair-Joint Accuracy** and strict separation of `INVALID_FORMAT` from `SILENT_FAILURE`.
    - Every twin pair passes a full-CompanyFacts gold-absence admission gate (`finaudit/xbrl_gate.py`) verifying that no tag in the accession's CompanyFacts JSON exposes the gold prose answer. This gate covers answerable gold values; unanswerable-twin absence rests on a zero-match regular expression and has been filing-text audited for the 18 items flagged by cross-model disagreement or a synonym scan (`docs/labels_audit.md`).
    - v0.9.4 corpus: 91 pairs, 172 scored items (ten unanswerable twins excluded, two answerable ground truths corrected, one made sign-agnostic).
@@ -298,6 +299,10 @@ FinAudit-Benchmark/
 ```
 
 ---
+
+## Acknowledgments
+
+Filing-level structured lookup uses [secfsdstools](https://github.com/HansjoergW/sec-fincancial-statement-data-set) by Hansjoerg Wingeier (Apache-2.0; [PyPI](https://pypi.org/project/secfsdstools/) `secfsdstools` 2.4.3; [documentation](https://hansjoergw.github.io/sec-fincancial-statement-data-set/)). The library reads the [SEC Financial Statement Data Sets](https://www.sec.gov/dera/data/financial-statement-data-sets.html) and keeps the filing-level link among the number, presentation and submission files, including segments and company-specific tags. The repository name is spelled `sec-fincancial-statement-data-set`.
 
 ## Citation
 

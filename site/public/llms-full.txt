@@ -72,6 +72,7 @@ Whether an answer is reachable depends on which XBRL source an agent can query, 
 - `both`: prose tools and CompanyFacts tools together.
 - `filing_xbrl`: prose tools plus a lookup over the filing's own XBRL instance (dimensional standard tags, company extensions, period, unit, dimension labels, accession), with explicit zero-match diagnostics.
 - `empty_control`: prose tools plus a structured lookup that always returns an explicit zero-hit result.
+- `text_plus_secfsd` and `secfsd_only` are implemented and not yet evaluated. They look up this accession in the SEC Financial Statement Data Sets through secfsdstools (Hansjoerg Wingeier, https://github.com/HansjoergW/sec-fincancial-statement-data-set), which keeps the filing-level number, presentation and submission link, including segments and company-specific tags. The sets are face statements, not the notes data set and not CompanyFacts. No model results are reported for them. The 0 / 55 / 36 audit above is unchanged.
 
 Agents reply in strict JSON with `status` (answered or abstain), `value`, `unit` and a verbatim `citation`. Step budget: 8.
 

@@ -27,7 +27,7 @@ NOTES = {
     ),
     "xbrl_only": (
         "CompanyFacts tools only. The system prompt adds the scope note and requires citation null. "
-        "This is the only condition whose system prompt differs."
+        "secfsd_only is the other condition with a null-citation prompt."
     ),
     "both": (
         "Filing prose tools plus CompanyFacts tools. The system prompt matches text_only. "
@@ -41,6 +41,15 @@ NOTES = {
         "Same system prompt and tool schemas as both. The schema text is what the model is shown. "
         "An always-empty structured lookup is a runtime behavior of the ablation runner, which is "
         "not part of the schema."
+    ),
+    "text_plus_secfsd": (
+        "Filing prose tools plus list_secfsd_tags and query_secfsd_facts. The system prompt keeps "
+        "the citation requirement and says the structured tools read this filing's SEC Financial "
+        "Statement Data Set rows via secfsdstools, not CompanyFacts. Implemented; no model results yet."
+    ),
+    "secfsd_only": (
+        "secfsdstools lookup only. The system prompt requires citation null, mirroring xbrl_only. "
+        "Implemented; no model results yet."
     ),
 }
 

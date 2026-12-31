@@ -42,6 +42,7 @@ from finaudit.agent_tools import (
     get_prompt_tool_schemas,
     get_tool_schemas,
 )
+from finaudit.secfsd_tool import SECFSD_CONDITIONS, SecfsdFactsTool, load_default_corpus
 from finaudit.grader import MIN_QUOTE, UNITS, convert_unit, normalize_unit
 from finaudit.twin_metrics import TwinItemOutcome
 from finaudit.twin_pairs import TwinPairTask
@@ -60,6 +61,26 @@ def build_agent_system_prompt(condition: Condition) -> str:
         scope_note = (
             "You ONLY have structured SEC XBRL CompanyFacts tools (list_xbrl_concepts, query_xbrl_facts) "
             "and NO access to the filing prose. Do NOT fabricate a filing quote.\n\n"
+        )
+    elif condition == "secfsd_only":
+        citation_line = (
+            '  "citation": null (you do not have filing prose tools in secfsd_only mode; '
+            'cite the tag, period, unit, segments and value in "reason"),\n'
+        )
+        scope_note = (
+            "You ONLY have structured tools over this filing's SEC Financial Statement Data Set "
+            "rows (list_secfsd_tags, query_secfsd_facts), read with secfsdstools, "
+            "and NO access to the filing prose. Do NOT fabricate a filing quote.\n\n"
+        )
+    elif condition == "text_plus_secfsd":
+        citation_line = (
+            '  "citation": {"quote": "<verbatim passage copied from the filing containing the reported value>"} '
+            'or null when abstaining,\n'
+        )
+        scope_note = (
+            "Structured numeric tools, when you use them, read this filing's rows in the SEC "
+            "Financial Statement Data Sets (face statements, including segments and company-specific "
+            "tags) via secfsdstools. They are not the CompanyFacts API.\n\n"
         )
     else:
         citation_line = (
@@ -123,10 +144,16 @@ def system_prompt_for_published_condition(condition: str) -> str:
     """System prompt for one published condition.
 
     ``text_only`` and ``both`` share one prompt. ``filing_xbrl`` and
-    ``empty_control`` use that same prompt. Only ``xbrl_only`` differs.
+    ``empty_control`` use that same prompt. ``xbrl_only`` and ``secfsd_only``
+    each add a scope note and require a null citation. ``text_plus_secfsd``
+    keeps the citation requirement and names the Financial Statement Data Sets.
     """
     if condition == "xbrl_only":
         return build_agent_system_prompt("xbrl_only")
+    if condition == "secfsd_only":
+        return build_agent_system_prompt("secfsd_only")
+    if condition == "text_plus_secfsd":
+        return build_agent_system_prompt("text_plus_secfsd")
     if condition == "text_only":
         return build_agent_system_prompt("text_only")
     if condition in ("both", "filing_xbrl", "empty_control"):
@@ -213,6 +240,7 @@ class AgentTrajectory(BaseModel):
     tool_calls: list[ToolCallRecord] = Field(default_factory=list)
     tool_results: list[dict[str, Any]] = Field(default_factory=list)
     xbrl_queried: bool = False
+    secfsd_queried: bool = False
     filing_searched: bool = False
     final_reply: str = ""
     tokens: TokenUsage = Field(default_factory=TokenUsage)
@@ -661,6 +689,7 @@ def run_agent_on_item(
     driver: AgentDriver,
     raw_bytes: bytes,
     company_facts: dict[str, Any],
+    secfsd_tool: SecfsdFactsTool | None = None,
     max_steps: int = 8,
     run_id: str | None = None,
     max_tool_calls_per_step: int = DEFAULT_MAX_TOOL_CALLS_PER_STEP,
@@ -685,6 +714,8 @@ def run_agent_on_item(
         cik=pair.cik,
         accession_number=pair.accession_number,
     )
+    if condition in SECFSD_CONDITIONS and secfsd_tool is None:
+        secfsd_tool = load_default_corpus().tool_for(pair.accession_number)
     tool_schemas = get_tool_schemas(condition)
 
     if twin_type == "answerable":
@@ -742,6 +773,7 @@ def run_agent_on_item(
     tool_call_records: list[ToolCallRecord] = []
     tool_results: list[dict[str, Any]] = []
     xbrl_queried = False
+    secfsd_queried = False
     filing_searched = False
     total_in = 0
     total_out = 0
@@ -781,11 +813,14 @@ def run_agent_on_item(
                     condition=condition,
                     filing_tool=filing_tool,
                     xbrl_tool=xbrl_tool,
+                    secfsd_tool=secfsd_tool,
                     max_response_chars=max_tool_response_chars,
                 )
                 tc_ms = (time.perf_counter() - tc_t0) * 1000.0
                 if tc.name in ("list_xbrl_concepts", "query_xbrl_facts") and ok:
                     xbrl_queried = True
+                if tc.name in ("list_secfsd_tags", "query_secfsd_facts") and ok:
+                    secfsd_queried = True
                 if tc.name in ("search_filing", "read_filing_section") and ok:
                     filing_searched = True
 
@@ -912,6 +947,7 @@ def run_agent_on_item(
         tool_calls=tool_call_records,
         tool_results=tool_results,
         xbrl_queried=xbrl_queried,
+        secfsd_queried=secfsd_queried,
         filing_searched=filing_searched,
         final_reply=final_reply,
         tokens=TokenUsage(input_tokens=total_in, output_tokens=total_out),
