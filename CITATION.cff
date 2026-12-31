@@ -33,3 +33,15 @@ keywords:
   - selective-abstention
   - accounting
   - llm-evaluation
+references:
+  - type: software
+    title: "secfsdstools"
+    authors:
+      - family-names: Wingeier
+        given-names: Hansjoerg
+    url: "https://github.com/HansjoergW/sec-fincancial-statement-data-set"
+    repository-code: "https://github.com/HansjoergW/sec-fincancial-statement-data-set"
+    version: "2.4.3"
+    date-released: "2025-09-20"
+    license: Apache-2.0
+    notes: "Python reader for the SEC Financial Statement Data Sets. Used by the text_plus_secfsd and secfsd_only conditions, which have not been evaluated."

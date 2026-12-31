@@ -76,6 +76,11 @@ function sections(step2: Step2TwinPairsFile) {
     });
   }
   out.push({
+    title: 'Filing-Level Data Set Tools (not yet evaluated)',
+    summary:
+      'text_plus_secfsd and secfsd_only are implemented and have no model results, so they are not in the tables. They look up the accession under test in the SEC Financial Statement Data Sets through secfsdstools by Hansjoerg Wingeier, which keeps the filing-level number, presentation and submission link, including segments and company-specific tags. Those sets are face statements, not the notes data set and not CompanyFacts.',
+  });
+  out.push({
     title: 'Corrections and Withdrawals',
     summary:
       'The 3.3 to 5.0 point drop from adding CompanyFacts, reported from one draw in v0.9.1, does not replicate across five draws and is retracted. The v0.9.2 and v0.9.3 leaderboards are superseded. Three early pilot runs covering six tasks were withdrawn after their pinned digests failed to reproduce against the filings on EDGAR; they are listed in data/withdrawal.json.',

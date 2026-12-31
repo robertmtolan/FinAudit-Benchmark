@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `text_plus_secfsd` and `secfsd_only` look up one accession in the SEC Financial Statement Data Sets through a pinned subset built with secfsdstools (Hansjoerg Wingeier). No model has been run. Numeric presence of the 91 gold answers is in `results/secfsd_coverage/`. Headline results are unchanged.
+
 ## v0.9.5 (2026-12-30)
 
 Reviewer-requested clarifications and harness hardening. No new model runs, and no v0.9.4 headline point estimate moves.

@@ -1,0 +1,306 @@
+{
+  "dataset": "SEC Financial Statement Data Sets",
+  "dataset_page": "https://www.sec.gov/dera/data/financial-statement-data-sets.html",
+  "library": {
+    "name": "secfsdstools",
+    "version": "2.4.3",
+    "author": "Hansjoerg Wingeier",
+    "url": "https://github.com/HansjoergW/sec-fincancial-statement-data-set",
+    "pypi": "https://pypi.org/project/secfsdstools/",
+    "license": "Apache-2.0"
+  },
+  "built_at": "2026-12-31T03:56:10Z",
+  "user_agent": "FinAudit-Benchmark research robertmtolan1@gmail.com",
+  "corpus": "tasks/twin_pairs/admitted_v1_100.json",
+  "filings_requested": 91,
+  "filings_found": 69,
+  "filings_missing": [
+    {
+      "pair_id": "FA-TP-094",
+      "adsh": "0000109177-26-000003",
+      "filing_date": "2026-01-23",
+      "calendar_quarter": "2026q1",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-011",
+      "adsh": "0000824142-26-000086",
+      "filing_date": "2026-11-09",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-070",
+      "adsh": "0000874761-26-000156",
+      "filing_date": "2026-11-03",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-069",
+      "adsh": "0001018724-26-000040",
+      "filing_date": "2026-10-30",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-071",
+      "adsh": "0001037868-26-000196",
+      "filing_date": "2026-11-03",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-095",
+      "adsh": "0001104659-26-022338",
+      "filing_date": "2026-03-02",
+      "calendar_quarter": "2026q1",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-102",
+      "adsh": "0001140361-26-018263",
+      "filing_date": "2026-04-30",
+      "calendar_quarter": "2026q2",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-086",
+      "adsh": "0001193125-25-107464",
+      "filing_date": "2025-04-30",
+      "calendar_quarter": "2025q2",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-062",
+      "adsh": "0001193125-26-436124",
+      "filing_date": "2026-10-28",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-073",
+      "adsh": "0001193125-26-450476",
+      "filing_date": "2026-11-06",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-064",
+      "adsh": "0001283699-26-000129",
+      "filing_date": "2026-10-28",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-072",
+      "adsh": "0001403161-26-000134",
+      "filing_date": "2026-11-05",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-076",
+      "adsh": "0001423221-26-000118",
+      "filing_date": "2026-12-11",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-091",
+      "adsh": "0001437749-25-029978",
+      "filing_date": "2025-09-29",
+      "calendar_quarter": "2025q3",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-101",
+      "adsh": "0001477333-26-000026",
+      "filing_date": "2026-04-29",
+      "calendar_quarter": "2026q2",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-065",
+      "adsh": "0001628280-26-068089",
+      "filing_date": "2026-10-29",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-067",
+      "adsh": "0001652044-26-000084",
+      "filing_date": "2026-10-29",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-014",
+      "adsh": "0001726978-26-000100",
+      "filing_date": "2026-12-23",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-075",
+      "adsh": "0001765107-26-000032",
+      "filing_date": "2026-11-13",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-068",
+      "adsh": "0001781335-26-000127",
+      "filing_date": "2026-10-29",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-013",
+      "adsh": "0001809519-26-000228",
+      "filing_date": "2026-11-24",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    },
+    {
+      "pair_id": "FA-TP-074",
+      "adsh": "0001997350-26-000023",
+      "filing_date": "2026-11-12",
+      "calendar_quarter": "2026q4",
+      "reason": "not_in_published_financial_statement_data_sets"
+    }
+  ],
+  "unpublished_calendar_quarters": [
+    "2026q4"
+  ],
+  "quarters": [
+    {
+      "quarter": "2024q3",
+      "filename": "2024q3.zip",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2024q3.zip",
+      "byte_length": 118280418,
+      "sha256": "b1823f2d65189f0d5ecbb1968d683c59df762129ae1b23bda0394093a69e0da9",
+      "fetched_at": "2026-12-31T03:54:23Z",
+      "http_last_modified": "Fri, 27 Dec 2024 20:05:19 GMT",
+      "rows_sub_kept": 5,
+      "rows_pre_kept": 588,
+      "rows_num_kept": 4076,
+      "rows_tag_kept": 373
+    },
+    {
+      "quarter": "2024q4",
+      "filename": "2024q4.zip",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2024q4.zip",
+      "byte_length": 122932548,
+      "sha256": "9a2cbbaf39c94aa642b33d512f4def92b198d3bfd12d2267bcd27abe55b9902d",
+      "fetched_at": "2026-12-31T03:54:35Z",
+      "http_last_modified": "Thu, 16 Jan 2025 16:58:33 GMT",
+      "rows_sub_kept": 2,
+      "rows_pre_kept": 251,
+      "rows_num_kept": 2078,
+      "rows_tag_kept": 233
+    },
+    {
+      "quarter": "2025q1",
+      "filename": "2025q1.zip",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2025q1.zip",
+      "byte_length": 127765057,
+      "sha256": "4386e7057cc216b6fc729d8f957998acb831d29be7b16f6d8ed0f6b1ab74eba5",
+      "fetched_at": "2026-12-31T03:54:48Z",
+      "http_last_modified": "Thu, 10 Apr 2025 17:48:03 GMT",
+      "rows_sub_kept": 0,
+      "rows_pre_kept": 0,
+      "rows_num_kept": 0,
+      "rows_tag_kept": 0
+    },
+    {
+      "quarter": "2025q2",
+      "filename": "2025q2.zip",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2025q2.zip",
+      "byte_length": 78973768,
+      "sha256": "81bf19bdb5606d5ee0164a8de8b7e96d5546170e42e59bcbf95b652ca83ac5d7",
+      "fetched_at": "2026-12-31T03:55:00Z",
+      "http_last_modified": "Tue, 08 Jul 2025 15:05:32 GMT",
+      "rows_sub_kept": 2,
+      "rows_pre_kept": 251,
+      "rows_num_kept": 759,
+      "rows_tag_kept": 232
+    },
+    {
+      "quarter": "2025q3",
+      "filename": "2025q3.zip",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2025q3.zip",
+      "byte_length": 127842298,
+      "sha256": "ebe25fa74c3655f4738ed9eb144af3953c3981c80f57d74829fb9ad68b114710",
+      "fetched_at": "2026-12-31T03:55:11Z",
+      "http_last_modified": "Mon, 01 Dec 2025 14:40:25 GMT",
+      "rows_sub_kept": 3,
+      "rows_pre_kept": 422,
+      "rows_num_kept": 1760,
+      "rows_tag_kept": 319
+    },
+    {
+      "quarter": "2025q4",
+      "filename": "2025q4.zip",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2025q4.zip",
+      "byte_length": 65830170,
+      "sha256": "2b36ac3850c022cf19edd882e31c3c453c7666677b9fdd2e1f7748fdb5768c6e",
+      "fetched_at": "2026-12-31T03:55:23Z",
+      "http_last_modified": "Tue, 13 Jan 2026 17:46:09 GMT",
+      "rows_sub_kept": 2,
+      "rows_pre_kept": 215,
+      "rows_num_kept": 1082,
+      "rows_tag_kept": 160
+    },
+    {
+      "quarter": "2026q1",
+      "filename": "2026q1.zip",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2026q1.zip",
+      "byte_length": 85259424,
+      "sha256": "d18c01c615da8f5cd46273b0dacaeee5b1163f4089171da0f84153a5f3c362f6",
+      "fetched_at": "2026-12-31T03:55:34Z",
+      "http_last_modified": "Mon, 13 Apr 2026 13:07:34 GMT",
+      "rows_sub_kept": 4,
+      "rows_pre_kept": 543,
+      "rows_num_kept": 1741,
+      "rows_tag_kept": 316
+    },
+    {
+      "quarter": "2026q2",
+      "filename": "2026q2.zip",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2026q2.zip",
+      "byte_length": 60419016,
+      "sha256": "d7c815395cd420cfbe09b29dbae73a45406c5d0652d5ae1859ae11ea2e22df77",
+      "fetched_at": "2026-12-31T03:55:45Z",
+      "http_last_modified": "Wed, 19 Aug 2026 01:09:50 GMT",
+      "rows_sub_kept": 2,
+      "rows_pre_kept": 225,
+      "rows_num_kept": 2462,
+      "rows_tag_kept": 150
+    },
+    {
+      "quarter": "2026q3",
+      "filename": "2026q3.zip",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2026q3.zip",
+      "byte_length": 65148008,
+      "sha256": "b6ebdc56b78526a6423f5b99f6e355afcb0510e7264324300ee5f0d3bd1bad21",
+      "fetched_at": "2026-12-31T03:55:56Z",
+      "http_last_modified": "Wed, 07 Oct 2026 18:26:03 GMT",
+      "rows_sub_kept": 49,
+      "rows_pre_kept": 5865,
+      "rows_num_kept": 28511,
+      "rows_tag_kept": 1443
+    }
+  ],
+  "subset": {
+    "facts": "facts.jsonl.gz",
+    "facts_sha256": "dc59240fc91b4a711bc6d33c7d61f374d5cb044093bb0a582cb4e28a9ed31770",
+    "facts_rows": 42168,
+    "facts_bytes": 884205,
+    "submissions": "submissions.jsonl",
+    "submissions_sha256": "04a376987589dc152fb2a1188f744ee4e9aa6742c4addfe99b3e0848840c1617",
+    "submissions_rows": 69
+  },
+  "scope": "Face financial statements only, including the segments column added in the December 2024 reprocessing. Company-specific tags are kept when they appear on those statements. The Financial Statement and Notes Data Sets are not included. Full quarterly zips are not stored in the repository; this subset keeps only rows whose adsh is one of the 91 benchmark filings.",
+  "missing_note": "No rows for this accession in the pinned SEC Financial Statement Data Sets. The sets published on the SEC page run through 2026 Q3 (page last reviewed September 30, 2026). Filings from 2026 Q4 are not in a published quarter. The sets contain face financial statements, not the notes data set."
+}

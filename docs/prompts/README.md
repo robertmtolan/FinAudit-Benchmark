@@ -14,7 +14,7 @@ File: [text_only.json](text_only.json).
 
 ## xbrl_only
 
-CompanyFacts tools only. The system prompt adds the scope note and requires citation null. This is the only condition whose system prompt differs.
+CompanyFacts tools only. The system prompt adds the scope note and requires citation null. secfsd_only is the other condition with a null-citation prompt.
 
 File: [xbrl_only.json](xbrl_only.json).
 
@@ -35,3 +35,15 @@ File: [filing_xbrl.json](filing_xbrl.json).
 Same system prompt and tool schemas as both. The schema text is what the model is shown. An always-empty structured lookup is a runtime behavior of the ablation runner, which is not part of the schema.
 
 File: [empty_control.json](empty_control.json).
+
+## text_plus_secfsd
+
+Filing prose tools plus list_secfsd_tags and query_secfsd_facts. The system prompt keeps the citation requirement and says the structured tools read this filing's SEC Financial Statement Data Set rows via secfsdstools, not CompanyFacts. Implemented; no model results yet.
+
+File: [text_plus_secfsd.json](text_plus_secfsd.json).
+
+## secfsd_only
+
+secfsdstools lookup only. The system prompt requires citation null, mirroring xbrl_only. Implemented; no model results yet.
+
+File: [secfsd_only.json](secfsd_only.json).

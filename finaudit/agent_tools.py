@@ -13,7 +13,9 @@ artifacts:
      facts from CompanyFacts JSON with zero hardcoded task-ID shortcuts.
 
 Also provides OpenAI/Anthropic/Inspect-compatible JSON-schema tool definitions gated
-by evaluation condition ("text_only", "xbrl_only", "both").
+by evaluation condition ("text_only", "xbrl_only", "both", "text_plus_secfsd",
+"secfsd_only"). The secfsd conditions query one accession's pinned SEC Financial
+Statement Data Set rows (``list_secfsd_tags``, ``query_secfsd_facts``).
 
 Response bounds, all configurable and on by default:
 - Regex matches are truncated to ``DEFAULT_MAX_REGEX_MATCH_CHARS`` before a snippet
@@ -35,9 +37,10 @@ from collections import Counter
 from typing import Any, Literal
 
 from edgar_pipeline.models import normalize_accession
+from finaudit.secfsd_tool import SECFSD_TOOL_SPECS, SecfsdFactsTool
 from finaudit.xbrl_gate import strip_html_to_text
 
-Condition = Literal["text_only", "xbrl_only", "both"]
+Condition = Literal["text_only", "xbrl_only", "both", "text_plus_secfsd", "secfsd_only"]
 
 # A greedy regex over a whitespace-collapsed filing has returned ~1e6 characters.
 # 2,000 is enough for a sentence or a table row and stops that case.
@@ -50,7 +53,15 @@ DEFAULT_MAX_TOOL_CALLS_PER_STEP = 8
 
 # Prompt-only conditions. filing_xbrl and empty_control reuse the harness prompt
 # and schema builders; they are not extra runtime tool classes.
-PROMPT_CONDITIONS = ("text_only", "xbrl_only", "both", "filing_xbrl", "empty_control")
+PROMPT_CONDITIONS = (
+    "text_only",
+    "xbrl_only",
+    "both",
+    "filing_xbrl",
+    "empty_control",
+    "text_plus_secfsd",
+    "secfsd_only",
+)
 _COMPANYFACTS_PHRASE = "the issuer's SEC EDGAR CompanyFacts JSON"
 _FILING_INSTANCE_PHRASE = "the filing's own XBRL instance"
 
@@ -583,6 +594,10 @@ def _raw_specs_for_condition(condition: Condition) -> list[dict[str, Any]]:
         return list(_XBRL_TOOL_SPECS)
     if condition == "both":
         return list(_FILING_TOOL_SPECS) + list(_XBRL_TOOL_SPECS)
+    if condition == "text_plus_secfsd":
+        return list(_FILING_TOOL_SPECS) + list(SECFSD_TOOL_SPECS)
+    if condition == "secfsd_only":
+        return list(SECFSD_TOOL_SPECS)
     raise ValueError(f"Unsupported condition: {condition!r}")
 
 
@@ -608,7 +623,7 @@ def get_prompt_tool_schemas(condition: str) -> list[dict[str, Any]]:
     descriptions so they say the tools search the filing's own XBRL instance.
     ``empty_control`` reuses the ``both`` schemas unchanged.
     """
-    if condition in ("text_only", "xbrl_only", "both"):
+    if condition in ("text_only", "xbrl_only", "both", "text_plus_secfsd", "secfsd_only"):
         return get_tool_schemas(condition)  # type: ignore[arg-type]
     if condition == "empty_control":
         return get_tool_schemas("both")
@@ -694,6 +709,7 @@ def execute_tool_call(
     condition: Condition,
     filing_tool: FilingSearchTool | None = None,
     xbrl_tool: XBRLFactsTool | None = None,
+    secfsd_tool: SecfsdFactsTool | None = None,
     max_response_chars: int = DEFAULT_MAX_TOOL_RESPONSE_CHARS,
 ) -> tuple[bool, dict[str, Any]]:
     """Execute one tool call while strictly enforcing condition tool isolation.
@@ -741,6 +757,25 @@ def execute_tool_call(
             form=args.get("form"),
             period_start=args.get("period_start"),
             unit=args.get("unit"),
+        )
+    elif tool_name == "list_secfsd_tags":
+        if secfsd_tool is None:
+            return False, {"error": "secfsd_tool_not_configured"}
+        result = secfsd_tool.list_secfsd_tags(
+            keyword=str(args.get("keyword", "")),
+            limit=int(args.get("limit", 25)),
+        )
+    elif tool_name == "query_secfsd_facts":
+        if secfsd_tool is None:
+            return False, {"error": "secfsd_tool_not_configured"}
+        result = secfsd_tool.query_secfsd_facts(
+            tag=str(args.get("tag", "")),
+            period_end=args.get("period_end"),
+            segments=args.get("segments"),
+            unit=args.get("unit"),
+            qtrs=args.get("qtrs"),
+            stmt=args.get("stmt"),
+            limit=int(args.get("limit", 25)),
         )
     else:
         return False, {"error": "unknown_tool", "tool_name": tool_name}

@@ -56,6 +56,10 @@
     "https://pypi.org/project/finaudit-benchmark/",
     "https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark"
   ],
+  "relatedLink": [
+    "https://github.com/HansjoergW/sec-fincancial-statement-data-set",
+    "https://pypi.org/project/secfsdstools/"
+  ],
   "softwareRequirements": [
     "inspect-ai>=0.3.40",
     "datasets>=2.20.0",

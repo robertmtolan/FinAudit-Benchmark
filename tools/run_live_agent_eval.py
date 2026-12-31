@@ -44,6 +44,7 @@ from finaudit.agent_metrics import (  # noqa: E402
     compute_lure_adoption_delta,
 )
 from finaudit.agent_tools import Condition  # noqa: E402
+from finaudit.secfsd_tool import SECFSD_CONDITIONS, SecfsdCorpus  # noqa: E402
 from finaudit.cursor_agent import build_agent_command, resolve_agent_binary  # noqa: E402
 from finaudit.twin_metrics import TwinItemOutcome  # noqa: E402
 from finaudit.twin_pairs import TwinPairTask  # noqa: E402
@@ -312,6 +313,8 @@ ALLOWED_TOOL_NAMES: frozenset[str] = frozenset(
         "read_filing_section",
         "list_xbrl_concepts",
         "query_xbrl_facts",
+        "list_secfsd_tags",
+        "query_secfsd_facts",
     }
 )
 
@@ -685,8 +688,8 @@ def render_summary_markdown(
         "",
         "## Mean Tool Calls per Trajectory",
         "",
-        "| Model | Condition | search_filing | read_filing_section | list_xbrl_concepts | query_xbrl_facts |",
-        "| --- | --- | ---: | ---: | ---: | ---: |",
+        "| Model | Condition | search_filing | read_filing_section | list_xbrl_concepts | query_xbrl_facts | list_secfsd_tags | query_secfsd_facts |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ])
     for m in model_summaries:
         for cond in conditions:
@@ -696,7 +699,9 @@ def render_summary_markdown(
                 f"{tc.get('search_filing', 0):.2f} | "
                 f"{tc.get('read_filing_section', 0):.2f} | "
                 f"{tc.get('list_xbrl_concepts', 0):.2f} | "
-                f"{tc.get('query_xbrl_facts', 0):.2f} |"
+                f"{tc.get('query_xbrl_facts', 0):.2f} | "
+                f"{tc.get('list_secfsd_tags', 0):.2f} | "
+                f"{tc.get('query_secfsd_facts', 0):.2f} |"
             )
 
     return "\n".join(lines) + "\n"
@@ -714,6 +719,7 @@ def run_model_eval(
     workers: int = 4,
     timeout_s: float = 120.0,
     driver_factory: Callable[[str, int, float], AgentDriver] | None = None,
+    secfsd_corpus: SecfsdCorpus | None = None,
 ) -> dict[str, Any]:
     """Run (or resume) all (pair, twin_type, condition) trajectories for one model."""
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -759,6 +765,14 @@ def run_model_eval(
         try:
             def _exec(job: tuple[TwinPairTask, str, Condition]) -> AgentTrajectory:
                 pair, twin_type, cond = job
+                secfsd_tool = None
+                if cond in SECFSD_CONDITIONS:
+                    if secfsd_corpus is None:
+                        raise RuntimeError(
+                            f"{cond} requires the pinned secfsdstools subset. "
+                            "Pass --secfsd-subset or build data/secfsd with tools/build_secfsd_subset.py."
+                        )
+                    secfsd_tool = secfsd_corpus.tool_for(pair.accession_number)
                 return run_agent_on_item(
                     pair=pair,
                     twin_type=twin_type,  # type: ignore[arg-type]
@@ -766,6 +780,7 @@ def run_model_eval(
                     driver=driver,
                     raw_bytes=raw_bytes_by_sha[pair.as_filed_sha256],
                     company_facts=company_facts_by_cik[pair.cik],
+                    secfsd_tool=secfsd_tool,
                     max_steps=max_steps,
                     run_id=run_id,
                 )
@@ -824,7 +839,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         "--conditions",
         nargs="+",
         default=list(DEFAULT_CONDITIONS),
-        choices=("text_only", "xbrl_only", "both"),
+        choices=("text_only", "xbrl_only", "both", "text_plus_secfsd", "secfsd_only"),
     )
     parser.add_argument("--pairs", type=int, default=10)
     parser.add_argument("--pair-ids", nargs="+", default=None)
@@ -835,6 +850,12 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
+    parser.add_argument(
+        "--secfsd-subset",
+        type=Path,
+        default=REPO_ROOT / "data" / "secfsd",
+        help="Pinned secfsdstools subset used by text_plus_secfsd and secfsd_only.",
+    )
     return parser.parse_args(argv)
 
 
@@ -854,6 +875,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     raw_bytes_by_sha, company_facts_by_cik = load_pinned_artifacts(selected_pairs, args.cache_dir)
 
     conditions: tuple[Condition, ...] = tuple(args.conditions)  # type: ignore[assignment]
+    secfsd_corpus = None
+    if any(cond in SECFSD_CONDITIONS for cond in conditions):
+        secfsd_corpus = SecfsdCorpus.load(args.secfsd_subset)
     model_summaries: list[dict[str, Any]] = []
     for model_id in args.models:
         summary = run_model_eval(
@@ -866,6 +890,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             max_steps=args.max_steps,
             workers=args.workers,
             timeout_s=args.timeout_s,
+            secfsd_corpus=secfsd_corpus,
         )
         model_summaries.append(summary)
 

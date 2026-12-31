@@ -22,7 +22,14 @@ export function SiteFooter() {
         <a href="#top">Back to top ↑</a>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <p>Independent research. Not affiliated with or endorsed by any securities regulator. Not investment, accounting, audit or legal advice.</p>
+        <p>
+          Independent research. Not affiliated with or endorsed by any securities regulator. Not investment, accounting, audit or legal advice.
+          Filing-level data-set lookup uses{' '}
+          <a href="https://github.com/HansjoergW/sec-fincancial-statement-data-set" className="underline decoration-rule underline-offset-2 hover:text-pass">
+            secfsdstools
+          </a>{' '}
+          by Hansjoerg Wingeier (Apache-2.0). Those conditions are implemented and not yet evaluated.
+        </p>
         <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono">
           <a href={dataUrl(SITE.data.step2)}>step2_twin_pairs.json</a>
           <a href={dataUrl('data/withdrawal.json')}>withdrawal.json</a>
